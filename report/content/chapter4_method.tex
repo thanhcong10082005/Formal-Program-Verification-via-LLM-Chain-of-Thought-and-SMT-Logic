@@ -58,7 +58,7 @@ Kiến trúc tổng thể của hệ thống bao gồm một chuỗi xử lý li
 Nguyên tắc phân định ranh giới độ tin cậy được thể hiện rõ:
 \begin{itemize}
     \item \textbf{Cơ sở Tính toán Tin cậy (Trusted Computing Base -- TCB):} Bao gồm Bộ phân tích cú pháp AST, Bộ lọc tập con, Trình thực thi ký hiệu SSA, Cổng neo Anchor Gate, Bộ giải Z3 SMT, và Trình thông dịch CPython. Toàn bộ logic ra quyết định kiểm chứng đều nằm hoàn toàn trong TCB.
-    \item \textbf{Thành phần Không Tin cậy (Untrusted Generator):} Mô hình ngôn ngữ lớn (Gemini) chỉ có quyền hạn duy nhất là sinh ra các chuỗi văn bản gợi ý (reasoning trace, ứng viên bất biến, hoặc đề xuất sửa sai). Mọi gợi ý này bắt buộc phải chịu sự phán quyết của TCB trước khi được chấp nhận.
+    \item \textbf{Thành phần Không Tin cậy (Untrusted Generator):} Mô hình ngôn ngữ lớn (như MiniCPM-V-4.7-35B-A3B hoặc Gemini) chỉ có quyền hạn duy nhất là sinh ra các chuỗi văn bản gợi ý (reasoning trace, ứng viên bất biến, hoặc đề xuất sửa sai). Mọi gợi ý này bắt buộc phải chịu sự phán quyết của TCB trước khi được chấp nhận.
 \end{itemize}
 
 \section{Giai đoạn 1: Lọc Tập con An toàn (Safe Subset Filtering)}
@@ -83,7 +83,7 @@ Thuật toán kiểm tra và chuẩn hóa được mô tả chi tiết trong Thu
 \KwIn{Mã nguồn chương trình Python $S_{\text{code}}$}
 \KwOut{Đối tượng kết quả $R_{\text{subset}} = \langle \text{is\_valid}, \text{normalized\_ast}, \text{reason} \rangle$}
 \BlankLine
-\Begin{
+\eIf{$\text{ast.parse}(S_{\text{code}})$ thành công}{
     $T \leftarrow \text{ast.parse}(S_{\text{code}})$\;
 }{
     \Return $\langle \text{False}, \text{None}, \text{``Cú pháp không hợp lệ''} \rangle$\;

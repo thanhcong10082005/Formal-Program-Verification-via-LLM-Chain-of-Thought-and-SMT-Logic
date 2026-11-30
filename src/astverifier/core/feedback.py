@@ -129,14 +129,39 @@ class _FeedbackLLMClient(Protocol):
         """Send a prompt and return the raw model text, or ``None``."""
 
 
-def _make_feedback_client(llm_client) -> _FeedbackLLMClient:
-    """Wrap a ``google.genai`` client in the small adapter used here.
+class _LLMClientAdapter:
+    """Wrap any ``LLMClient`` exposing ``.complete(prompt, system=..., temperature=...)``."""
 
-    Only the interface of ``google.genai.Client`` is replicated, so the
-    feedback loop does not need to import the Gemini module itself.
+    def __init__(self, llm_client) -> None:
+        self._client = llm_client
+        self.tokens_in: int = 0
+        self.tokens_out: int = 0
+
+    def invoke(self, prompt: str, system_prompt: str) -> str | None:
+        try:
+            reply = self._client.complete(
+                prompt,
+                system=system_prompt,
+                temperature=0.1,
+            )
+            self.tokens_in += int(getattr(reply, "tokens_in", 0) or 0)
+            self.tokens_out += int(getattr(reply, "tokens_out", 0) or 0)
+            return getattr(reply, "text", None) or None
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Feedback LLMClient call failed: %s", exc)
+            return None
+
+
+def _make_feedback_client(llm_client) -> _FeedbackLLMClient:
+    """Wrap an ``LLMClient`` or ``google.genai`` client in the small adapter used here.
+
+    Only duck-typed interfaces are used, so the feedback loop does not need to
+    import ``baselines`` or the Gemini module itself.
     """
     if llm_client is None:
         return _NullClient()
+    if hasattr(llm_client, "complete") and callable(llm_client.complete):
+        return _LLMClientAdapter(llm_client)
     return _GeminiAdapter(llm_client)
 
 
@@ -158,12 +183,14 @@ matches the program's actual behavior, or (b) confirm the original
 counterexample is correct, in which case you may keep the original
 claim.
 
-Output strict JSON with these fields:
+Output strict compact JSON ONLY (no markdown fences, single-line strings, NO
+literal newlines inside string values). Put `accept_ce` and `refined_claim`
+FIRST, and keep `explanation` and `refined_cot` to at most 2 short sentences:
 {
-  "refined_cot":   "step-by-step re-analysis (string)",
+  "accept_ce":     <bool>,
   "refined_claim": {"line": <int>, "expression": "<Python bool expression>"},
-  "explanation":   "short reason the previous CoT was wrong",
-  "accept_ce":     <bool>   // true if you confirm the counterexample
+  "explanation":   "<1 short sentence on why the previous claim failed>",
+  "refined_cot":   "<at most 2 short single-line sentences>"
 }
 """
 
@@ -208,6 +235,14 @@ class RetrospectiveFeedbackLoop:
         self.max_iter = max_iterations
         self.timeout = timeout
 
+    @property
+    def tokens_in(self) -> int:
+        return int(getattr(self.client, "tokens_in", 0) or 0)
+
+    @property
+    def tokens_out(self) -> int:
+        return int(getattr(self.client, "tokens_out", 0) or 0)
+
     def run_loop(
         self,
         *,
@@ -223,7 +258,7 @@ class RetrospectiveFeedbackLoop:
     ) -> tuple[Claim | None, list[FeedbackRound], str]:
         """Run the self-correction loop. Returns (final_claim, rounds, resolution)."""
         rounds: list[FeedbackRound] = []
-        if self.client is None or not isinstance(self.client, _GeminiAdapter):
+        if self.client is None or isinstance(self.client, _NullClient):
             return claim, rounds, "not_run"
         ctx = self._build_context(source, claim, z3_counterexample, replay, func_name)
         current_claim = claim
@@ -384,23 +419,54 @@ def ast_module():
 def _parse_feedback_json(raw: str) -> dict[str, Any] | None:
     if not raw:
         return None
+    import re
+
     text = raw.strip()
     if text.startswith("```"):
-        text = text.strip("`")
-        if text.lower().startswith("json"):
-            text = text[4:]
-        text = text.strip()
+        text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
+        text = re.sub(r"\s*```$", "", text).strip()
     try:
-        return json.loads(text)
+        parsed = json.loads(text, strict=False)
+        if isinstance(parsed, dict):
+            return parsed
     except Exception:
-        import re
-        m = re.search(r"\{.*\}", text, re.DOTALL)
-        if not m:
-            return None
+        pass
+
+    m = re.search(r"\{.*\}", text, re.DOTALL)
+    if m:
         try:
-            return json.loads(m.group(0))
+            parsed = json.loads(m.group(0), strict=False)
+            if isinstance(parsed, dict):
+                return parsed
         except Exception:
-            return None
+            pass
+
+    # Partial recovery when trailing prose (e.g. refined_cot) was truncated at
+    # max_tokens after accept_ce and refined_claim were already emitted.
+    accept_m = re.search(r'"accept_ce"\s*:\s*(true|false)', text, re.IGNORECASE)
+    claim_m = re.search(
+        r'"refined_claim"\s*:\s*\{\s*"line"\s*:\s*(\d+)\s*,\s*"expression"\s*:\s*"((?:\\.|[^"\\])*)"',
+        text,
+        re.DOTALL,
+    )
+    if accept_m or claim_m:
+        recovered: dict[str, Any] = {}
+        if accept_m:
+            recovered["accept_ce"] = accept_m.group(1).lower() == "true"
+        if claim_m:
+            try:
+                expr = json.loads(f'"{claim_m.group(2)}"', strict=False)
+            except Exception:
+                expr = claim_m.group(2)
+            recovered["refined_claim"] = {
+                "line": int(claim_m.group(1)),
+                "expression": expr,
+            }
+        exp_m = re.search(r'"explanation"\s*:\s*"((?:\\.|[^"\\])*)"', text, re.DOTALL)
+        if exp_m:
+            recovered["explanation"] = exp_m.group(1)
+        return recovered
+    return None
 
 
 def _make_refined_claim(

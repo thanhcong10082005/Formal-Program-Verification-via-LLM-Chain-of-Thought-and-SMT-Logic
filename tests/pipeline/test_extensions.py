@@ -1002,3 +1002,124 @@ def test_pipeline_hoare_loop_exit_guard_and_havoc():
     res_237 = run_pipeline(src_p00237, do_replay=False, use_llm=False, enable_invariants=True)
     assert res_237.claim_results[0].status == StatusEnum.VERIFIED
 
+
+def test_invariant_generator_caches_llm_per_loop_and_counts_tokens():
+    """Multiple claims under the same loop must invoke LLMClient.complete once."""
+    from types import SimpleNamespace
+
+    class CountingLLMClient:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def complete(self, prompt: str, *, system: str = "", temperature: float = 0.0):
+            self.calls += 1
+            return SimpleNamespace(
+                text='{"invariants": [{"kind": "relational", "formula": "(>= x 0)"}, {"kind": "relational", "formula": "(= (+ x y) n)"}]}',
+                tokens_in=120,
+                tokens_out=35,
+            )
+
+    source = (
+        "def main(n: int) -> None:\n"
+        "    if not (n >= 0):\n"
+        "        return\n"
+        "    x = 0\n"
+        "    y = n\n"
+        "    while x < n:\n"
+        "        x = x + 1\n"
+        "        y = y - 1\n"
+        "    assert x == n\n"
+    )
+    client = CountingLLMClient()
+    gen = LoopInvariantGenerator(llm_client=client, max_attempts=1, use_llm=True)
+    res = run_pipeline(
+        source,
+        suggested_claims=[
+            {"line": 9, "expression": "y == 0"},
+            {"line": 9, "expression": "x + y == n"},
+        ],
+        enable_feedback=False,
+        enable_invariants=True,
+        invariant_generator=gen,
+        do_replay=False,
+    )
+    assert client.calls == 1
+    assert gen.llm_calls == 1
+    assert gen.tokens_in == 120
+    assert gen.tokens_out == 35
+    assert all(c.status == StatusEnum.VERIFIED for c in res.claim_results)
+
+
+def test_feedback_json_parser_handles_raw_newlines_and_truncation():
+    """_parse_feedback_json tolerates raw newlines inside strings and trailing truncation."""
+    from astverifier.core.feedback import _parse_feedback_json
+
+    raw_newline = (
+        '{\n'
+        '  "accept_ce": true,\n'
+        '  "refined_claim": {"line": 5, "expression": "x >= 0"},\n'
+        '  "explanation": "Line 1\nLine 2",\n'
+        '  "refined_cot": "Step 1:\nStep 2"\n'
+        '}'
+    )
+    parsed = _parse_feedback_json(raw_newline)
+    assert parsed is not None
+    assert parsed["accept_ce"] is True
+    assert parsed["refined_claim"] == {"line": 5, "expression": "x >= 0"}
+
+    truncated = (
+        '{\n'
+        '  "accept_ce": true,\n'
+        '  "refined_claim": {"line": 7, "expression": "x == n or n < 0"},\n'
+        '  "explanation": "Loop skipped for negative n",\n'
+        '  "refined_cot": "Tracing input n = -1 shows that the loop never runs and'
+    )
+    recovered = _parse_feedback_json(truncated)
+    assert recovered is not None
+    assert recovered["accept_ce"] is True
+    assert recovered["refined_claim"] == {"line": 7, "expression": "x == n or n < 0"}
+
+
+def test_feedback_loop_works_with_llm_client_and_respects_feedback_on_asserts():
+    """RetrospectiveFeedbackLoop works via LLMClient.complete and skips asserts when disabled."""
+    from types import SimpleNamespace
+
+    class MockFeedbackLLMClient:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def complete(self, prompt: str, *, system: str = "", temperature: float = 0.0):
+            self.calls += 1
+            return SimpleNamespace(
+                text='{"accept_ce": true, "refined_claim": {"line": 3, "expression": "y == x + 1"}, "explanation": "x can be negative", "refined_cot": "y always equals x + 1."}',
+                tokens_in=200,
+                tokens_out=50,
+            )
+
+    source = (
+        "def main(x: int) -> None:\n"
+        "    y = x + 1\n"
+        "    assert y > 0\n"
+    )
+    client = MockFeedbackLLMClient()
+    fb = RetrospectiveFeedbackLoop(llm_client=client, max_iterations=2)
+    res = run_pipeline(
+        source,
+        suggested_claims=[{"line": 3, "expression": "y >= 10"}],
+        enable_feedback=True,
+        feedback_loop=fb,
+        feedback_on_asserts=False,
+        do_replay=True,
+    )
+    # Original assert stays COUNTEREXAMPLE without calling feedback; LLM claim gets refined & VERIFIED
+    assert client.calls == 1
+    assert fb.tokens_in == 200
+    assert fb.tokens_out == 50
+    by_id = {c.claim_id: c for c in res.claim_results}
+    orig = next(c for cid, c in by_id.items() if cid.startswith("assert_"))
+    llm_refined = next(c for cid, c in by_id.items() if "verified_by_feedback" in cid)
+    assert orig.status == StatusEnum.COUNTEREXAMPLE
+    assert llm_refined.status == StatusEnum.VERIFIED
+    assert llm_refined.claim_text == "y == x + 1"
+
+

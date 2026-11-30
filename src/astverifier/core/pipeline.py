@@ -80,6 +80,7 @@ def run_pipeline(
     feedback_loop=None,
     invariant_generator=None,
     precondition: str | None = None,
+    feedback_on_asserts: bool = True,
 ) -> ProgramResult:
     """Run the Core Proposed Method on a single source.
 
@@ -231,6 +232,7 @@ def run_pipeline(
                 invariant_generator=invariant_generator,
                 cot_trace=cot_trace,
                 precondition=precondition,
+                feedback_on_asserts=feedback_on_asserts,
             )
         )
 
@@ -669,6 +671,7 @@ def _process_claim(
     invariant_generator=None,
     cot_trace: str = "",
     precondition: str | None = None,
+    feedback_on_asserts: bool = True,
 ) -> ClaimResult:
     """Run the target-specific reachability and validity queries for a claim."""
     reachability_list = list(reachabilities or [])
@@ -789,6 +792,7 @@ def _process_claim(
                 valid_ms=valid_ms,
                 failing_reachability=reachability,
                 precondition=precondition,
+                feedback_on_asserts=feedback_on_asserts,
             )
 
     if reachable_paths == 0:
@@ -872,6 +876,7 @@ def _counterexample_result(
     valid_ms: float,
     failing_reachability: Reachability | None = None,
     precondition: str | None = None,
+    feedback_on_asserts: bool = True,
 ) -> ClaimResult:
     """Build the COUNTEREXAMPLE result, optionally running the feedback loop."""
     counterexample = _counterexample_from_model(model, claim)
@@ -886,7 +891,13 @@ def _counterexample_result(
         counterexample.replay_iteration_count = replay.failing_iteration_count
         counterexample.replay_failing_state = replay.failing_variable_state
 
-        if replay_verdict and feedback_loop is not None and claim.anchor is not None:
+        allow_feedback = feedback_on_asserts or not claim.claim_id.startswith("assert_")
+        if (
+            replay_verdict
+            and allow_feedback
+            and feedback_loop is not None
+            and claim.anchor is not None
+        ):
             refined = _run_feedback_loop(
                 feedback_loop=feedback_loop,
                 source=source,
@@ -1003,6 +1014,11 @@ def _run_feedback_loop(
                     all_valid = False
                     break
             if all_valid:
+                # For original source assertions, keep the COUNTEREXAMPLE verdict
+                # on the original assertion (recording the verified refinement in
+                # counterexample.feedback_*) so benchmark scoring stays sound.
+                if claim.claim_id.startswith("assert_"):
+                    return None
                 return ClaimResult(
                     claim_id=f"{claim.claim_id}_verified_by_feedback",
                     claim_text=refined_claim.expr_source,

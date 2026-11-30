@@ -62,6 +62,7 @@ from astverifier.baselines.self_refine_official import (  # noqa: E402
     METHOD as SELF_REFINE_OFFICIAL,
     OfficialSelfRefine,
 )
+from astverifier.core.feedback import RetrospectiveFeedbackLoop  # noqa: E402
 from astverifier.core.invariants import LoopInvariantGenerator  # noqa: E402
 from astverifier.core.pipeline import (  # noqa: E402
     BASELINE_AST_ANCHORED,
@@ -381,7 +382,15 @@ def _run_proposed_llm_with_client(
     except Exception as exc:  # noqa: BLE001
         llm_error_message = str(exc)
 
-    inv_gen = LoopInvariantGenerator(llm_client=None, use_llm=False)
+    inv_gen = LoopInvariantGenerator(
+        llm_client=llm_client,
+        max_attempts=1,
+        use_llm=True,
+    )
+    fb_loop = RetrospectiveFeedbackLoop(
+        llm_client=llm_client,
+        max_iterations=2,
+    )
     res = run_pipeline(
         source,
         program_id=program_id,
@@ -394,13 +403,17 @@ def _run_proposed_llm_with_client(
         tokens_out=tokens_out,
         cot_trace=cot_trace,
         llm_error_message=llm_error_message,
-        enable_feedback=False,
+        enable_feedback=True,
         enable_invariants=True,
+        feedback_loop=fb_loop,
         invariant_generator=inv_gen,
+        feedback_on_asserts=False,
     )
     return res.model_copy(
         update={
             "baseline": "PROPOSED_LLM",
+            "total_tokens_in": res.total_tokens_in + inv_gen.tokens_in + fb_loop.tokens_in,
+            "total_tokens_out": res.total_tokens_out + inv_gen.tokens_out + fb_loop.tokens_out,
             "elapsed_seconds": time.perf_counter() - started,
         }
     )

@@ -55,30 +55,44 @@ Sự kết hợp giữa mô hình học sâu và các bộ giải SMT đã khai 
 \section{Khảo sát Toàn diện 14 Trường phái Phương pháp Đối chứng (Baselines A--N)}
 \label{sec:baselines_taxonomy}
 
-Để xây dựng một bức tranh đối sánh khoa học toàn diện, đề tài đã nghiên cứu, mô hình hóa và hiện thực độc lập \textbf{14 phương pháp baseline} (ký hiệu từ A đến N). Đây là 14 trường phái đại diện cho hầu hết các kỹ thuật kiểm chứng, kiểm thử và suy luận mã nguồn phổ biến trong cộng đồng học thuật thế giới hiện nay.
+Để xây dựng một bức tranh đối sánh khoa học toàn diện và minh bạch về nguồn gốc hiện thực, đề tài tổ chức \textbf{14 phương pháp baseline} (ký hiệu từ A đến N) thành hai nhóm rõ rệt: (i) \textbf{Nhóm 1 -- Baseline tích hợp từ mã nguồn gốc} (\textit{Official / Upstream Adapters}, gồm C và H), và (ii) \textbf{Nhóm 2 -- Baseline hiện thực lại độc lập} (\textit{Independent Re-implementations}, gồm 12 phương pháp còn lại).
 
-Tất cả các baseline đều được thiết kế để nhận cùng một đặc tả chương trình đầu vào (\texttt{ProgramSpec}) từ Hồ chứa Khẳng định Dùng chung (\textit{Shared Claim Pool}), và trả về cùng một cấu trúc kết quả (\texttt{ProgramResult}) chuẩn tắc:
+Tất cả các baseline đều nhận cùng một đặc tả chương trình đầu vào (\texttt{ProgramSpec}) từ Hồ chứa Khẳng định Dùng chung (\textit{Shared Claim Pool}) và trả về cùng một cấu trúc kết quả (\texttt{ProgramResult}) chuẩn tắc.
 
+\subsection{Nhóm 1: Baseline tích hợp từ mã nguồn gốc (Official / Upstream Adapters)}
+Nhóm này chuyển thể trực tiếp từ mã nguồn công bố của nhóm tác giả gốc thông qua lớp adapter để kết nối với \texttt{LLMClient} và định dạng kết quả của benchmark:
 \begin{enumerate}
-    \item[\textbf{Baseline A:}] \textbf{SatLM Direct SMT-LIB2} \cite{ye2023satlm}. LLM nhận mã nguồn và claim, tự động sinh mã nguồn kịch bản SMT-LIB2 hoàn chỉnh. Hệ thống chuyển mã này cho Z3 solver kiểm tra tính thỏa mãn $\text{Constraints} \land \neg \text{Spec}$. Phương pháp này hoàn toàn phụ thuộc vào năng lực dịch SMT của LLM, không có phân tích AST trung gian.
-    \item[\textbf{Baseline B:}] \textbf{Execution Grounding} \cite{gu2024cruxeval,thakur2026think}. Chương trình được thực thi trên một lưới các giá trị đầu vào tất định. Mô hình LLM được cung cấp vết thực thi thực tế (dòng lệnh và giá trị biến) và chỉ được phép suy luận dựa trên những gì đã quan sát được trong vết thực thi.
-    \item[\textbf{Baseline C:}] \textbf{Structural Reasoning (CFG + Python k-induction)}. Hệ thống phân tích bộ khung điều khiển (CFG) của chương trình và áp dụng kỹ thuật $k$-induction hoàn toàn ở mức độ thông dịch Python mà không cần gọi đến solver Z3 bên ngoài.
-    \item[\textbf{Baseline D:}] \textbf{LLM-as-a-Judge} \cite{gu2024cruxeval}. Phương pháp thuần LLM phổ biến nhất hiện nay. LLM nhận mã nguồn và claim, sinh chuỗi lý luận CoT zero-shot, tự phân tích các ca biên ($-1, 0, 1, \text{MAX}, \text{MIN}$), và tự đưa ra phán quyết cuối cùng (\texttt{VERIFIED} hoặc \texttt{COUNTEREXAMPLE}).
-    \item[\textbf{Baseline E:}] \textbf{Neuro-Symbolic AutoSpec} \cite{wen2024autospec}. LLM đề xuất một bộ đặc tả đầy đủ gồm tiền điều kiện, hậu điều kiện và bất biến vòng lặp. Bộ kiểm tra hình thức đối chiếu đặc tả này với mã nguồn; nếu phát hiện vi phạm, thông báo lỗi được phản hồi lại để LLM tinh chỉnh (refine) trong tối đa 3 vòng lặp.
-    \item[\textbf{Baseline F:}] \textbf{Agentic Multi-Step (ReAct-style)}. Tác tử tự hành hoạt động theo chu trình khép kín: LẬP KẾ HOẠCH (PLAN) $\rightarrow$ PHÂN TÍCH (ANALYZE) $\rightarrow$ KIỂM THỬ (TEST -- thực thi thật trên runtime CPython) $\rightarrow$ XÁC MINH (VERIFY) $\rightarrow$ TINH CHỈNH (REFINE).
-    \item[\textbf{Baseline G:}] \textbf{Self-Consistency} \cite{wang2022self}. Lấy mẫu độc lập $n = 5$ chuỗi suy luận CoT khác nhau từ LLM với nhiệt độ (temperature) $0.7$. Quyết định cuối cùng được xác định dựa trên nguyên tắc bỏ phiếu đa số (majority voting); nếu tỷ lệ phiếu hòa, hệ thống trả về \texttt{UNKNOWN\_TIMEOUT}.
-    \item[\textbf{Baseline H:}] \textbf{Self-Refine} \cite{madaan2024self}. Quy trình phản hồi đơn tác tử lặp lại: LLM đưa ra kết luận ban đầu, sau đó tự đóng vai người phản biện để chỉ ra các điểm yếu hoặc lỗ hổng trong lý luận của chính mình, rồi tự sửa lại kết luận qua 3 vòng lặp liên tiếp.
-    \item[\textbf{Baseline I:}] \textbf{LLM-Guided Property-Based Testing (PBT)}. LLM đóng vai trò là chuyên gia phân tích miền giá trị, đề xuất các tính chất tổng quát và chiến lược sinh dữ liệu (Hypothesis strategies). Thư viện PBT chạy hàng trăm ca kiểm thử tự động; mọi phản ví dụ tìm được bắt buộc phải tái hiện thành công.
-    \item[\textbf{Baseline J:}] \textbf{Deterministic Fuzzing}. Phương pháp kiểm thử tự động truyền thống, hoạt động offline (tiêu thụ 0 token LLM). Bộ fuzzing sinh 256 vector đầu vào tất định kết hợp phân tích giá trị biên (Boundary Value Analysis -- BVA) và bộ sinh số giả ngẫu nhiên có seed cố định (seed 42), chạy trực tiếp trên CPython và đối chiếu với claim.
-    \item[\textbf{Baseline K:}] \textbf{Mutation Testing}. Phương pháp phân tích độ nhạy mã nguồn ngoại tuyến (0 token). Hệ thống chủ động tiêm các đột biến cú pháp (đổi dấu so sánh, đổi toán tử cộng trừ, dịch chuyển hằng số biên) để tạo ra các biến thể (mutants), sau đó kiểm tra xem claim có phân biệt và tiêu diệt được các đột biến đó hay không.
-    \item[\textbf{Baseline L:}] \textbf{Pure Symbolic Execution}. Thực thi ký hiệu truyền thống hoàn toàn dựa trên Z3/Spacer mà không sử dụng bất kỳ thành phần LLM nào (0 token). Bộ phân tích liệt kê toàn bộ các đường đi khả đạt dẫn tới câu lệnh \texttt{assert} và giải các điều kiện kiểm chứng.
-    \item[\textbf{Baseline M:}] \textbf{Hoare Triple Natural Language Verification} \cite{bouras2026hoareprompt}. LLM được yêu cầu phân rã chương trình và viết lại tường minh dưới dạng các bộ ba Hoare $\{P\} \; C \; \{Q\}$ bằng văn bản ngôn ngữ tự nhiên, sau đó tự đánh giá tính hợp lệ của từng bộ ba.
-    \item[\textbf{Baseline N:}] \textbf{Invariant Synthesis with SMT} \cite{si2020code2inv,wang2026bali}. LLM đóng vai trò chuyên biệt là bộ sinh ứng viên bất biến (từ 1 đến 3 ứng viên). Z3 solver đóng vai trò là trọng tài duy nhất, kiểm tra tính đúng đắn của bất biến qua trường hợp cơ sở và bước quy nạp.
+    \item[\textbf{Baseline C:}] \textbf{HoarePrompt} \cite{bouras2026hoareprompt}. Tích hợp trực tiếp từ CLI gốc của nhóm tác giả qua \texttt{hoareprompt\_official.py}: phân rã chương trình theo cấu trúc điều khiển và các quy tắc logic Hoare qua nhiều bước nhắc lệnh có cấu trúc để thẩm định khẳng định đích.
+    \item[\textbf{Baseline H:}] \textbf{Self-Refine} \cite{madaan2024self}. Tích hợp trực tiếp từ vòng lặp sinh--phản biện--tinh chỉnh gốc qua \texttt{self\_refine\_official.py}: mô hình đưa ra kết luận ban đầu, tự phản biện để chỉ ra lỗ hổng rồi cập nhật phán quyết qua tối đa 3 vòng lặp liên tiếp.
+\end{enumerate}
+
+\subsection{Nhóm 2: Baseline hiện thực lại độc lập (Independent Re-implementations)}
+Nhóm này gồm 12 phương pháp được nhóm tự hiện thực lại độc lập theo đặc tả của các công trình tiền nhiệm hoặc kỹ thuật kiểm thử/kiểm chứng kinh điển, tuân thủ chung giao diện \texttt{BaseBaseline} và bất biến không phụ thuộc \texttt{core/}:
+
+\noindent\textit{Các phương pháp có sử dụng LLM (9 baseline):}
+\begin{enumerate}
+    \item[\textbf{Baseline A:}] \textbf{SatLM Direct SMT-LIB2} \cite{ye2023satlm}. LLM nhận mã nguồn và claim, tự động sinh kịch bản SMT-LIB2 hoàn chỉnh và chuyển thẳng cho Z3 solver kiểm tra $\text{Constraints} \land \neg \text{Spec}$, không có phân tích AST trung gian.
+    \item[\textbf{Baseline B:}] \textbf{Execution Grounding} \cite{gu2024cruxeval,thakur2026think}. Chương trình được thực thi trên một lưới đầu vào tất định; LLM nhận vết thực thi thực tế (dòng lệnh và giá trị biến) và chỉ được suy luận dựa trên vết đã quan sát.
+    \item[\textbf{Baseline D:}] \textbf{LLM-as-a-Judge} \cite{gu2024cruxeval}. LLM nhận mã nguồn và claim, sinh chuỗi lý luận CoT zero-shot, tự phân tích các ca biên ($-1, 0, 1, \text{MAX}, \text{MIN}$) và tự đưa ra phán quyết cuối cùng (\texttt{VERIFIED} hoặc \texttt{COUNTEREXAMPLE}).
+    \item[\textbf{Baseline E:}] \textbf{Neuro-Symbolic AutoSpec} \cite{wen2024autospec}. LLM đề xuất bộ đặc tả gồm tiền điều kiện, hậu điều kiện và bất biến vòng lặp; bộ kiểm tra hình thức đối chiếu đặc tả với mã nguồn và phản hồi lỗi để LLM tinh chỉnh trong tối đa 3 vòng.
+    \item[\textbf{Baseline F:}] \textbf{Agentic Multi-Step (ReAct-style)}. Tác tử tự hành hoạt động theo chu trình khép kín: LẬP KẾ HOẠCH (PLAN) $\rightarrow$ PHÂN TÍCH (ANALYZE) $\rightarrow$ KIỂM THỬ (TEST trên runtime CPython) $\rightarrow$ XÁC MINH (VERIFY) $\rightarrow$ TINH CHỈNH (REFINE).
+    \item[\textbf{Baseline G:}] \textbf{Self-Consistency} \cite{wang2022self}. Lấy mẫu độc lập $n = 5$ chuỗi suy luận CoT khác nhau từ LLM với nhiệt độ $T = 0.7$ và quyết định theo bỏ phiếu đa số (majority voting); nếu hòa phiếu thì trả về \texttt{UNKNOWN\_TIMEOUT}.
+    \item[\textbf{Baseline I:}] \textbf{LLM-Guided Property-Based Testing (PBT)}. LLM phân tích miền giá trị và đề xuất chiến lược sinh dữ liệu (Hypothesis strategies); thư viện PBT chạy hàng trăm ca kiểm thử tự động và xác nhận mọi phản ví dụ tìm được.
+    \item[\textbf{Baseline M:}] \textbf{Hoare Triple Natural Language Verification}. Phiên bản một bước (single-pass) rút gọn, yêu cầu LLM viết lại các bộ ba Hoare $\{P\} \; C \; \{Q\}$ bằng ngôn ngữ tự nhiên và tự đánh giá trong một lượt gọi duy nhất, khác với quy trình đa bước chính thức của HoarePrompt ở Baseline C.
+    \item[\textbf{Baseline N:}] \textbf{Invariant Synthesis with SMT} \cite{si2020code2inv,wang2026bali}. LLM đề xuất từ 1 đến 3 ứng viên bất biến vòng lặp; Z3 solver đóng vai trò trọng tài duy nhất kiểm tra trường hợp cơ sở và bước quy nạp.
+\end{enumerate}
+
+\noindent\textit{Các phương pháp cổ điển ngoại tuyến, tiêu thụ 0 token (3 baseline):}
+\begin{enumerate}
+    \item[\textbf{Baseline J:}] \textbf{Deterministic Fuzzing}. Sinh 256 vector đầu vào tất định kết hợp phân tích giá trị biên (BVA) và PRNG có seed cố định (seed 42), chạy trực tiếp trên CPython để tìm vi phạm claim.
+    \item[\textbf{Baseline K:}] \textbf{Mutation Testing}. Tiêm các đột biến cú pháp (đổi toán tử so sánh, toán tử số học, dịch hằng số biên) để tạo các biến thể (mutants) và đo khả năng phát hiện đột biến của claim.
+    \item[\textbf{Baseline L:}] \textbf{Pure Symbolic Execution}. Thực thi ký hiệu truyền thống hoàn toàn dựa trên Z3/Spacer (0 token), liệt kê các đường đi khả đạt tới câu lệnh \texttt{assert} và giải các điều kiện kiểm chứng.
 \end{enumerate}
 
 \subsection{Ma trận Năng lực của 14 Baselines và Phương pháp Đề xuất}
-Để làm rõ ranh giới kỹ thuật và tính năng giữa các phương pháp, Bảng \ref{tab:baselines_capability_matrix} tổng hợp ma trận năng lực của tất cả 15 phương pháp nghiên cứu dựa trên 4 thuộc tính cốt lõi:
+Để làm rõ ranh giới kỹ thuật và nguồn hiện thực giữa các phương pháp, Bảng \ref{tab:baselines_capability_matrix} tổng hợp ma trận năng lực của tất cả 15 phương pháp nghiên cứu dựa trên nguồn hiện thực và các thuộc tính cốt lõi:
 \begin{itemize}
+    \item \textbf{Nguồn hiện thực:} Phân biệt giữa bản tích hợp từ \textit{Mã gốc} (Nhóm 1: C, H) và bản \textit{Hiện thực lại} độc lập (Nhóm 2: 12 baseline còn lại).
     \item \textbf{Cổng neo AST (Grounding):} Có cơ chế ánh xạ bắt buộc từng khẳng định vào nút AST cụ thể hay không (quyết định việc có đo được Hallucination Rate hay không).
     \item \textbf{Replay Phản ví dụ (Replay):} Có khả năng trích xuất giá trị cụ thể từ phản ví dụ và chạy kiểm tra chéo trên CPython thật hay không (quyết định việc có đo được CRVR hay không).
     \item \textbf{Phát hiện Nhánh Chết (Reachability):} Có khả năng phân biệt đường đi không thể đạt (\texttt{UNREACHABLE}) với khẳng định được chứng minh (\texttt{VERIFIED}) hay không.
@@ -87,45 +101,50 @@ Tất cả các baseline đều được thiết kế để nhận cùng một �
 
 \begin{table}[H]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|l|c|c|c|c|c|}
+\begin{tabular}{|c|l|c|c|c|c|c|c|}
 \hline
-\textbf{ID} & \textbf{Tên Phương pháp} & \textbf{Grounding} & \textbf{Replay} & \textbf{Reachability} & \textbf{Precondition} & \textbf{LLM} \\
+\textbf{ID} & \textbf{Tên Phương pháp} & \textbf{Nguồn} & \textbf{Grounding} & \textbf{Replay} & \textbf{Reachability} & \textbf{Precond.} & \textbf{LLM} \\
 \hline
-\textbf{A} & SatLM Direct SMT-LIB2 & N/A & N/A & N/A & Có & Có \\
+\multicolumn{8}{|l|}{\textit{Nhóm 1: Tích hợp từ mã nguồn gốc của tác giả (Official / Upstream Adapters)}} \\
 \hline
-\textbf{B} & Execution Grounding & N/A & Có & N/A & Có & Có \\
+\textbf{C} & HoarePrompt & Mã gốc & N/A & N/A & N/A & Có & Có \\
 \hline
-\textbf{C} & Structural Reasoning & N/A & N/A & N/A & Có & Có \\
+\textbf{H} & Self-Refine & Mã gốc & N/A & N/A & N/A & Có & Có \\
 \hline
-\textbf{D} & LLM-as-a-Judge & N/A & Có & N/A & Có & Có \\
+\multicolumn{8}{|l|}{\textit{Nhóm 2: Hiện thực lại độc lập (Independent Re-implementations)}} \\
 \hline
-\textbf{E} & Neuro-Symbolic AutoSpec & N/A & N/A & N/A & Có & Có \\
+\textbf{A} & SatLM Direct SMT-LIB2 & Độc lập & N/A & N/A & N/A & Có & Có \\
 \hline
-\textbf{F} & Agentic Multi-Step & N/A & Có & N/A & Có & Có \\
+\textbf{B} & Execution Grounding & Độc lập & N/A & Có & N/A & Có & Có \\
 \hline
-\textbf{G} & Self-Consistency & N/A & N/A & N/A & Có & Có \\
+\textbf{D} & LLM-as-a-Judge & Độc lập & N/A & Có & N/A & Có & Có \\
 \hline
-\textbf{H} & Self-Refine & N/A & N/A & N/A & Có & Có \\
+\textbf{E} & Neuro-Symbolic AutoSpec & Độc lập & N/A & N/A & N/A & Có & Có \\
 \hline
-\textbf{I} & LLM-Guided PBT & N/A & Có & N/A & Có & Có \\
+\textbf{F} & Agentic Multi-Step & Độc lập & N/A & Có & N/A & Có & Có \\
 \hline
-\textbf{J} & Deterministic Fuzzing & N/A & Có & N/A & Có & \textbf{Không (0t)} \\
+\textbf{G} & Self-Consistency & Độc lập & N/A & N/A & N/A & Có & Có \\
 \hline
-\textbf{K} & Mutation Testing & N/A & Có & N/A & Không & \textbf{Không (0t)} \\
+\textbf{I} & LLM-Guided PBT & Độc lập & N/A & Có & N/A & Có & Có \\
 \hline
-\textbf{L} & Pure Symbolic Execution & N/A & Có & \textbf{Có} & Có & \textbf{Không (0t)} \\
+\textbf{J} & Deterministic Fuzzing & Độc lập & N/A & Có & N/A & Có & \textbf{Không (0t)} \\
 \hline
-\textbf{M} & Hoare Triple NL & N/A & N/A & N/A & Có & Có \\
+\textbf{K} & Mutation Testing & Độc lập & N/A & Có & N/A & Không & \textbf{Không (0t)} \\
 \hline
-\textbf{N} & Invariant Synthesis SMT & N/A & N/A & N/A & Có & Có \\
+\textbf{L} & Pure Symbolic Execution & Độc lập & N/A & Có & \textbf{Có} & Có & \textbf{Không (0t)} \\
+\hline
+\textbf{M} & Hoare Triple NL & Độc lập & N/A & N/A & N/A & Có & Có \\
+\hline
+\textbf{N} & Invariant Synthesis SMT & Độc lập & N/A & N/A & N/A & Có & Có \\
 \hline
 \hline
-\textbf{Ours} & \textbf{Proposed Pipeline} & \textbf{CÓ} & \textbf{CÓ} & \textbf{CÓ} & \textbf{Có} & \textbf{Có} \\
+\textbf{Ours} & \textbf{Proposed Pipeline} & \textbf{Đề xuất} & \textbf{CÓ} & \textbf{CÓ} & \textbf{CÓ} & \textbf{Có} & \textbf{Có} \\
 \hline
 \end{tabular}
-\caption{Ma trận năng lực kỹ thuật của 14 Baselines và Phương pháp Đề xuất}
+\caption{Phân nhóm nguồn hiện thực và ma trận năng lực kỹ thuật của 14 Baselines và Phương pháp Đề xuất}
 \label{tab:baselines_capability_matrix}
 \end{table}
 

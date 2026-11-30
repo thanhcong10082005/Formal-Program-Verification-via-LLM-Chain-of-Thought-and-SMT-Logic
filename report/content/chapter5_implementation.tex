@@ -26,25 +26,28 @@ src/astverifier/
 |   |-- replay.py                # Sandbox CPython tai hien phan vi du voi capture_state
 |   |-- metrics.py               # Bo tinh toan chi so: FDR, F1, CRVR, HR, Token, Cost
 |   |-- claims.py                # Kieu du lieu Claim va Shared Claim Pool loader
+|   |-- hashing.py               # Bam chuan hoa chuong trinh va bo dem phuc vu doi chieu
 |   |-- preconditions.py         # Tu dong trich xuat path-precondition tu nhanh if
 |   |-- structure.py             # Trich xuat CFG skeleton va loop summary
 |   |-- symexec.py               # Trinh thuc thi ky hieu nen tang (Z3)
 |   |-- prover.py                # Bo chung minh hinh thuc chinh xac (Z3/Spacer)
 |   |-- oracle.py                # CPython execution oracle (BVA + seed PRNG)
 |   \-- oracle_runner.py         # Batch runner kem checkpointing
-|-- baselines/                   # 14 BASELINES DOC LAP (A den N)
+|-- baselines/                   # 14 BASELINES DOC LAP (A den N) + 2 ADAPTER CHINH THUC
 |   |-- base.py                  # Abstract Base Class BaseBaseline va ProgramSpec
 |   |-- registry.py              # He thong dang ky @register va get_baseline
-|   |-- llm.py                   # LLMClient: StubClient (offline) va GeminiClient
+|   |-- llm.py                   # LLMClient: StubClient, GeminiClient, OpenAICompatibleClient
 |   |-- common.py                # Utilities ho tro prompting va parsing ket qua
 |   |-- a_direct_smt.py          # Baseline A: SatLM Direct SMT-LIB2
 |   |-- b_execution.py           # Baseline B: Execution Grounding
-|   |-- c_structural.py          # Baseline C: Structural Reasoning (CFG + k-ind)
+|   |-- c_structural.py          # Baseline C (registry/test): Structural Reasoning (CFG + Z3)
+|   |-- hoareprompt_official.py  # Adapter chinh thuc cho Baseline C: HoarePrompt (upstream CLI)
 |   |-- d_judge.py               # Baseline D: LLM-as-a-Judge
 |   |-- e_neuro_symbolic.py      # Baseline E: Neuro-Symbolic AutoSpec
 |   |-- f_agentic.py             # Baseline F: Agentic Multi-Step (ReAct)
 |   |-- g_self_consistency.py    # Baseline G: Self-Consistency (Majority voting)
-|   |-- h_self_refine.py         # Baseline H: Self-Refine (Iterative critique)
+|   |-- h_self_refine.py         # Baseline H (registry/test): Self-Refine noi bo
+|   |-- self_refine_official.py  # Adapter chinh thuc cho Baseline H: Self-Refine (upstream loop)
 |   |-- i_property_based.py      # Baseline I: LLM-Guided Property-Based Testing
 |   |-- j_fuzzing.py             # Baseline J: Deterministic Fuzzing (0 tokens)
 |   |-- k_mutation.py            # Baseline K: Mutation Testing (0 tokens)
@@ -52,7 +55,7 @@ src/astverifier/
 |   |-- m_hoare_nl.py            # Baseline M: Hoare Triple Natural Language
 |   \-- n_invariant_smt.py       # Baseline N: Invariant Synthesis with SMT
 \-- llm/                         # ADAPTER KET NOI MO HINH NGON NGU
-    \-- gemini.py                # Wrapper cho Google Gemini API (gemini-3.5-flash-lite)
+    \-- gemini.py                # Wrapper cho Google Gemini API
 \end{verbatim}
 \vspace{-6pt}
 \captionof{figure}{Cấu trúc tổ chức thư mục của package \texttt{astverifier}}
@@ -126,23 +129,32 @@ class BaseBaseline(ABC):
 
 Hệ thống đăng ký dựa trên decorator \texttt{@register} tự động quản lý danh mục \texttt{EXPECTED\_IDS = \{"A", "B", ..., "N"\}}. Nếu phát hiện hai baseline trùng ID hoặc một baseline thiếu ID, hệ thống sẽ ném ngoại lệ \texttt{ValueError} ngay khi khởi động.
 
-\subsection{Bộ 3 Baseline Ngoại Tuyến (Offline Baselines, 0 Token)}
-Trong số 14 baseline, có 3 baseline chạy hoàn toàn ngoại tuyến, tiêu thụ đúng \textbf{0 token}:
+\subsection{Nhóm 1: Baseline tích hợp từ mã nguồn gốc (Official / Upstream Adapters)}
+Để đối chiếu trung thực với các công trình tiêu biểu có mã nguồn công bố, gói \texttt{baselines/} cung cấp hai bộ chuyển thể bám sát mã nguồn gốc của tác giả dùng trong benchmark chính thức 200 mẫu:
 \begin{enumerate}
-    \item \textbf{Baseline J (\texttt{j\_fuzzing.py}):} Sử dụng thuật toán phân tích giá trị biên (BVA) kết hợp bộ sinh số giả ngẫu nhiên với seed 42 cố định, sinh ra 256 ca kiểm thử bao phủ các giá trị đặc biệt ($-1, 0, 1, 2, -2$, giá trị lũy thừa của 2, và các biên phép chia). Toàn bộ 256 ca được chạy trực tiếp trên CPython.
-    \item \textbf{Baseline K (\texttt{k\_mutation.py}):} Sử dụng trình duyệt AST để tạo ra các đột biến mã nguồn: thay đổi toán tử quan hệ ($< \rightarrow \le$, $== \rightarrow \ne$), thay đổi toán tử số học ($+ \rightarrow -$), hoặc dịch chuyển hằng số biên ($c \rightarrow c \pm 1$). Baseline chạy kiểm tra xem các mutant này có bị phát hiện bởi claim hay không để tính điểm đột biến (Mutation Score).
-    \item \textbf{Baseline L (\texttt{l\_symbolic.py}):} Triển khai công cụ thực thi ký hiệu truyền thống hoàn toàn trên Z3/Spacer. Đây là baseline duy nhất trong 14 baseline có cờ \texttt{supports\_reachability = True}.
+    \item \textbf{Baseline C -- HoarePrompt (\texttt{hoareprompt\_official.py}):} Kết nối trực tiếp CLI upstream của HoarePrompt (\texttt{HOAREPROMPT\_OFFICIAL}) với \texttt{LLMClient} của benchmark và ánh xạ phán quyết sang \texttt{ProgramResult}.
+    \item \textbf{Baseline H -- Self-Refine (\texttt{self\_refine\_official.py}):} Chuyển thể trực tiếp vòng lặp sinh--phản biện--tinh chỉnh upstream (\texttt{SELF\_REFINE\_OFFICIAL}) sang bài toán kiểm chứng khẳng định gốc.
 \end{enumerate}
+Hai phiên bản nội bộ \texttt{c\_structural.py} và \texttt{h\_self\_refine.py} vẫn được giữ lại trong \texttt{registry.py} nhằm bảo đảm bộ kiểm thử hợp đồng (contract tests) chạy hoàn toàn độc lập và ngoại tuyến với \texttt{StubClient}.
 
-\subsection{Bộ 11 Baseline Sử dụng Mô hình Ngôn ngữ}
-11 baseline còn lại sử dụng LLM thông qua giao diện \texttt{LLMClient}. Trong quá trình kiểm thử contract test, các baseline nhận \texttt{StubClient} (trả về các câu trả lời giả lập cố định) để kiểm tra tính toàn vẹn của mã nguồn mà không tiêu tốn bất kỳ chi phí API nào. Khi chạy benchmark, công cụ truyền client tương ứng với nhà cung cấp đã chọn.
+\subsection{Nhóm 2: Baseline hiện thực lại độc lập (Independent Re-implementations)}
+12 baseline còn lại được nhóm hiện thực độc lập trên cùng giao diện \texttt{BaseBaseline} và đăng ký trong \texttt{registry.py}, chia làm hai nhánh theo mức sử dụng mô hình ngôn ngữ:
+\begin{itemize}
+    \item \textbf{9 baseline sử dụng LLM (A, B, D, E, F, G, I, M, N):} Giao tiếp với mô hình thông qua giao diện \texttt{LLMClient} (\texttt{baselines/llm.py}) với ba lớp triển khai: \texttt{StubClient} (giả lập ngoại tuyến 0 token cho kiểm thử hợp đồng), \texttt{GeminiClient} (Google Gemini API), và \texttt{OpenAICompatibleClient} (kết nối endpoint chuẩn OpenAI \texttt{/chat/completions} như AMD Token Lab để chạy MiniCPM ở Chương \ref{ch:evaluation}).
+    \item \textbf{3 baseline cổ điển ngoại tuyến, 0 token (J, K, L):}
+    \begin{enumerate}
+        \item \textbf{Baseline J (\texttt{j\_fuzzing.py}):} Phân tích giá trị biên (BVA) kết hợp PRNG seed 42, sinh 256 vector thử nghiệm bao phủ các giá trị biên ($-1, 0, 1, 2, -2$, lũy thừa của 2) và chạy trực tiếp trên CPython.
+        \item \textbf{Baseline K (\texttt{k\_mutation.py}):} Tạo các đột biến cú pháp trên AST (đổi toán tử quan hệ, toán tử số học, dịch hằng số biên) và kiểm tra khả năng tiêu diệt đột biến của claim (Mutation Score).
+        \item \textbf{Baseline L (\texttt{l\_symbolic.py}):} Thực thi ký hiệu truyền thống hoàn toàn trên Z3/Spacer; đây là baseline duy nhất trong 14 baseline có cờ \texttt{supports\_reachability = True}.
+    \end{enumerate}
+\end{itemize}
 
 \section{Xử lý lỗi và giới hạn tài nguyên}
 \label{sec:safety_fault_tolerance}
 
 Benchmark runner bắt ngoại lệ tại bước xử lý từng chương trình và tạo kết quả dự phòng kèm thông tin chẩn đoán. Mỗi truy vấn khả đạt hoặc hợp lệ của pipeline chính có giới hạn 5.000 ms trong Z3. Tiến trình con dùng cho replay mặc định có giới hạn 2.000 ms.
 
-Khi sinh claim qua Gemini, pipeline ghi nhận token đầu vào và đầu ra từ \texttt{usage\_metadata} của phản hồi. Chỉ số chi phí cần nêu rõ các lượt gọi LLM mà bộ đếm đã ghi nhận, đặc biệt khi bật sinh bất biến hoặc phản hồi hồi cứu.
+Khi sinh claim qua API mô hình ngôn ngữ (Gemini hoặc endpoint tương thích OpenAI như AMD Token Lab), hệ thống ghi nhận lượng token đầu vào và đầu ra từ siêu dữ liệu phản hồi (\texttt{usage\_metadata} hoặc trường \texttt{usage}). Chỉ số chi phí cần nêu rõ các lượt gọi LLM mà bộ đếm đã ghi nhận, đặc biệt khi bật sinh bất biến hoặc phản hồi hồi cứu.
 
 \section{Kiểm thử hệ thống}
 \label{sec:testing_quality_assurance}

@@ -100,7 +100,8 @@ Rules:
    semicolons.
 4. Choose the kind from {"constant", "linear", "quadratic", "relational"}.
 
-Output strict JSON: {"invariants": [{"kind": ..., "formula": "..."}, ...]}
+Output strict compact JSON ONLY (no markdown fences, no prose, no newlines inside strings):
+{"invariants": [{"kind": "...", "formula": "..."}]}
 """
 
 
@@ -400,20 +401,47 @@ class LoopInvariantGenerator:
         max_attempts: int = 2,
         use_llm: bool = True,
         model: str = "gemini-3.5-flash-lite",
+        lazy_post_fallback: bool = False,
     ) -> None:
         self.llm_client = llm_client
         self.max_attempts = max_attempts
         self.use_llm = use_llm
         self.model = model
+        self.lazy_post_fallback = lazy_post_fallback
+        self.tokens_in: int = 0
+        self.tokens_out: int = 0
+        self.llm_calls: int = 0
+        # Per-loop cache keyed by (source, loop_lineno, unparsed_loop) so each
+        # loop queries the LLM at most once and shares all discovered candidates
+        # across every claim via Houdini conjunction.
+        self._loop_llm_cache: dict[tuple[str, int, str], list[tuple[dict[str, str], str]]] = {}
+        self._loop_post_queried: set[tuple[tuple[str, int, str], str]] = set()
 
     def _call_llm(self, prompt: str) -> str | None:
-        """Ask Gemini for JSON invariants; return the raw text or None.
+        """Ask the configured LLM (OpenAI-compatible or Gemini) for JSON invariants.
 
         The call is best-effort: any failure returns ``None`` so the
         deterministic fallback templates still provide candidates.
         """
         if self.llm_client is None or not self.use_llm:
             return None
+
+        # Support any LLMClient exposing `.complete(prompt, system=..., temperature=...)`
+        # (OpenAICompatibleClient / AMD Token Lab, Ollama, RateLimitedClient, StubClient).
+        if hasattr(self.llm_client, "complete") and callable(self.llm_client.complete):
+            try:
+                reply = self.llm_client.complete(
+                    prompt,
+                    system=INVARIANT_SYSTEM_PROMPT,
+                    temperature=0.1,
+                )
+                self.tokens_in += int(getattr(reply, "tokens_in", 0) or 0)
+                self.tokens_out += int(getattr(reply, "tokens_out", 0) or 0)
+                return getattr(reply, "text", None) or None
+            except Exception as exc:  # noqa: BLE001 - reported, not raised
+                log.warning("Invariant LLMClient call failed: %s", exc)
+                return None
+
         try:
             from google.genai import types
         except Exception:  # noqa: BLE001 - the SDK is optional at runtime
@@ -430,6 +458,10 @@ class LoopInvariantGenerator:
                         temperature=0.1,
                     ),
                 )
+                usage = getattr(response, "usage_metadata", None)
+                if usage is not None:
+                    self.tokens_in += int(getattr(usage, "prompt_token_count", 0) or 0)
+                    self.tokens_out += int(getattr(usage, "candidates_token_count", 0) or 0)
                 return getattr(response, "text", None) or None
             except Exception as exc:  # noqa: BLE001 - reported, not raised
                 last_err = exc
@@ -496,39 +528,83 @@ class LoopInvariantGenerator:
     ) -> dict[str, z3.ExprRef]:
         return dict(state)
 
+    def _loop_cache_key(self, source: str, loop_node: ast.AST) -> tuple[str, int, str]:
+        return (source, getattr(loop_node, "lineno", -1), ast.unparse(loop_node))
+
+    def _query_and_cache_llm_items(
+        self,
+        source: str,
+        loop_node: ast.AST,
+        post_assertion: ast.expr | None,
+        state: dict[str, z3.ExprRef],
+    ) -> list[tuple[dict[str, str], str]]:
+        """Query the LLM for candidate invariants and merge into the per-loop cache."""
+        loop_key = self._loop_cache_key(source, loop_node)
+        post_text = ast.unparse(post_assertion) if post_assertion is not None else ""
+        self._loop_post_queried.add((loop_key, post_text))
+
+        prompt = _build_invariant_prompt(source, loop_node, post_assertion)
+        existing = list(self._loop_llm_cache.get(loop_key, []))
+        seen_formulas = {it["formula"] for it, _ in existing}
+
+        for _ in range(self.max_attempts):
+            self.llm_calls += 1
+            raw = self._call_llm(prompt)
+            items = self._parse_llm_json(raw or "")
+            parsed_any = False
+            for it in items:
+                if it["formula"] not in seen_formulas:
+                    seen_formulas.add(it["formula"])
+                    existing.append((it, raw or ""))
+                if parse_smt2_formula(it["formula"], state) is not None:
+                    parsed_any = True
+            if parsed_any:
+                break
+            if self.max_attempts > 1:
+                time.sleep(0.2)
+
+        self._loop_llm_cache[loop_key] = existing
+        return existing
+
     def generate(
         self,
         source: str,
         loop_node: ast.AST,
-        post_assertion: ast.expr,
+        post_assertion: ast.expr | None,
         state: dict[str, z3.ExprRef],
+        *,
+        force_llm_refresh: bool = False,
     ) -> list[InvariantCandidate]:
-        """Return up to ``max_attempts`` candidate invariants.
+        """Return candidate invariants, reusing per-loop cached LLM proposals.
 
-        Always returns at least one candidate (the cheapest linear fallback)
-        so the verifier has something to try.
+        Always appends cheap deterministic linear/relational fallback templates
+        so the verifier has candidates even offline or on LLM failure.
         """
         candidates: list[InvariantCandidate] = []
-        prompt = _build_invariant_prompt(source, loop_node, post_assertion)
-        # 1. LLM suggestions
+        # 1. LLM suggestions (cached per loop to avoid redundant calls across claims)
         if self.use_llm and self.llm_client is not None:
-            for _ in range(self.max_attempts):
-                raw = self._call_llm(prompt)
-                items = self._parse_llm_json(raw or "")
-                for it in items:
-                    z3_expr = parse_smt2_formula(it["formula"], state)
-                    candidates.append(
-                        InvariantCandidate(
-                            formula=it["formula"],
-                            kind=it["kind"],
-                            z3_expr=z3_expr,
-                            source="llm",
-                            raw_attempt=raw or "",
-                        )
+            loop_key = self._loop_cache_key(source, loop_node)
+            post_text = ast.unparse(post_assertion) if post_assertion is not None else ""
+            if loop_key not in self._loop_llm_cache or (
+                force_llm_refresh and (loop_key, post_text) not in self._loop_post_queried
+            ):
+                cached_items = self._query_and_cache_llm_items(
+                    source, loop_node, post_assertion, state
+                )
+            else:
+                cached_items = self._loop_llm_cache[loop_key]
+
+            for it, raw_attempt in cached_items:
+                z3_expr = parse_smt2_formula(it["formula"], state)
+                candidates.append(
+                    InvariantCandidate(
+                        formula=it["formula"],
+                        kind=it["kind"],
+                        z3_expr=z3_expr,
+                        source="llm",
+                        raw_attempt=raw_attempt,
                     )
-                if any(c.z3_expr is not None for c in candidates):
-                    break
-                time.sleep(0.2)
+                )
         # 2. Cheap fallback (linear / relational) - always appended
         for kind, formula, z3_expr in _linear_candidate_templates(state):
             candidates.append(
@@ -742,7 +818,7 @@ class LoopInvariantGenerator:
                     return verification
             return None
 
-        return self._verify_hoare_postcondition(
+        result = self._verify_hoare_postcondition(
             candidates=candidates,
             loop_node=loop_node,
             loop_body_stmts=loop_body_stmts,
@@ -752,6 +828,33 @@ class LoopInvariantGenerator:
             pre_condition=pre_condition,
             post_condition_guard=post_condition_guard,
         )
+        if (
+            result is None
+            and self.lazy_post_fallback
+            and self.use_llm
+            and self.llm_client is not None
+        ):
+            loop_key = self._loop_cache_key(source, loop_node)
+            post_text = ast.unparse(post_assertion)
+            if (loop_key, post_text) not in self._loop_post_queried:
+                refreshed = self.generate(
+                    source,
+                    loop_node,
+                    post_assertion,
+                    state,
+                    force_llm_refresh=True,
+                )
+                result = self._verify_hoare_postcondition(
+                    candidates=refreshed,
+                    loop_node=loop_node,
+                    loop_body_stmts=loop_body_stmts,
+                    state=state,
+                    entry_state=entry_state,
+                    post_assertion=post_assertion,
+                    pre_condition=pre_condition,
+                    post_condition_guard=post_condition_guard,
+                )
+        return result
 
     def _verify_hoare_postcondition(
         self,
