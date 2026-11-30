@@ -1,4 +1,4 @@
-def unreach_clamp_violation(_initial_x):
+def main(_initial_x):
     x = _initial_x
     if x < 0:
         c = 0

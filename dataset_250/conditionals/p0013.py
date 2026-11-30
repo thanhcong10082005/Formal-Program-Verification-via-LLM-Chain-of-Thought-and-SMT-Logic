@@ -1,4 +1,4 @@
-def mbpp_is_break_even(_initial_cost, _initial_sell):
+def main(_initial_cost, _initial_sell):
     cost = _initial_cost
     sell = _initial_sell
     diff = sell - cost

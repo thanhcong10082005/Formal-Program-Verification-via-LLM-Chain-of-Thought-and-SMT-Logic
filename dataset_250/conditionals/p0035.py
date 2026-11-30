@@ -1,4 +1,4 @@
-def tax_bracket_cliff_bug(_initial_inc):
+def main(_initial_inc):
     inc = _initial_inc
     if inc <= 100:
         net = inc

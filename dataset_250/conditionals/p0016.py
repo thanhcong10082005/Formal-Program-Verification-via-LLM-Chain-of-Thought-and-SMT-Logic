@@ -1,4 +1,4 @@
-def sv_lock_state_guard(_initial_cond1, _initial_cond2):
+def main(_initial_cond1, _initial_cond2):
     c1 = _initial_cond1
     c2 = _initial_cond2
     lk1 = 0

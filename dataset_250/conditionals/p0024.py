@@ -1,4 +1,4 @@
-def clover_triple3_bug(_initial_x):
+def main(_initial_x):
     x = _initial_x
     if x <= 1:
         r = 0

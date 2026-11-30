@@ -1,4 +1,4 @@
-def signum_zero_bug(_initial_x):
+def main(_initial_x):
     x = _initial_x
     if x >= 0:
         s = 1

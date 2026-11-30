@@ -1,4 +1,4 @@
-def unreach_triple_identity(_initial_x):
+def main(_initial_x):
     x = _initial_x
     a = x + x
     b = a + x

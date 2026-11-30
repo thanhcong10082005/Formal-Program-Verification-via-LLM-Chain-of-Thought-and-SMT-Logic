@@ -1,4 +1,4 @@
-def is_equal_to_sum_even_bug(_initial_n):
+def main(_initial_n):
     n = _initial_n
     res = 1 if n % 2 == 0 else 0
     if n >= 0:

@@ -1,4 +1,4 @@
-def clover_compare(_initial_a, _initial_b):
+def main(_initial_a, _initial_b):
     a = _initial_a
     b = _initial_b
     if a == b:

@@ -1,4 +1,4 @@
-def unreach_euclid_div(_initial_n):
+def main(_initial_n):
     n = _initial_n
     q = n // 4
     r = n % 4

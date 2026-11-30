@@ -1,4 +1,4 @@
-def unreach_reverse_triangle(_initial_x, _initial_y):
+def main(_initial_x, _initial_y):
     x = _initial_x
     y = _initial_y
     ax = -x if x < 0 else x

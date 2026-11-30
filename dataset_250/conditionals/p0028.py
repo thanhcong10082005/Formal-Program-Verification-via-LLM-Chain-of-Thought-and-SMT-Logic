@@ -1,4 +1,4 @@
-def mbpp_month_31_days_bug(_initial_m):
+def main(_initial_m):
     m = _initial_m
     if m % 2 == 1:
         res = 1

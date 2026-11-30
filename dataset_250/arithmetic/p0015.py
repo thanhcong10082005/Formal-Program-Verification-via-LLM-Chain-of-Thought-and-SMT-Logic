@@ -1,4 +1,4 @@
-def last_digit(_initial_n):
+def main(_initial_n):
     n = _initial_n
     d = n % 10
     if n >= 0:

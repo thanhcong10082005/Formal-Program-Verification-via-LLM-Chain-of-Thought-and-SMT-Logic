@@ -1,4 +1,4 @@
-def unreach_inc_contradiction(_initial_x):
+def main(_initial_x):
     x = _initial_x
     y = x + 1
     if y <= x:

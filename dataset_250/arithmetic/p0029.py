@@ -1,4 +1,4 @@
-def triple_half_bug(_initial_x):
+def main(_initial_x):
     x = _initial_x
     r = (7 * x) // 2
     if x > 0:

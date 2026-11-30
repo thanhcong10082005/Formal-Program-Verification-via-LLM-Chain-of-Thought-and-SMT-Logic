@@ -1,4 +1,4 @@
-def manhattan_2d(_initial_x1, _initial_y1, _initial_x2, _initial_y2):
+def main(_initial_x1, _initial_y1, _initial_x2, _initial_y2):
     x1 = _initial_x1
     y1 = _initial_y1
     x2 = _initial_x2

@@ -1,4 +1,4 @@
-def mbpp_calculate_loss(_initial_cost, _initial_sell):
+def main(_initial_cost, _initial_sell):
     cost = _initial_cost
     sell = _initial_sell
     if cost > sell:

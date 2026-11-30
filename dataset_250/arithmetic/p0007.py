@@ -1,4 +1,4 @@
-def swap_arithmetic(_initial_x, _initial_y):
+def main(_initial_x, _initial_y):
     x0 = _initial_x
     y0 = _initial_y
     x = x0

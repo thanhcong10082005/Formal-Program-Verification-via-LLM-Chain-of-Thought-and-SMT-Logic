@@ -1,4 +1,4 @@
-def unreach_mutex_flags(_initial_n):
+def main(_initial_n):
     n = _initial_n
     f1 = 0
     f2 = 0

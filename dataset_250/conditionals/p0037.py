@@ -1,4 +1,4 @@
-def leap_year_century_bug(_initial_y):
+def main(_initial_y):
     y = _initial_y
     if y % 4 == 0:
         leap = 1

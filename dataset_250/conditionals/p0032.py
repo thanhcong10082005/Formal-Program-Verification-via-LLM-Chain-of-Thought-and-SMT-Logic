@@ -1,4 +1,4 @@
-def clamp_inverted_bounds_bug(_initial_x, _initial_lo, _initial_hi):
+def main(_initial_x, _initial_lo, _initial_hi):
     x = _initial_x
     lo = _initial_lo
     hi = _initial_hi

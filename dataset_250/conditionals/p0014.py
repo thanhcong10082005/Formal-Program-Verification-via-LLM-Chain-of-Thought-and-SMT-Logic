@@ -1,4 +1,4 @@
-def mbpp_month_30_days(_initial_m):
+def main(_initial_m):
     m = _initial_m
     if m == 4 or m == 6 or m == 9 or m == 11:
         res = 1

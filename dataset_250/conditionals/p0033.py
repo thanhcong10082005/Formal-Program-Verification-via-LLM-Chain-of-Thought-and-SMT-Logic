@@ -1,4 +1,4 @@
-def max_of_three_elif_bug(_initial_a, _initial_b, _initial_c):
+def main(_initial_a, _initial_b, _initial_c):
     a = _initial_a
     b = _initial_b
     c = _initial_c

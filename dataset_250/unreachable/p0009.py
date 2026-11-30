@@ -1,4 +1,4 @@
-def unreach_abs_below_zero(_initial_x):
+def main(_initial_x):
     x = _initial_x
     if x < 0:
         ax = -x

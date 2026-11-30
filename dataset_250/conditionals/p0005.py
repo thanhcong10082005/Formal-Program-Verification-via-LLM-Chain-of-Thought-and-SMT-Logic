@@ -1,4 +1,4 @@
-def clover_triple2(_initial_x):
+def main(_initial_x):
     x = _initial_x
     if x < 18:
         a = 2 * x

@@ -1,4 +1,4 @@
-def double_quadruple(_initial_x):
+def main(_initial_x):
     x = _initial_x
     a = 2 * x
     b = 2 * a

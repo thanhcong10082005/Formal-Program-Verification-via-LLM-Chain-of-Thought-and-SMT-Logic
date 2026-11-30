@@ -1,4 +1,4 @@
-def clover_is_even(_initial_x):
+def main(_initial_x):
     x = _initial_x
     flag = 0
     if x % 2 == 0:

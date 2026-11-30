@@ -1,4 +1,4 @@
-def pentagon_perimeter(_initial_side):
+def main(_initial_side):
     side = _initial_side
     perimeter = 5 * side
     if side > 0:

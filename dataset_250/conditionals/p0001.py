@@ -1,4 +1,4 @@
-def clover_abs(_initial_x):
+def main(_initial_x):
     x = _initial_x
     if x < 0:
         y = -x
