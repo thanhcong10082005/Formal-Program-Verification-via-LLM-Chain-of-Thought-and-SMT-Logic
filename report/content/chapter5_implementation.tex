@@ -1,7 +1,7 @@
 \chapter{Thiết kế và Hiện thực Hệ thống}
 \label{ch:implementation}
 
-Chương này trình bày chi tiết về mặt kỹ thuật phần mềm, cấu trúc kiến trúc mã nguồn, các lớp đối tượng cốt lõi, hiện thực của bộ 14 Baseline độc lập, cơ chế chịu lỗi, bảo đảm an toàn và hệ thống kiểm thử tự động của hệ thống \textbf{AST-Anchored Neuro-Symbolic Verification Framework}. Toàn bộ hệ thống được lập trình bằng ngôn ngữ Python 3.12 theo các chuẩn mực kỹ thuật phần mềm tiên tiến nhất (PEP 8, Modern Type Hinting, và cấu trúc thư mục chuẩn \texttt{src-layout}).
+Chương này trình bày chi tiết về mặt kỹ thuật phần mềm, cấu trúc kiến trúc mã nguồn, các lớp đối tượng cốt lõi, hiện thực của 14 baseline đối chứng, cơ chế chịu lỗi, bảo đảm an toàn và hệ thống kiểm thử tự động của hệ thống \textbf{AST-Anchored Neuro-Symbolic Verification Framework}. Toàn bộ hệ thống được lập trình bằng ngôn ngữ Python 3.12 theo các chuẩn mực kỹ thuật phần mềm tiên tiến nhất (PEP 8, Modern Type Hinting, và cấu trúc thư mục chuẩn \texttt{src-layout}).
 
 \section{Kiến trúc Phần mềm và Tổ chức Mã nguồn}
 \label{sec:software_architecture}
@@ -33,20 +33,18 @@ src/astverifier/
 |   |-- prover.py                # Bo chung minh hinh thuc chinh xac (Z3/Spacer)
 |   |-- oracle.py                # CPython execution oracle (BVA + seed PRNG)
 |   \-- oracle_runner.py         # Batch runner kem checkpointing
-|-- baselines/                   # 14 BASELINES DOC LAP (A den N) + 2 ADAPTER CHINH THUC
+|-- baselines/                   # 12 BASELINES DOC LAP VA 2 ADAPTER MA GOC
 |   |-- base.py                  # Abstract Base Class BaseBaseline va ProgramSpec
 |   |-- registry.py              # He thong dang ky @register va get_baseline
 |   |-- llm.py                   # LLMClient: StubClient, GeminiClient, OpenAICompatibleClient
 |   |-- common.py                # Utilities ho tro prompting va parsing ket qua
 |   |-- a_direct_smt.py          # Baseline A: SatLM Direct SMT-LIB2
 |   |-- b_execution.py           # Baseline B: Execution Grounding
-|   |-- c_structural.py          # Baseline C (registry/test): Structural Reasoning (CFG + Z3)
 |   |-- hoareprompt_official.py  # Adapter chinh thuc cho Baseline C: HoarePrompt (upstream CLI)
 |   |-- d_judge.py               # Baseline D: LLM-as-a-Judge
 |   |-- e_neuro_symbolic.py      # Baseline E: Neuro-Symbolic AutoSpec
 |   |-- f_agentic.py             # Baseline F: Agentic Multi-Step (ReAct)
 |   |-- g_self_consistency.py    # Baseline G: Self-Consistency (Majority voting)
-|   |-- h_self_refine.py         # Baseline H (registry/test): Self-Refine noi bo
 |   |-- self_refine_official.py  # Adapter chinh thuc cho Baseline H: Self-Refine (upstream loop)
 |   |-- i_property_based.py      # Baseline I: LLM-Guided Property-Based Testing
 |   |-- j_fuzzing.py             # Baseline J: Deterministic Fuzzing (0 tokens)
@@ -110,7 +108,7 @@ def test_no_baseline_imports_core():
 Nhờ kiểm thử này, nếu bất kỳ nhà phát triển nào vô tình import một thành phần của Proposed Pipeline vào một baseline, toàn bộ hệ thống CI/CD sẽ lập tức báo lỗi.
 
 \subsection{Giao diện Chuẩn Tắc và Hệ thống Đăng ký (\texttt{baselines/base.py})}
-Mọi baseline đều kế thừa từ lớp trừu tượng \texttt{BaseBaseline} và bắt buộc phải khai báo tường minh các cờ năng lực:
+Các baseline hiện thực độc lập kế thừa lớp trừu tượng \texttt{BaseBaseline} và khai báo các cờ năng lực:
 \begin{lstlisting}[language=Python, caption={Cấu trúc lớp cơ sở BaseBaseline}]
 class BaseBaseline(ABC):
     id: str                          # Dinh danh duy nhat: "A", "B", ..., "N"
@@ -127,7 +125,7 @@ class BaseBaseline(ABC):
         pass
 \end{lstlisting}
 
-Hệ thống đăng ký dựa trên decorator \texttt{@register} tự động quản lý danh mục \texttt{EXPECTED\_IDS = \{"A", "B", ..., "N"\}}. Nếu phát hiện hai baseline trùng ID hoặc một baseline thiếu ID, hệ thống sẽ ném ngoại lệ \texttt{ValueError} ngay khi khởi động.
+Hệ thống đăng ký dựa trên decorator \texttt{@register} tự động quản lý danh mục \texttt{EXPECTED\_IDS} gồm 12 baseline hiện thực độc lập. Nếu một baseline thiếu ID hoặc đăng ký ID trùng, hệ thống báo lỗi \texttt{ValueError}.
 
 \subsection{Nhóm 1: Baseline tích hợp từ mã nguồn gốc (Official / Upstream Adapters)}
 Để đối chiếu trung thực với các công trình tiêu biểu có mã nguồn công bố, gói \texttt{baselines/} cung cấp hai bộ chuyển thể bám sát mã nguồn gốc của tác giả dùng trong benchmark chính thức 200 mẫu:
@@ -135,7 +133,6 @@ Hệ thống đăng ký dựa trên decorator \texttt{@register} tự động qu
     \item \textbf{Baseline C -- HoarePrompt (\texttt{hoareprompt\_official.py}):} Kết nối trực tiếp CLI upstream của HoarePrompt (\texttt{HOAREPROMPT\_OFFICIAL}) với \texttt{LLMClient} của benchmark và ánh xạ phán quyết sang \texttt{ProgramResult}.
     \item \textbf{Baseline H -- Self-Refine (\texttt{self\_refine\_official.py}):} Chuyển thể trực tiếp vòng lặp sinh--phản biện--tinh chỉnh upstream (\texttt{SELF\_REFINE\_OFFICIAL}) sang bài toán kiểm chứng khẳng định gốc.
 \end{enumerate}
-Hai phiên bản nội bộ \texttt{c\_structural.py} và \texttt{h\_self\_refine.py} vẫn được giữ lại trong \texttt{registry.py} nhằm bảo đảm bộ kiểm thử hợp đồng (contract tests) chạy hoàn toàn độc lập và ngoại tuyến với \texttt{StubClient}.
 
 \subsection{Nhóm 2: Baseline hiện thực lại độc lập (Independent Re-implementations)}
 12 baseline còn lại được nhóm hiện thực độc lập trên cùng giao diện \texttt{BaseBaseline} và đăng ký trong \texttt{registry.py}, chia làm hai nhánh theo mức sử dụng mô hình ngôn ngữ:

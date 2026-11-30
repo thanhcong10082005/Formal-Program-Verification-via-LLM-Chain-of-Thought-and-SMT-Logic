@@ -1,8 +1,8 @@
-"""Contract tests for the 14 baselines.
+"""Contract tests for the in-repository baselines.
 
 Three properties are checked:
 
-1. **Registration** -- the registry holds exactly the 14 expected ids.
+1. **Registration** -- the registry holds the expected implementation IDs.
 2. **Independence** -- no baseline module imports :mod:`astverifier.core`.
    This is the invariant that keeps the comparison honest: the Core
    Proposed Method's machinery must not leak into a baseline.
@@ -107,9 +107,9 @@ def _stub_client() -> StubClient:
 
 
 def test_all_baselines_registered() -> None:
-    """The registry holds exactly the 14 expected baseline ids."""
+    """The registry holds the 12 in-repository baseline IDs."""
     assert registered_ids() == sorted(EXPECTED_IDS)
-    assert len(all_baselines()) == 14
+    assert len(all_baselines()) == 12
 
     for baseline_id in EXPECTED_IDS:
         cls = get_baseline(baseline_id)
@@ -300,7 +300,7 @@ def test_offline_baselines_need_no_llm(sample_spec: ProgramSpec) -> None:
 def test_llm_baselines_report_their_token_usage(sample_spec: ProgramSpec) -> None:
     """An LLM baseline accounts for the tokens it spent."""
     llm_baselines = [cls for cls in all_baselines() if cls.requires_llm]
-    assert len(llm_baselines) == 11
+    assert len(llm_baselines) == 9
 
     for cls in llm_baselines:
         result = cls(llm=_stub_client()).run(sample_spec)
@@ -334,8 +334,7 @@ def test_direct_smt_rejects_inconsistent_constraints() -> None:
     assert "no state reaching the claim" in result.reason
 
 
-@pytest.mark.parametrize("method", ["C", "E"])
-def test_invariant_baselines_check_requested_assert_and_all_paths(method: str) -> None:
+def test_invariant_baselines_check_requested_assert_and_all_paths() -> None:
     source = """\
 def main(n):
     assert n == n
@@ -350,12 +349,11 @@ def main(n):
         claims=[Claim("first", "toy.py", "n == n", 2), Claim("second", "toy.py", "x >= 0", 7)],
     )
     client = StubClient('{"invariants":["True"],"inv":"True"}')
-    result = get_baseline(method)(client).run(spec)
+    result = get_baseline("E")(client).run(spec)
     assert [c.status for c in result.claim_results] == [
         StatusEnum.VERIFIED, StatusEnum.UNKNOWN_TIMEOUT
     ]
-    if method == "E":
-        assert len(client.calls) == 3
+    assert len(client.calls) == 3
 
 
 def test_agentic_executes_proposed_input_and_preserves_verdict() -> None:
@@ -420,8 +418,7 @@ def test_mutant_failure_does_not_label_the_original(monkeypatch: pytest.MonkeyPa
     assert "1/1" in result.reason
 
 
-@pytest.mark.parametrize("method", ["C", "E"])
-def test_loop_exploration_keeps_read_only_values(method: str) -> None:
+def test_loop_exploration_keeps_read_only_values() -> None:
     source = """\
 def main(n):
     original = n
@@ -432,7 +429,7 @@ def main(n):
 """
     spec = ProgramSpec("toy.py", source, claims=[Claim("c", "toy.py", "original == n", 6)])
     client = StubClient('{"invariants":["True"],"inv":"True"}')
-    result = get_baseline(method)(client).run(spec)
+    result = get_baseline("E")(client).run(spec)
     assert result.claim_results[0].status == StatusEnum.VERIFIED
 
 
@@ -454,7 +451,7 @@ def test_n_checks_the_actual_candidate(candidate: str, expected: StatusEnum) -> 
     assert result.claim_results[0].status == expected
 
 
-@pytest.mark.parametrize("method", ["C", "E", "N"])
+@pytest.mark.parametrize("method", ["E", "N"])
 @pytest.mark.parametrize("changes_after_loop", [False, True])
 def test_loop_checker_requires_the_claim_on_every_exit_path(method, changes_after_loop):
     source = "def main(n):\n    i = 0\n    while i < 3:\n        i += 1\n"
@@ -476,19 +473,6 @@ def test_e_recovers_from_a_malformed_spec():
     result = get_baseline("E")(client).run(spec).claim_results[0]
     assert result.status == StatusEnum.VERIFIED
     assert len(client.calls) == 2
-
-
-@pytest.mark.parametrize("first", ["invalid JSON", '{"verdict":"VERIFIED","critique":"Check"}'])
-def test_h_recovers_or_preserves_a_usable_answer(first: str) -> None:
-    spec = ProgramSpec(
-        "toy.py", "def main(n):\n    assert n == n\n",
-        claims=[Claim("c", "toy.py", "n == n", 2)],
-    )
-    second = '{"verdict":"VERIFIED","reason":"Identity."}' if first == "invalid JSON" else '{}'
-    client = StubClient([first, second])
-    result = get_baseline("H")(client).run(spec)
-    assert len(client.calls) == 2
-    assert result.claim_results[0].status == StatusEnum.VERIFIED
 
 
 @pytest.mark.parametrize(("witness", "expected"), [(-1, "COUNTEREXAMPLE"), (0, "VERIFIED")])

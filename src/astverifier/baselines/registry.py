@@ -1,9 +1,7 @@
-"""The baseline registry.
+"""The registry of in-repository baseline classes.
 
-Every baseline module registers its class with the :func:`register`
-decorator. The registry is the single source of truth for *which* baselines
-exist, so ``tests/test_baselines.py`` can assert the full ID list without
-hard-coding it twice.
+These classes register with the :func:`register` decorator.
+The benchmark runner invokes upstream C and H through their adapters.
 """
 
 from __future__ import annotations
@@ -13,16 +11,14 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:  # pragma: no cover - typing only
     from .base import BaseBaseline
 
-#: The 14 baseline identifiers, in the order of the discovery catalogue.
+#: Baseline identifiers implemented directly in this package.
 EXPECTED_IDS: tuple[str, ...] = (
     "A",  # SatLM Direct SMT-LIB2
     "B",  # Execution Grounding
-    "C",  # Structural Reasoning
     "D",  # LLM-as-a-Judge
     "E",  # Neuro-Symbolic (AutoSpec)
     "F",  # Agentic Multi-Step
     "G",  # Self-Consistency
-    "H",  # Self-Refine
     "I",  # LLM-Guided Property-Based Testing
     "J",  # Deterministic Fuzzing
     "K",  # Mutation Testing

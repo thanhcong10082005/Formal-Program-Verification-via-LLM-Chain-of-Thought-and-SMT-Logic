@@ -175,12 +175,12 @@ Shared Claim Pool, trả về cùng một schema `ProgramResult` mà Proposed Me
 | ----- | ------------------------- | -------------------------------------------------------------------------------------------- | ------------------ | --- |
 | **A** | SatLM Direct SMT-LIB2     | Dịch chương trình + claim thành SMT-LIB2; solver kiểm `Constraints ∧ ¬Spec`                  | Z3                 | ✓   |
 | **B** | Execution Grounding       | Chạy chương trình trên lưới input tất định dưới trace; mô hình chỉ nhìn *những gì đã xảy ra* | CPython            | ✓   |
-| **C** | Structural Reasoning      | Skeleton điều khiển (CFG) + k-induction ở mức Python — **không** gọi Z3                      | CFG                | ✓   |
+| **C** | HoarePrompt                | Quy trình từ CLI gốc của tác giả, phân tích nhiều bước theo logic Hoare                     | LLM                | ✓   |
 | **D** | LLM-as-a-Judge            | CoT zero-shot + sanity check biên (−1, 0, 1, MAX, MIN)                                       | LLM-only           | ✓   |
 | **E** | Neuro-Symbolic (AutoSpec) | Mô hình đề xuất spec (pre/post/inv); checker kiểm; lỗi → refine, tối đa k=3 vòng             | checker            | ✓   |
 | **F** | Agentic Multi-Step        | PLAN → ANALYZE → TEST (thực thi thật) → VERIFY → REFINE                                      | CPython            | ✓   |
 | **G** | Self-Consistency          | Lấy mẫu n=5 ở temperature 0.7, majority vote; hòa → `UNKNOWN_TIMEOUT`                        | LLM-only           | ✓   |
-| **H** | Self-Refine               | verdict → tự chê → sửa, 3 vòng                                                               | LLM-only           | ✓   |
+| **H** | Self-Refine               | Vòng sinh, phản biện và tinh chỉnh từ mã gốc của tác giả                                     | LLM-only           | ✓   |
 | **I** | LLM-Guided PBT            | Mô hình đề xuất invariant → thành strategy của PBT; input tìm được phải replay               | CPython            | ✓   |
 | **J** | Deterministic Fuzzing     | 256 input tất định (BVA + seed 42), chạy CPython, so với claim                               | CPython            | ✗   |
 | **K** | Mutation Testing          | Tiêm mutant (constant shift / comparison swap / binop swap) → hỏi claim còn giữ không        | CPython            | ✗   |
@@ -190,6 +190,9 @@ Shared Claim Pool, trả về cùng một schema `ProgramResult` mà Proposed Me
 
 
 **3 baseline offline** (J, K, L) chạy **0 token**; **11 baseline** cần LLM.
+
+Benchmark runner dùng mã gốc cho `--methods C,H`. C cần `--hoareprompt-upstream` và
+`--hoareprompt-inputs`. H cần `--self-refine-upstream`.
 
 ### 4.2. Bất biến "không lệ thuộp `core/`"
 

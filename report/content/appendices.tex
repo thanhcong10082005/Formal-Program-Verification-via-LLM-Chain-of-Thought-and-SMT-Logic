@@ -115,7 +115,6 @@ Phụ lục này cung cấp tài liệu kỹ thuật chi tiết về cơ chế v
 \subsection{Baseline C: HoarePrompt}
 \begin{itemize}
     \item \textbf{Cơ chế (bản thực nghiệm chính thức -- \texttt{hoareprompt\_official.py}):} Kết nối trực tiếp quy trình CLI gốc của HoarePrompt \cite{bouras2026hoareprompt} với \texttt{LLMClient} của benchmark. Hệ thống phân rã chương trình theo cấu trúc điều khiển và các quy tắc logic Hoare qua nhiều bước suy luận ngôn ngữ tự nhiên có cấu trúc, sau đó ánh xạ phán quyết cuối cùng (\texttt{CORRECT} $\rightarrow$ \texttt{VERIFIED}, \texttt{INCORRECT} $\rightarrow$ \texttt{COUNTEREXAMPLE}).
-    \item \textbf{Ghi chú triển khai:} Trong \texttt{registry.py}, vị trí C giữ phiên bản nội bộ \texttt{c\_structural.py} (trích xuất khung CFG và kiểm chứng bất biến bằng Z3) để phục vụ bộ kiểm thử hợp đồng ngoại tuyến; toàn bộ số liệu Baseline C ở Chương \ref{ch:evaluation} được lấy từ \texttt{hoareprompt\_official.py}.
 \end{itemize}
 
 \subsection{Baseline H: Self-Refine}
@@ -126,7 +125,6 @@ Phụ lục này cung cấp tài liệu kỹ thuật chi tiết về cơ chế v
         \item Vòng 2: Tự đóng vai người phản biện khắt khe, chỉ ra lỗi ngụy biện hoặc ca biên bị bỏ sót trong lời giải của Vòng 1.
         \item Vòng 3: Dựa trên phản biện, cập nhật lại phán quyết cuối cùng.
     \end{itemize}
-    \item \textbf{Ghi chú triển khai:} Thực nghiệm chính ở Chương \ref{ch:evaluation} sử dụng \texttt{self\_refine\_official.py} (kèm các lượt retry và sửa parser), trong khi \texttt{h\_self\_refine.py} được giữ trong \texttt{registry.py} cho kiểm thử ngoại tuyến.
 \end{itemize}
 
 \section{Nhóm 2: Baseline hiện thực lại độc lập (Independent Re-implementations)}

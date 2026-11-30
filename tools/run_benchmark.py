@@ -99,8 +99,12 @@ ABLATION_METHODS: tuple[str, ...] = (
     "PROPOSED_NO_INV",
     "PROPOSED_NO_REPLAY",
 )
-LLM_BASELINE_METHODS: tuple[str, ...] = tuple(
-    bid for bid in EXPECTED_IDS if bid not in ("J", "K", "L")
+UPSTREAM_METHODS = {"C": HOAREPROMPT_OFFICIAL, "H": SELF_REFINE_OFFICIAL}
+BENCHMARK_BASELINE_METHODS = tuple(
+    UPSTREAM_METHODS.get(bid, bid) for bid in sorted((*EXPECTED_IDS, *UPSTREAM_METHODS))
+)
+LLM_BASELINE_METHODS = tuple(
+    method for method in BENCHMARK_BASELINE_METHODS if method not in ("J", "K", "L")
 )
 OFFLINE_METHOD_SET: frozenset[str] = frozenset(
     {"PROPOSED", "PROPOSED_NO_INV", "PROPOSED_NO_REPLAY", "J", "K", "L"}
@@ -109,7 +113,7 @@ PROPOSED_METHODS: frozenset[str] = frozenset(
     {"PROPOSED", "PROPOSED_NO_INV", "PROPOSED_NO_REPLAY", "PROPOSED_LLM"}
 )
 VALID_METHODS: frozenset[str] = PROPOSED_METHODS | frozenset(
-    (*EXPECTED_IDS, HOAREPROMPT_OFFICIAL, SELF_REFINE_OFFICIAL)
+    BENCHMARK_BASELINE_METHODS
 )
 
 
@@ -143,7 +147,7 @@ def expand_methods(spec: str) -> list[str]:
         "offline": OFFLINE_DEFAULT_METHODS,
         "ablation": ABLATION_METHODS,
         "llm": LLM_BASELINE_METHODS,
-        "all": (*ABLATION_METHODS, *EXPECTED_IDS),
+        "all": (*ABLATION_METHODS, *BENCHMARK_BASELINE_METHODS),
     }
     ordered: list[str] = []
     seen: set[str] = set()
@@ -152,7 +156,8 @@ def expand_methods(spec: str) -> list[str]:
         if not token:
             continue
         low = token.lower()
-        expanded = aliases[low] if low in aliases else (token.upper(),)
+        method_id = token.upper()
+        expanded = aliases.get(low, (UPSTREAM_METHODS.get(method_id, method_id),))
         for method in expanded:
             if method not in VALID_METHODS:
                 raise ValueError(
@@ -777,7 +782,7 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "Comma-separated methods or aliases: offline (PROPOSED,PROPOSED_NO_INV,J,K,L), "
             "ablation, llm, all, PROPOSED, PROPOSED_NO_INV, PROPOSED_NO_REPLAY, "
-            "PROPOSED_LLM, A..N, HOAREPROMPT_OFFICIAL, SELF_REFINE_OFFICIAL."
+            "PROPOSED_LLM, A..N (C = HOAREPROMPT_OFFICIAL, H = SELF_REFINE_OFFICIAL)."
         ),
     )
     parser.add_argument(

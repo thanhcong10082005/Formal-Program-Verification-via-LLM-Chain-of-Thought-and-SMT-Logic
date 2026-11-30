@@ -209,6 +209,13 @@ def test_run_benchmark_helpers_and_checkpoint_resume(tmp_path: Path, monkeypatch
         "L",
     ]
     assert run_benchmark.expand_methods("d,PROPOSED,d") == ["D", "PROPOSED"]
+    upstream = ["HOAREPROMPT_OFFICIAL", "SELF_REFINE_OFFICIAL"]
+    assert run_benchmark.expand_methods("C,H,HOAREPROMPT_OFFICIAL,SELF_REFINE_OFFICIAL") == upstream
+    for group, count in (("llm", 11), ("all", 17)):
+        methods = run_benchmark.expand_methods(group)
+        assert len(methods) == count
+        assert all(method in methods for method in upstream)
+        assert not {"C", "H"}.intersection(methods)
 
     with pytest.raises(ValueError):
         run_benchmark.expand_methods("NO_SUCH_METHOD")

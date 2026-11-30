@@ -21,8 +21,11 @@ rejection.
 
 from __future__ import annotations
 
+import ast
 import time
 from typing import Any
+
+import z3
 
 from ..shared.schemas import ClaimResult, StatusEnum
 from .base import BaseBaseline, ProgramSpec
@@ -161,8 +164,6 @@ def check_spec(
     source: str, candidate: dict[str, str | None], *, claim_text: str, source_line: int
 ) -> tuple[StatusEnum, str]:
     """Check the requested claim and any proposed postcondition at its site."""
-    from .c_structural import check_invariant_by_k_induction
-
     invariant = candidate.get("inv")
     post = candidate.get("post")
     if not invariant and not post:
@@ -182,6 +183,82 @@ def check_spec(
     return (
         StatusEnum.UNKNOWN_TIMEOUT,
         "no loop invariant was proposed, so the postcondition cannot be shown",
+    )
+
+
+def check_invariant_by_k_induction(
+    source: str, claim_text: str, invariants: list[str], *, source_line: int = 0
+) -> tuple[StatusEnum, str]:
+    """Check that an invariant holds and implies the requested claim on every path."""
+    from ..shared.prover import VERDICT_VERIFIED, validate_loop_invariants
+    from ..shared.structure import StructureError, analyze
+    from ..shared.symexec import Explorer, SymExecError, coerce_bool, eval_expr
+
+    try:
+        shape = analyze(source)
+    except (SyntaxError, StructureError) as exc:
+        return StatusEnum.UNKNOWN_TIMEOUT, f"analysis failed: {exc}"
+
+    if shape.loop is not None:
+        proof = validate_loop_invariants(
+            source, claim_text, invariants, source_line=source_line
+        )
+        status = StatusEnum.VERIFIED if proof.verdict == VERDICT_VERIFIED else StatusEnum.UNKNOWN_TIMEOUT
+        return status, proof.reason
+
+    try:
+        explorer = Explorer(shape.params, var_prefix="k")
+        exploration = explorer.explore(shape.func.body)
+    except Exception as exc:  # noqa: BLE001
+        return StatusEnum.UNKNOWN_TIMEOUT, f"symbolic exploration failed: {exc!r}"
+
+    try:
+        claim_node = ast.parse(claim_text.strip(), mode="eval").body
+        if source_line > 0:
+            sites = [site for site in exploration.assert_sites if site.node.lineno == source_line]
+        else:
+            claim_key = ast.dump(claim_node)
+            sites = [site for site in exploration.assert_sites if ast.dump(site.node.test) == claim_key]
+            if len({site.node.lineno for site in sites}) != 1:
+                return StatusEnum.UNKNOWN_TIMEOUT, "the claim has no unique assert site"
+        if not sites:
+            return StatusEnum.UNKNOWN_TIMEOUT, "the claim's assert site was not found"
+        conditions = [coerce_bool(eval_expr(claim_node, site.env)) for site in sites]
+    except (SyntaxError, SymExecError, z3.Z3Exception) as exc:
+        return StatusEnum.UNKNOWN_TIMEOUT, f"the claim could not be translated: {exc}"
+
+    solver = z3.Solver()
+    solver.set("timeout", 10_000)
+    if solver.check(z3.Or(*(site.cond for site in sites))) != z3.sat:
+        return StatusEnum.UNKNOWN_TIMEOUT, "no reachable claim state could be established"
+
+    for text in invariants:
+        try:
+            invariant_node = ast.parse(text.strip(), mode="eval").body
+            candidates = [coerce_bool(eval_expr(invariant_node, site.env)) for site in sites]
+        except (SyntaxError, SymExecError, z3.Z3Exception):
+            continue
+
+        base_failure = z3.Or(*(
+            z3.And(site.cond, z3.Not(invariant))
+            for site, invariant in zip(sites, candidates, strict=True)
+        ))
+        if solver.check(base_failure) != z3.unsat:
+            continue
+
+        claim_failure = z3.Or(*(
+            z3.And(site.cond, invariant, z3.Not(condition))
+            for site, invariant, condition in zip(sites, candidates, conditions, strict=True)
+        ))
+        if solver.check(claim_failure) == z3.unsat:
+            return (
+                StatusEnum.VERIFIED,
+                f"the invariant {text!r} holds at the site and implies the claim",
+            )
+
+    return (
+        StatusEnum.UNKNOWN_TIMEOUT,
+        "no candidate invariant survived the base case and the inductive step",
     )
 
 
