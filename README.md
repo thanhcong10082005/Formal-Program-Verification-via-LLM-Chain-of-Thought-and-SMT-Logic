@@ -96,13 +96,13 @@ prototype/
 │   │   └── a_direct_smt.py … n_invariant_smt.py 
 │   └── llm/gemini.py                # Adapter Gemini (chỉ gọi, không quyết định)
 │
-├── dataset/                         # ★ BỘ 1.000 MẪU CHUẨN + Shared Claim Pool
-│   ├── arithmetic/                  # 3 chương trình số học tuyến tính (.py)
-│   ├── loops/                       # 997 chương trình vòng lặp (.py)
-│   ├── manifest.json                # Schema thống nhất + GT + precondition
-│   ├── claim_pool.json              # 1.000 claim dùng chung cho MỌI phương pháp
-│   ├── sample_1000.txt              # Danh sách 1.000 path
-│   └── sampling_report.json         # Phân bố claim × verdict + lịch sử lọc
+├── dataset_250/                    # 250 chương trình và nhãn chuẩn
+│   ├── arithmetic/, conditionals/, loops/, unreachable/
+│   ├── manifest.json                # Nhãn chuẩn và precondition
+│   ├── claim_pool.json              # Một khẳng định gốc cho mỗi chương trình
+│   └── program_ids_250.json         # Danh sách mẫu dùng chung
+│
+├── results/benchmark_250/           # Kết quả và truy nguồn
 │
 ├── report/                          # ★ BÁO CÁO (Đồ án chuyên ngành CO4029)
 │   ├── main.tex                     # File gốc, \input các preamble + content
@@ -114,19 +114,18 @@ prototype/
 ├── tools/                           # Script dòng lệnh
 │   ├── build_ground_truth.py        # Gán nhãn GT: CPython oracle + Z3 (2 tầng)
 │   ├── extract_preconditions.py     # Trích precondition từ nhánh if
-│   ├── select_stratified_sample.py  # Lọc trùng + lấy 1.000 mẫu phân tầng
 │   └── build_claim_pool.py          # Trích claim từ assert (0 token)
 │
-├── tests/                           # 125 test (pytest, chia 3 nhóm + markers)
+├── tests/                           # Kiểm thử pytest theo nhóm
 │   ├── conftest.py                  # Chặn gọi Gemini API thật + tự gắn marker
 │   ├── pipeline/                    # Proposal Pipeline test (46 tests, ~0.4s)
 │   │   ├── test_extensions.py       # Invariants, Hoare exit, Feedback, Metrics
 │   │   └── test_regressions.py      # Anchor Gate, Two-Query Z3, Replay regressions
 │   ├── baselines/                   # Baseline test (50 tests)
 │   │   └── test_baselines.py        # Registry, độc lập core/, contract 14 baselines
-│   └── dataset/                     # Dataset test (24 fast + 5 slow)
-│       ├── test_dataset_pipeline.py # Schema, sample 1.000, claim pool, anchors
-│       └── test_dataset_slow.py     # (@pytest.mark.slow) Full replay, idempotency, Spacer
+│   └── dataset/                     # Kiểm thử bộ 250 mẫu
+│       ├── test_dataset_pipeline.py # Nhãn, danh sách mẫu, claim pool và điểm neo
+│       └── test_dataset_slow.py     # (@pytest.mark.slow) Tái hiện phản ví dụ và kiểm tra Z3/Spacer
 │
 ├── pyproject.toml                   # Metadata + cấu hình ruff/pytest
 └── README.md                        # File này
@@ -407,28 +406,13 @@ thực sự sai) · `False` (CE không tái hiện → CE của Z3 không đáng
 
 ---
 
-## 6. Bộ dữ liệu chuẩn `dataset/`
+## 6. Bộ dữ liệu chuẩn `dataset_250/`
 
-1.000 chương trình được chọn có hệ thống từ 14.785 chương trình QF-LIA, có ground
-truth kiểm chứng bằng **hai tầng độc lập** (CPython execution oracle + Z3/Spacer).
+Bộ dữ liệu có 250 chương trình Python gồm 30 mẫu số học, 40 mẫu rẽ nhánh, 150 mẫu thuộc nhóm vòng lặp và 30 mẫu thuộc nhóm không khả đạt. Tập có 110 nhãn `VERIFIED`, 110 nhãn `COUNTEREXAMPLE` và 30 nhãn `UNREACHABLE`.
 
+Proposed và 14 baseline kiểm tra cùng một câu lệnh `assert` gốc cho mỗi chương trình. Mỗi phán quyết khớp nhãn chuẩn được 1 điểm. Kết quả nằm trong [thư mục benchmark 250 mẫu](results/benchmark_250/README.md).
 
-| Thuộc tính        | Giá trị                                                |
-| ----------------- | ------------------------------------------------------ |
-| Số mẫu            | **1.000** (seed 42)                                    |
-| Phân bố verdict   | **500 VERIFIED / 500 COUNTEREXAMPLE** (cân bằng 50/50) |
-| Độ phủ dạng claim | **34/34** dạng đại diện được (trong tổng 36 dạng)      |
-| Precondition      | Trích từ mọi nhánh `if` chứa assert                    |
-| Shared Claim Pool | 1.000 claim — trích từ `assert` sẵn, **0 token**       |
-
-
-**Tại sao cần Shared Claim Pool:** mọi phương pháp — Proposed lẫn 14 baseline —
-phải dùng **cùng một bộ claim** để không ai được lợi vì trích hay diễn đạt claim
-tốt hơn người khác.
-
-**Hạn chế đã biết:** bộ dữ liệu không có `nested_loops`, `for`, `break`/`continue`,
-`try/except` hay hàm đệ quy. Kết quả đo trên `bench_v1` **không** suy rộng được
-sang các cấu trúc đó.
+Bộ dữ liệu và kết quả của các lượt đánh giá trước nằm trên [nhánh lưu trữ](https://github.com/thanhcong10082005/Formal-Program-Verification-via-LLM-Chain-of-Thought-and-SMT-Logic/tree/archive/legacy-benchmark).
 
 ---
 
@@ -492,9 +476,9 @@ from pathlib import Path
 from astverifier.baselines import get_baseline, ProgramSpec
 from astverifier.shared.claims import load_claim_pool
 
-pool = load_claim_pool('dataset/claim_pool.json')
+pool = load_claim_pool('dataset_250/claim_pool.json')
 program_id, claims = next(iter(pool.items()))
-source = (Path('dataset') / program_id).read_text(encoding='utf-8')
+source = (Path('dataset_250') / program_id).read_text(encoding='utf-8')
 
 cls = get_baseline('L')          # Symbolic Execution — không cần LLM
 result = cls().run(ProgramSpec(program_id=program_id, source=source, claims=claims))
@@ -516,34 +500,20 @@ print(result.total_tokens_in, result.total_tokens_out)
 "
 ```
 
-### 8.4. Roll-up metric trên nhiều chương trình
+### 8.4. Chạy và chấm một baseline trên 250 mẫu
 
-```python
-import json
-from pathlib import Path
-from astverifier.core.pipeline import run_pipeline
-from astverifier.shared.metrics import aggregate
+Ví dụ với baseline L chạy cục bộ.
 
-manifest = json.loads(Path("dataset/manifest.json").read_text(encoding="utf-8"))
-# Chỉ entry có claim mới mang expected_verdict.
-labelled = [e for e in manifest["programs"] if e.get("expected_verdict")]
-
-results = [
-    run_pipeline((Path("dataset") / e["path"]).read_text(encoding="utf-8"),
-                 program_id=e["path"])
-    for e in labelled
-]
-
-ground_truth = {e["path"]: e["expected_verdict"] for e in labelled}
-m = aggregate(results, ground_truth)
-print(f"F1={m.f1:.3f} FDR={m.fdr:.3f} HR={m.hr} CRVR={m.crvr}")
+```bash
+python tools/run_benchmark.py --methods L --program-ids dataset_250/program_ids_250.json --out-dir results/run_250
+python tools/score_original_asserts.py --results-dir results/run_250 --program-ids dataset_250/program_ids_250.json
 ```
 
 ---
 
 ## 9. Kiểm thử
 
-Bộ kiểm thử gồm **125 test** được tổ chức thành 3 nhóm độc lập (kèm `conftest.py` tự động chặn gọi live Gemini API để đảm bảo chạy offline 100%):
+Bộ kiểm thử được tổ chức thành 3 nhóm (kèm `conftest.py` tự động chặn gọi live Gemini API để đảm bảo chạy offline 100%):
 
 ```bash
 # 1. Proposal Pipeline Test (46 tests, ~0.4s)
@@ -552,11 +522,11 @@ pytest tests/pipeline           # hoặc: pytest -m pipeline
 # 2. Baseline Test (50 tests)
 pytest tests/baselines          # hoặc: pytest -m baseline
 
-# 3. Dataset Test (24 tests nhanh ~3.8s / 29 tests đầy đủ)
+# 3. Dataset Test
 pytest tests/dataset -m "not slow"
 pytest tests/dataset            # hoặc: pytest -m dataset
 
-# 4. Full Test (toàn bộ 125 tests)
+# 4. Full Test
 pytest
 
 # Lint & compile check
@@ -570,8 +540,8 @@ python -m compileall -q src tools tests
 | `tests/pipeline/test_extensions.py`         | `pipeline` | Subset gate, anchor binding, Z3 obligations, loop invariants (Houdini + Hoare), feedback loop, replay, metrics                                                                                          |
 | `tests/pipeline/test_regressions.py`        | `pipeline` | Các lỗi hồi quy đã từng xảy ra (cache, undefined name, zip strictness, replay target line…)                                                                                                             |
 | `tests/baselines/test_baselines.py`         | `baseline` | Registry đủ 14 ID · quét AST chặn import `core/` · contract: mỗi baseline chạy 1 chương trình mẫu → `ProgramResult` đúng schema · chương trình hỏng & claim list rỗng không crash · token khai báo đúng |
-| `tests/dataset/test_dataset_pipeline.py`    | `dataset`  | Tính đúng của bộ 1.000 mẫu `dataset/`: schema, preconditions, sampling phân tầng, claim pool, AST anchors                                                                                               |
-| `tests/dataset/test_dataset_slow.py`        | `dataset`, `slow` | Kiểm thử tích hợp nặng: replay toàn bộ 500 phản ví dụ, idempotency trên 1.000 file, soundness của Z3/Spacer prover                                                                               |
+| `tests/dataset/test_dataset_pipeline.py`    | `dataset`  | Tính toàn vẹn của bộ 250 mẫu, preconditions, claim pool và điểm neo AST                                                                                               |
+| `tests/dataset/test_dataset_slow.py`        | `dataset`, `slow` | Tái hiện phản ví dụ và kiểm tra Z3/Spacer                                                                               |
 
 
 ---

@@ -52,7 +52,7 @@ def read_cases(dataset: Path, checkpoint: Path) -> list[tuple]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("dataset"))
+    parser.add_argument("--dataset", type=Path, default=Path("dataset_250"))
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args()

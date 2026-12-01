@@ -9,7 +9,7 @@ from pathlib import Path
 
 from run_benchmark import PROPOSED_METHODS, ROOT, load_claim_pool, load_ground_truth
 
-DECISIVE = {"VERIFIED", "COUNTEREXAMPLE"}
+DECISIVE = {"VERIFIED", "COUNTEREXAMPLE", "UNREACHABLE"}
 
 
 def score(
@@ -24,7 +24,7 @@ def score(
     for pid in program_ids:
         (claim,) = pool[pid]
         if labels[pid] not in DECISIVE or not claim.provenance.startswith("assert@"):
-            raise ValueError(f"Expected an original assertion with a binary label: {pid}")
+            raise ValueError(f"Expected an original assertion with a supported label: {pid}")
         original[pid] = claim
     sources = {pid: (dataset / pid).read_text() for pid in program_ids}
     actual_verified = sum(labels[pid] == "VERIFIED" for pid in program_ids)
@@ -60,7 +60,7 @@ def score(
         correct = sum(status == labels[pid] for pid, (status, _, _, _) in by_id.items())
         covered = sum(stats[s] for s in DECISIVE)
         predicted_verified = stats["VERIFIED"]
-        false_verified = sum(s == "VERIFIED" and labels[p] == "COUNTEREXAMPLE"
+        false_verified = sum(s == "VERIFIED" and labels[p] != "VERIFIED"
                              for p, (s, _, _, _) in by_id.items())
         true_verified = predicted_verified - false_verified
         summary[method] = {
@@ -75,7 +75,7 @@ def score(
                                if predicted_verified + actual_verified else None,
             "statuses": dict(sorted(stats.items())),
             "false_verified": false_verified,
-            "false_counterexample": sum(s == "COUNTEREXAMPLE" and labels[p] == "VERIFIED"
+            "false_counterexample": sum(s == "COUNTEREXAMPLE" and labels[p] != "COUNTEREXAMPLE"
                                         for p, (s, _, _, _) in by_id.items()),
             "replayed_counterexamples": sum(s == "COUNTEREXAMPLE" and ok
                                             for s, ok, _, _ in by_id.values()),
@@ -109,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, required=True)
     parser.add_argument("--program-ids", type=Path, required=True)
-    parser.add_argument("--dataset", type=Path, default=ROOT / "dataset")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "dataset_250")
     parser.add_argument("--ground-truth", type=Path, help="Optional manifest with independently audited labels.")
     args = parser.parse_args()
     scores = score(args.results_dir, args.program_ids, args.dataset, ground_truth_path=args.ground_truth)

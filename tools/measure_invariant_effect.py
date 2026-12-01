@@ -21,8 +21,8 @@ from astverifier.core.pipeline import run_pipeline
 from astverifier.shared.schemas import StatusEnum
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SAMPLE = ROOT / "dataset" / "sample_1000.txt"
-DEFAULT_DATASET = ROOT / "dataset"
+DEFAULT_SAMPLE = ROOT / "dataset_250" / "sample_250.txt"
+DEFAULT_DATASET = ROOT / "dataset_250"
 
 
 def _parse_args() -> argparse.Namespace:

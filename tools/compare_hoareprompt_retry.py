@@ -39,6 +39,7 @@ def merge_retries(original: dict, retried: dict) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("prepare", "compare"))
+    parser.add_argument("--dataset", type=Path, default=ROOT / "dataset_250")
     parser.add_argument("--primary", required=True, type=Path)
     parser.add_argument("--retry", required=True, type=Path)
     parser.add_argument(
@@ -79,7 +80,7 @@ def main():
         (comparison / f"{prefix}_{name}.jsonl").write_text(
             "".join(json.dumps(rows[pid]) + "\n" for pid in program_ids)
         )
-    summary = score(comparison, original_ids, ROOT / "dataset")
+    summary = score(comparison, original_ids, args.dataset)
     report = {
         "retried_samples": len(retried),
         "recovered_verdicts": sum(

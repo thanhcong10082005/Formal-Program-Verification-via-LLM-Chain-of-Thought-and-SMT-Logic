@@ -22,6 +22,7 @@ BASE_URL = "https://api.tokenlab.amd.com/v1"
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, required=True)
+    parser.add_argument("--dataset", type=Path, default=ROOT / "dataset_250")
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--reuse-responses", type=Path)
@@ -103,10 +104,11 @@ def main() -> None:
     model_module.get_model = get_model
     sys.modules["model"] = model_module
     sys.path.insert(0, str(upstream / "src"))
+    dataset = args.dataset.resolve()
     os.chdir(upstream)
     import hoareprompt
 
-    manifest = json.loads((ROOT / "dataset" / "manifest.json").read_text())
+    manifest = json.loads((dataset / "manifest.json").read_text())
     labels = {r["path"]: r["expected_verdict"] for r in manifest["programs"]}
     with (out / "results.jsonl").open("x") as report:
         for number, case in enumerate(cases, 1):

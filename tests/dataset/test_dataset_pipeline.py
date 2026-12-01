@@ -1,26 +1,9 @@
-"""Phase 0.5.5 -- Tests for the dataset pipeline.
-
-The tests check the four properties the benchmark depends on:
-
-1. **Schema conformity** -- every label is one of the four allowed values,
-   and every counterexample carries a reproducible witness.
-2. **Reproducibility** -- a counterexample's witness still fails the claim
-   on real CPython, and the pipeline is idempotent.
-3. **Sample quality** -- the sample has exactly 1,000 programs, covers
-   every claim form, has balanced verdicts and no structural duplicates.
-4. **Claim-pool integrity** -- every claim in the pool matches an ``assert``
-   in its source file and resolves to a valid AST anchor.
-
-The tests run against the artefacts in ``dataset``. If those files
-are missing, the tests skip rather than fail, so the suite stays usable
-before the pipeline has been run.
-"""
+"""Integrity checks for the published 250-program dataset and claim pool."""
 
 from __future__ import annotations
 
 import ast
 import json
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -34,31 +17,17 @@ from astverifier.shared.hashing import fingerprint  # noqa: E402
 from astverifier.shared.oracle import replay_witness  # noqa: E402
 from astverifier.shared.structure import analyze  # noqa: E402
 
-DATA = ROOT / "dataset"
-DATASET = ROOT / "dataset"
+DATASET = ROOT / "dataset_250"
 
-MANIFEST = DATA / "manifest.json"
-SAMPLE = DATA / "sample_1000.txt"
-REPORT = DATA / "sampling_report.json"
-POOL = DATA / "claim_pool.json"
+MANIFEST = DATASET / "manifest.json"
+PROGRAM_IDS = DATASET / "program_ids_250.json"
+SAMPLE = DATASET / "sample_250.txt"
+POOL = DATASET / "claim_pool.json"
 
 VALID_VERDICTS = {"VERIFIED", "COUNTEREXAMPLE", "UNREACHABLE", "UNKNOWN"}
 VALID_CONFIDENCE = {"high", "medium", "low"}
 
-# The sample size the plan fixes.
-SAMPLE_SIZE = 1000
-
-# The number of distinct claim forms the dataset has.
-#
-# The dataset holds 36 distinct claim *texts*, but only 34 can be
-# represented in the sample: two of them --
-# ``not val < 0 or _contract_result == -val`` and
-# ``not val >= 0 or _contract_result == val`` -- live exclusively in
-# ``conditionals/p00008.py``, which asserts two different expressions and
-# therefore cannot be scored against a single ground-truth verdict. The
-# plan drops that program on purpose (Phase 0.5.3, rule 3.1).
-N_CLAIM_FORMS = 36
-N_REPRESENTABLE_CLAIM_FORMS = 34
+SAMPLE_SIZE = 250
 
 
 def _load(path: Path):
@@ -78,7 +47,7 @@ def _claim_programs() -> list[dict]:
 
 def _sample_paths() -> list[str]:
     if not SAMPLE.exists():
-        pytest.skip("sample_1000.txt has not been generated yet")
+        pytest.skip("sample_250.txt has not been generated yet")
     return [
         line.strip()
         for line in SAMPLE.read_text(encoding="utf-8").splitlines()
@@ -134,7 +103,7 @@ def test_counterexamples_carry_a_witness():
     for entry in _claim_programs():
         if entry["expected_verdict"] != "COUNTEREXAMPLE":
             continue
-        assert entry.get("counterexample_input"), entry["path"]
+        assert isinstance(entry.get("counterexample_input"), dict), entry["path"]
 
 
 def test_counterexamples_replay():
@@ -224,59 +193,19 @@ def test_precondition_covers_guarded_programs():
 # ---------------------------------------------------------------------------
 
 
-def test_sample_is_exactly_1000():
-    """The sample has exactly 1,000 programs."""
+def test_sample_is_exactly_250():
+    """The manifest, runner cohort and text list contain the same 250 programs."""
     paths = _sample_paths()
-    assert len(paths) == SAMPLE_SIZE, f"{len(paths)} programs"
-    assert len(set(paths)) == SAMPLE_SIZE, "the sample contains duplicates"
+    assert len(paths) == len(set(paths)) == SAMPLE_SIZE
+    assert paths == _load(PROGRAM_IDS)
+    assert set(paths) == {entry["path"] for entry in _programs()}
 
 
-def test_sample_covers_all_claims():
-    """The sample covers every representable claim form.
-
-    Thirty-four of the dataset's 36 claim texts are representable; the
-    other two live only in the multi-claim program that Phase 0.5.3
-    drops. The sampling report names the ones it could not represent, so
-    the gap is documented rather than silent.
-    """
-    paths = set(_sample_paths())
-    by_path = {e["path"]: e for e in _programs()}
-    claims = {
-        by_path[path]["claims"][0]
-        for path in paths
-        if path in by_path and by_path[path].get("claims")
-    }
-    assert len(claims) == N_REPRESENTABLE_CLAIM_FORMS, (
-        f"{len(claims)}/{N_REPRESENTABLE_CLAIM_FORMS} claim forms"
-    )
-
-
-def test_claim_forms_not_representable_are_documented():
-    """The claim texts the sample cannot cover are named in the report."""
-    report = _load(REPORT)
-    assert report["n_distinct_claim_texts_in_dataset"] == N_CLAIM_FORMS
-    missing = report["claim_texts_not_representable"]
-    assert len(missing) == N_CLAIM_FORMS - N_REPRESENTABLE_CLAIM_FORMS
-    assert missing == [
-        "not val < 0 or _contract_result == -val",
-        "not val >= 0 or _contract_result == val",
-    ]
-
-
-def test_sample_verdict_balanced():
-    """Each verdict class holds between 40% and 60% of the sample."""
-    paths = set(_sample_paths())
-    by_path = {e["path"]: e for e in _programs()}
-    counts = Counter(
-        by_path[path]["expected_verdict"]
-        for path in paths
-        if path in by_path
-    )
-    total = sum(counts.values())
-    assert total == SAMPLE_SIZE
-    for verdict, count in counts.items():
-        share = count / total
-        assert 0.40 <= share <= 0.60, f"{verdict}: {share:.2%}"
+def test_sample_verdict_distribution():
+    """The evaluated cohort contains all three label classes."""
+    counts = Counter(entry["expected_verdict"] for entry in _programs())
+    assert counts == {"VERIFIED": 110, "COUNTEREXAMPLE": 110, "UNREACHABLE": 30}
+    assert counts == _load(MANIFEST)["by_verdict"]
 
 
 def test_sample_deduped():
@@ -296,49 +225,6 @@ def test_sample_paths_exist():
         assert (DATASET / path).exists(), path
 
 
-def test_sampling_report_is_complete():
-    """The report records the counts, the reasons and the distribution."""
-    report = _load(REPORT)
-    assert report["selected_size"] == SAMPLE_SIZE
-    assert report["n_claim_groups_covered"] == N_REPRESENTABLE_CLAIM_FORMS
-    assert report["n_dropped"], "the report lists no dropped programs"
-    assert report["by_verdict"]
-    assert report["claim_groups"]
-
-
-def test_sampling_is_deterministic():
-    """Running the selector again yields the same sample."""
-    paths = _sample_paths()
-    result = subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "tools" / "select_stratified_sample.py"),
-            "--manifest",
-            str(MANIFEST),
-            "--dataset",
-            str(DATASET),
-            "--out-dir",
-            str(ROOT / "dataset" / "_determinism_check"),
-        ],
-        capture_output=True,
-        text=True,
-        cwd=str(ROOT),
-    )
-    assert result.returncode == 0, result.stderr
-    check = ROOT / "dataset" / "_determinism_check" / "sample_1000.txt"
-    try:
-        again = [
-            line.strip()
-            for line in check.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        ]
-        assert again == paths, "the sample is not deterministic"
-    finally:
-        for leftover in check.parent.glob("*"):
-            leftover.unlink()
-        check.parent.rmdir()
-
-
 # ---------------------------------------------------------------------------
 # 4. The shared claim pool
 # ---------------------------------------------------------------------------
@@ -348,6 +234,7 @@ def test_claim_pool_covers_the_sample():
     """Every sampled program contributes at least one claim."""
     pool = _load(POOL)
     covered = {c["program_id"] for c in pool["claims"]}
+    assert len(pool["claims"]) == len(covered) == SAMPLE_SIZE
     assert covered == set(_sample_paths())
     assert pool["generator"]["tokens"] == 0
 
@@ -405,31 +292,17 @@ def test_claim_pool_carries_ground_truth():
 
 
 def test_reachability_matches_the_unreachable_label():
-    """The exact reachability query agrees with the UNREACHABLE label.
+    """The benchmark pipeline detects the unreachable assertions in the cohort."""
+    from astverifier.core.pipeline import run_pipeline
+    from astverifier.shared.schemas import StatusEnum
 
-    The labelling pipeline may only write ``UNREACHABLE`` when the exact
-    Datalog reachability query confirms it. This test re-runs that query
-    on a sample of the manifest's UNREACHABLE programs and checks that
-    none of them is in fact reachable.
-    """
-    from astverifier.shared.prover import (
-        VERDICT_REACHABLE,
-        prove_reachability,
-    )
-
-    unreachable = [
-        e for e in _claim_programs() if e["expected_verdict"] == "UNREACHABLE"
-    ]
-    if not unreachable:
-        pytest.skip("no unreachable program in the manifest")
-
-    wrong = []
-    for entry in unreachable[:30]:
+    for entry in _claim_programs():
+        if entry["expected_verdict"] != "UNREACHABLE":
+            continue
         source = (DATASET / entry["path"]).read_text(encoding="utf-8")
-        result = prove_reachability(source, entry["claims"][0], tag="t")
-        if result.verdict == VERDICT_REACHABLE:
-            wrong.append(entry["path"])
-    assert not wrong, f"{len(wrong)} unreachable programs are reachable"
+        report = run_pipeline(source, program_id=entry["path"])
+        (result,) = report.claim_results
+        assert result.status == StatusEnum.UNREACHABLE, entry["path"]
 
 
 def test_reachability_verdict_is_exact():

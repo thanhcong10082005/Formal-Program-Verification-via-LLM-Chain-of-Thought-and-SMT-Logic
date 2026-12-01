@@ -766,7 +766,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--dataset",
         type=Path,
-        default=ROOT / "dataset",
+        default=ROOT / "dataset_250",
         help="Path to dataset directory containing manifest.json and claim_pool.json.",
     )
     parser.add_argument(

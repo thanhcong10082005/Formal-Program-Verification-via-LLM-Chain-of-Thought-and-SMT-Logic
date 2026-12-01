@@ -1,16 +1,8 @@
-"""Slow integration tests over the 1,000-program dataset and Z3/Spacer prover.
-
-These tests are separated from ``test_dataset_pipeline.py`` and tagged with
-``@pytest.mark.slow`` so day-to-day development can run ``pytest -m "not slow"``
-in a few seconds while full verification (``pytest`` or ``pytest -m slow``)
-still exercises every counterexample replay, idempotency check, and Spacer
-soundness invariant.
-"""
+"""Slow integration tests over the 250-program dataset and Z3/Spacer prover."""
 
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -22,9 +14,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from astverifier.shared.oracle import replay_witness  # noqa: E402
 from astverifier.shared.structure import analyze  # noqa: E402
 
-DATA = ROOT / "dataset"
-DATASET = ROOT / "dataset"
-MANIFEST = DATA / "manifest.json"
+DATASET = ROOT / "dataset_250"
+MANIFEST = DATASET / "manifest.json"
 
 pytestmark = pytest.mark.slow
 
@@ -58,52 +49,6 @@ def test_all_counterexamples_replay():
         if not replay_witness(source, func, entry["counterexample_input"]):
             failures.append(entry["path"])
     assert not failures, f"{len(failures)} counterexamples did not replay"
-
-
-def test_pipeline_idempotent():
-    """Re-running the labelling does not change any label."""
-    if not MANIFEST.exists():
-        pytest.skip("the manifest has not been generated yet")
-
-    before = {
-        e["path"]: (
-            e.get("expected_verdict"),
-            e.get("gt_confidence"),
-            e.get("gt_source"),
-        )
-        for e in _programs()
-        if e.get("expected_verdict")
-    }
-    if not before:
-        pytest.skip("nothing has been labelled yet")
-
-    result = subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "tools" / "build_ground_truth.py"),
-            "--dataset",
-            str(DATASET),
-            "--out",
-            str(MANIFEST),
-            "--workers",
-            "2",
-        ],
-        capture_output=True,
-        text=True,
-        cwd=str(ROOT),
-    )
-    assert result.returncode == 0, result.stderr
-
-    after = {
-        e["path"]: (
-            e.get("expected_verdict"),
-            e.get("gt_confidence"),
-            e.get("gt_source"),
-        )
-        for e in _programs()
-        if e.get("expected_verdict")
-    }
-    assert after == before, "the labels changed on a re-run"
 
 
 def test_prover_agrees_with_execution():

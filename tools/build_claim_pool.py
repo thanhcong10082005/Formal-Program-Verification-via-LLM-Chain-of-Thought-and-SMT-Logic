@@ -1,6 +1,6 @@
 """Phase 0.5.4 -- Shared Claim Pool Generation.
 
-Builds ``dataset/claim_pool.json``: the single, shared source of
+Builds ``dataset_250/claim_pool.json``: the single, shared source of
 claims that every method -- the proposed method and every baseline -- reads.
 
 The claims come from the programs' own ``assert`` statements, so building
@@ -18,9 +18,9 @@ extraction or by better wording.
 Run with::
 
     python tools/build_claim_pool.py \
-        --sample dataset/sample_1000.txt \
-        --manifest dataset/manifest.json \
-        --out dataset/claim_pool.json
+        --sample dataset_250/sample_250.txt \
+        --manifest dataset_250/manifest.json \
+        --out dataset_250/claim_pool.json
 """
 
 from __future__ import annotations
@@ -103,15 +103,15 @@ def _claim_entries(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", default=str(ROOT / "dataset"))
+    parser.add_argument("--dataset", default=str(ROOT / "dataset_250"))
     parser.add_argument(
-        "--sample", default=str(ROOT / "dataset" / "sample_1000.txt")
+        "--sample", default=str(ROOT / "dataset_250" / "sample_250.txt")
     )
     parser.add_argument(
-        "--manifest", default=str(ROOT / "dataset" / "manifest.json")
+        "--manifest", default=str(ROOT / "dataset_250" / "manifest.json")
     )
     parser.add_argument(
-        "--out", default=str(ROOT / "dataset" / "claim_pool.json")
+        "--out", default=str(ROOT / "dataset_250" / "claim_pool.json")
     )
     args = parser.parse_args(argv)
 
