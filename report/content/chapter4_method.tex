@@ -256,7 +256,7 @@ Nếu mọi đường được xét đều vô nghiệm ở truy vấn khả đ�
     \Phi_{\text{step}} \equiv I(s) \land \text{Guard}(s) \land T_{\text{body}}(s, s') \land \neg I(s')
     \end{equation}
     Nếu $\text{Check}(\Phi_{\text{step}}) == \texttt{UNSAT}$, thì $I$ là một \textbf{Bất biến Quy nạp Hợp lệ} (Inductive Invariant).
-    \item \textbf{Mở rộng $k$-Induction:} Nếu bước quy nạp thất bại ở $k=1$, hệ thống tự động tăng bậc quy nạp lên $k=2$ và $k=3$ theo công thức ở Mục \ref{sec:loop_invariants_k_induction}.
+    \item \textbf{Củng cố Bất biến:} Bộ kiểm chứng sử dụng các bất biến đã chứng minh để hỗ trợ kiểm tra bảo toàn một bước cho các ứng viên còn lại. Các công thức $k$-induction tổng quát được trình bày ở Mục \ref{sec:loop_invariants_k_induction}.
     \item \textbf{Suy luận Hậu điều kiện:} Sử dụng bất biến đã chứng minh $I$ làm tiên đề bổ sung để chứng minh các câu lệnh \texttt{assert} sau vòng lặp.
 \end{enumerate}
 
@@ -264,11 +264,13 @@ Nếu mọi đường được xét đều vô nghiệm ở truy vấn khả đ�
 Bước quy nạp được mã hoá ký hiệu cho mọi thân vòng lặp thuộc phân đoạn số học nguyên tuyến tính (QF-LIA), bao gồm các phép gán tuyến tính tổng quát ($x \leftarrow e$ với $e$ là tổ hợp tuyến tính của các biến và hằng số, phép chia nguyên/chia lấy dư cho hằng số), các phép cập nhật gán kết hợp (\texttt{+=}, \texttt{-=}), cũng như các cấu trúc rẽ nhánh có điều kiện \texttt{if/else} lồng nhau (được hợp nhất trạng thái bằng toán tử chọn $\text{ite}(\text{cond}, s_{\text{then}}, s_{\text{else}})$ của Z3). Ngược lại, một thân vòng lặp chứa lệnh nhảy làm thay đổi luồng điều khiển sớm (\texttt{break}, \texttt{continue}, \texttt{return}), vòng lặp lồng nhau, hoặc phép toán phi tuyến giữa hai biến sẽ bị từ chối mã hoá. Trong các trường hợp đó, ứng viên bất biến bị loại bỏ và hệ thống giữ nguyên phán quyết \texttt{UNKNOWN\_TIMEOUT}. Thiết kế này bảo đảm tính \emph{đúng đắn} (soundness): chỉ khi bước quy nạp thực sự được chứng minh bằng Z3 thì bất biến mới được hợp nhất vào quan hệ trạng thái, tránh việc một mệnh đề hằng đúng (tautology) làm sai lệch phán quyết.
 
 \textbf{Đưa bất biến vào giao thức hai truy vấn.}
-Bất biến đã được chứng minh được hợp nhất (conjunct) trực tiếp vào quan hệ trạng thái $R_\pi$ của đường tới claim, trước khi dựng hai bộ giải Z3. Cụ thể:
+Bộ thực thi tóm lược một vòng \texttt{while} ở cấp thân hàm khi đã liệt kê đầy đủ đường vào vòng lặp. Gọi $G_{\mathrm{entry}}(s_0)$ là tuyển của các điều kiện đường vào, $B$ là điều kiện lặp, $I$ là hội các bất biến đã chứng minh và $G_{\mathrm{target}}$ là điều kiện rẽ nhánh từ cửa thoát đến vị trí neo. Các biến không đổi trong vòng lặp giữ giá trị tại đầu vòng. Ký hiệu ràng buộc này là $E_{\mathrm{unchanged}}(s_0,s)$.
 \begin{equation}
-R'_\pi = R_\pi \land I(s)
+R_{\mathrm{summary}}(s_0,s) =
+G_{\mathrm{entry}}(s_0) \land E_{\mathrm{unchanged}}(s_0,s) \land I(s)
+\land \neg B(s) \land G_{\mathrm{target}}(s)
 \end{equation}
-Nhờ vậy, hai truy vấn \emph{reachability} và \emph{validity} suy luận trên tập trạng thái đã được tóm lược bởi bất biến thay vì trên một tiền tố giới hạn của các lần lặp, cho phép phán quyết \texttt{VERIFIED} thay cho \texttt{UNKNOWN\_TIMEOUT} đối với các claim nằm trong hoặc sau vòng lặp.
+Hệ thống chỉ dùng bản tóm lược khi đoạn từ cửa thoát đến vị trí neo có thể được mô hình hóa bằng các điều kiện rẽ nhánh mà không đổi trạng thái. Nếu đoạn này có phép gán hoặc cấu trúc chưa hỗ trợ, pipeline giữ phân tích có chặn. Khi đó, một phản ví dụ được CPython xác nhận vẫn cho phép kết luận \texttt{COUNTEREXAMPLE}. Khi chưa có bằng chứng và độ bao phủ còn thiếu, pipeline trả \texttt{UNKNOWN\_TIMEOUT}.
 
 \section{Giai đoạn 8: Replay Phản ví dụ trong Sandbox CPython \& Vòng Phản hồi Hồi cứu}
 \label{sec:replay_and_retrospective_feedback}

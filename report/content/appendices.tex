@@ -62,14 +62,14 @@ Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương
 \texttt{e1 + e2} & \texttt{(+ [[e1]] [[e2]])} & Phép cộng số nguyên đại số \\
 \texttt{e1 - e2} & \texttt{(- [[e1]] [[e2]])} & Phép trừ số nguyên đại số \\
 \texttt{c * x} & \texttt{(* c x)} & Nhân vô hướng với hằng số $c \in \mathbb{Z}$ \\
-\texttt{x // c} & \texttt{(div x c)} & Phép chia nguyên (với $c \ne 0$) \\
-\texttt{x \% c} & \texttt{(mod x c)} & Phép lấy phần dư (với $c > 0$) \\
+\texttt{x // c} & \texttt{(div x c)} nếu $c>0$ & Với $c<0$ dùng \texttt{(div (- x) (- c))} \\
+\texttt{x \% c} & \texttt{(mod x c)} nếu $c>0$ & Với $c<0$ dùng \texttt{(- (mod (- x) (- c)))} \\
 \texttt{e1 == e2} & \texttt{(= [[e1]] [[e2]])} & Quan hệ đồng nhất \\
 \texttt{e1 != e2} & \texttt{(not (= [[e1]] [[e2]]))} & Quan hệ bất đẳng \\
 \texttt{e1 < e2} & \texttt{(< [[e1]] [[e2]])} & Quan hệ thứ tự nghiêm ngặt \\
 \texttt{e1 <= e2} & \texttt{(<= [[e1]] [[e2]])} & Quan hệ thứ tự không nghiêm ngặt \\
-\texttt{b1 and b2} & \texttt{(and [[b1]] [[b2]])} & Hội logic Boolean \\
-\texttt{b1 or b2} & \texttt{(or [[b1]] [[b2]])} & Tuyển logic Boolean \\
+\texttt{b1 and b2} & \texttt{(ite truth(b1) b2 b1)} & Chọn toán hạng theo chân trị \\
+\texttt{b1 or b2} & \texttt{(ite truth(b1) b1 b2)} & Chọn toán hạng theo chân trị \\
 \texttt{not b} & \texttt{(not [[b]])} & Phủ định logic Boolean \\
 \texttt{if B ...} & \texttt{(ite [[B]] path\_then path\_else)} & Hội tụ luồng điều khiển SSA \\
 \hline
@@ -77,6 +77,8 @@ Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương
 \caption{Bảng ánh xạ ngữ nghĩa giữa Python Safe Subset và SMT-LIB2}
 \label{tab:semantic_mapping_smt}
 \end{table}
+
+Trong bảng, \texttt{truth} giữ nguyên toán hạng Boolean và kiểm tra khác 0 đối với số nguyên. Bộ mã hóa biểu diễn Boolean bằng 0 hoặc 1 khi các toán hạng Boolean và số nguyên được trộn trong một phép chọn. Các phép chia và lấy dư yêu cầu số chia là hằng số khác 0.
 
 \chapter{Cấu trúc Dữ liệu}
 \label{app:data_schemas}

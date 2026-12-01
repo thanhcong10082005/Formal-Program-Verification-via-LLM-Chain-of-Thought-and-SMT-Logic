@@ -128,7 +128,7 @@ class BaseBaseline(ABC):
 Hệ thống đăng ký dựa trên decorator \texttt{@register} tự động quản lý danh mục \texttt{EXPECTED\_IDS} gồm 12 baseline hiện thực độc lập. Nếu một baseline thiếu ID hoặc đăng ký ID trùng, hệ thống báo lỗi \texttt{ValueError}.
 
 \subsection{Nhóm 1: Baseline tích hợp từ mã nguồn gốc (Official / Upstream Adapters)}
-Để đối chiếu trung thực với các công trình tiêu biểu có mã nguồn công bố, gói \texttt{baselines/} cung cấp hai bộ chuyển thể bám sát mã nguồn gốc của tác giả dùng trong benchmark chính thức 200 mẫu:
+Để đối chiếu trung thực với các công trình tiêu biểu có mã nguồn công bố, gói \texttt{baselines/} cung cấp hai bộ chuyển thể bám sát mã nguồn gốc của tác giả dùng trong benchmark:
 \begin{enumerate}
     \item \textbf{Baseline C -- HoarePrompt (\texttt{hoareprompt\_official.py}):} Kết nối trực tiếp CLI upstream của HoarePrompt (\texttt{HOAREPROMPT\_OFFICIAL}) với \texttt{LLMClient} của benchmark và ánh xạ phán quyết sang \texttt{ProgramResult}.
     \item \textbf{Baseline H -- Self-Refine (\texttt{self\_refine\_official.py}):} Chuyển thể trực tiếp vòng lặp sinh--phản biện--tinh chỉnh upstream (\texttt{SELF\_REFINE\_OFFICIAL}) sang bài toán kiểm chứng khẳng định gốc.

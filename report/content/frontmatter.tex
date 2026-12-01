@@ -33,7 +33,7 @@ Mặt khác, các phương pháp tiếp cận ngây thơ kết hợp trực ti�
 
 Đồ án hiện thực \textbf{AST-Anchored Neuro-Symbolic Verification Framework} cho một tập con của Python. LLM đề xuất khẳng định và bất biến vòng lặp. Hệ thống neo khẳng định vào vị trí mã nguồn, dựng quan hệ trạng thái bằng thực thi ký hiệu và dùng Z3 để kiểm tra tính khả đạt và tìm vi phạm. Phản ví dụ ứng viên có thể được chạy lại trong CPython. Khi có ngữ cảnh từ lần thực thi, vòng phản hồi có thể yêu cầu một khẳng định mới để kiểm tra lại.
 
-Thực nghiệm sử dụng 200 chương trình vòng lặp từ \texttt{bench\_v1}, cân bằng giữa hai nhãn \texttt{VERIFIED} và \texttt{COUNTEREXAMPLE}. Hai chế độ Proposed dùng MiniCPM và chạy cục bộ đều đạt 200/200 phán quyết đúng, với 100/100 phản ví dụ tái hiện được ở mỗi chế độ. Kết quả phản ánh độ chính xác trên các khẳng định gốc của tập vòng lặp đã khảo sát.
+Thực nghiệm sử dụng 250 chương trình từ \texttt{dataset\_250}, với một khẳng định gốc cho mỗi chương trình. Proposed dùng MiniCPM khớp cả 250 nhãn chuẩn, gồm 110 mẫu \texttt{VERIFIED}, 110 mẫu \texttt{COUNTEREXAMPLE} và 30 mẫu \texttt{UNREACHABLE}. Cả 110 phản ví dụ đều được tái hiện bằng CPython.
 
 \vspace{0.5cm}
 \noindent\textbf{Từ khóa:} Kiểm chứng chương trình hình thức, Mô hình ngôn ngữ lớn (LLM), Chain-of-Thought, Cây cú pháp trừu tượng (AST), SMT Solver, Z3, Static Single Assignment (SSA), Bất biến vòng lặp, Replay phản ví dụ, Neuro-Symbolic.
@@ -46,7 +46,7 @@ Furthermore, naive neuro-symbolic pipelines following the paradigm $\text{Code} 
 
 This report presents an AST-anchored neuro-symbolic framework for verifying a restricted subset of Python. The language model proposes claims and loop invariant candidates. The framework binds each claim to a source location and uses a symbolic executor and Z3 to check reachability and search for violations. It can replay candidate counterexamples in CPython and use the observed state to request and check a revised claim.
 
-The evaluation uses 200 loop programs from \texttt{bench\_v1}, with one assertion per program and 100 samples in each label class. The MiniCPM and offline modes each matched all 200 reference labels and reproduced all 100 counterexamples. These results describe performance on the original assertions in the evaluated loop cohort.
+The evaluation uses 250 programs from \texttt{dataset\_250}, with one original assertion per program. The proposed method with MiniCPM matched all 250 reference labels, including 110 \texttt{VERIFIED}, 110 \texttt{COUNTEREXAMPLE}, and 30 \texttt{UNREACHABLE} cases. CPython reproduced all 110 counterexamples.
 
 \vspace{0.5cm}
 \noindent\textbf{Keywords:} Formal Program Verification, Large Language Models, Chain-of-Thought, Abstract Syntax Tree, Satisfiability Modulo Theories (SMT), Z3 Solver, Static Single Assignment (SSA), Loop Invariants, Counterexample Replay, Neuro-Symbolic Computing.

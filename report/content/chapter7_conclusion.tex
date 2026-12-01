@@ -6,7 +6,7 @@
 
 Đề tài đã hiện thực \textbf{AST-Anchored Neuro-Symbolic Verification Framework} cho một tập con Python. LLM đề xuất khẳng định và bất biến ứng viên. Hệ thống xác định vị trí kiểm tra từ AST, dựng quan hệ trạng thái bằng thực thi ký hiệu và dùng Z3 để xét tính khả đạt và tìm vi phạm.
 
-Trên 200 chương trình vòng lặp được đối chiếu bằng khẳng định gốc, Proposed với MiniCPM và Proposed Offline đều đạt 200/200 phán quyết đúng và tái hiện được 100/100 phản ví dụ trong mỗi chế độ. Kết quả đồng điểm giữa hai chế độ Proposed cho thấy độ chính xác trên tập này chưa phân biệt được tác động riêng của MiniCPM.
+Trên 250 chương trình được đối chiếu bằng khẳng định gốc, Proposed với MiniCPM đạt 250/250 phán quyết đúng. CPython tái hiện được cả 110 phản ví dụ tại vị trí khẳng định gốc.
 
 \section{Đóng góp của đề tài}
 \label{sec:contributions_highlight}
@@ -14,7 +14,7 @@ Trên 200 chương trình vòng lặp được đối chiếu bằng khẳng đ�
 \begin{enumerate}
     \item \textbf{Neo AST và giao thức hai truy vấn:} Hệ thống gắn claim với câu lệnh đích và kiểm tra tính khả đạt trước khi tìm vi phạm trên đường đã mô hình hóa.
     \item \textbf{Replay và phản hồi hồi cứu:} Hệ thống kiểm tra phản ví dụ bằng CPython và có thể dùng trạng thái quan sát được để yêu cầu một claim khác, sau đó kiểm tra lại claim đó.
-    \item \textbf{Hạ tầng đánh giá:} Đề tài chuẩn bị bộ dữ liệu \texttt{bench\_v1}, tập khẳng định dùng chung và 14 baseline. Nhóm công bố bảng kết quả trên tập 200 mẫu.
+    \item \textbf{Hạ tầng đánh giá:} Thực nghiệm sử dụng \texttt{dataset\_250}, tập khẳng định dùng chung và 14 baseline. Kết quả được chấm theo mức khớp chính xác với nhãn chuẩn trên 250 mẫu.
 \end{enumerate}
 
 \section{Hạn chế của Đề tài}
@@ -24,7 +24,7 @@ Các hạn chế kỹ thuật của hệ thống gồm những điểm sau.
 \begin{itemize}
     \item \textbf{Phạm vi Ngữ nghĩa Ngôn ngữ Hẹp:} Hệ thống hiện chỉ hỗ trợ tập con QF-LIA của Python (số nguyên toán học, biểu thức tuyến tính). Các tính năng hiện đại và phổ biến của Python như lập trình hướng đối tượng, cấu trúc dữ liệu động (danh sách lồng nhau, từ điển), số thực dấu phẩy động, xử lý chuỗi ký tự, và đệ quy sâu vẫn chưa được mô hình hóa trong TCB.
     \item \textbf{Bộ Chuyển đổi AST-to-SMT Chưa Được Chứng minh Cơ giới hóa:} Bộ chuyển đổi có kiểm thử hồi quy, nhưng tính tương ứng giữa phép dịch và ngữ nghĩa Python chưa được chứng minh bằng một trợ lý chứng minh định lý.
-    \item \textbf{Thách thức trong Tổng hợp Bất biến Phức tạp:} Mặc dù đã tích hợp $k$-induction và đề xuất bất biến từ LLM, đối với các vòng lặp chứa các điều kiện rẽ nhánh phi tuyến hoặc các mối quan hệ biến đan xen phức tạp, solver vẫn có thể rơi vào tình trạng timeout hoặc trả về \texttt{UNKNOWN\_TIMEOUT}.
+    \item \textbf{Thách thức trong Tổng hợp Bất biến Phức tạp:} Hệ thống đề xuất bất biến bằng LLM và các mẫu định sẵn, sau đó kiểm tra bảo toàn một bước bằng Z3. Các quan hệ biến phức tạp có thể khiến hệ thống chưa tìm được bất biến đủ mạnh và phải trả về \texttt{UNKNOWN\_TIMEOUT}.
 \end{itemize}
 
 \section{Hướng Phát triển Tương lai}

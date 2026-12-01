@@ -91,7 +91,7 @@ Mục tiêu bao trùm của đề tài là thiết kế, xây dựng và đánh 
     \item \textbf{Hiện thực Giao thức Hai Truy vấn Z3:} Xây dựng bộ sinh nghĩa vụ chứng minh (Proof Obligation Generator) tự động chuyển đổi đường đi trong đồ thị luồng điều khiển (CFG) và claim thành các mệnh đề SMT-LIB2, tách biệt rạch ròi bài toán Reachability và bài toán Validity.
     \item \textbf{Xây dựng Sandbox Replay và Vòng Phản hồi Hồi cứu:} Phát triển bộ giải mã mô hình Z3 thành dữ liệu thực thi CPython, hệ thống bắt giữ trạng thái tại điểm sụp đổ, và giao thức đối thoại sửa sai có hướng dẫn cho LLM.
     \item \textbf{Hiện thực Toàn diện 14 Phương pháp Baseline (A--N):} Xây dựng một thư viện kiểm chuẩn độc lập gồm 14 baseline tiêu biểu trong tài liệu khoa học thế giới, tuân thủ nguyên tắc không phụ thuộc vào mã nguồn cốt lõi (`core/`) và sử dụng chung Hồ chứa Khẳng định (\textit{Shared Claim Pool}).
-    \item \textbf{Xây dựng dữ liệu và thiết kế đánh giá:} Chuẩn bị tập \texttt{bench\_v1} gồm 1.000 mẫu, gán nhãn bằng thực thi CPython kết hợp với Z3/Spacer và xác định các chỉ số dùng để so sánh với các baseline.
+    \item \textbf{Xây dựng dữ liệu và thiết kế đánh giá:} Chuẩn bị \texttt{dataset\_250}, tập khẳng định gốc dùng chung và quy tắc chấm theo mức khớp chính xác với nhãn chuẩn.
 \end{enumerate}
 
 \section{Câu hỏi Nghiên cứu (Research Questions)}
@@ -124,7 +124,7 @@ Báo cáo tập trung trả lời 5 câu hỏi nghiên cứu mang tính then ch�
     \item \textbf{Cổng neo AST:} Hiện thực cơ chế gắn claim với nút AST và ghi nhận các lỗi neo hoặc lỗi dịch để phục vụ đánh giá.
     \item \textbf{Giao thức Hai Truy vấn Z3:} Tách kiểm tra tính khả đạt khỏi kiểm tra vi phạm để phân biệt vị trí không khả đạt với vị trí có thể kiểm chứng claim.
     \item \textbf{Replay phản ví dụ và phản hồi hồi cứu:} Kiểm tra đầu vào phản ví dụ trên CPython và dùng trạng thái quan sát được để yêu cầu LLM đề xuất claim mới. Claim mới được kiểm tra lại bằng Z3.
-    \item \textbf{Dữ liệu và phương pháp đối chứng:} Chuẩn bị \texttt{bench\_v1}, tập khẳng định dùng chung và 14 baseline (A--N) phục vụ đánh giá.
+    \item \textbf{Dữ liệu và phương pháp đối chứng:} Sử dụng \texttt{dataset\_250}, tập khẳng định dùng chung và 14 baseline (A--N) phục vụ đánh giá.
 \end{enumerate}
 
 \section{Bố cục của Báo cáo}
@@ -136,7 +136,7 @@ Báo cáo đồ án chuyên ngành được tổ chức thành 7 chương chính
     \item \textbf{Chương 3 -- Các Nghiên cứu Liên quan:} Tổng quan toàn diện các hướng nghiên cứu hiện đại về suy luận có thể kiểm chứng, execution grounding, tự động tổng hợp đặc tả chương trình, các hệ thống neuro-symbolic tiêu biểu (SatLM, Clover, Lemur, DafnyAnnotator), phân loại 14 trường phái baseline và phân tích khoảng trống nghiên cứu.
     \item \textbf{Chương 4 -- Phương pháp Đề xuất:} Trình bày chi tiết toán học và thuật toán của kiến trúc 8 giai đoạn: Safe Subset, AST Anchoring, Trusted Symbolic Execution, Structured Reasoning Trace, Anchor Gate, Two-Query Z3, Loop Invariant Synthesis, CPython Replay và Retrospective Feedback Loop.
     \item \textbf{Chương 5 -- Thiết kế và Hiện thực Hệ thống:} Trình bày kiến trúc phần mềm chuẩn PEP 8, luồng dữ liệu chi tiết, các cấu trúc dữ liệu cốt lõi, chi tiết hiện thực của 14 baseline A--N, các giải pháp đảm bảo an toàn, xử lý ngoại lệ, chịu lỗi và hệ thống kiểm thử tự động.
-    \item \textbf{Chương 6 -- Thực nghiệm và Đánh giá:} Trình bày thiết lập thực nghiệm trên 200 chương trình vòng lặp, kết quả so sánh với 14 baseline, phân tích theo các câu hỏi nghiên cứu và đánh giá tài nguyên vận hành.
+    \item \textbf{Chương 6 -- Thực nghiệm và Đánh giá:} Trình bày thiết lập thực nghiệm trên 250 chương trình Python, kết quả so sánh với các baseline, phân tích theo các câu hỏi nghiên cứu và đánh giá tài nguyên vận hành.
     \item \textbf{Chương 7 -- Kết luận và Hướng Phát triển:} Đánh giá tổng kết các thành tựu đạt được so với mục tiêu ban đầu, thẳng thắn nhìn nhận các giới hạn kỹ thuật và vạch ra lộ trình nghiên cứu mở rộng trong tương lai.
     \item \textbf{Các Phụ lục A, B, C, D, E:} Cung cấp toàn văn ngữ pháp EBNF của tập con an toàn, các schema dữ liệu JSON chuẩn, đặc tả chi tiết 14 baseline, toàn bộ các mẫu prompt templates sử dụng với mô hình ngôn ngữ, và các ca nghiên cứu thực tế (case studies) kèm mã nguồn và vết thực thi đầy đủ.
 \end{itemize}
