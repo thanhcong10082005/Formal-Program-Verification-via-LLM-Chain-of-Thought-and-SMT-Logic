@@ -3,6 +3,8 @@
 > Đồ án chuyên ngành — *"Kiểm Chứng Chương Trình Dựa trên Chuỗi Lý Luận: Xác Minh Logic Thông qua Dấu Vết Ngôn Ngữ Tự Nhiên"*
 > GVHD: TS. Lê Xuân Bách
 
+[Kết quả benchmark mới nhất trên 250 mẫu](results/benchmark_250/README.md)
+
 ---
 
 ## 1. Framework này làm gì?

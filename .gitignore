@@ -46,8 +46,14 @@ Thumbs.db
 logs/
 
 # --- Generated result files -----------------------------------------------
-# Kết quả benchmark sẽ ghi ra đầy đụ; không commit.
-results/
+# Chỉ theo dõi bản tổng hợp benchmark 250 mẫu.
+results/*
+!results/benchmark_250/
+results/benchmark_250/*
+!results/benchmark_250/README.md
+!results/benchmark_250/summary.csv
+!results/benchmark_250/verdicts.csv
+!results/benchmark_250/provenance.json
 results_*/
 
 # --- Misc local files -------------------------------------------------------
