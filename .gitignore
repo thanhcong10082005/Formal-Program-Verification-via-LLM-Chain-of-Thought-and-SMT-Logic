@@ -46,7 +46,7 @@ Thumbs.db
 logs/
 
 # --- Generated result files -----------------------------------------------
-# Chỉ theo dõi bản tổng hợp benchmark 250 mẫu.
+# Theo dõi bản tổng hợp và JSONL gốc của benchmark 250 mẫu.
 results/*
 !results/benchmark_250/
 results/benchmark_250/*
@@ -54,6 +54,12 @@ results/benchmark_250/*
 !results/benchmark_250/summary.csv
 !results/benchmark_250/verdicts.csv
 !results/benchmark_250/provenance.json
+!results/benchmark_250/raw/
+results/benchmark_250/raw/*
+!results/benchmark_250/raw/[A-N].jsonl
+!results/benchmark_250/raw/HOAREPROMPT_OFFICIAL.jsonl
+!results/benchmark_250/raw/SELF_REFINE_OFFICIAL.jsonl
+!results/benchmark_250/raw/PROPOSED_LLM.jsonl
 results_*/
 
 # --- Misc local files -------------------------------------------------------
