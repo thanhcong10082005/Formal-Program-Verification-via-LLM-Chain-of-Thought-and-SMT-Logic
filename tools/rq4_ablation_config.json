@@ -1,0 +1,18 @@
+{
+  "dataset_dir": "dataset_250",
+  "id_list": "program_ids_250.json",
+  "out_dir": "results/rq4_ablation",
+  "provider": "openai",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "arms": ["llm_off", "llm_on_no_feedback", "llm_on_feedback"],
+  "ask_final_verdict": true,
+  "temperature": 0.1,
+  "feedback_max_iterations": 2,
+  "invariant_max_attempts": 1,
+  "timeout": 120.0,
+  "retry_base_delay": 5.0,
+  "seed": 42,
+  "max_tokens": 0,
+  "reasoning_effort": "",
+  "rpm": 12
+}
