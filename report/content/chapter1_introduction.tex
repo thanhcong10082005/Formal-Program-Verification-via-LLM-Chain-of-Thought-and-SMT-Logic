@@ -3,140 +3,137 @@
 
 \section{Bối cảnh nghiên cứu và Động lực}
 \label{sec:context_and_motivation}
-Trong những năm gần đây, sự bùng nổ của các Mô hình Ngôn ngữ Lớn (Large Language Models -- LLM) dựa trên kiến trúc Transformer \cite{chen2021evaluating} đã tạo nên bước ngoặt cách mạng trong lĩnh vực kỹ thuật phần mềm tự động. Từ việc hoàn thiện mã nguồn (code completion), sinh mã từ ngôn ngữ tự nhiên (code generation), cho đến việc giải thích đoạn mã (code explanation) và phân tích lỗi (bug fixing), LLM đã thể hiện năng lực vượt bậc trong việc nắm bắt cú pháp và các mẫu hình lập trình phức tạp. Đặc biệt, kỹ thuật gợi mở chuỗi lý luận (Chain-of-Thought -- CoT prompting) \cite{wei2022chain,nye2021show,gao2023pal} đã chứng minh rằng khi được khuyến khích suy nghĩ từng bước trước khi đưa ra câu trả lời cuối cùng, LLM có khả năng mô phỏng quá trình tư duy logic của con người, phân tích diễn biến trạng thái của các biến qua từng dòng lệnh, và đưa ra các lý giải chi tiết về hành vi động của chương trình.
+Trong những năm gần đây, sự bùng nổ của các Mô hình Ngôn ngữ Lớn (Large Language Models -- LLM) dựa trên kiến trúc Transformer \cite{chen2021evaluating} đã tạo nên bước ngoặt trong lĩnh vực kỹ thuật phần mềm tự động. Từ việc hoàn thiện mã nguồn (code completion), sinh mã từ ngôn ngữ tự nhiên (code generation), cho đến việc giải thích đoạn mã (code explanation) và phân tích lỗi (bug fixing), LLM đã thể hiện năng lực đáng kể trong việc nắm bắt cú pháp và các mẫu hình lập trình phức tạp. Đặc biệt, kỹ thuật gợi mở chuỗi lý luận (Chain-of-Thought -- CoT prompting) \cite{wei2022chain,nye2021show,gao2023pal} cho thấy khi được khuyến khích suy nghĩ từng bước trước khi đưa ra câu trả lời cuối cùng, LLM có thể mô tả diễn biến trạng thái của các biến qua từng dòng lệnh và đưa ra các lý giải chi tiết về hành vi của chương trình.
 
-Tuy nhiên, trong các hệ thống phần mềm quan trọng (mission-critical và safety-critical systems) như điều khiển phương tiện tự hành, thiết bị y tế, hệ thống hàng không vũ trụ hay các hợp đồng thông minh trong tài chính, tính đúng đắn tuyệt đối (soundness) của chương trình là một yêu cầu bắt buộc và không thể nhân nhượng. Một lỗi logic nhỏ (subtle bug) hay một giả định sai lệch về biến biên cũng có thể dẫn đến thiệt hại thảm khốc về tính mạng hoặc tài chính. 
-
-Đáng tiếc thay, các mô hình ngôn ngữ lớn vốn dĩ là các hệ thống sinh xác suất tự hồi quy (autoregressive probabilistic models). Về mặt bản chất toán học, chúng tối ưu hóa xác suất hợp lý của chuỗi từ tiếp theo dựa trên phân bố thống kê của dữ liệu huấn luyện chứ không hề sở hữu một bộ suy diễn logic hình thức nội tại. Do đó, các chuỗi lý luận (reasoning traces) do LLM sinh ra thường xuyên mắc phải các khiếm khuyết nghiêm trọng:
+Tuy nhiên, các mô hình ngôn ngữ lớn là các hệ thống sinh xác suất tự hồi quy. Chúng không sở hữu một bộ suy diễn logic hình thức nội tại, nên các chuỗi lý luận do LLM sinh ra có thể mắc các khiếm khuyết sau:
 \begin{enumerate}
-    \item \textbf{Hiện tượng Ảo giác (Hallucination):} Mô hình tự tạo ra các biến không tồn tại trong mã nguồn, tự gán giá trị không tưởng cho các biến, hoặc mô tả các hành vi chuyển trạng thái hoàn toàn trái ngược với ngữ nghĩa thực thi của ngôn ngữ lập trình \cite{lyu2023faithful}.
-    \item \textbf{Ngụy biện Logic (Logical Fallacies):} Mô hình có thể đưa ra các bước suy luận bề ngoài trông rất thuyết phục, từ ngữ mạch lạc, đúng chuẩn ngữ pháp tự nhiên, nhưng kết luận cuối cùng lại hoàn toàn mâu thuẫn với tiền đề ban đầu hoặc vi phạm các tiên đề toán học \cite{ling2023deductive}.
-    \item \textbf{Sự mong manh trước biến biên (Brittleness on Boundary Cases):} Khi đối mặt với các giá trị biên như số âm, số 0, hoặc giá trị tràn số nguyên, LLM thường bỏ qua điều kiện rẽ nhánh và giả định chương trình luôn chạy trên nhánh thông thường (happy path) \cite{thakur2026think}.
+    \item \textbf{Hiện tượng Ảo giác (Hallucination):} Mô hình tự tạo ra các biến không tồn tại trong mã nguồn, tự gán giá trị không có cơ sở cho các biến, hoặc mô tả các hành vi chuyển trạng thái trái ngược với ngữ nghĩa thực thi của ngôn ngữ lập trình \cite{lyu2023faithful}.
+    \item \textbf{Ngụy biện Logic (Logical Fallacies):} Mô hình có thể đưa ra các bước suy luận bề ngoài rất thuyết phục nhưng mâu thuẫn với tiền đề ban đầu hoặc vi phạm các tính chất toán học \cite{ling2023deductive}.
+    \item \textbf{Sự mong manh trước biến biên (Brittleness on Boundary Cases):} Khi đối mặt với các giá trị biên như số âm hoặc số 0, LLM có thể bỏ qua điều kiện rẽ nhánh và giả định chương trình luôn chạy trên nhánh thông thường (happy path).
 \end{enumerate}
 
-Những hạn chế cố hữu này đặt ra một câu hỏi cốt lõi: \textit{Làm thế nào để khai thác được năng lực trực giác và khả năng diễn giải ngữ nghĩa tự nhiên phong phú của LLM, đồng thời vẫn bảo đảm được tính chặt chẽ, chính xác và chứng minh được về mặt toán học của phương pháp Kiểm chứng Hình thức (Formal Verification)?}
+Hệ quả là một phán quyết cuối đúng về chương trình không cho biết các bước lý luận trung gian dẫn tới nó có đúng hay không. Câu hỏi cốt lõi của đề tài là: \textit{Khi LLM suy luận từng bước về một chương trình, bao nhiêu bước trong đó là sai, và có thể đo điều đó một cách tự động bằng phương pháp hình thức đến mức nào?}
 
 \section{Những hạn chế của các cách tiếp cận hiện thời}
 \label{sec:limitations_existing_approaches}
-Để giải quyết bài toán trên, cộng đồng nghiên cứu đã đề xuất một số hướng tích hợp ban đầu giữa LLM và các công cụ hình thức, tiêu biểu là các bộ giải thỏa mãn lý thuyết modulo (Satisfiability Modulo Theories -- SMT Solvers như Z3 \cite{moura2008z3}). Tuy nhiên, các cách tiếp cận này bộc lộ những rủi ro khoa học và kỹ thuật nghiêm trọng.
+Một số hướng tích hợp LLM với công cụ hình thức, tiêu biểu là các bộ giải thỏa mãn lý thuyết modulo (Satisfiability Modulo Theories -- SMT Solvers như Z3 \cite{moura2008z3}), tập trung vào việc đưa ra phán quyết đúng cho khẳng định đích. Muốn dùng solver để chấm \emph{từng bước} lý luận, cần xử lý các vấn đề sau.
 
 \subsection{Hạn chế của mô hình đường ống trực tiếp (Naive Pipeline)}
-Phương pháp tiếp cận phổ biến nhất hiện nay thường tuân theo quy trình đường ống tuyến tính: 
+Một quy trình đường ống tuyến tính thường gặp là:
 \begin{center}
 \texttt{Mã nguồn (Code) $\rightarrow$ LLM sinh CoT $\rightarrow$ LLM sinh công thức SMT $\rightarrow$ Z3 Solver}
 \end{center}
-Điển hình cho hướng tiếp cận này là hệ thống SatLM \cite{ye2023satlm}. Trong mô hình này, LLM đóng vai trò là một dịch giả toàn quyền: nó đọc mã nguồn và tự dịch toàn bộ ràng buộc của bài toán thành mã lệnh chuẩn SMT-LIB2, sau đó chuyển cho solver kiểm tra tính thỏa mãn $\text{Constraints} \land \neg \text{Spec}$. 
+Một đại diện của hướng dùng LLM sinh công thức cho solver là SatLM \cite{ye2023satlm}. Trong mô hình này, LLM đóng vai trò dịch giả: nó đọc mã nguồn, dịch ràng buộc của bài toán thành công thức SMT-LIB2, sau đó chuyển cho solver kiểm tra tính thỏa mãn $\text{Constraints} \land \neg \text{Spec}$.
 
-Mặc dù có ưu điểm là đơn giản và tốc độ thực thi nhanh, mô hình này tiềm ẩn một lỗ hổng cơ bản về tính tin cậy: \textbf{Z3 chỉ kiểm tra tính thỏa mãn của công thức do LLM tạo ra, chứ hoàn toàn không có cơ chế nào để bảo đảm rằng công thức đó mô hình hóa đúng đắn và trung thực mã nguồn gốc}. Nếu LLM hiểu sai ngữ nghĩa phép gán, bỏ sót một nhánh rẽ \texttt{if-else}, hoặc biểu diễn sai điều kiện dừng của vòng lặp trong công thức SMT, thì kết luận của Z3 -- dù là \texttt{unsat} (chứng minh tính đúng đắn) -- cũng hoàn toàn vô giá trị đối với chương trình thực tế. Đây chính là hiện tượng ``rác vào, rác ra'' (garbage-in, garbage-out) trong kiểm chứng hình thức.
+Cách làm này đơn giản, nhưng \textbf{Z3 chỉ kiểm tra công thức do LLM tạo ra, không bảo đảm công thức đó mô hình hóa đúng mã nguồn gốc}. Nếu LLM hiểu sai phép gán, bỏ sót một nhánh \texttt{if-else}, hoặc biểu diễn sai điều kiện dừng của vòng lặp trong công thức SMT, thì kết luận của Z3 không còn nói gì về chương trình thực tế. Để chấm lý luận của LLM, quan hệ trạng thái của chương trình phải được dựng độc lập với chính LLM đó.
 
 \subsection{Vấn đề Chân lý Rỗng (Vacuous Truth) trên Nhánh Chết}
-Một rủi ro logic cực kỳ tinh vi nhưng thường bị xem nhẹ trong các hệ thống tích hợp LLM-SMT là hiện tượng \textit{chân lý rỗng} (\textit{vacuous truth}). Trong logic toán học mệnh đề, một mệnh đề dạng kéo theo $P \Rightarrow Q$ luôn luôn có giá trị chân lý là Đúng (True) nếu tiền đề $P$ có giá trị là Sai (False), bất kể mệnh đề hệ quả $Q$ là đúng hay sai:
+Trong logic mệnh đề, một mệnh đề dạng kéo theo $P \Rightarrow Q$ có giá trị Đúng nếu tiền đề $P$ Sai, bất kể $Q$:
 \begin{equation}
 \label{eq:vacuous_truth}
 \text{False} \Rightarrow Q \equiv \text{True}, \quad \forall Q
 \end{equation}
 
-Khi áp dụng vào kiểm chứng phần mềm, giả sử một khẳng định $\text{Claim}(s)$ được đặt tại một vị trí mã nguồn hoặc trên một đường thực thi $\pi$ mà thực tế là \textbf{không thể chạm tới} (\textit{dead-code} hoặc \textit{unreachable path}). Điều này đồng nghĩa với việc điều kiện đường đi (Path Condition) dẫn tới trạng thái đó là mâu thuẫn:
+Khi áp dụng vào kiểm chứng phần mềm, giả sử một khẳng định $\text{Claim}(s)$ được đặt tại một vị trí mã nguồn hoặc trên một đường thực thi $\pi$ \textbf{không thể chạm tới} (\textit{dead-code} hoặc \textit{unreachable path}). Khi đó điều kiện đường đi mâu thuẫn:
 \begin{equation}
 \Phi_{\text{path}}(\pi) \equiv \text{False}
 \end{equation}
 
-Nếu solver chỉ thực hiện một truy vấn kiểm tra tính hợp lệ (Validity Query) truyền thống dưới dạng tìm kiếm một phản ví dụ làm sai khẳng định:
+Nếu solver chỉ thực hiện một truy vấn tìm phản ví dụ:
 \begin{equation}
 \Phi_{\text{validity}} \equiv \Phi_{\text{path}}(\pi) \land \neg \text{Claim}
 \end{equation}
-Do $\Phi_{\text{path}}(\pi)$ là vô nghiệm (\texttt{UNSAT}), nên biểu thức phủ định $\Phi_{\text{validity}}$ hiển nhiên cũng trả về kết quả \texttt{UNSAT}. Một hệ thống kiểm chứng ngây thơ sẽ vội vàng thông dịch kết quả \texttt{UNSAT} này thành kết luận \texttt{VERIFIED} (Đã được kiểm chứng)! 
-
-Kết quả \texttt{UNSAT} phù hợp với ngữ nghĩa của phép kéo theo khi tiền đề sai. Nếu hệ thống chỉ báo \texttt{VERIFIED}, người đọc có thể hiểu nhầm rằng vị trí đích khả đạt và khẳng định đã được kiểm tra trên các trạng thái thực thi tại đó.
+thì do $\Phi_{\text{path}}(\pi)$ vô nghiệm, truy vấn này cũng trả về \texttt{UNSAT}. Nếu hệ thống chỉ báo \texttt{VERIFIED}, người đọc có thể hiểu nhầm rằng vị trí đích khả đạt và khẳng định đã được kiểm tra trên các trạng thái thực thi tại đó. Một bước lý luận như vậy cần được gán nhãn riêng thay vì được tính là đúng.
 
 \subsection{Sự thiếu vắng cơ chế Neo Ngữ nghĩa (Lack of Anchor Grounding)}
-Trong các hệ thống đánh giá dựa trên LLM thuần túy (LLM-as-a-Judge) \cite{gu2024cruxeval}, mô hình tự sinh ra chuỗi lý luận bằng ngôn ngữ tự nhiên và tự tuyên bố chương trình đúng hay sai. Tuy nhiên, không có bất kỳ mối liên kết cấu trúc nào giữa các câu chữ trong lời giải thích của LLM với các thành phần cú pháp cụ thể trong cây chương trình. Không có cơ chế kiểm tra xem biến $x$ mà mô hình đang nhắc tới ở bước 3 là biến $x$ ở dòng 2 hay biến $x$ ở dòng 15, hoặc trạng thái của biến sau phép lặp thứ hai có thực sự tuân theo phép gán trong mã hay không. Sự thiếu vắng một \textit{cơ chế neo ngữ nghĩa} (Semantic Anchor) khiến cho chuỗi lý luận trở nên mơ hồ, không thể truy vết xuất xứ (lack of provenance), và hoàn toàn không thể kiểm chứng tự động.
+Trong các hệ thống dùng LLM làm trọng tài (LLM-as-a-Judge), mô hình tự sinh chuỗi lý luận bằng ngôn ngữ tự nhiên và tự tuyên bố chương trình đúng hay sai. Nếu không có liên kết cấu trúc giữa lời giải thích và các thành phần cú pháp trong cây chương trình, không thể kiểm tra tự động xem biến $x$ mà mô hình nhắc tới ở một bước ứng với trạng thái tại dòng nào. Một \textit{cơ chế neo ngữ nghĩa} (Semantic Anchor) cho phép mỗi khẳng định được truy vết tới một câu lệnh cụ thể và phát hiện những khẳng định không gắn được vào mã.
 
 \subsection{Thiếu sót trong Kiểm tra Chéo Thực nghiệm (Execution Gap)}
-Khi các solver hình thức hoặc các mô hình LLM tuyên bố phát hiện ra một phản ví dụ (counterexample) chứng minh chương trình có lỗi, các hệ sinh thái kiểm chứng hiện nay thường chỉ dừng lại ở việc in ra mô hình gán giá trị lý thuyết. Rất nhiều phản ví dụ do LLM bịa ra, hoặc do các bộ mã hóa SMT bị lỗi sinh ra, thực chất là các phản ví dụ giả tạo (spurious counterexamples) -- tức là khi nạp các giá trị đó vào trình thông dịch thực tế của ngôn ngữ (ví dụ CPython), chương trình vẫn chạy hoàn toàn bình thường và không hề vi phạm bất kỳ câu lệnh \texttt{assert} nào. Thiếu vắng một tầng kiểm tra chéo thực nghiệm (Differential Testing / Sandbox Replay) làm xói mòn nghiêm trọng lòng tin của các kỹ sư phần mềm vào các công cụ kiểm chứng tự động.
+Khi solver hoặc LLM tuyên bố tìm được một phản ví dụ, mô hình gán giá trị có thể là giả (spurious), chẳng hạn do bộ mã hóa SMT sai. Nếu solver được dùng làm công cụ chấm lý luận, bản thân công cụ chấm cũng cần được kiểm tra, ví dụ bằng cách chạy lại phản ví dụ trong CPython. Việc chạy lại chỉ kiểm tra được các nhãn bác bỏ; các nhãn chấp nhận cần được kiểm tra bằng cách khác.
+
+\subsection{Chấm đáp án cuối và khoảng trống của đề tài}
+\label{sec:intro_gap}
+Nhiều benchmark phổ biến về suy luận trên chương trình (ví dụ CRUXEval \cite{gu2024cruxeval}) chỉ chấm đáp án cuối. Các công trình gần đây đã chấm trạng thái trung gian, chủ yếu bằng cách so với một lần thực thi cụ thể và theo định dạng định sẵn \cite{chen2025reval,liu2025coherency,roy2025codesense,wang2026stepcodereasoner}. Một số công trình khác kiểm tra hình thức lời giải thích đã được ép vào cấu trúc chứng minh trên nhiệm vụ chứng minh tương đương, với cvc5 \cite{wang2026equivproofs}, hoặc kiểm tra bằng Datalog các fact trích từ lời giải thích của một tác tử \cite{sistla2025verified}. Hiện tượng ``phán quyết đúng nhưng lý luận lỗi'' cũng đã được nghiên cứu, chẳng hạn cho phân tích lỗ hổng C/C++ \cite{hu2026correct}.
+
+Trong phạm vi khảo sát của chúng tôi (đến 12/2026, không phải một tổng quan có hệ thống), chúng tôi chưa thấy công trình nào kết hợp đồng thời: lấy các khẳng định trung gian do LLM tự chọn khi lập chuỗi lý luận về chương trình \textbf{Python}, neo từng khẳng định vào AST, và dùng \textbf{SMT (Z3)} để gán cho mỗi khẳng định một nhãn đã kiểm chứng, bị bác bỏ (kèm đầu vào chạy lại được), không hỗ trợ, chưa quyết định hoặc không khả đạt. Đề tài không tuyên bố là công trình đầu tiên kiểm tra hình thức các bước lý luận; so sánh chi tiết nằm ở Chương \ref{ch:related_work}.
 
 \section{Ý tưởng cốt lõi và Hướng tiếp cận Đề xuất}
 \label{sec:core_idea_and_approach}
-Để khắc phục triệt để các hạn chế căn bản nêu trên, đề tài này đề xuất một kiến trúc kiểm chứng mới mang tên \textbf{AST-Anchored Neuro-Symbolic Verification Framework}. Triết lý kiến trúc cốt lõi của đề tài được tóm tắt bằng nguyên tắc nền tảng:
+Đề tài dùng kiến trúc \textbf{AST-Anchored Neuro-Symbolic Verification Framework} làm \textbf{bộ kiểm toán hình thức} (formal auditor) đối với lý luận từng bước của LLM. Đối tượng được đo là LLM; AST, trình thực thi ký hiệu và Z3 là công cụ đo.
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\centering\textbf{Nguyên tắc Thiết kế Nền tảng:}\\
-\textit{``Cây Cú pháp Trừu tượng (AST) và Trình thực thi ký hiệu tất định là Xương sống Tin cậy (Trusted Backbone) duy nhất; Mô hình Ngôn ngữ Lớn (LLM) chỉ là một Bộ Đề xuất Lý luận Không Tin cậy (Untrusted Generator). Mọi quyết định kiểm chứng tuyệt đối không bao giờ được xuất phát trực tiếp từ LLM.''}}}
+\textit{``LLM là đối tượng được kiểm toán: mỗi khẳng định trung gian của nó được gắn vào Cây Cú pháp Trừu tượng (AST) và được chấm bởi trình thực thi ký hiệu cùng Z3. Nhãn không bao giờ do chính LLM quyết định, và bản thân công cụ chấm cũng phải được kiểm tra.''}}}
 \end{center}
 
-Phương pháp đề xuất gồm các cơ chế sau.
+Chuỗi lý luận của LLM được yêu cầu kèm một danh sách khẳng định, mỗi khẳng định là một cặp (số dòng, biểu thức Python). Mỗi khẳng định được gọi là một \emph{bước lý luận} và nhận một trong các nhãn: \texttt{VERIFIED}, \texttt{COUNTEREXAMPLE}, \texttt{UNSUPPORTED}, \texttt{UNKNOWN} (trong dữ liệu là \texttt{UNKNOWN\_TIMEOUT}) hoặc \texttt{UNREACHABLE}; biểu thức không phân tích được nhận thêm nhãn \texttt{TRANSLATION\_ERROR}. Phần văn xuôi của chuỗi lý luận không được chấm.
+
+Vai trò của các mô-đun như sau.
 \begin{itemize}
-    \item \textbf{Hai Nhánh Xử lý Song song:} Hệ thống chia quy trình phân tích thành hai luồng độc lập: (i) Nhánh Hình thức Tin cậy (Trusted Formal Branch) tự động phân tích cú pháp mã nguồn thành AST, gán định danh nút chính tắc (\texttt{NodeId}), phân tích bảng phạm vi ký hiệu (Scope Table), và sinh quan hệ chuyển trạng thái toán học theo chuẩn Static Single Assignment (SSA); (ii) Nhánh Trực giác AI (Untrusted AI Branch) kích hoạt LLM sinh chuỗi lý luận có cấu trúc từng bước kèm theo các khẳng định toán học.
-    \item \textbf{Cổng neo AST (Anchor Gate):} Gắn khẳng định với một câu lệnh AST dựa trên số dòng, kiểm tra cú pháp, tập con biểu thức và các tên biến khả kiến tại vị trí đó. Các lỗi được ghi nhận dưới dạng \texttt{UNSUPPORTED} hoặc \texttt{TRANSLATION\_ERROR}.
-    \item \textbf{Giao thức Hai Truy vấn Z3 (Two-Query Z3 Decision Protocol):} Thay vì kiểm tra tính hợp lệ một cách mù quáng, hệ thống luôn thực hiện hai truy vấn SMT độc lập theo trình tự nghiêm ngặt cho mỗi claim:
-    \begin{enumerate}
-        \item \textit{Truy vấn Tính Khả đạt (Reachability Query):} Kiểm tra tính thỏa mãn của quan hệ trạng thái trên từng đường đi được mô hình hóa. Khi mọi đường đều vô nghiệm và phạm vi bao phủ đầy đủ, claim nhận nhãn \texttt{UNREACHABLE}.
-        \item \textit{Truy vấn Tính Hợp lệ (Validity Query):} Chỉ khi đường đi được xác nhận là khả đạt, solver mới tiến hành tìm kiếm phản ví dụ vi phạm claim.
-    \end{enumerate}
-    \item \textbf{Tái hiện phản ví dụ trong CPython (Concrete Replay):} Chạy chương trình trong tiến trình con với đầu vào trích từ mô hình Z3 và kiểm tra vi phạm của claim tại vị trí neo. Tỷ lệ tái hiện thành công được đo bằng CRVR.
-    \item \textbf{Vòng Phản hồi Hồi cứu (Retrospective Feedback Loop):} Khi phản ví dụ được CPython xác nhận, vết sụp đổ thực tế cùng trạng thái cụ thể của các biến tại dòng lỗi được đóng gói thành ngữ cảnh chẩn đoán (Diagnostic Feedback Context) và gửi ngược lại cho LLM. LLM được yêu cầu tự phân tích lý do suy luận sai và điều chỉnh lại khẳng định của mình trong một chu trình tối đa 3 vòng lặp.
-    \item \textbf{Tổng hợp Bất biến Vòng lặp bằng $k$-Induction:} Tận dụng khả năng đề xuất của LLM để sinh ra các ứng viên bất biến vòng lặp (loop invariant candidates), sau đó dùng Z3 kiểm tra tính quy nạp hình thức (Base step và Inductive step), cho phép kiểm chứng các thuộc tính của vòng lặp mà không cần duỗi vòng lặp hữu hạn.
+    \item \textbf{Trình thực thi ký hiệu và Z3 (bộ chấm bước):} Dựng quan hệ trạng thái từ AST và xét hai truy vấn cho mỗi bước: tính khả đạt, sau đó tìm vi phạm. Khi mọi đường đều vô nghiệm và phạm vi bao phủ đầy đủ, bước nhận nhãn \texttt{UNREACHABLE}.
+    \item \textbf{Cổng neo AST (phát hiện bước không neo được):} Gắn bước với một câu lệnh theo số dòng, kiểm tra cú pháp, tập con biểu thức và các tên biến khả kiến. Các lỗi được ghi nhận là \texttt{UNSUPPORTED} hoặc \texttt{TRANSLATION\_ERROR}.
+    \item \textbf{Replay trong CPython (kiểm tra độ tin cậy của bộ chấm):} Chạy lại phản ví dụ do Z3 sinh ra để xem bước bị bác bỏ có thực sự bị vi phạm khi chạy thật hay không.
+    \item \textbf{Vòng phản hồi hồi cứu (can thiệp được nghiên cứu ở RQ4):} Khi phản ví dụ được CPython xác nhận, trạng thái quan sát được gửi lại cho LLM để đề xuất khẳng định mới, và khẳng định mới được chấm lại.
+    \item \textbf{Bất biến vòng lặp và $k$-induction:} Hỗ trợ bộ chấm tóm lược vòng lặp. Đo đạc ở Chương \ref{ch:evaluation} cho thấy phần xử lý khẳng định trong vòng lặp hiện \emph{chưa đúng đắn} trong một số trường hợp.
 \end{itemize}
 
 \section{Mục tiêu và Nhiệm vụ Nghiên cứu}
 \label{sec:objectives}
 
 \subsection{Mục tiêu Tổng quát}
-Mục tiêu bao trùm của đề tài là thiết kế, xây dựng và đánh giá thực nghiệm một framework kiểm chứng chương trình neuro-symbolic tự động, có khả năng kết hợp chặt chẽ giữa chuỗi lý luận ngôn ngữ tự nhiên của LLM với hệ thống phân tích ngữ nghĩa hình thức dựa trên AST và Z3 SMT Solver, nhằm đạt được mức độ tin cậy toán học cao, triệt tiêu ảo giác, loại bỏ chứng minh rỗng và cung cấp phản ví dụ có thể tái hiện thực tế cho tập con an toàn của ngôn ngữ Python.
+Mục tiêu của đề tài là xây dựng một công cụ kiểm toán tự động, dựa trên AST và Z3, cho các bước lý luận của LLM về tập con an toàn của ngôn ngữ Python, dùng công cụ đó để đo tần suất và vị trí của các bước sai, đồng thời đo và công bố các giới hạn độ tin cậy của chính công cụ.
 
 \subsection{Nhiệm vụ Cụ thể}
-Để hiện thực hóa mục tiêu tổng quát, đề tài giải quyết các nhiệm vụ nghiên cứu sau:
 \begin{enumerate}
-    \item \textbf{Hình thức hóa Ngữ nghĩa Tập con Ngôn ngữ:} Xác định và đặc tả hình thức tập con an toàn Python Quantifier-Free Linear Integer Arithmetic (QF-LIA), xây dựng ngữ nghĩa chuyển trạng thái chuẩn tắc (Operational Semantics) và biểu diễn Static Single Assignment (SSA).
-    \item \textbf{Thiết kế và Cài đặt Cổng neo AST (Anchor Gate):} Xây dựng cơ chế cấp phát định danh nút chuẩn tắc (\texttt{NodeId}), thuật toán phân tích phạm vi biến và kiểm tra sự tương thích giữa claim của LLM với cấu trúc AST.
-    \item \textbf{Hiện thực Giao thức Hai Truy vấn Z3:} Xây dựng bộ sinh nghĩa vụ chứng minh (Proof Obligation Generator) tự động chuyển đổi đường đi trong đồ thị luồng điều khiển (CFG) và claim thành các mệnh đề SMT-LIB2, tách biệt rạch ròi bài toán Reachability và bài toán Validity.
-    \item \textbf{Xây dựng Sandbox Replay và Vòng Phản hồi Hồi cứu:} Phát triển bộ giải mã mô hình Z3 thành dữ liệu thực thi CPython, hệ thống bắt giữ trạng thái tại điểm sụp đổ, và giao thức đối thoại sửa sai có hướng dẫn cho LLM.
-    \item \textbf{Hiện thực Toàn diện 14 Phương pháp Baseline (A--N):} Xây dựng một thư viện kiểm chuẩn độc lập gồm 14 baseline tiêu biểu trong tài liệu khoa học thế giới, tuân thủ nguyên tắc không phụ thuộc vào mã nguồn cốt lõi (`core/`) và sử dụng chung Hồ chứa Khẳng định (\textit{Shared Claim Pool}).
-    \item \textbf{Xây dựng dữ liệu và thiết kế đánh giá:} Chuẩn bị \texttt{dataset\_250}, tập khẳng định gốc dùng chung và quy tắc chấm theo mức khớp chính xác với nhãn chuẩn.
+    \item \textbf{Hình thức hóa Ngữ nghĩa Tập con Ngôn ngữ:} Đặc tả tập con an toàn Python thuộc Quantifier-Free Linear Integer Arithmetic (QF-LIA), ngữ nghĩa chuyển trạng thái và biểu diễn Static Single Assignment (SSA).
+    \item \textbf{Hiện thực bộ chấm bước:} Cổng neo AST với định danh nút chính tắc (\texttt{NodeId}), trình thực thi ký hiệu và giao thức hai truy vấn Z3 tách tính khả đạt khỏi tính hợp lệ.
+    \item \textbf{Kiểm tra bộ chấm:} Chạy lại phản ví dụ trong CPython và tìm vi phạm bằng thực thi cụ thể đối với các bước mà bộ chấm đã chấp nhận.
+    \item \textbf{Kiểm toán các bước lý luận:} Phân tích ngoại tuyến 885 bước do LLM đề xuất trên \texttt{dataset\_250} để trả lời các câu hỏi nghiên cứu, ghi rõ câu hỏi nào dữ liệu hiện có chưa trả lời được.
+    \item \textbf{Đối chiếu ở mức phán quyết:} Duy trì \texttt{dataset\_250}, tập khẳng định gốc dùng chung và 14 baseline (A--N) để đặt công cụ trong bối cảnh các phương pháp chỉ dựa vào LLM và các phương pháp dựa trên công cụ.
+    \item \textbf{Chuẩn bị thí nghiệm can thiệp:} Chuẩn bị công cụ so sánh bật/tắt LLM và bật/tắt vòng phản hồi trên cùng một phiên bản mã nguồn.
 \end{enumerate}
 
 \section{Câu hỏi Nghiên cứu (Research Questions)}
 \label{sec:research_questions}
-Báo cáo tập trung trả lời 5 câu hỏi nghiên cứu mang tính then chốt:
+RQ1--RQ3 được tính trên các khẳng định ở \emph{lượt đầu tiên}, tức trước khi vòng phản hồi can thiệp.
 
 \begin{description}
-    \item[\textbf{RQ1 (Reasoning Trace Quality):}] \textit{Mô hình ngôn ngữ lớn (LLM) có khả năng sinh chuỗi lý luận và phân tích trạng thái từng bước cho các chương trình thuộc tập con QF-LIA với độ chính xác và tính nhất quán đến mức độ nào?}
-    \item[\textbf{RQ2 (Anchor Gate Effectiveness):}] \textit{Cổng neo AST (Anchor Gate) có thể phát hiện và loại bỏ các khẳng định ảo giác, biến ngoài phạm vi hoặc sai lệch vị trí mã nguồn với tỷ lệ thành công bao nhiêu, và tỷ lệ ảo giác (HR) thực tế của mô hình là bao nhiêu?}
-    \item[\textbf{RQ3 (Vacuity \& Dead-code Detection):}] \textit{Giao thức Hai truy vấn Z3 (Two-Query Protocol) có hiệu quả thực tế như thế nào trong việc phát hiện các khẳng định trên nhánh chết (\texttt{UNREACHABLE}) và ngăn chặn các kết luận \texttt{VERIFIED} giả mạo so với các phương pháp kiểm chứng truyền thống?}
-    \item[\textbf{RQ4 (Counterexample Fidelity \& Repair):}] \textit{Tỷ lệ phản ví dụ do solver sinh ra có thể tái hiện thành công trên CPython (CRVR) đạt bao nhiêu phần trăm? Vòng phản hồi hồi cứu (Retrospective Feedback Loop) có giúp LLM tự phát hiện nguyên nhân lỗi và sửa chữa thành công các khẳng định sai lệch hay không?}
-    \item[\textbf{RQ5 (Comparative Performance \& Trade-offs):}] \textit{Phương pháp đề xuất thể hiện sự cân bằng (trade-off) như thế nào giữa độ chính xác kiểm chứng, tỷ lệ phát hiện lỗi, thời gian thực thi và chi phí tài nguyên (token, API cost) khi đặt trong mối tương quan so sánh với 14 phương pháp baseline đại diện?}
+    \item[\textbf{RQ1 (Tỷ lệ bước sai):}] \textit{Các bước lý luận trung gian của LLM về chương trình bị bác bỏ, không neo được, chưa quyết định hoặc rỗng với tỷ lệ bao nhiêu?} -- Có kết quả.
+    \item[\textbf{RQ2 (Đúng phán quyết, sai lý luận):}] \textit{Khi phán quyết cuối của LLM đúng, lý luận từng bước còn chứa bước sai với tần suất nào?} -- Dữ liệu hiện có không có phán quyết của cùng lượt sinh; chỉ có số liệu thay thế ghép chéo giữa các lượt chạy.
+    \item[\textbf{RQ3 (Dự báo và vị trí lỗi):}] \textit{Bước sai có dự báo phán quyết cuối sai không, và bước sai tập trung ở đâu (vòng lặp hay rẽ nhánh)?} -- Phần dự báo chỉ có số liệu thay thế và chưa xác lập được liên hệ; phần vị trí có số liệu mô tả.
+    \item[\textbf{RQ4 (Sửa sai bằng phản ví dụ):}] \textit{Phản hồi bằng phản ví dụ có sửa được các bước sai không, so với khi tắt phản hồi?} -- Thí nghiệm bật/tắt đã được chuẩn bị nhưng chưa chạy; chỉ có quan sát từ log.
+    \item[\textbf{RQ5 (Kích thước mô hình):}] \textit{Mô hình nhỏ và mô hình lớn khác nhau thế nào về tỷ lệ và dạng bước sai?} -- Chưa chạy.
 \end{description}
 
 \section{Phạm vi và Giới hạn Nghiên cứu}
 \label{sec:scope_and_limitations}
-Để bảo đảm tính khả chứng và tính chặt chẽ về mặt toán học, nghiên cứu giới hạn phạm vi trong một khuôn khổ được định nghĩa rõ ràng:
 \begin{itemize}
-    \item \textbf{Kiểu dữ liệu và Phép toán:} Hệ thống chỉ hỗ trợ số nguyên toán học không giới hạn ($\mathbb{Z}$), các biểu thức tuyến tính ($a \cdot x + b \cdot y + c$), các phép so sánh quan hệ ($<, \le, >, \ge, ==, \ne$) và các phép toán logic Boolean (\texttt{and}, \texttt{or}, \texttt{not}). Các kiểu dữ liệu số thực dấu phẩy động (\texttt{float}), chuỗi ký tự động (\texttt{string}), danh sách phức tạp (\texttt{list}, \texttt{dict}), và phép nhân hai biến ký hiệu ($x \cdot y$) nằm ngoài phạm vi mô hình hóa hình thức.
-    \item \textbf{Cấu trúc Điều khiển:} Hỗ trợ các câu lệnh tuần tự, gán giá trị, gán tăng giảm (\texttt{+=}, \texttt{-=}), cấu trúc rẽ nhánh điều kiện lồng nhau (\texttt{if-elif-else}), và cấu trúc lặp cơ bản (\texttt{while}, \texttt{for range}). Các cấu trúc điều khiển nâng cao như nhảy ngoại lệ (\texttt{try-except}), rẽ nhánh bất thường (\texttt{break}, \texttt{continue} lồng phức tạp), đệ quy sâu hoặc đa luồng bất đồng bộ (concurrency / async) không thuộc phạm vi xử lý.
-    \item \textbf{Mô hình Hướng đối tượng và Thư viện Ngoài:} Toàn bộ các đặc tính hướng đối tượng (class, kế thừa, đa hình), các thao tác nhập xuất (I/O, file, network) và các hàm từ thư viện bên ngoài (external third-party modules) không được hỗ trợ trong prototype hiện tại.
-    \item \textbf{Ý nghĩa của Kết luận \texttt{VERIFIED}:} Nhãn \texttt{VERIFIED} do framework phát ra chỉ có giá trị đúng đắn tương đối dựa trên ngữ nghĩa toán học đã công bố và các tiền điều kiện đầu vào của chương trình, không phải là một chứng nhận toán học tuyệt đối cho toàn bộ trình biên dịch hay môi trường phần cứng bên dưới.
+    \item \textbf{Kiểu dữ liệu và Phép toán:} Hệ thống chỉ hỗ trợ số nguyên toán học không giới hạn ($\mathbb{Z}$), các biểu thức tuyến tính ($a \cdot x + b \cdot y + c$), các phép so sánh quan hệ ($<, \le, >, \ge, ==, \ne$) và các phép toán logic Boolean (\texttt{and}, \texttt{or}, \texttt{not}). Số thực dấu phẩy động (\texttt{float}), chuỗi (\texttt{string}), cấu trúc dữ liệu phức tạp (\texttt{list}, \texttt{dict}) và phép nhân hai biến ký hiệu ($x \cdot y$) nằm ngoài phạm vi mô hình hóa hình thức.
+    \item \textbf{Cấu trúc Điều khiển:} Hỗ trợ lệnh tuần tự, gán, gán tăng giảm (\texttt{+=}, \texttt{-=}), rẽ nhánh lồng nhau (\texttt{if-elif-else}) và vòng lặp cơ bản (\texttt{while}, \texttt{for range}). Ngoại lệ, nhảy bất thường lồng phức tạp, đệ quy sâu và đồng thời không thuộc phạm vi xử lý.
+    \item \textbf{Mô hình Hướng đối tượng và Thư viện Ngoài:} Đặc tính hướng đối tượng, nhập xuất và thư viện bên ngoài không được hỗ trợ.
+    \item \textbf{Đơn vị được chấm:} Một bước là một khẳng định (dòng, biểu thức) do LLM đề xuất, được diễn giải trên trạng thái ngay trước dòng đó. Mỗi chương trình có tối đa 4 khẳng định được yêu cầu, nên các bước này không phải toàn bộ chuỗi lý luận.
+    \item \textbf{Ý nghĩa của nhãn \texttt{VERIFIED}:} Nhãn chỉ có giá trị tương đối theo ngữ nghĩa được mô hình hóa. Bản hiện thực hiện tại \textbf{không đúng đắn trên một phần khẳng định trong vòng lặp}: thực thi cụ thể bác bỏ 44 trong 523 bước \texttt{VERIFIED} ở trạng thái cuối (34 trong 442 ở lượt đầu), tất cả nằm ở dòng điều kiện hoặc thân vòng lặp (Mục \ref{sec:auditor_reliability}).
 \end{itemize}
 
 \section{Đóng góp của Đề tài}
 \label{sec:contributions}
-Đề tài mang lại các đóng góp khoa học và ứng dụng thực tiễn nổi bật sau:
 \begin{enumerate}
-    \item \textbf{Kiến trúc Neuro-Symbolic Neo Cú pháp (AST-Grounded Architecture):} Đề xuất một mô hình kiến trúc chuẩn mực lấy AST làm xương sống tin cậy (trusted backbone) và nguồn sự thật duy nhất (single source of truth), giải quyết triệt để vấn đề phụ thuộc mù quáng vào kết quả sinh của mô hình ngôn ngữ lớn.
-    \item \textbf{Cổng neo AST:} Hiện thực cơ chế gắn claim với nút AST và ghi nhận các lỗi neo hoặc lỗi dịch để phục vụ đánh giá.
-    \item \textbf{Giao thức Hai Truy vấn Z3:} Tách kiểm tra tính khả đạt khỏi kiểm tra vi phạm để phân biệt vị trí không khả đạt với vị trí có thể kiểm chứng claim.
-    \item \textbf{Replay phản ví dụ và phản hồi hồi cứu:} Kiểm tra đầu vào phản ví dụ trên CPython và dùng trạng thái quan sát được để yêu cầu LLM đề xuất claim mới. Claim mới được kiểm tra lại bằng Z3.
-    \item \textbf{Dữ liệu và phương pháp đối chứng:} Sử dụng \texttt{dataset\_250}, tập khẳng định dùng chung và 14 baseline (A--N) phục vụ đánh giá.
+    \item \textbf{Công cụ kiểm toán bước lý luận:} Tái sử dụng kiến trúc neo AST, thực thi ký hiệu và giao thức hai truy vấn Z3 để gán nhãn cho từng khẳng định trung gian của LLM về chương trình Python, kèm phản ví dụ chạy lại được cho các bước bị bác bỏ. Đóng góp nằm ở tổ hợp này và ở số đo thực nghiệm, không nằm ở từng kỹ thuật riêng lẻ.
+    \item \textbf{Số đo trên 885 bước:} Ở lượt đầu, 216/885 bước (24{,}4\%) bị Z3 bác bỏ, tương ứng 32{,}8\% số bước đã quyết định; kết quả được kèm các phép phân tích độ nhạy.
+    \item \textbf{Kiểm tra chính bộ chấm:} 135/135 phản ví dụ còn lại ở trạng thái cuối tái hiện được trong CPython (một tỷ lệ chịu thiên lệch chọn mẫu), đồng thời phát hiện và công bố lỗi đúng đắn trên các khẳng định trong vòng lặp.
+    \item \textbf{Công cụ phân tích và thí nghiệm:} Script kiểm toán ngoại tuyến, tất định (\path{tools/analyze_reasoning_audit.py}) và công cụ so sánh bật/tắt (\path{tools/run_rq4_ablation.py}, chưa chạy với mô hình thật).
+    \item \textbf{Hạ tầng đối chiếu:} \texttt{dataset\_250}, tập khẳng định dùng chung và 14 baseline (A--N).
 \end{enumerate}
 
 \section{Bố cục của Báo cáo}
 \label{sec:report_organization}
-Báo cáo đồ án chuyên ngành được tổ chức thành 7 chương chính và 5 phụ lục chuyên sâu:
+Báo cáo đồ án chuyên ngành được tổ chức thành 7 chương chính và 5 phụ lục:
 \begin{itemize}
-    \item \textbf{Chương 1 -- Tổng quan và Đặt vấn đề:} Trình bày bối cảnh nghiên cứu, động lực, những hạn chế của các cách tiếp cận hiện có, ý tưởng cốt lõi, mục tiêu, câu hỏi nghiên cứu, phạm vi và đóng góp của đề tài.
-    \item \textbf{Chương 2 -- Cơ sở Lý thuyết:} Trình bày chi tiết các nền tảng toán học và kỹ thuật bao gồm Hoare Logic, biểu diễn Static Single Assignment (SSA), thực thi ký hiệu, vấn đề chân lý rỗng (vacuous truth), lý thuyết SMT và Z3 solver, cùng các nguyên lý hoạt động của mô hình ngôn ngữ lớn và kỹ thuật Chain-of-Thought.
-    \item \textbf{Chương 3 -- Các Nghiên cứu Liên quan:} Tổng quan toàn diện các hướng nghiên cứu hiện đại về suy luận có thể kiểm chứng, execution grounding, tự động tổng hợp đặc tả chương trình, các hệ thống neuro-symbolic tiêu biểu (SatLM, Clover, Lemur, DafnyAnnotator), phân loại 14 trường phái baseline và phân tích khoảng trống nghiên cứu.
-    \item \textbf{Chương 4 -- Phương pháp Đề xuất:} Trình bày chi tiết toán học và thuật toán của kiến trúc 8 giai đoạn: Safe Subset, AST Anchoring, Trusted Symbolic Execution, Structured Reasoning Trace, Anchor Gate, Two-Query Z3, Loop Invariant Synthesis, CPython Replay và Retrospective Feedback Loop.
-    \item \textbf{Chương 5 -- Thiết kế và Hiện thực Hệ thống:} Trình bày kiến trúc phần mềm chuẩn PEP 8, luồng dữ liệu chi tiết, các cấu trúc dữ liệu cốt lõi, chi tiết hiện thực của 14 baseline A--N, các giải pháp đảm bảo an toàn, xử lý ngoại lệ, chịu lỗi và hệ thống kiểm thử tự động.
-    \item \textbf{Chương 6 -- Thực nghiệm và Đánh giá:} Trình bày thiết lập thực nghiệm trên 250 chương trình Python, kết quả so sánh với các baseline, phân tích theo các câu hỏi nghiên cứu và đánh giá tài nguyên vận hành.
-    \item \textbf{Chương 7 -- Kết luận và Hướng Phát triển:} Đánh giá tổng kết các thành tựu đạt được so với mục tiêu ban đầu, thẳng thắn nhìn nhận các giới hạn kỹ thuật và vạch ra lộ trình nghiên cứu mở rộng trong tương lai.
-    \item \textbf{Các Phụ lục A, B, C, D, E:} Cung cấp toàn văn ngữ pháp EBNF của tập con an toàn, các schema dữ liệu JSON chuẩn, đặc tả chi tiết 14 baseline, toàn bộ các mẫu prompt templates sử dụng với mô hình ngôn ngữ, và các ca nghiên cứu thực tế (case studies) kèm mã nguồn và vết thực thi đầy đủ.
+    \item \textbf{Chương 1 -- Tổng quan và Đặt vấn đề:} Bối cảnh, khoảng trống, ý tưởng cốt lõi, mục tiêu, câu hỏi nghiên cứu, phạm vi và đóng góp.
+    \item \textbf{Chương 2 -- Cơ sở Lý thuyết:} Hoare Logic, biểu diễn Static Single Assignment (SSA), thực thi ký hiệu, vấn đề chân lý rỗng, lý thuyết SMT và Z3, mô hình ngôn ngữ lớn và Chain-of-Thought.
+    \item \textbf{Chương 3 -- Các Nghiên cứu Liên quan:} Lý luận có thể kiểm chứng, execution grounding, tổng hợp đặc tả, hệ thống neuro-symbolic, đánh giá lý luận từng bước, 14 baseline và khoảng trống nghiên cứu.
+    \item \textbf{Chương 4 -- Phương pháp Đề xuất:} Kiến trúc và thuật toán: Safe Subset, AST Anchoring, Trusted Symbolic Execution, Structured Reasoning Trace, Anchor Gate, Two-Query Z3, Loop Invariant Synthesis, CPython Replay và Retrospective Feedback Loop.
+    \item \textbf{Chương 5 -- Thiết kế và Hiện thực Hệ thống:} Kiến trúc phần mềm, cấu trúc dữ liệu, hiện thực 14 baseline, xử lý lỗi và kiểm thử.
+    \item \textbf{Chương 6 -- Thực nghiệm và Đánh giá:} Độ tin cậy của bộ chấm, kết quả kiểm toán bước lý luận theo từng câu hỏi nghiên cứu, đối chiếu phán quyết với baseline và các đe dọa tính hợp lệ.
+    \item \textbf{Chương 7 -- Kết luận và Hướng Phát triển:} Tổng kết, giới hạn và hướng tiếp theo.
+    \item \textbf{Các Phụ lục A, B, C, D, E:} Ngữ pháp EBNF của tập con an toàn, các schema dữ liệu JSON, đặc tả 14 baseline, các mẫu prompt và các ca nghiên cứu.
 \end{itemize}

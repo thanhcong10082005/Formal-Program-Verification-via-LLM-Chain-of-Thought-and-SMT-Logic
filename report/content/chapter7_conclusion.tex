@@ -6,7 +6,7 @@
 
 Đề tài đã hiện thực \textbf{AST-Anchored Neuro-Symbolic Verification Framework} cho một tập con Python. LLM đề xuất khẳng định và bất biến ứng viên. Hệ thống xác định vị trí kiểm tra từ AST, dựng quan hệ trạng thái bằng thực thi ký hiệu và dùng Z3 để xét tính khả đạt và tìm vi phạm.
 
-Trên 250 chương trình được đối chiếu bằng khẳng định gốc, Proposed với MiniCPM đạt 250/250 phán quyết đúng. CPython tái hiện được cả 110 phản ví dụ tại vị trí khẳng định gốc.
+Phân tích nhật ký trên 250 chương trình cho thấy 216/885 khẳng định của LLM (24,4\%) bị bộ kiểm toán bác bỏ ở lượt đầu. Thực thi cụ thể bác bỏ thêm 34/442 khẳng định mang nhãn \texttt{VERIFIED} ở lượt đầu, đều tại vị trí vòng lặp. Mức khớp 250/250 nhãn ở các khẳng định gốc là kết quả được kỳ vọng vì phương pháp và quy trình tạo nhãn dùng chung Z3 và CPython.
 
 \section{Đóng góp của đề tài}
 \label{sec:contributions_highlight}
@@ -14,7 +14,7 @@ Trên 250 chương trình được đối chiếu bằng khẳng định gốc, 
 \begin{enumerate}
     \item \textbf{Neo AST và giao thức hai truy vấn:} Hệ thống gắn claim với câu lệnh đích và kiểm tra tính khả đạt trước khi tìm vi phạm trên đường đã mô hình hóa.
     \item \textbf{Replay và phản hồi hồi cứu:} Hệ thống kiểm tra phản ví dụ bằng CPython và có thể dùng trạng thái quan sát được để yêu cầu một claim khác, sau đó kiểm tra lại claim đó.
-    \item \textbf{Hạ tầng đánh giá:} Thực nghiệm sử dụng \texttt{dataset\_250}, tập khẳng định dùng chung và 14 baseline. Kết quả được chấm theo mức khớp chính xác với nhãn chuẩn trên 250 mẫu.
+    \item \textbf{Phân tích từng bước:} Công cụ ngoại tuyến khôi phục nhãn lượt đầu, thống kê theo vị trí mã và đối chiếu phản ví dụ với thực thi cụ thể. Nhật ký chưa cho phép đo trực tiếp mối liên hệ với phán quyết cuối của cùng lượt sinh. Việc so sánh bật/tắt phản hồi và so sánh kích thước mô hình vẫn cần thực nghiệm.
 \end{enumerate}
 
 \section{Hạn chế của Đề tài}

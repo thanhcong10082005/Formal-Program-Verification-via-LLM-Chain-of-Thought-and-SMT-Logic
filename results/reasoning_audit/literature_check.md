@@ -2,7 +2,7 @@
 
 Ngày kiểm tra: 2026-12-04.
 
-Phạm vi đọc: chủ yếu là trang abstract (arXiv / ACL Anthology), đọc qua công cụ WebFetch có tóm tắt tự động. Một số bài được đọc thêm một phần bản HTML. Không bài nào được đọc trọn vẹn bằng mắt. Trước khi đưa số liệu hoặc nhận định chi tiết vào báo cáo, cần mở PDF và đối chiếu lại.
+Phạm vi đọc: chủ yếu là trang abstract (arXiv / ACL Anthology), Một số nhận định được đối chiếu thêm với phần phương pháp hoặc phụ lục trong bản HTML. Đây là khảo sát nhanh. Trước khi đưa số liệu hoặc nhận định chi tiết vào báo cáo, cần mở PDF và đối chiếu lại.
 
 ## 1. Phán quyết
 
@@ -13,10 +13,10 @@ Claim được kiểm tra: *"Existing benchmarks for LLM reasoning about program
 | Vế của claim | Đánh giá | Lý do |
 |---|---|---|
 | "benchmark mostly score only the final answer" | Yếu, đã lỗi thời nếu viết không kèm điều kiện | CRUXEval đúng là chấm dự đoán input/output. Nhưng REval, CES, CodeSense, CoRE đã chấm trạng thái / hành vi trung gian. StepCodeReasoner và ExecVerify còn thưởng RL theo từng bước đối chiếu với execution. CoRE và CodeSense cũng tự nêu rằng phần lớn benchmark *trước đó* chỉ chấm đầu ra, nên chỉ có thể viết "nhiều benchmark phổ biến". |
-| "do not formally check each intermediate reasoning step" | Sai nếu hiểu là phát biểu phổ quát | *Assessing LLM Program Reasoning through Equivalence Proofs* (arXiv 2611.36678, 26/11/2026) kiểm tra từng claim trung gian trong chứng minh về chương trình bằng SMT (cvc5), có trạng thái valid / invalid (có phản ví dụ) / unresolved. *Towards Verified Code Reasoning by LLMs* (arXiv 2509.26546) trích fact từ lời giải thích của agent rồi kiểm tra hình thức bằng Datalog (Soufflé). |
+| "do not formally check each intermediate reasoning step" | Sai nếu hiểu là phát biểu phổ quát | *Assessing LLM Program Reasoning through Equivalence Proofs* (arXiv 2611.36678, 26/11/2026) kiểm tra từng claim trung gian trong chứng minh về chương trình bằng SMT (cvc5), có trạng thái valid / invalid (có phản ví dụ) / unresolved. [Phụ lục B](https://arxiv.org/html/2611.36678v1) xác nhận họ chạy lại phản ví dụ bằng trình thông dịch tham chiếu với số nguyên không giới hạn, nên replay phản ví dụ cũng đã có tiền lệ. *Towards Verified Code Reasoning by LLMs* (arXiv 2509.26546) trích fact từ lời giải thích của agent rồi kiểm tra hình thức bằng Datalog (Soufflé). |
 | Hiện tượng "right verdict, wrong reasoning" | Không mới | CES loại các trường hợp "output đúng nhưng bước trung gian sai". CoRE gọi là "superficial execution". VERA (arXiv 2610.06366) có tiêu đề đúng là "Correct Verdicts, Flawed Reasoning". |
 
-Phần **chưa tìm thấy** công trình nào làm (trong phạm vi tìm kiếm này, không phải bằng chứng là không tồn tại): kết hợp đồng thời (a) chain-of-thought **tự do** (không ép định dạng chứng minh hay record), (b) về chương trình **Python**, (c) mỗi claim được neo vào nút AST và kiểm tra bằng **SMT/Z3 trên miền input** thay vì chỉ một lần chạy, (d) nhãn nhiều giá trị, trong đó counterexample đi kèm **input chạy lại được**.
+Phần **chưa tìm thấy** công trình nào làm (trong phạm vi tìm kiếm này, không phải bằng chứng là không tồn tại): kết hợp đồng thời (a) các khẳng định trung gian do LLM tự chọn và xuất dưới dạng JSON (dòng và biểu thức), không theo một khung chứng minh định sẵn, (b) về chương trình **Python**, (c) mỗi claim được neo vào nút AST và kiểm tra bằng **SMT/Z3 trên miền input** thay vì chỉ một lần chạy, (d) nhãn nhiều giá trị, trong đó counterexample đi kèm **input chạy lại được**.
 
 ## 2. Các công trình gần nhất
 
@@ -24,7 +24,7 @@ Cột "Hình thức?" nghĩa là: bước được phán quyết bởi solver / 
 
 | Công trình | Kiểm tra gì ở mỗi bước | Hình thức? | Chương trình? | Khác với đề tài (dự kiến) |
 |---|---|---|---|---|
-| *Assessing LLM Program Reasoning through Equivalence Proofs* (2611.36678) | Từng judgment / luật trong proof skeleton Relational Hoare Logic, và cách ghép chúng; bước chưa chứng minh được để thành assumption | Có: checker luật + cvc5; bit-vector, unroll vòng lặp có chặn | Có: 200 cặp chương trình tương đương, hai ngôn ngữ mệnh lệnh nhỏ với cú pháp lạ | Ép định dạng JSON proof; nhiệm vụ equivalence; không phải Python. CoT tự do (theo phần đã đọc) chỉ được lấy verdict |
+| *Assessing LLM Program Reasoning through Equivalence Proofs* (2611.36678) | Từng judgment / luật trong proof skeleton Relational Hoare Logic, và cách ghép chúng; bước chưa chứng minh được để thành assumption | Có: checker luật + cvc5; bit-vector, unroll vòng lặp có chặn | Có: 200 cặp chương trình tương đương, hai ngôn ngữ mệnh lệnh nhỏ với cú pháp lạ | Dùng JSON theo khung chứng minh cho bài toán tương đương trong hai ngôn ngữ mệnh lệnh. Phản ví dụ được chạy lại bằng trình thông dịch tham chiếu. |
 | *Towards Verified Code Reasoning by LLMs* (2509.26546) | LLM trích predicate từ lời giải thích; Soufflé kiểm tra điều kiện xác minh | Có (Datalog), không dùng Z3 | Có: ví dụ C/C++; 20 lỗi uninitialized + 20 truy vấn equivalence | Nhãn cho cả câu trả lời, không cho từng bước; không thấy mô tả input phản ví dụ; quy mô nhỏ |
 | *Correct Verdicts, Flawed Reasoning* (VERA, 2610.06366) | Structured Reasoning Record kiểm tra theo 8 failure mode | Một phần: kiểm tra tất định dựa trên Tree-sitter AST + LLM judge; không SMT | Có: lỗ hổng C/C++ | Cũng neo AST và cũng nghiên cứu "verdict đúng, lý luận lỗi". Ép định dạng; không phản ví dụ; không chứng minh ngữ nghĩa |
 | *Assessing Coherency and Consistency of Code Execution Reasoning* (CES, 2510.15079) | Giá trị biến, predicate, nhánh trong mô phỏng thực thi; luật coherence; output đúng mà bước sai bị coi là incoherent | Không (so với execution thật + luật) | Có: Python (HumanEval) | Định dạng điền chỗ trống; chỉ trên input cụ thể |
@@ -53,7 +53,7 @@ Cột "Hình thức?" nghĩa là: bước được phán quyết bởi solver / 
 
 ### Phiên bản đề xuất
 
-> Nhiều benchmark phổ biến về suy luận trên chương trình (ví dụ CRUXEval) chỉ chấm đáp án cuối. Các công trình gần đây đã chấm trạng thái trung gian, chủ yếu bằng cách so với một lần thực thi cụ thể và theo định dạng định sẵn (REval, CES, CodeSense, StepCodeReasoner), hoặc kiểm tra hình thức lời giải thích đã được ép vào cấu trúc chứng minh, hoặc trên nhiệm vụ và ngôn ngữ khác (equivalence proofs với cvc5; Datalog trên fact trích từ lời giải thích của agent). Trong phạm vi khảo sát của chúng tôi (đến 12/2026), chúng tôi chưa thấy công trình nào lấy chain-of-thought **tự do** của LLM về chương trình **Python**, neo từng claim vào AST, và dùng **SMT (Z3)** để gán cho mỗi claim một trong các nhãn verified / counterexample (kèm input chạy lại được) / unsupported / unknown / unreachable. Trên cơ sở đó, chúng tôi đo mức độ và các dạng "verdict đúng nhưng lý luận sai".
+> Nhiều benchmark phổ biến về suy luận trên chương trình (ví dụ CRUXEval) chỉ chấm đáp án cuối. Các công trình gần đây đã chấm trạng thái trung gian, chủ yếu bằng cách so với một lần thực thi cụ thể và theo định dạng định sẵn (REval, CES, CodeSense, StepCodeReasoner), hoặc kiểm tra hình thức lời giải thích đã được ép vào cấu trúc chứng minh, hoặc trên nhiệm vụ và ngôn ngữ khác (equivalence proofs với cvc5; Datalog trên fact trích từ lời giải thích của agent). Trong phạm vi khảo sát của chúng tôi (đến 12/2026), chúng tôi chưa thấy công trình nào lấy các khẳng định có cấu trúc do LLM tự chọn khi lý luận về chương trình **Python**, neo từng khẳng định vào AST, và dùng **SMT (Z3)** để gán cho mỗi claim một trong các nhãn verified / counterexample (kèm input chạy lại được) / unsupported / unknown / unreachable. Trên cơ sở đó, chúng tôi đo tỷ lệ và vị trí của các bước bị bác bỏ. Câu hỏi về phán quyết đúng nhưng lý luận sai cần dữ liệu cùng lượt sinh.
 
 ### Điều kiện để phát biểu trên đứng được
 
@@ -66,7 +66,7 @@ Cột "Hình thức?" nghĩa là: bước được phán quyết bởi solver / 
 
 ### Đóng góp nên nhấn mạnh
 
-Điểm khác biệt nằm ở **tổ hợp** (CoT tự do + Python + neo AST + SMT + phản ví dụ replay được + phân loại nhãn) và ở **số đo thực nghiệm**, không nằm ở từng ý riêng lẻ. Vì 2611.36678 mới xuất hiện 8 ngày trước ngày kiểm tra và hướng này đang đông, nên tìm lại ngay trước khi nộp.
+Điểm khác biệt nằm ở **tổ hợp** (khẳng định có cấu trúc do LLM tự chọn + Python + neo AST + SMT + phản ví dụ chạy lại được trên CPython + phân loại nhãn) và ở **số đo thực nghiệm**, không nằm ở từng ý riêng lẻ. Vì 2611.36678 mới xuất hiện 8 ngày trước ngày kiểm tra và hướng này đang đông, nên tìm lại ngay trước khi nộp.
 
 ## 4. BibTeX (chỉ các bài đã mở được trang hoặc xuất hiện trong kết quả tìm kiếm có URL)
 
