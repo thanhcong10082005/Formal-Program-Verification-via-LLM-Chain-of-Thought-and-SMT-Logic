@@ -1248,7 +1248,9 @@ def unsupported_audit(steps, out: Path):
             note = "claim is also false on a sampled run"
         else:
             judgement = "unclear"
-            note = f"pre-state check: {pre}; {s['_detail']}"
+            note = f"pre-state check: {pre}"
+            if s["_detail"]:
+                note += f"; {s['_detail']}"
         rows.append({
             "program_id": s["program_id"], "claim_id": s["claim_id"],
             "category": s["category"], "line": s["line"],
