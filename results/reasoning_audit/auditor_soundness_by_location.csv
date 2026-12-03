@@ -1,0 +1,6 @@
+location,verified_claims,violation_found,violated_only_after_first_visit
+after_loop,84,0,0
+branch,52,0,0
+loop_body,59,12,0
+loop_header,164,32,32
+straight_line,164,0,0

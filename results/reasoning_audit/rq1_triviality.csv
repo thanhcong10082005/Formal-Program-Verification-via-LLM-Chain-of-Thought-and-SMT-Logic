@@ -1,0 +1,6 @@
+category,steps,first_round_VERIFIED,tautologies,tautologies_VERIFIED,initial_value_copies,initial_value_copies_VERIFIED,restate_program_assert
+all,885,442,22,20,105,71,127
+arithmetic,102,45,3,3,36,15,11
+conditionals,131,80,4,4,32,28,23
+loops,571,273,7,6,20,15,93
+unreachable,81,44,8,7,17,13,0

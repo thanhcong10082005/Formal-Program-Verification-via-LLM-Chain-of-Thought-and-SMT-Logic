@@ -1,0 +1,23 @@
+category,location,steps,VERIFIED,COUNTEREXAMPLE,UNREACHABLE,UNSUPPORTED,TRANSLATION_ERROR,UNKNOWN_TIMEOUT,refuted_pct_of_all,wilson95_pct,refuted_pct_of_decided,VERIFIED_but_falsified,refuted_or_falsified_pct_of_all
+all,loop_header,250,122,53,0,1,5,69,21.2,"[16.6, 26.7]",30.3,22,30.0
+all,loop_body,103,48,15,0,5,5,30,14.6,"[9.0, 22.6]",23.8,12,26.2
+all,branch,104,43,30,15,9,7,0,28.8,"[21.0, 38.2]",41.1,0,28.8
+all,straight_line,286,152,61,0,70,3,0,21.3,"[17.0, 26.4]",28.6,0,21.3
+all,after_loop,136,77,57,0,1,1,0,41.9,"[34.0, 50.3]",42.5,0,41.9
+all,no_statement,6,0,0,0,6,0,0,0.0,"[0.0, 39.0]",NA,0,0.0
+all,ANY_inside_loop,353,170,68,0,6,10,99,19.3,"[15.5, 23.7]",28.6,34,28.9
+arithmetic,branch,14,8,6,0,0,0,0,42.9,"[21.4, 67.4]",42.9,0,42.9
+arithmetic,straight_line,88,37,11,0,40,0,0,12.5,"[7.1, 21.0]",22.9,0,12.5
+conditionals,branch,36,18,5,0,9,4,0,13.9,"[6.1, 28.7]",21.7,0,13.9
+conditionals,straight_line,93,62,17,0,13,1,0,18.3,"[11.7, 27.3]",21.5,0,18.3
+conditionals,no_statement,2,0,0,0,2,0,0,0.0,"[0.0, 65.8]",NA,0,0.0
+loops,loop_header,250,122,53,0,1,5,69,21.2,"[16.6, 26.7]",30.3,22,30.0
+loops,loop_body,103,48,15,0,5,5,30,14.6,"[9.0, 22.6]",23.8,12,26.2
+loops,branch,38,16,19,0,0,3,0,50.0,"[34.8, 65.2]",54.3,0,50.0
+loops,straight_line,41,10,30,0,1,0,0,73.2,"[58.1, 84.3]",75.0,0,73.2
+loops,after_loop,136,77,57,0,1,1,0,41.9,"[34.0, 50.3]",42.5,0,41.9
+loops,no_statement,3,0,0,0,3,0,0,0.0,"[0.0, 56.1]",NA,0,0.0
+loops,ANY_inside_loop,353,170,68,0,6,10,99,19.3,"[15.5, 23.7]",28.6,34,28.9
+unreachable,branch,16,1,0,15,0,0,0,0.0,"[0.0, 19.4]",0.0,0,0.0
+unreachable,straight_line,64,43,3,0,16,2,0,4.7,"[1.6, 12.9]",6.5,0,4.7
+unreachable,no_statement,1,0,0,0,1,0,0,0.0,"[0.0, 79.3]",NA,0,0.0

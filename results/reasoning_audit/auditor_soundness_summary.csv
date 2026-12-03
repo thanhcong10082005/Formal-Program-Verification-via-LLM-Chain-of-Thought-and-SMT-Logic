@@ -1,0 +1,6 @@
+pipeline_status,proof_route,claims,violation_found,no_violation_found,never_reached_or_evaluated,not_checkable
+VERIFIED,complete_paths,301,22,279,0,0
+VERIFIED,feedback,81,10,71,0,0
+VERIFIED,loop_invariant,141,12,129,0,0
+UNREACHABLE,unsat_paths,15,0,0,15,0
+UNKNOWN_TIMEOUT,undecided,99,26,73,0,0

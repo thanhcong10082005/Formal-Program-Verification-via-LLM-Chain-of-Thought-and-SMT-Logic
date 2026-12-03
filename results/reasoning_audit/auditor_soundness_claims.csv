@@ -1,0 +1,638 @@
+program_id,claim_id,category,line,location,source_line_text,claim_text,pipeline_status,repaired_by_feedback,proof_route,outcome,witness_inputs,violating_visit,runs_reaching_line
+arithmetic/p0001.py,llm_claim_1_L2,arithmetic,2,straight_line,x = _initial_x,_initial_x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0001.py,llm_claim_2_L3,arithmetic,3,straight_line,y = _initial_y,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0001.py,llm_claim_3_L4,arithmetic,4,straight_line,res = x + y,y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0001.py,llm_claim_4_L5,arithmetic,5,straight_line,assert res == x + y,res == x + y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0002.py,llm_claim_4_L6,arithmetic,6,straight_line,assert (ok == 1) == (a == b + c or b == a + c or c == a + b),(ok == 1) == (a == b + c or b == a + c or c == a + b),VERIFIED,no,complete_paths,no_violation_found,,,1892
+arithmetic/p0003.py,llm_claim_3_L4,arithmetic,4,straight_line,assert (res == 1) == (n % 2 == 0 and n >= 8),(res == 1) == (n % 2 == 0 and n >= 8),VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0004.py,llm_claim_1_L4,arithmetic,4,straight_line,avg = (a + b) // 2,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0004.py,llm_claim_2_L5,arithmetic,5,straight_line,assert 2 * avg <= a + b and a + b <= 2 * avg + 1,avg == (a + b) // 2,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0004.py,llm_claim_3_L5,arithmetic,5,straight_line,assert 2 * avg <= a + b and a + b <= 2 * avg + 1,2 * avg <= a + b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0004.py,llm_claim_4_L5,arithmetic,5,straight_line,assert 2 * avg <= a + b and a + b <= 2 * avg + 1,a + b <= 2 * avg + 1,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0005.py,llm_claim_4_L5,arithmetic,5,straight_line,assert a == 2 * x and b == 4 * x,a == 2 * x and b == 4 * x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0008.py,llm_claim_1_L3,arithmetic,3,straight_line,r = 3 * x,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0008.py,llm_claim_2_L4,arithmetic,4,straight_line,assert r - x == 2 * x,r == 3 * x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0009.py,llm_claim_4_L5,arithmetic,5,straight_line,assert r == 3 * x,r == 3 * x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0010.py,llm_claim_1_L4,arithmetic,4,straight_line,if side > 0:,side == _initial_side,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0010.py,llm_claim_2_L4,arithmetic,4,straight_line,if side > 0:,perimeter == 4 * side,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0010.py,llm_claim_3_L5,arithmetic,5,branch,assert perimeter == 4 * side and perimeter >= 4,side > 0,VERIFIED,no,complete_paths,no_violation_found,,,1007
+arithmetic/p0010.py,llm_claim_4_L5,arithmetic,5,branch,assert perimeter == 4 * side and perimeter >= 4,perimeter >= 4,VERIFIED,no,complete_paths,no_violation_found,,,1007
+arithmetic/p0011.py,llm_claim_4_L5,arithmetic,5,branch,assert perimeter == 5 * side and perimeter > side,perimeter == 5 * side and perimeter > side,VERIFIED,no,complete_paths,no_violation_found,,,981
+arithmetic/p0012.py,llm_claim_1_L3,arithmetic,3,straight_line,d = 7 * h,h == _initial_h,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0012.py,llm_claim_2_L4,arithmetic,4,straight_line,if h >= 0:,d == 7 * h,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0012.py,llm_claim_3_L5,arithmetic,5,branch,assert d == 7 * h and d >= h,h >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1048
+arithmetic/p0013.py,llm_claim_1_L3,arithmetic,3,straight_line,r = n % 2,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0013.py,llm_claim_2_L4,arithmetic,4,straight_line,assert r == 0 or r == 1,r == 0 or r == 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0014.py,llm_claim_1_L4,arithmetic,4,straight_line,med = (a + b) // 2,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0014.py,llm_claim_2_L5,arithmetic,5,straight_line,if a > 0 and b > 0:,med == (a + b) // 2,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0014.py,llm_claim_3_L6,arithmetic,6,branch,assert med >= 1 and 2 * med <= a + b,a > 0 and b > 0,VERIFIED,no,complete_paths,no_violation_found,,,722
+arithmetic/p0015.py,llm_claim_1_L3,arithmetic,3,straight_line,d = n % 10,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0015.py,llm_claim_2_L4,arithmetic,4,straight_line,if n >= 0:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0015.py,llm_claim_3_L5,arithmetic,5,branch,assert 0 <= d and d < 10 and (n - d) % 10 == 0,0 <= d and d < 10 and (n - d) % 10 == 0,VERIFIED,no,complete_paths,no_violation_found,,,1039
+arithmetic/p0016.py,llm_claim_1_L4,arithmetic,4,straight_line,avg = (a + b) // 2,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0016.py,llm_claim_2_L5,arithmetic,5,straight_line,assert 2 * avg == a + b,avg == (a + b) // 2,VERIFIED,no,complete_paths,no_violation_found,,,1675
+arithmetic/p0018.py,llm_claim_4_L5_verified_by_feedback,arithmetic,5,straight_line,assert b == 4 * x,b == 2 * x + 2,VERIFIED,yes,feedback,no_violation_found,,,1519
+arithmetic/p0020.py,llm_claim_4_L5_verified_by_feedback,arithmetic,5,branch,assert perimeter >= 4,side >= 1 or perimeter < 4,VERIFIED,yes,feedback,no_violation_found,,,1050
+arithmetic/p0021.py,llm_claim_2_L3,arithmetic,3,straight_line,perimeter = 5 * side,side == _initial_side,VERIFIED,no,complete_paths,no_violation_found,,,1520
+arithmetic/p0021.py,llm_claim_3_L4,arithmetic,4,straight_line,assert perimeter > side,perimeter == 5 * side,VERIFIED,no,complete_paths,no_violation_found,,,1520
+arithmetic/p0022.py,llm_claim_1_L3,arithmetic,3,straight_line,d = 7 * h,h == _initial_h,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0022.py,llm_claim_2_L4,arithmetic,4,straight_line,assert d >= h,d == 7 * h,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0022.py,llm_claim_3_L4_verified_by_feedback,arithmetic,4,straight_line,assert d >= h,h >= 0 or d < h,VERIFIED,yes,feedback,no_violation_found,,,1519
+arithmetic/p0023.py,llm_claim_1_L4,arithmetic,4,straight_line,med = a + b // 2,a == _initial_a,VERIFIED,no,complete_paths,no_violation_found,,,1676
+arithmetic/p0023.py,llm_claim_2_L4,arithmetic,4,straight_line,med = a + b // 2,b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1676
+arithmetic/p0023.py,llm_claim_3_L5,arithmetic,5,straight_line,if a > 0 and b > 0:,med == a + b // 2,VERIFIED,no,complete_paths,no_violation_found,,,1676
+arithmetic/p0024.py,llm_claim_3_L5_verified_by_feedback,arithmetic,5,branch,assert d > 0,d >= 0,VERIFIED,yes,feedback,no_violation_found,,,455
+arithmetic/p0026.py,llm_claim_3_L5,arithmetic,5,straight_line,assert r <= 9,r >= 0 and r <= 10,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0027.py,llm_claim_2_L5,arithmetic,5,branch,assert (res == 1) == (n % 2 == 0 and n >= 8),n >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1039
+arithmetic/p0027.py,llm_claim_3_L5_verified_by_feedback,arithmetic,5,branch,assert (res == 1) == (n % 2 == 0 and n >= 8),(res == 1) == (n % 2 == 0 and n >= 8) if n >= 8 else (res == 1) == (n % 2 == 0),VERIFIED,yes,feedback,no_violation_found,,,1039
+arithmetic/p0029.py,llm_claim_2_L4,arithmetic,4,straight_line,if x > 0:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1520
+arithmetic/p0030.py,llm_claim_1_L3,arithmetic,3,straight_line,q = (n + 1) // 3,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0030.py,llm_claim_2_L4,arithmetic,4,straight_line,if n >= 0:,q == (n + 1) // 3,VERIFIED,no,complete_paths,no_violation_found,,,1519
+arithmetic/p0030.py,llm_claim_3_L5,arithmetic,5,branch,assert 3 * q >= n,n >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1069
+conditionals/p0001.py,llm_claim_1_L3,conditionals,3,straight_line,if x < 0:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0001.py,llm_claim_2_L4,conditionals,4,branch,y = -x,x < 0,VERIFIED,no,complete_paths,no_violation_found,,,459
+conditionals/p0001.py,llm_claim_3_L6,conditionals,6,branch,y = x,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1060
+conditionals/p0001.py,llm_claim_4_L7,conditionals,7,straight_line,assert y >= 0 and (y == x or y == -x),y >= 0 and (y == x or y == -x),VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0002.py,llm_claim_1_L4,conditionals,4,straight_line,if x < y:,x == _initial_x and y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0002.py,llm_claim_2_L5,conditionals,5,branch,z = x,x < y,VERIFIED,no,complete_paths,no_violation_found,,,789
+conditionals/p0002.py,llm_claim_3_L7,conditionals,7,branch,z = y,x >= y,VERIFIED,no,complete_paths,no_violation_found,,,886
+conditionals/p0002.py,llm_claim_4_L8,conditionals,8,straight_line,assert z <= x and z <= y and (z == x or z == y),z <= x and z <= y and (z == x or z == y),VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0003.py,llm_claim_3_L4,conditionals,4,straight_line,if x % 2 == 0:,flag == 0 or flag == 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0003.py,llm_claim_4_L6,conditionals,6,straight_line,assert (flag == 1) == (x % 2 == 0),(flag == 1) == (x % 2 == 0),VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0004.py,llm_claim_1_L4,conditionals,4,straight_line,if a == b:,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0004.py,llm_claim_2_L8,conditionals,8,straight_line,assert (eq == 1 and a == b) or (eq == 0 and a != b),(eq == 1 and a == b) or (eq == 0 and a != b),VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0005.py,llm_claim_1_L3,conditionals,3,straight_line,if x < 18:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0005.py,llm_claim_3_L10,conditionals,10,straight_line,assert r == 3 * x,r == 3 * x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0006.py,llm_claim_1_L3,conditionals,3,straight_line,if x == 0:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0006.py,llm_claim_3_L7,conditionals,7,branch,r = x + y,y == 2 * x,VERIFIED,no,complete_paths,no_violation_found,,,1451
+conditionals/p0006.py,llm_claim_4_L8,conditionals,8,straight_line,assert r == 3 * x,r == 3 * x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0007.py,llm_claim_1_L5,conditionals,5,straight_line,if a <= b and a <= c:,a == _initial_a and b == _initial_b and c == _initial_c,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0007.py,llm_claim_2_L11,conditionals,11,straight_line,assert m <= a and m <= b and m <= c and (m == a or m == b or m == c),m <= a and m <= b and m <= c,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0007.py,llm_claim_3_L11,conditionals,11,straight_line,assert m <= a and m <= b and m <= c and (m == a or m == b or m == c),m == a or m == b or m == c,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0008.py,llm_claim_1_L4,conditionals,4,straight_line,if a >= b:,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0008.py,llm_claim_2_L5,conditionals,5,branch,m = a,a >= b,VERIFIED,no,complete_paths,no_violation_found,,,917
+conditionals/p0008.py,llm_claim_3_L7,conditionals,7,branch,m = b,a < b,VERIFIED,no,complete_paths,no_violation_found,,,758
+conditionals/p0008.py,llm_claim_4_L8,conditionals,8,straight_line,assert m >= a and m >= b and (m == a or m == b),m >= a and m >= b and (m == a or m == b),VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0009.py,llm_claim_1_L5,conditionals,5,straight_line,if (a <= b and b <= c) or (c <= b and b <= a):,a == _initial_a and b == _initial_b and c == _initial_c,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0009.py,llm_claim_2_L11,conditionals,11,straight_line,assert (med == a or med == b or med == c) and not (med < a and med < b and med < c),(med == a or med == b or med == c) and not (med < a and med < b and med < c),VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0010.py,llm_claim_1_L4,conditionals,4,straight_line,if cost > sell:,cost == _initial_cost and sell == _initial_sell,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0010.py,llm_claim_2_L8,conditionals,8,straight_line,if cost >= 0 and sell >= 0:,loss == (cost - sell if cost > sell else 0),VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0010.py,llm_claim_3_L9,conditionals,9,branch,assert loss >= 0 and (cost <= sell or loss == cost - sell),cost >= 0 and sell >= 0,VERIFIED,no,complete_paths,no_violation_found,,,870
+conditionals/p0011.py,llm_claim_1_L3,conditionals,3,straight_line,if m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12:,m == _initial_m,VERIFIED,no,complete_paths,no_violation_found,,,1520
+conditionals/p0012.py,llm_claim_1_L4,conditionals,4,straight_line,if (a < 0 and b > 0) or (a > 0 and b < 0):,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0013.py,llm_claim_4_L9,conditionals,9,straight_line,assert (be == 1) == (cost == sell),(be == 1) == (cost == sell),VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0014.py,llm_claim_1_L3,conditionals,3,straight_line,if m == 4 or m == 6 or m == 9 or m == 11:,m == _initial_m,VERIFIED,no,complete_paths,no_violation_found,,,1520
+conditionals/p0014.py,llm_claim_3_L8,conditionals,8,branch,assert not (res == 1) or (m >= 4 and m <= 11),not (res == 1) or (m >= 4 and m <= 11),VERIFIED,no,complete_paths,no_violation_found,,,430
+conditionals/p0015.py,llm_claim_1_L5,conditionals,5,straight_line,if a == b and b == c:,a == _initial_a and b == _initial_b and c == _initial_c,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0015.py,llm_claim_2_L11,conditionals,11,straight_line,assert (cnt == 1 or cnt == 2 or cnt == 3) and ((cnt == 3) == (a == b and b == c)),cnt >= 1 and cnt <= 3,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0015.py,llm_claim_3_L11,conditionals,11,straight_line,assert (cnt == 1 or cnt == 2 or cnt == 3) and ((cnt == 3) == (a == b and b == c)),(cnt == 3) == (a == b and b == c),VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0015.py,llm_claim_4_L11,conditionals,11,straight_line,assert (cnt == 1 or cnt == 2 or cnt == 3) and ((cnt == 3) == (a == b and b == c)),(cnt == 2) == ((a == b or b == c or a == c) and not (a == b and b == c)),VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0016.py,llm_claim_3_L10,conditionals,10,straight_line,if c1 != 0:,lk1 == (1 if _initial_cond1 != 0 else 0),VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0016.py,llm_claim_4_L14,conditionals,14,straight_line,assert lk1 == 0 and lk2 == 0,lk1 == 0 and lk2 == 0,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0017.py,llm_claim_1_L5,conditionals,5,straight_line,if x < lo:,x == _initial_x and lo == _initial_lo and hi == _initial_hi,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0017.py,llm_claim_2_L11,conditionals,11,straight_line,if lo <= hi:,(r == lo and x < lo) or (r == hi and x > hi) or (r == x and lo <= x <= hi),VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0017.py,llm_claim_3_L12,conditionals,12,branch,assert lo <= r and r <= hi,lo <= r and r <= hi,VERIFIED,no,complete_paths,no_violation_found,,,926
+conditionals/p0018.py,llm_claim_4_L10,conditionals,10,straight_line,assert m >= a and m >= b and m >= c and (m == a or m == b or m == c),m >= a and m >= b and m >= c and (m == a or m == b or m == c),VERIFIED,no,complete_paths,no_violation_found,,,1894
+conditionals/p0019.py,llm_claim_1_L6,conditionals,6,straight_line,if x1 >= x2:,x1 >= 0 or x1 < 0,VERIFIED,no,complete_paths,no_violation_found,,,2131
+conditionals/p0019.py,llm_claim_2_L10,conditionals,10,straight_line,if y1 >= y2:,y1 >= 0 or y1 < 0,VERIFIED,no,complete_paths,no_violation_found,,,2131
+conditionals/p0019.py,llm_claim_3_L14,conditionals,14,straight_line,d = dx + dy,dx >= 0 and dy >= 0,VERIFIED,no,complete_paths,no_violation_found,,,2131
+conditionals/p0019.py,llm_claim_4_L15,conditionals,15,straight_line,assert d >= 0 and d >= dx and d >= dy,d >= 0 and d >= dx and d >= dy,VERIFIED,no,complete_paths,no_violation_found,,,2131
+conditionals/p0020.py,llm_claim_1_L3,conditionals,3,straight_line,if x > 0:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0020.py,llm_claim_2_L9,conditionals,9,straight_line,assert (x > 0 and s == 1) or (x < 0 and s == -1) or (x == 0 and s == 0),(x > 0 and s == 1) or (x < 0 and s == -1) or (x == 0 and s == 0),VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0021.py,llm_claim_1_L3,conditionals,3,straight_line,if x <= 0:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1520
+conditionals/p0021.py,llm_claim_2_L4,conditionals,4,branch,y = -x,x <= 0,VERIFIED,no,complete_paths,no_violation_found,,,508
+conditionals/p0021.py,llm_claim_3_L6,conditionals,6,branch,y = x,x > 0,VERIFIED,no,complete_paths,no_violation_found,,,1012
+conditionals/p0022.py,llm_claim_2_L4,conditionals,4,straight_line,if x > y:,x == _initial_x and y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0022.py,llm_claim_3_L5,conditionals,5,branch,z = x,x > y,VERIFIED,no,complete_paths,no_violation_found,,,791
+conditionals/p0022.py,llm_claim_4_L8_verified_by_feedback,conditionals,8,straight_line,assert z <= x and z <= y,z >= x and z >= y,VERIFIED,yes,feedback,no_violation_found,,,1675
+conditionals/p0023.py,llm_claim_1_L3,conditionals,3,straight_line,if x < 18:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0023.py,llm_claim_4_L9_verified_by_feedback,conditionals,9,straight_line,assert r == 3 * x,(x >= 18) or (r == 3 * x + 1),VERIFIED,yes,feedback,no_violation_found,,,1519
+conditionals/p0024.py,llm_claim_1_L3,conditionals,3,straight_line,if x <= 1:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1520
+conditionals/p0024.py,llm_claim_2_L4,conditionals,4,branch,r = 0,x <= 1,VERIFIED,no,complete_paths,no_violation_found,,,595
+conditionals/p0024.py,llm_claim_3_L6,conditionals,6,branch,r = 3 * x,x > 1,VERIFIED,no,complete_paths,no_violation_found,,,925
+conditionals/p0025.py,llm_claim_1_L5,conditionals,5,straight_line,if a < b and a < c:,a == _initial_a and b == _initial_b and c == _initial_c,VERIFIED,no,complete_paths,no_violation_found,,,1893
+conditionals/p0026.py,llm_claim_1_L5,conditionals,5,straight_line,if a <= b and b <= c:,a == _initial_a and b == _initial_b and c == _initial_c,VERIFIED,no,complete_paths,no_violation_found,,,1893
+conditionals/p0027.py,llm_claim_4_L9_verified_by_feedback,conditionals,9,branch,assert loss >= 0,loss <= 0,VERIFIED,yes,feedback,no_violation_found,,,874
+conditionals/p0028.py,llm_claim_1_L3,conditionals,3,straight_line,if m % 2 == 1:,m == _initial_m,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0028.py,llm_claim_2_L7,conditionals,7,straight_line,if 1 <= m and m <= 12:,res == (m % 2),VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0028.py,llm_claim_3_L8,conditionals,8,branch,assert not (m == 8) or res == 1,1 <= m and m <= 12,VERIFIED,no,complete_paths,no_violation_found,,,471
+conditionals/p0029.py,llm_claim_1_L4,conditionals,4,straight_line,if (a <= 0 and b >= 0) or (a >= 0 and b <= 0):,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1676
+conditionals/p0030.py,llm_claim_2_L12,conditionals,12,straight_line,assert cnt <= 3,cnt >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0030.py,llm_claim_3_L12,conditionals,12,straight_line,assert cnt <= 3,cnt <= 4,VERIFIED,no,complete_paths,no_violation_found,,,1892
+conditionals/p0031.py,llm_claim_2_L5,conditionals,5,straight_line,if c1 != 0:,lk == 0,VERIFIED,no,complete_paths,no_violation_found,,,1676
+conditionals/p0031.py,llm_claim_3_L7,conditionals,7,straight_line,if c2 != 0:,lk == 1 or lk == 0,VERIFIED,no,complete_paths,no_violation_found,,,1676
+conditionals/p0033.py,llm_claim_2_L7_verified_by_feedback,conditionals,7,branch,m = b,b > m,VERIFIED,yes,feedback,no_violation_found,,,872
+conditionals/p0033.py,llm_claim_4_L10_verified_by_feedback,conditionals,10,straight_line,assert m >= a and m >= b and m >= c,m >= a and m >= b and (not (b > m) or m >= c),VERIFIED,yes,feedback,no_violation_found,,,1893
+conditionals/p0034.py,llm_claim_2_L3,conditionals,3,straight_line,if x >= 0:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0035.py,llm_claim_1_L3,conditionals,3,straight_line,if inc <= 100:,inc == _initial_inc,VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0035.py,llm_claim_2_L7,conditionals,7,straight_line,if inc >= 0:,(inc <= 100 and net == inc) or (inc > 100 and net == inc - 20),VERIFIED,no,complete_paths,no_violation_found,,,1519
+conditionals/p0036.py,llm_claim_1_L5,conditionals,5,straight_line,if a + b > c and b + c > a:,a == _initial_a and b == _initial_b and c == _initial_c,VERIFIED,no,complete_paths,no_violation_found,,,1893
+conditionals/p0036.py,llm_claim_3_L10,conditionals,10,branch,assert not (valid == 1) or a + c > b,a > 0 and b > 0 and c > 0,VERIFIED,no,complete_paths,no_violation_found,,,488
+conditionals/p0037.py,llm_claim_1_L3,conditionals,3,straight_line,if y % 4 == 0:,y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1520
+conditionals/p0037.py,llm_claim_3_L8,conditionals,8,branch,assert not (y % 100 == 0 and y % 400 != 0) or leap == 0,y > 0,VERIFIED,no,complete_paths,no_violation_found,,,987
+conditionals/p0038.py,llm_claim_1_L6,conditionals,6,straight_line,if l1 <= r2:,l1 == _initial_l1 and r1 == _initial_r1 and l2 == _initial_l2 and r2 == _initial_r2,VERIFIED,no,complete_paths,no_violation_found,,,2132
+conditionals/p0039.py,llm_claim_1_L4,conditionals,4,straight_line,if x < cap:,x == _initial_x and cap == _initial_cap,VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0039.py,llm_claim_2_L8,conditionals,8,straight_line,if x <= cap:,nx == (x + 2 if x < cap else cap),VERIFIED,no,complete_paths,no_violation_found,,,1675
+conditionals/p0040.py,llm_claim_1_L4,conditionals,4,straight_line,if x >= 0 and y >= 0:,x == _initial_x and y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0001.py,llm_claim_2_L8,loops,8,loop_header,while step_1 < bound_1:,i == _initial_i + step_1 and k == _initial_k - step_1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,27
+loops/p0001.py,llm_claim_3_L12,loops,12,after_loop,assert 1 <= i + k and i + k <= 2 and (i >= 1),i + k == _initial_i + _initial_k,VERIFIED,no,loop_invariant,no_violation_found,,,27
+loops/p0002.py,llm_claim_1_L7,loops,7,loop_header,while i < n:,i == k,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,9
+loops/p0002.py,llm_claim_2_L7,loops,7,loop_header,while i < n:,i <= n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,9
+loops/p0002.py,llm_claim_3_L10,loops,10,after_loop,assert i == k and k == n,i == k,VERIFIED,no,loop_invariant,no_violation_found,,,9
+loops/p0002.py,llm_claim_4_L10,loops,10,after_loop,assert i == k and k == n,k == n,VERIFIED,no,loop_invariant,no_violation_found,,,9
+loops/p0003.py,llm_claim_2_L5,loops,5,loop_header,while i > 0:,i >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1020
+loops/p0003.py,llm_claim_3_L6,loops,6,loop_body,i = i - 1,i >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,953
+loops/p0003.py,llm_claim_4_L7,loops,7,after_loop,assert i >= 0,i == 0,VERIFIED,no,loop_invariant,no_violation_found,,,1020
+loops/p0004.py,llm_claim_1_L7,loops,7,loop_header,while i <= k:,i == j,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,10
+loops/p0004.py,llm_claim_2_L8,loops,8,loop_body,i = i + 1,i <= k + 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,8
+loops/p0004.py,llm_claim_3_L10,loops,10,after_loop,assert j == i,j == i,VERIFIED,no,loop_invariant,no_violation_found,,,10
+loops/p0005.py,llm_claim_1_L7,loops,7,loop_header,while j > 0 and n > 0:,j == n and k == n and n > 0,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_j"": 1, ""_initial_n"": 1, ""_initial_k"": 1}",2,1
+loops/p0005.py,llm_claim_2_L8,loops,8,loop_body,j = j - 1,j >= 0 and k >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,8
+loops/p0005.py,llm_claim_3_L9,loops,9,loop_body,k = k - 1,j + 1 == k + 1,VERIFIED,no,loop_invariant,violation_found,"{""_initial_j"": 1, ""_initial_n"": 1, ""_initial_k"": 1}",1,1
+loops/p0005.py,llm_claim_4_L10,loops,10,after_loop,assert k == 0,k == 0,VERIFIED,no,loop_invariant,no_violation_found,,,8
+loops/p0006.py,llm_claim_2_L7,loops,7,loop_header,while i < j:,i >= _initial_i and k >= _initial_k and i <= j,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,546
+loops/p0006.py,llm_claim_3_L9,loops,9,loop_body,i = i + 1,k - i == _initial_k - _initial_i,VERIFIED,no,loop_invariant,violation_found,"{""_initial_i"": 0, ""_initial_j"": 1, ""_initial_k"": 1}",1,1
+loops/p0006.py,llm_claim_4_L10,loops,10,after_loop,assert k > j - i,k > j - i,VERIFIED,no,loop_invariant,no_violation_found,,,546
+loops/p0007.py,llm_claim_1_L7,loops,7,loop_header,while i < n:,i == _initial_i and k == _initial_k and n == _initial_n,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_i"": 0, ""_initial_k"": 0, ""_initial_n"": 1}",2,2
+loops/p0007.py,llm_claim_2_L7,loops,7,loop_header,while i < n:,i >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,15
+loops/p0007.py,llm_claim_3_L8,loops,8,loop_body,i = i + 1,k == i + (_initial_k - _initial_i),VERIFIED,no,loop_invariant,no_violation_found,,,7
+loops/p0007.py,llm_claim_4_L10,loops,10,after_loop,assert k >= n,k >= n,VERIFIED,no,loop_invariant,no_violation_found,,,15
+loops/p0008.py,llm_claim_1_L5,loops,5,straight_line,if not l > 0:,l == _initial_l,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0008.py,llm_claim_2_L7,loops,7,loop_header,while i < n:,i == l,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_l"": 1, ""_initial_n"": 2}",2,4
+loops/p0008.py,llm_claim_3_L8,loops,8,loop_body,i = i + 1,i < n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,329
+loops/p0008.py,llm_claim_4_L9,loops,9,after_loop,assert l >= 1,l >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,1094
+loops/p0009.py,llm_claim_1_L5,loops,5,loop_header,while step_1 < bound_1:,x == 4 * step_1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0009.py,llm_claim_2_L5,loops,5,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0009.py,llm_claim_3_L5_verified_by_feedback,loops,5,loop_header,while step_1 < bound_1:,step_1 <= bound_1 or bound_1 < 0,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0009.py,llm_claim_4_L8,loops,8,after_loop,assert not x % 4 != 0,x % 4 == 0,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0010.py,llm_claim_1_L5,loops,5,straight_line,if not r > _initial_i + _initial_j:,r == _initial_r,VERIFIED,no,complete_paths,no_violation_found,,,1892
+loops/p0010.py,llm_claim_2_L7,loops,7,loop_header,while i > 0:,i + j == _initial_i + _initial_j,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,722
+loops/p0010.py,llm_claim_3_L10_verified_by_feedback,loops,10,after_loop,assert r > i + j,r > i + j,VERIFIED,yes,feedback,no_violation_found,,,722
+loops/p0010.py,llm_claim_4_L10,loops,10,after_loop,assert r > i + j,r > _initial_i + _initial_j,VERIFIED,no,loop_invariant,no_violation_found,,,722
+loops/p0011.py,llm_claim_1_L10,loops,10,loop_header,while cnt > 0:,res + cnt == a + _initial_b,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1207
+loops/p0011.py,llm_claim_2_L11,loops,11,loop_body,cnt = cnt - 1,cnt >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1128
+loops/p0011.py,llm_claim_3_L13,loops,13,after_loop,assert res == a + b,res == a + b,VERIFIED,no,loop_invariant,no_violation_found,,,1207
+loops/p0012.py,llm_claim_1_L9,loops,9,loop_header,while step_1 < bound_1:,w == x,VERIFIED,no,complete_paths,no_violation_found,,,2131
+loops/p0012.py,llm_claim_2_L9,loops,9,loop_header,while step_1 < bound_1:,y == z,VERIFIED,no,complete_paths,no_violation_found,,,2131
+loops/p0012.py,llm_claim_3_L9,loops,9,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,2131
+loops/p0012.py,llm_claim_4_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,step_1 <= bound_1 or bound_1 < 0,VERIFIED,yes,feedback,no_violation_found,,,2131
+loops/p0013.py,llm_claim_1_L5,loops,5,loop_header,while step_1 < bound_1:,x == 1 + 2 * step_1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0013.py,llm_claim_2_L5,loops,5,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0013.py,llm_claim_3_L5_verified_by_feedback,loops,5,loop_header,while step_1 < bound_1:,step_1 <= bound_1 or bound_1 < 0,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0013.py,llm_claim_4_L8,loops,8,after_loop,assert x % 2 != 0,x % 2 == 1,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0014.py,llm_claim_1_L7_verified_by_feedback,loops,7,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 < 0 or step_1 <= bound_1),VERIFIED,yes,feedback,no_violation_found,,,1892
+loops/p0015.py,llm_claim_2_L11,loops,11,loop_header,while step_1 < bound_1:,x + y == k,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,239
+loops/p0015.py,llm_claim_3_L20,loops,20,after_loop,assert x + y == k,x + y == k,VERIFIED,no,loop_invariant,no_violation_found,,,239
+loops/p0016.py,llm_claim_2_L5,loops,5,loop_header,while x < 10:,x < 10,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": -1}",12,1
+loops/p0016.py,llm_claim_3_L6,loops,6,loop_body,x = x + 1,x >= 0,VERIFIED,no,loop_invariant,violation_found,"{""_initial_x"": -1}",1,1
+loops/p0016.py,llm_claim_4_L7,loops,7,after_loop,assert x == 10,x == 10,VERIFIED,no,loop_invariant,no_violation_found,,,491
+loops/p0017.py,llm_claim_2_L6,loops,6,loop_header,while x < 100 and y < 100:,x < 100 and y < 100,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": 99, ""_initial_y"": 99}",2,1
+loops/p0017.py,llm_claim_3_L7,loops,7,loop_body,x = x + 1,x >= _initial_x and y >= _initial_y,VERIFIED,no,loop_invariant,no_violation_found,,,1379
+loops/p0017.py,llm_claim_4_L9,loops,9,after_loop,assert x == 100 or y == 100,x == 100 or y == 100,VERIFIED,no,loop_invariant,no_violation_found,,,1379
+loops/p0018.py,llm_claim_1_L5_verified_by_feedback,loops,5,straight_line,if not (_initial_x == _initial_y and _initial_y == 0):,not (_initial_x == _initial_y and _initial_y == 0) or (x == 4 * y and x >= 0),VERIFIED,yes,feedback,no_violation_found,,,1892
+loops/p0018.py,llm_claim_2_L8,loops,8,loop_header,while step_1 < bound_1:,x == 4 * y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,11
+loops/p0018.py,llm_claim_3_L8,loops,8,loop_header,while step_1 < bound_1:,step_1 >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,11
+loops/p0018.py,llm_claim_4_L12,loops,12,after_loop,assert x == 4 * y and x >= 0,x == 4 * y and x >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,11
+loops/p0019.py,llm_claim_1_L5,loops,5,straight_line,if not (_initial_x == _initial_y and _initial_y == 0):,x == _initial_x and y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1892
+loops/p0019.py,llm_claim_2_L8,loops,8,loop_header,while step_1 < bound_1:,x == y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,13
+loops/p0019.py,llm_claim_3_L8,loops,8,loop_header,while step_1 < bound_1:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,13
+loops/p0019.py,llm_claim_4_L12,loops,12,after_loop,assert x == y and x >= 0,x == y and x >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,13
+loops/p0020.py,llm_claim_1_L9,loops,9,loop_header,while step_1 < bound_1:,x == y and z == -2 * step_1 and x + y + z == 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,7
+loops/p0020.py,llm_claim_2_L14,loops,14,after_loop,assert x == y and x >= 0 and (x + y + z == 0),x == y and x >= 0 and x + y + z == 0,VERIFIED,no,loop_invariant,no_violation_found,,,7
+loops/p0021.py,llm_claim_1_L8,loops,8,loop_header,while step_1 < bound_1:,step_1 >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1642
+loops/p0021.py,llm_claim_2_L8,loops,8,loop_header,while step_1 < bound_1:,x >= _initial_x or y >= _initial_y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1642
+loops/p0021.py,llm_claim_4_L14,loops,14,after_loop,assert x > 0 or y > 0,x > 0 or y > 0,VERIFIED,no,loop_invariant,no_violation_found,,,1642
+loops/p0022.py,llm_claim_1_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 < 0 or step_1 <= bound_1),VERIFIED,yes,feedback,no_violation_found,,,1923
+loops/p0022.py,llm_claim_2_L9,loops,9,loop_header,while step_1 < bound_1:,x >= _initial_x and y >= _initial_y and z >= _initial_z,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1923
+loops/p0022.py,llm_claim_4_L17,loops,17,after_loop,assert x > 0 or y > 0 or z > 0,x > 0 or y > 0 or z > 0,VERIFIED,no,loop_invariant,no_violation_found,,,1923
+loops/p0023.py,llm_claim_1_L3,loops,3,straight_line,if not _initial_x >= 0:,_initial_x >= 0 or True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0023.py,llm_claim_2_L5,loops,5,loop_header,while x >= 0 and x < 10:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1020
+loops/p0023.py,llm_claim_3_L6,loops,6,loop_body,x = x + 1,x == _initial_x + (x - _initial_x),VERIFIED,no,loop_invariant,no_violation_found,,,479
+loops/p0023.py,llm_claim_4_L7,loops,7,after_loop,assert x >= 10,x >= 10,VERIFIED,no,loop_invariant,no_violation_found,,,1020
+loops/p0024.py,llm_claim_2_L5,loops,5,loop_header,while x < 100 and x >= 0:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1018
+loops/p0024.py,llm_claim_3_L6,loops,6,loop_body,x = x + 1,x < 100,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,848
+loops/p0024.py,llm_claim_4_L7,loops,7,after_loop,assert x >= 100,x >= 100,VERIFIED,no,loop_invariant,no_violation_found,,,1018
+loops/p0025.py,llm_claim_2_L14,loops,14,loop_body,if tmp != 0:,x < 100 and z > 100,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,86
+loops/p0025.py,llm_claim_3_L19,loops,19,after_loop,assert x >= 100 or z <= 100,x >= 100 or z <= 100,VERIFIED,no,loop_invariant,no_violation_found,,,133
+loops/p0026.py,llm_claim_1_L4,loops,4,straight_line,if not _initial_x < y:,x == _initial_x and y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0026.py,llm_claim_2_L6,loops,6,loop_header,while x < y:,x < y,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": 0, ""_initial_y"": 1}",2,1
+loops/p0026.py,llm_claim_3_L7,loops,7,loop_body,x = x + 100,x >= _initial_x,VERIFIED,no,loop_invariant,no_violation_found,,,796
+loops/p0027.py,llm_claim_1_L8,loops,8,loop_header,while step_1 < bound_1:,y == z,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0027.py,llm_claim_2_L8,loops,8,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0027.py,llm_claim_3_L8,loops,8,loop_header,while step_1 < bound_1:,y == w + 1 + step_1,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0027.py,llm_claim_4_L8,loops,8,loop_header,while step_1 < bound_1:,z == w + 1 + step_1,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0028.py,llm_claim_1_L5_verified_by_feedback,loops,5,straight_line,if not (_initial_x == 1 and _initial_y == 1):,not (_initial_x == 1 and _initial_y == 1) or True,VERIFIED,yes,feedback,no_violation_found,,,1892
+loops/p0028.py,llm_claim_2_L8,loops,8,loop_header,while step_1 < bound_1:,step_1 >= 0 and y >= 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,9
+loops/p0028.py,llm_claim_3_L12,loops,12,after_loop,assert y >= 1,y >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,9
+loops/p0029.py,llm_claim_1_L4,loops,4,loop_header,while j >= i:,j >= i,VERIFIED,no,complete_paths,violation_found,{},5,1
+loops/p0029.py,llm_claim_2_L5,loops,5,loop_body,i = i + 2,i == 1 + 2 * (10 - j) // 3,UNKNOWN_TIMEOUT,no,undecided,violation_found,{},2,1
+loops/p0029.py,llm_claim_3_L6,loops,6,loop_body,j = -1 + j,j == 10 - (i - 1) // 2,VERIFIED,no,loop_invariant,violation_found,{},1,1
+loops/p0029.py,llm_claim_4_L7,loops,7,after_loop,assert j == 6,j == 6,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0030.py,llm_claim_1_L4,loops,4,loop_header,while x < N:,x % 2 == 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0030.py,llm_claim_2_L4,loops,4,loop_header,while x < N:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0030.py,llm_claim_3_L6,loops,6,after_loop,assert not x % 2 != 0,x % 2 == 0,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0031.py,llm_claim_2_L6,loops,6,loop_header,while x < n:,x >= 0 and x <= n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,59
+loops/p0031.py,llm_claim_3_L7,loops,7,loop_body,x = x + 1,x < n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,59
+loops/p0031.py,llm_claim_4_L8,loops,8,after_loop,assert x == n,x == n,VERIFIED,no,loop_invariant,no_violation_found,,,59
+loops/p0032.py,llm_claim_1_L4,loops,4,loop_header,while x < 1024:,x == y,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0032.py,llm_claim_2_L5,loops,5,loop_body,x = x + 1,x >= _initial_x,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0032.py,llm_claim_3_L6,loops,6,loop_body,y = y + 1,y == x,VERIFIED,no,loop_invariant,violation_found,"{""_initial_x"": 0}",1,1
+loops/p0032.py,llm_claim_4_L7,loops,7,after_loop,assert x == y,x == y,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0033.py,llm_claim_2_L8,loops,8,loop_header,while x < 0:,x < 0,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_nd_1"": 0, ""_initial_LARGE_INT"": 1}",12,1
+loops/p0033.py,llm_claim_4_L11,loops,11,after_loop,assert y > 0,y > 0,VERIFIED,no,loop_invariant,no_violation_found,,,769
+loops/p0034.py,llm_claim_3_L6,loops,6,loop_header,while x > 0:,x == y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,48
+loops/p0034.py,llm_claim_4_L6,loops,6,loop_header,while x > 0:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,48
+loops/p0035.py,llm_claim_1_L6_verified_by_feedback,loops,6,straight_line,if not x >= 0:,not x >= 0 or True,VERIFIED,yes,feedback,no_violation_found,,,1893
+loops/p0035.py,llm_claim_2_L8_verified_by_feedback,loops,8,straight_line,if not y >= 0:,not (y >= 0) or True,VERIFIED,yes,feedback,no_violation_found,,,1339
+loops/p0035.py,llm_claim_4_L13,loops,13,loop_header,while step_1 < bound_1:,0 <= i <= y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,516
+loops/p0036.py,llm_claim_1_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 <= 0 or step_1 < bound_1),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_bound_1"": 1, ""_initial_nd_1"": 0}",2,7
+loops/p0036.py,llm_claim_2_L9,loops,9,loop_header,while step_1 < bound_1:,c >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1221
+loops/p0036.py,llm_claim_3_L17,loops,17,branch,assert c != n,c != n,VERIFIED,no,loop_invariant,no_violation_found,,,1221
+loops/p0037.py,llm_claim_1_L6_verified_by_feedback,loops,6,loop_header,while step_1 < bound_1:,step_1 <= bound_1 or bound_1 < 0,VERIFIED,yes,feedback,no_violation_found,,,1675
+loops/p0037.py,llm_claim_2_L6,loops,6,loop_header,while step_1 < bound_1:,0 <= c <= 4,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0037.py,llm_claim_3_L13,loops,13,after_loop,if c != 4:,0 <= c <= 4,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0037.py,llm_claim_4_L14,loops,14,branch,assert c <= 4,c <= 4,VERIFIED,no,loop_invariant,no_violation_found,,,834
+loops/p0038.py,llm_claim_2_L6,loops,6,loop_header,while step_1 < bound_1:,0 <= c <= 40,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0038.py,llm_claim_3_L13,loops,13,after_loop,if c != 40:,0 <= c <= 40,VERIFIED,no,loop_invariant,no_violation_found,,,1676
+loops/p0038.py,llm_claim_4_L14,loops,14,branch,assert c <= 40,c <= 40,VERIFIED,no,loop_invariant,no_violation_found,,,1385
+loops/p0039.py,llm_claim_1_L6_verified_by_feedback,loops,6,straight_line,if not x >= 0:,not (_initial_x >= 0) or True,VERIFIED,yes,feedback,no_violation_found,,,1894
+loops/p0039.py,llm_claim_4_L13,loops,13,loop_header,while step_1 < bound_1:,0 <= i <= y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,527
+loops/p0040.py,llm_claim_1_L6,loops,6,loop_header,while i <= x:,j == i,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0040.py,llm_claim_2_L6,loops,6,loop_header,while i <= x:,i >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0040.py,llm_claim_3_L6_verified_by_feedback,loops,6,loop_header,while i <= x:,i <= x + 1 if x >= 0 else i == 0,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0040.py,llm_claim_4_L9,loops,9,after_loop,if y == 1:,i == j,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0041.py,llm_claim_1_L4,loops,4,loop_header,while j >= i:,j >= i,VERIFIED,no,complete_paths,violation_found,{},8,1
+loops/p0041.py,llm_claim_2_L5,loops,5,loop_body,i = i + 2,i == 1 + 2 * (20 - j) // 3,UNKNOWN_TIMEOUT,no,undecided,violation_found,{},2,1
+loops/p0041.py,llm_claim_3_L7,loops,7,after_loop,assert j == 13,j == 13,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0042.py,llm_claim_1_L6_verified_by_feedback,loops,6,loop_header,while x < n:,x >= 0 and (n <= 0 or x < n),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_nd_1"": 0}",2,15
+loops/p0042.py,llm_claim_2_L7,loops,7,loop_body,if nd_1 != 0:,m >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1103
+loops/p0042.py,llm_claim_4_L11,loops,11,branch,assert m >= 0,m >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1103
+loops/p0043.py,llm_claim_1_L6,loops,6,loop_header,while x < n:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0043.py,llm_claim_2_L6,loops,6,loop_header,while x < n:,m >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0043.py,llm_claim_3_L9,loops,9,loop_body,x = x + 1,x <= n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1047
+loops/p0043.py,llm_claim_4_L10,loops,10,after_loop,if n > 1:,m >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0044.py,llm_claim_1_L7,loops,7,loop_header,while x > 0:,n == x + y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1047
+loops/p0044.py,llm_claim_2_L8,loops,8,loop_body,y = y + 1,x >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,986
+loops/p0044.py,llm_claim_3_L9,loops,9,loop_body,x = x - 1,y >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,986
+loops/p0044.py,llm_claim_4_L10,loops,10,after_loop,assert n == x + y,n == x + y,VERIFIED,no,loop_invariant,no_violation_found,,,1047
+loops/p0045.py,llm_claim_1_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 < 0 or step_1 <= bound_1),VERIFIED,yes,feedback,no_violation_found,,,1181
+loops/p0045.py,llm_claim_2_L9,loops,9,loop_header,while step_1 < bound_1:,c >= 0 and c <= n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1181
+loops/p0046.py,llm_claim_1_L4,loops,4,loop_header,while i <= 8:,sn >= 0 and i >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0046.py,llm_claim_2_L4,loops,4,loop_header,while i <= 8:,sn == i - 1,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0046.py,llm_claim_3_L7,loops,7,after_loop,if sn != 0:,sn == 8,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0046.py,llm_claim_4_L8,loops,8,branch,assert sn == 8,sn == 8,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0047.py,llm_claim_1_L5,loops,5,loop_header,while i <= n:,sn == i - 1,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0047.py,llm_claim_2_L5,loops,5,loop_header,while i <= n:,i >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0047.py,llm_claim_4_L9,loops,9,branch,assert sn == n,sn == n,VERIFIED,no,loop_invariant,no_violation_found,,,989
+loops/p0048.py,llm_claim_1_L5,loops,5,loop_header,while i <= size:,sn == i - 1,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0048.py,llm_claim_2_L5,loops,5,loop_header,while i <= size:,i >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0049.py,llm_claim_1_L6,loops,6,loop_header,while step_1 < bound_1:,step_1 == x and x == sn,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0049.py,llm_claim_2_L10,loops,10,after_loop,if sn != -1:,sn == x,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0050.py,llm_claim_1_L14,loops,14,loop_header,while step_1 < bound_1:,step_1 >= 0 and x == _initial_x + 10 * step_1 and y == _initial_y + 10 * step_1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,505
+loops/p0051.py,llm_claim_1_L14,loops,14,loop_header,while step_1 < bound_1:,step_1 >= 0 and x == _initial_x + 2 * step_1 and y == _initial_y + 2 * step_1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,100
+loops/p0052.py,llm_claim_1_L3,loops,3,loop_header,while x < 100:,0 <= x <= 100,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0052.py,llm_claim_2_L4,loops,4,loop_body,x = x + 1,x >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0052.py,llm_claim_3_L5,loops,5,after_loop,assert x == 100,x == 100,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0053.py,llm_claim_1_L4,loops,4,loop_header,while x < y:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0053.py,llm_claim_2_L5,loops,5,loop_body,x = x + x,x > 0,VERIFIED,no,loop_invariant,no_violation_found,,,940
+loops/p0053.py,llm_claim_3_L6,loops,6,after_loop,assert x >= 1,x >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0054.py,llm_claim_1_L8,loops,8,loop_header,while x1 > 0:,x1 == 1,VERIFIED,no,complete_paths,violation_found,"{""_initial_x2"": 1, ""_initial_x3"": 1}",2,15
+loops/p0054.py,llm_claim_2_L9,loops,9,loop_body,if x2 > 0:,x2 >= 0,VERIFIED,no,loop_invariant,violation_found,"{""_initial_x2"": -1, ""_initial_x3"": 0}",1,27
+loops/p0054.py,llm_claim_3_L10,loops,10,loop_body,if x3 > 0:,x3 >= 0,VERIFIED,no,loop_invariant,violation_found,"{""_initial_x2"": 1, ""_initial_x3"": -1}",1,3
+loops/p0054.py,llm_claim_4_L14,loops,14,after_loop,assert x2 >= 0,x2 >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,723
+loops/p0055.py,llm_claim_1_L8,loops,8,loop_header,while x1 > 0:,x1 == 1 or x1 == 0,VERIFIED,no,complete_paths,no_violation_found,,,1677
+loops/p0055.py,llm_claim_4_L14,loops,14,after_loop,assert x3 >= 0,x3 >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,723
+loops/p0056.py,llm_claim_1_L6,loops,6,loop_header,while i <= x:,i >= 0 and j >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0057.py,llm_claim_1_L4,loops,4,loop_header,while x <= 10:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0057.py,llm_claim_2_L4,loops,4,loop_header,while x <= 10:,x <= 11,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0057.py,llm_claim_4_L7,loops,7,after_loop,assert y < 10,y < 10,VERIFIED,no,loop_invariant,no_violation_found,,,1520
+loops/p0058.py,llm_claim_1_L4,loops,4,loop_header,while x <= 100:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0058.py,llm_claim_2_L4,loops,4,loop_header,while x <= 100:,x <= 101,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0058.py,llm_claim_4_L7,loops,7,after_loop,assert y < 100,y < 100,VERIFIED,no,loop_invariant,no_violation_found,,,1520
+loops/p0059.py,llm_claim_1_L5,loops,5,loop_header,while x <= n:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0059.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_header,while x <= n:,x == 1 or (x > 1 and y == n - (x - 1)),VERIFIED,yes,feedback,no_violation_found,,,1675
+loops/p0059.py,llm_claim_3_L8_verified_by_feedback,loops,8,after_loop,if n > 0:,n <= 0 or y < n,VERIFIED,yes,feedback,no_violation_found,,,1675
+loops/p0059.py,llm_claim_4_L9,loops,9,branch,assert y < n,y == 0,VERIFIED,no,loop_invariant,no_violation_found,,,1123
+loops/p0060.py,llm_claim_1_L5,loops,5,loop_header,while x <= n:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1677
+loops/p0060.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_header,while x <= n:,y == _initial_y or (x > 1 and y == n - (x - 1)),VERIFIED,yes,feedback,no_violation_found,,,1677
+loops/p0061.py,llm_claim_1_L11,loops,11,loop_header,while step_1 < bound_1:,step_1 >= 0 and c >= 0 and c <= 36,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,138
+loops/p0061.py,llm_claim_2_L13,loops,13,loop_body,if c < 36:,z == 36 * y + c,VERIFIED,no,loop_invariant,no_violation_found,,,92
+loops/p0061.py,llm_claim_3_L16,loops,16,after_loop,if c < 36:,c >= 0 and c <= 36,VERIFIED,no,loop_invariant,no_violation_found,,,138
+loops/p0061.py,llm_claim_4_L17,loops,17,branch,assert z >= 0,z >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,57
+loops/p0062.py,llm_claim_1_L6_verified_by_feedback,loops,6,loop_header,while x < n:,x == 0 or (0 <= x < n and n > 0),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_nd_1"": 0}",2,14
+loops/p0062.py,llm_claim_2_L6_verified_by_feedback,loops,6,loop_header,while x < n:,m <= x,VERIFIED,yes,feedback,no_violation_found,,,1675
+loops/p0062.py,llm_claim_3_L9,loops,9,loop_body,x = x + 1,x <= n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1122
+loops/p0062.py,llm_claim_4_L11,loops,11,branch,assert m < n,m < n,VERIFIED,no,loop_invariant,no_violation_found,,,1122
+loops/p0063.py,llm_claim_1_L4,loops,4,loop_header,while x < n:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0063.py,llm_claim_2_L4_verified_by_feedback,loops,4,loop_header,while x < n:,x <= n or n < 0,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0063.py,llm_claim_3_L6,loops,6,after_loop,if x != n:,x == n or n < 0,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0063.py,llm_claim_4_L7,loops,7,branch,assert n < 0,n < 0,VERIFIED,no,loop_invariant,no_violation_found,,,498
+loops/p0064.py,llm_claim_1_L5,loops,5,loop_header,while i <= n:,i >= 1 and sn >= 0 and i - 1 == sn,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0065.py,llm_claim_1_L4,loops,4,loop_header,while x > 0:,x == n - (n - x),VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0065.py,llm_claim_2_L4_verified_by_feedback,loops,4,loop_header,while x > 0:,x >= 0 or n < 0,VERIFIED,yes,feedback,no_violation_found,,,1520
+loops/p0065.py,llm_claim_3_L5,loops,5,loop_body,x = x - 1,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,979
+loops/p0066.py,llm_claim_1_L14,loops,14,loop_header,while step_1 < bound_1:,step_1 >= 0 and x == _initial_x + 10 * step_1 and y == _initial_y + 10 * step_1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,472
+loops/p0067.py,llm_claim_1_L7,loops,7,loop_header,while x > 0:,y + x == _initial_n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1041
+loops/p0067.py,llm_claim_2_L7,loops,7,loop_header,while x > 0:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1041
+loops/p0067.py,llm_claim_3_L7,loops,7,loop_header,while x > 0:,y >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1041
+loops/p0067.py,llm_claim_4_L10,loops,10,after_loop,assert y == n,y == n,VERIFIED,no,loop_invariant,no_violation_found,,,1041
+loops/p0068.py,llm_claim_1_L6,loops,6,loop_header,while k < 1:,k == 0,VERIFIED,no,complete_paths,violation_found,"{""_initial_m"": 0, ""_initial_a"": 0}",2,1
+loops/p0068.py,llm_claim_2_L9,loops,9,loop_body,k = k + 1,m >= _initial_m,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0068.py,llm_claim_3_L10,loops,10,after_loop,assert a <= m,a <= m,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0069.py,llm_claim_1_L8_verified_by_feedback,loops,8,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 <= 0 or step_1 < bound_1),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_bound_1"": 1}",2,2
+loops/p0069.py,llm_claim_2_L8_verified_by_feedback,loops,8,loop_header,while step_1 < bound_1:,0 <= c <= n,VERIFIED,yes,feedback,no_violation_found,,,1107
+loops/p0069.py,llm_claim_3_L10_verified_by_feedback,loops,10,loop_body,if c == n:,c >= 0 and c <= n,VERIFIED,yes,feedback,no_violation_found,,,745
+loops/p0069.py,llm_claim_4_L14_verified_by_feedback,loops,14,after_loop,if c == n:,c <= n,VERIFIED,yes,feedback,no_violation_found,,,1107
+loops/p0070.py,llm_claim_1_L5,loops,5,loop_header,while x < 5:,x >= 0 and x <= 5,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0070.py,llm_claim_3_L7,loops,7,loop_body,if z <= y:,y >= _initial_y or y == z,VERIFIED,no,loop_invariant,no_violation_found,,,1676
+loops/p0071.py,llm_claim_1_L6_verified_by_feedback,loops,6,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 < 0 or step_1 <= bound_1),VERIFIED,yes,feedback,no_violation_found,,,1675
+loops/p0071.py,llm_claim_2_L6,loops,6,loop_header,while step_1 < bound_1:,c >= 0 and c <= 40,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0071.py,llm_claim_3_L13,loops,13,after_loop,if c != 40:,c >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0071.py,llm_claim_4_L14,loops,14,branch,assert c >= 0,c >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1388
+loops/p0072.py,llm_claim_1_L4,loops,4,loop_header,while j >= i:,j >= i,VERIFIED,no,complete_paths,violation_found,{},5,1
+loops/p0072.py,llm_claim_2_L5,loops,5,loop_body,i = i + 2,i == 1 + 2 * (10 - j) // 3,UNKNOWN_TIMEOUT,no,undecided,violation_found,{},2,1
+loops/p0072.py,llm_claim_3_L7,loops,7,after_loop,assert j == 6,j == 6,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0073.py,llm_claim_1_L5,loops,5,loop_header,while step_1 < bound_1:,x == 2 * step_1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0073.py,llm_claim_2_L5,loops,5,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0073.py,llm_claim_3_L5,loops,5,loop_header,while step_1 < bound_1:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0073.py,llm_claim_4_L8,loops,8,after_loop,assert not x % 2 != 0,x % 2 == 0,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0074.py,llm_claim_2_L4_verified_by_feedback,loops,4,loop_header,while x < n:,x >= 0 and (n < 0 or x <= n),VERIFIED,yes,feedback,no_violation_found,,,1520
+loops/p0074.py,llm_claim_3_L5,loops,5,loop_body,x = x + 1,x == n or x < n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1011
+loops/p0075.py,llm_claim_2_L6,loops,6,loop_header,while x < y:,x < y,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": 0, ""_initial_y"": 1}",2,1
+loops/p0075.py,llm_claim_3_L7_verified_by_feedback,loops,7,loop_body,x = x + 1,x < y,VERIFIED,yes,feedback,no_violation_found,,,772
+loops/p0075.py,llm_claim_4_L8,loops,8,after_loop,assert x == y,x == y,VERIFIED,no,loop_invariant,no_violation_found,,,772
+loops/p0076.py,llm_claim_1_L4,loops,4,loop_header,while x > 1:,x == n,VERIFIED,no,complete_paths,violation_found,"{""_initial_n"": 2}",2,6
+loops/p0076.py,llm_claim_2_L5,loops,5,loop_body,x = x - 1,x > 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,920
+loops/p0077.py,llm_claim_1_L4,loops,4,loop_header,while x > 1:,x == n,VERIFIED,no,complete_paths,violation_found,"{""_initial_n"": 2}",2,5
+loops/p0077.py,llm_claim_2_L5,loops,5,loop_body,x = x - 1,x > 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,942
+loops/p0077.py,llm_claim_4_L7,loops,7,branch,assert x == 1,n >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1055
+loops/p0078.py,llm_claim_1_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 <= 0 or step_1 < bound_1),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_bound_1"": 1, ""_initial_nd_1"": 1}",2,1
+loops/p0078.py,llm_claim_2_L9,loops,9,loop_header,while step_1 < bound_1:,c >= 0 and c <= n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1232
+loops/p0078.py,llm_claim_3_L16,loops,16,after_loop,if c == n:,c >= 0 and c <= n,VERIFIED,no,loop_invariant,no_violation_found,,,1232
+loops/p0079.py,llm_claim_1_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,0 <= step_1 and step_1 <= bound_1 if bound_1 > 0 else step_1 == 0,VERIFIED,yes,feedback,no_violation_found,,,1207
+loops/p0079.py,llm_claim_2_L9,loops,9,loop_header,while step_1 < bound_1:,0 <= c <= n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1207
+loops/p0080.py,llm_claim_1_L9,loops,9,loop_header,while i < n:,x + y == 3 * i,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_n"": 1, ""_initial_nd_1"": 0}",2,15
+loops/p0080.py,llm_claim_2_L10,loops,10,loop_body,i = i + 1,i >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1126
+loops/p0081.py,llm_claim_1_L10,loops,10,loop_header,while k < 1:,k == 0,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_a"": 0, ""_initial_m"": 1, ""_initial_j"": 0}",2,1
+loops/p0081.py,llm_claim_2_L11,loops,11,loop_body,if m < a:,m >= a or m < a,VERIFIED,no,loop_invariant,no_violation_found,,,387
+loops/p0081.py,llm_claim_3_L13,loops,13,loop_body,k = k + 1,k == 1,VERIFIED,no,loop_invariant,violation_found,"{""_initial_a"": 0, ""_initial_m"": 1, ""_initial_j"": 0}",1,1
+loops/p0082.py,llm_claim_1_L4,loops,4,loop_header,while x < 99:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0082.py,llm_claim_2_L4,loops,4,loop_header,while x < 99:,x <= 99,VERIFIED,no,complete_paths,violation_found,"{""_initial_y"": 1}",51,2
+loops/p0083.py,llm_claim_1_L4,loops,4,loop_header,while x < 1024:,y == x + 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0083.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_body,x = x + 1,y == x + 1,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0083.py,llm_claim_3_L7_verified_by_feedback,loops,7,after_loop,assert x == y,x + 1 == y,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0084.py,llm_claim_1_L4,loops,4,loop_header,while x < N:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0084.py,llm_claim_2_L4,loops,4,loop_header,while x < N:,x % 2 == 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0084.py,llm_claim_3_L5,loops,5,loop_body,x = x + 2,x >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,961
+loops/p0084.py,llm_claim_4_L5,loops,5,loop_body,x = x + 2,x % 2 == 0,VERIFIED,no,loop_invariant,no_violation_found,,,961
+loops/p0085.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_body,assert i <= LARGE_INT,i <= LARGE_INT or LARGE_INT < 0,VERIFIED,yes,feedback,no_violation_found,,,1450
+loops/p0085.py,llm_claim_3_L6,loops,6,loop_body,i = i + 1,i <= LARGE_INT + 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1011
+loops/p0086.py,llm_claim_1_L6,loops,6,loop_header,while i < LARGE_INT:,i >= 0 and k >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0086.py,llm_claim_2_L7,loops,7,loop_body,if not (1 <= j and j < LARGE_INT):,i < LARGE_INT,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1108
+loops/p0086.py,llm_claim_3_L9,loops,9,loop_body,i = i + j,k >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,332
+loops/p0086.py,llm_claim_4_L11_verified_by_feedback,loops,11,after_loop,assert k <= LARGE_INT,k <= LARGE_INT or LARGE_INT < 0,VERIFIED,yes,feedback,no_violation_found,,,899
+loops/p0087.py,llm_claim_1_L6,loops,6,loop_header,while x < y:,x < y,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": -17, ""_initial_y"": -10}",2,1
+loops/p0087.py,llm_claim_2_L7,loops,7,loop_body,if x < 0 and y < 0:,x < y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,804
+loops/p0088.py,llm_claim_1_L5,loops,5,loop_header,while x > 0:,x + y == n,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0088.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_header,while x > 0:,x >= 0 or _initial_n < 0,VERIFIED,yes,feedback,no_violation_found,,,1520
+loops/p0089.py,llm_claim_1_L5,loops,5,loop_header,while x > 0:,x + y == n,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0089.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_header,while x > 0:,x >= 0 or _initial_n < 0,VERIFIED,yes,feedback,no_violation_found,,,1520
+loops/p0089.py,llm_claim_3_L5,loops,5,loop_header,while x > 0:,y >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0090.py,llm_claim_1_L5_verified_by_feedback,loops,5,loop_header,while x < 100 and 100 < z:,not (x < 100 and 100 < z) or (x < 100 and 100 < z),VERIFIED,yes,feedback,no_violation_found,,,1893
+loops/p0090.py,llm_claim_2_L6,loops,6,loop_body,if tmp != 0:,tmp == _initial_tmp,VERIFIED,no,loop_invariant,no_violation_found,,,121
+loops/p0090.py,llm_claim_3_L10,loops,10,loop_body,z = z - 1,z >= 100,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1
+loops/p0091.py,llm_claim_1_L4,loops,4,straight_line,if y > 0:,y == _initial_y and x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0092.py,llm_claim_1_L7,loops,7,loop_header,while i <= n:,i == k,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,7
+loops/p0092.py,llm_claim_2_L7,loops,7,loop_header,while i <= n:,i <= n,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_i"": 0, ""_initial_k"": 0, ""_initial_n"": 1}",3,1
+loops/p0092.py,llm_claim_3_L9,loops,9,loop_body,k = k + 1,i == k,VERIFIED,no,loop_invariant,violation_found,"{""_initial_i"": 0, ""_initial_k"": 0, ""_initial_n"": 1}",1,1
+loops/p0093.py,llm_claim_1_L5,loops,5,loop_header,while i >= 0:,0 <= i <= 200,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_i"": 0}",2,1
+loops/p0093.py,llm_claim_2_L6,loops,6,loop_body,i = i - 1,i >= -1,VERIFIED,no,loop_invariant,no_violation_found,,,1010
+loops/p0093.py,llm_claim_3_L7,loops,7,after_loop,assert i >= 0,i == -1,VERIFIED,no,loop_invariant,no_violation_found,,,1010
+loops/p0095.py,llm_claim_1_L7,loops,7,loop_header,while i < n:,i == _initial_i and k == _initial_k and n == _initial_n,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_i"": 0, ""_initial_k"": 0, ""_initial_n"": 1}",2,1
+loops/p0095.py,llm_claim_2_L8,loops,8,loop_body,i = i + 1,i >= 0 and k >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,7
+loops/p0096.py,llm_claim_1_L7,loops,7,loop_header,while i < n:,i == _initial_i and k == _initial_k and n == _initial_n,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_i"": 0, ""_initial_k"": 0, ""_initial_n"": 1}",2,2
+loops/p0096.py,llm_claim_2_L8,loops,8,loop_body,i = i + 2,i >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,6
+loops/p0096.py,llm_claim_3_L9,loops,9,loop_body,k = k + 1,k >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,6
+loops/p0096.py,llm_claim_4_L10,loops,10,after_loop,assert k >= n,i >= n,VERIFIED,no,loop_invariant,no_violation_found,,,10
+loops/p0097.py,llm_claim_1_L5,loops,5,straight_line,if not l > 0:,l == _initial_l,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0097.py,llm_claim_2_L7,loops,7,loop_header,while i < n:,i == l,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_l"": 1, ""_initial_n"": 2}",2,5
+loops/p0097.py,llm_claim_3_L8,loops,8,loop_body,i = i + 1,i < n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,366
+loops/p0098.py,llm_claim_1_L5,loops,5,loop_header,while step_1 < bound_1:,x == 1 + 4 * step_1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0098.py,llm_claim_2_L5,loops,5,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0098.py,llm_claim_3_L5_verified_by_feedback,loops,5,loop_header,while step_1 < bound_1:,step_1 <= bound_1 or bound_1 < 0,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0098.py,llm_claim_4_L8,loops,8,after_loop,assert not x % 4 != 0,x % 4 == 1,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0099.py,llm_claim_1_L5,loops,5,straight_line,if not r > _initial_i + _initial_j:,r == _initial_r,VERIFIED,no,complete_paths,no_violation_found,,,1893
+loops/p0099.py,llm_claim_2_L7,loops,7,loop_header,while i > 0:,i == _initial_i,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_r"": 0, ""_initial_i"": 1, ""_initial_j"": -2}",2,1
+loops/p0099.py,llm_claim_3_L7,loops,7,loop_header,while i > 0:,j == _initial_j,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_r"": 0, ""_initial_i"": 1, ""_initial_j"": -2}",2,1
+loops/p0100.py,llm_claim_1_L10,loops,10,loop_header,while cnt >= 0:,res + cnt == a + b,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1170
+loops/p0100.py,llm_claim_2_L11,loops,11,loop_body,cnt = cnt - 1,cnt >= -1,VERIFIED,no,loop_invariant,no_violation_found,,,1170
+loops/p0101.py,llm_claim_1_L5,loops,5,loop_header,while step_1 < bound_1:,x == 2 * step_1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0101.py,llm_claim_2_L5,loops,5,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0101.py,llm_claim_3_L5,loops,5,loop_header,while step_1 < bound_1:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0101.py,llm_claim_4_L8,loops,8,after_loop,assert x % 2 != 0,x % 2 == 0,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0102.py,llm_claim_1_L7_verified_by_feedback,loops,7,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 < 0 or step_1 <= bound_1),VERIFIED,yes,feedback,no_violation_found,,,1892
+loops/p0102.py,llm_claim_2_L8_verified_by_feedback,loops,8,loop_body,step_1 = step_1 + 1,step_1 >= 0,VERIFIED,yes,feedback,no_violation_found,,,1208
+loops/p0102.py,llm_claim_3_L21,loops,21,after_loop,if y == 0:,y == 0 or y == 1,VERIFIED,no,loop_invariant,no_violation_found,,,1892
+loops/p0103.py,llm_claim_1_L3_verified_by_feedback,loops,3,straight_line,if not _initial_x < 0:,not (_initial_x < 0) or True,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0103.py,llm_claim_2_L5,loops,5,loop_header,while x <= 10:,x <= 10,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": -1}",13,1
+loops/p0103.py,llm_claim_3_L6,loops,6,loop_body,x = x + 1,x == x + 1 - 1,VERIFIED,no,loop_invariant,no_violation_found,,,491
+loops/p0103.py,llm_claim_4_L7,loops,7,after_loop,assert x == 10,x == 11,VERIFIED,no,loop_invariant,no_violation_found,,,491
+loops/p0104.py,llm_claim_3_L6,loops,6,loop_body,x = x + 1,x == x + 1 - 1,VERIFIED,no,loop_invariant,no_violation_found,,,475
+loops/p0105.py,llm_claim_2_L5,loops,5,loop_header,while x < 100 and x >= 0:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1026
+loops/p0105.py,llm_claim_3_L6,loops,6,loop_body,x = x + 1,x < 100,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,849
+loops/p0106.py,llm_claim_2_L8,loops,8,loop_header,while step_1 < bound_1:,step_1 >= 0 and x >= 1 and y >= 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,11
+loops/p0106.py,llm_claim_3_L9,loops,9,loop_body,step_1 = step_1 + 1,step_1 <= bound_1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,5
+loops/p0107.py,llm_claim_1_L4,loops,4,loop_header,while j > i:,j - i == 9,VERIFIED,no,complete_paths,violation_found,{},2,1
+loops/p0107.py,llm_claim_2_L4,loops,4,loop_header,while j > i:,i >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0107.py,llm_claim_3_L4,loops,4,loop_header,while j > i:,j <= 10,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0107.py,llm_claim_4_L7,loops,7,after_loop,assert j == 6,j == 7,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0108.py,llm_claim_1_L4,loops,4,loop_header,while x < N:,x % 2 == 1,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0108.py,llm_claim_2_L4,loops,4,loop_header,while x < N:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0108.py,llm_claim_3_L5,loops,5,loop_body,x = x + 2,x < N,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,903
+loops/p0109.py,llm_claim_1_L4,loops,4,loop_header,while x < 1024:,x == y,VERIFIED,no,complete_paths,violation_found,"{""_initial_x"": 1023}",2,1
+loops/p0109.py,llm_claim_2_L4,loops,4,loop_header,while x < 1024:,x >= _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0109.py,llm_claim_3_L4,loops,4,loop_header,while x < 1024:,y >= _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0110.py,llm_claim_2_L6,loops,6,loop_header,while x >= 0:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": 0, ""_initial_y"": 0}",2,1
+loops/p0110.py,llm_claim_3_L6,loops,6,loop_header,while x >= 0:,x == _initial_x - (_initial_x - x),UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,65
+loops/p0110.py,llm_claim_4_L9,loops,9,after_loop,assert y >= 0,y == _initial_y - (_initial_x + 1),VERIFIED,no,loop_invariant,no_violation_found,,,65
+loops/p0111.py,llm_claim_2_L6,loops,6,loop_header,while x <= n:,x <= n,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": 0, ""_initial_n"": 1}",3,1
+loops/p0111.py,llm_claim_3_L7,loops,7,loop_body,x = x + 1,x >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,45
+loops/p0111.py,llm_claim_4_L8,loops,8,after_loop,assert x == n,x == n + 1,VERIFIED,no,loop_invariant,no_violation_found,,,45
+loops/p0112.py,llm_claim_1_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,step_1 == 0 or (0 <= step_1 < bound_1),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_bound_1"": 1, ""_initial_nd_1"": 0}",2,8
+loops/p0112.py,llm_claim_2_L10_verified_by_feedback,loops,10,loop_body,step_1 = step_1 + 1,step_1 >= 0,VERIFIED,yes,feedback,no_violation_found,,,796
+loops/p0112.py,llm_claim_3_L12,loops,12,loop_body,if c > n:,c >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,758
+loops/p0113.py,llm_claim_1_L8_verified_by_feedback,loops,8,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 < 0 or step_1 <= bound_1),VERIFIED,yes,feedback,no_violation_found,,,1085
+loops/p0113.py,llm_claim_2_L9_verified_by_feedback,loops,9,loop_body,step_1 = step_1 + 1,0 <= step_1 < bound_1,VERIFIED,yes,feedback,no_violation_found,,,719
+loops/p0113.py,llm_claim_3_L10_verified_by_feedback,loops,10,loop_body,if c == n:,1 <= c <= n or c == 0,VERIFIED,yes,feedback,no_violation_found,,,719
+loops/p0113.py,llm_claim_4_L15,loops,15,branch,assert c < n,c == n,VERIFIED,no,loop_invariant,no_violation_found,,,127
+loops/p0114.py,llm_claim_1_L6,loops,6,loop_header,while i <= x:,i >= 0 and j >= 0 and y == 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0114.py,llm_claim_2_L6,loops,6,loop_header,while i <= x:,j == i // 2,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0114.py,llm_claim_3_L9,loops,9,after_loop,if y == 1:,i > x or x < 0,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0114.py,llm_claim_4_L10_verified_by_feedback,loops,10,branch,assert i == j,i == 2 * j,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0115.py,llm_claim_1_L6_verified_by_feedback,loops,6,loop_header,while x < n:,x == 0 or (0 <= x < n and n > 0),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_nd_1"": 0}",2,15
+loops/p0115.py,llm_claim_2_L6_verified_by_feedback,loops,6,loop_header,while x < n:,m <= x,VERIFIED,yes,feedback,no_violation_found,,,1676
+loops/p0116.py,llm_claim_1_L6,loops,6,loop_header,while x < n:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0116.py,llm_claim_2_L6,loops,6,loop_header,while x < n:,m >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0117.py,llm_claim_1_L7,loops,7,loop_header,while x > 0:,x >= 0 and y >= 0 and x + y // 2 == n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1028
+loops/p0117.py,llm_claim_2_L9,loops,9,loop_body,x = x - 1,x >= 0 and y >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,968
+loops/p0117.py,llm_claim_3_L10,loops,10,after_loop,assert n == x + y,x == 0,VERIFIED,no,loop_invariant,no_violation_found,,,1028
+loops/p0118.py,llm_claim_1_L6,loops,6,loop_header,while step_1 < bound_1:,x == step_1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0118.py,llm_claim_2_L6,loops,6,loop_header,while step_1 < bound_1:,sn == step_1 + 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0118.py,llm_claim_3_L6,loops,6,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0118.py,llm_claim_4_L6_verified_by_feedback,loops,6,loop_header,while step_1 < bound_1:,step_1 <= bound_1 or bound_1 < 0,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0119.py,llm_claim_1_L3,loops,3,loop_header,while x <= 100:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0119.py,llm_claim_2_L3,loops,3,loop_header,while x <= 100:,x <= 101,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0119.py,llm_claim_3_L4,loops,4,loop_body,x = x + 1,x > 0,VERIFIED,no,loop_invariant,violation_found,{},1,1
+loops/p0119.py,llm_claim_4_L5,loops,5,after_loop,assert x == 100,x == 101,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0120.py,llm_claim_1_L4,loops,4,loop_header,while x < y:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0120.py,llm_claim_2_L4,loops,4,loop_header,while x < y:,x <= y or x == 1,VERIFIED,no,complete_paths,violation_found,"{""_initial_y"": 3}",3,6
+loops/p0120.py,llm_claim_3_L5,loops,5,loop_body,x = x + x,x > 0,VERIFIED,no,loop_invariant,no_violation_found,,,921
+loops/p0120.py,llm_claim_4_L6,loops,6,after_loop,assert x > 1,x >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0121.py,llm_claim_1_L4,loops,4,loop_header,while x < y:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0121.py,llm_claim_2_L4,loops,4,loop_header,while x < y:,y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0121.py,llm_claim_3_L5,loops,5,loop_body,x = x + x,x >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,968
+loops/p0122.py,llm_claim_1_L8,loops,8,loop_header,while x1 > 0:,x1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1678
+loops/p0123.py,llm_claim_1_L8,loops,8,loop_header,while x1 > 0:,x1 == 1,VERIFIED,no,complete_paths,violation_found,"{""_initial_x2"": 1, ""_initial_x3"": 1}",2,1
+loops/p0123.py,llm_claim_2_L11,loops,11,loop_body,x1 = x1 - d1,x2 >= 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,713
+loops/p0123.py,llm_claim_3_L11,loops,11,loop_body,x1 = x1 - d1,x3 >= 1,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,713
+loops/p0124.py,llm_claim_1_L5_verified_by_feedback,loops,5,loop_header,while x < n:,x >= 1 and (x < n or n <= 1),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 2, ""_initial_y"": 2}",2,1
+loops/p0124.py,llm_claim_4_L9_verified_by_feedback,loops,9,branch,assert y < n,n <= 1 or y < n,VERIFIED,yes,feedback,no_violation_found,,,1099
+loops/p0125.py,llm_claim_1_L5,loops,5,loop_header,while x < n:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0125.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_header,while x < n:,x == 1 or y == n - (x - 1),VERIFIED,yes,feedback,no_violation_found,,,1676
+loops/p0125.py,llm_claim_3_L9,loops,9,branch,assert y <= n,y == 1 or (n <= 1 and y == _initial_y),VERIFIED,no,loop_invariant,no_violation_found,,,1106
+loops/p0126.py,llm_claim_1_L6,loops,6,loop_header,while x < size:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1892
+loops/p0126.py,llm_claim_2_L6,loops,6,loop_header,while x < size:,z == _initial_z,VERIFIED,no,complete_paths,no_violation_found,,,1892
+loops/p0126.py,llm_claim_3_L10_verified_by_feedback,loops,10,after_loop,if size > 0:,size <= 1 or z >= y,VERIFIED,yes,feedback,no_violation_found,,,1892
+loops/p0127.py,llm_claim_1_L4,loops,4,loop_header,while i <= 8:,sn == 1 + (i - 1),VERIFIED,no,complete_paths,no_violation_found,,,1502
+loops/p0127.py,llm_claim_2_L5,loops,5,loop_body,i = i + 1,i >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,1502
+loops/p0127.py,llm_claim_3_L7,loops,7,after_loop,if sn != 0:,sn == 9,VERIFIED,no,loop_invariant,no_violation_found,,,1502
+loops/p0128.py,llm_claim_1_L5,loops,5,loop_header,while i <= n:,i == 1 and sn == 1,VERIFIED,no,complete_paths,violation_found,"{""_initial_n"": 1}",2,4
+loops/p0128.py,llm_claim_2_L5,loops,5,loop_header,while i <= n:,sn == i,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0129.py,llm_claim_1_L5,loops,5,loop_header,while i <= size:,i == 1 and sn == 1,VERIFIED,no,complete_paths,violation_found,"{""_initial_size"": 1}",2,3
+loops/p0129.py,llm_claim_2_L5,loops,5,loop_header,while i <= size:,sn - i == 0,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0129.py,llm_claim_3_L6_verified_by_feedback,loops,6,loop_body,i = i + 1,i >= 1 and sn >= 1 and sn == i,VERIFIED,yes,feedback,no_violation_found,,,979
+loops/p0130.py,llm_claim_1_L4,loops,4,loop_header,while x >= 0:,x == n,VERIFIED,no,complete_paths,violation_found,"{""_initial_n"": 0}",2,2
+loops/p0130.py,llm_claim_2_L5,loops,5,loop_body,x = x - 1,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1008
+loops/p0130.py,llm_claim_4_L7,loops,7,branch,assert x == 0,x == -1,VERIFIED,no,loop_invariant,no_violation_found,,,1008
+loops/p0131.py,llm_claim_1_L5,loops,5,loop_header,while x < 5:,x >= 0 and x <= 5,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0131.py,llm_claim_2_L5_verified_by_feedback,loops,5,loop_header,while x < 5:,y >= _initial_y or z <= y,VERIFIED,yes,feedback,no_violation_found,,,1676
+loops/p0131.py,llm_claim_3_L6,loops,6,loop_body,x = x + 1,x == 1 or x == 2 or x == 3 or x == 4 or x == 5,VERIFIED,no,loop_invariant,violation_found,"{""_initial_z"": 0, ""_initial_y"": 0}",1,1
+loops/p0132.py,llm_claim_1_L6,loops,6,loop_header,while k < 1:,k == 0,VERIFIED,no,complete_paths,violation_found,"{""_initial_m"": 0, ""_initial_a"": 0}",2,1
+loops/p0132.py,llm_claim_2_L7_verified_by_feedback,loops,7,loop_body,if m < a:,not (_initial_m < _initial_a) or _initial_a >= _initial_m,VERIFIED,yes,feedback,no_violation_found,,,1675
+loops/p0132.py,llm_claim_3_L9,loops,9,loop_body,k = k + 1,k == 1,VERIFIED,no,loop_invariant,violation_found,"{""_initial_m"": 0, ""_initial_a"": 0}",1,1
+loops/p0132.py,llm_claim_4_L10,loops,10,after_loop,assert a < m,m >= a,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0133.py,llm_claim_1_L4,loops,4,loop_header,while x < n:,x == 1,VERIFIED,no,complete_paths,violation_found,"{""_initial_n"": 2}",2,4
+loops/p0133.py,llm_claim_2_L4,loops,4,loop_header,while x < n:,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0133.py,llm_claim_3_L5,loops,5,loop_body,x = x + 1,x < n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,943
+loops/p0133.py,llm_claim_4_L6,loops,6,after_loop,if x != n:,x >= n,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0134.py,llm_claim_1_L7_verified_by_feedback,loops,7,loop_header,while x > 0:,y + x == _initial_n + 1,VERIFIED,yes,feedback,no_violation_found,,,1015
+loops/p0134.py,llm_claim_2_L7,loops,7,loop_header,while x > 0:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1015
+loops/p0135.py,llm_claim_1_L6_verified_by_feedback,loops,6,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 < 0 or step_1 <= bound_1),VERIFIED,yes,feedback,no_violation_found,,,1675
+loops/p0135.py,llm_claim_2_L6,loops,6,loop_header,while step_1 < bound_1:,0 <= c <= 40,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0135.py,llm_claim_3_L13,loops,13,after_loop,if c != 40:,0 <= c <= 40,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0135.py,llm_claim_4_L14_verified_by_feedback,loops,14,branch,assert c > 0,c >= 0,VERIFIED,yes,feedback,no_violation_found,,,1381
+loops/p0136.py,llm_claim_1_L5,loops,5,loop_header,while i <= n:,i == 1 and sn == 1,VERIFIED,no,complete_paths,violation_found,"{""_initial_n"": 1}",2,3
+loops/p0136.py,llm_claim_3_L8_verified_by_feedback,loops,8,after_loop,if sn != n:,sn == 1 if n < 1 else n + 1,VERIFIED,yes,feedback,no_violation_found,,,1520
+loops/p0137.py,llm_claim_1_L4,loops,4,loop_header,while j > i:,j - i == 9,VERIFIED,no,complete_paths,violation_found,{},2,1
+loops/p0137.py,llm_claim_2_L4,loops,4,loop_header,while j > i:,i >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0137.py,llm_claim_3_L4,loops,4,loop_header,while j > i:,j <= 10,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0137.py,llm_claim_4_L7,loops,7,after_loop,assert j == 6,j == 7,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0138.py,llm_claim_1_L5,loops,5,loop_header,while step_1 < bound_1:,x == 1 + 2 * step_1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0138.py,llm_claim_2_L5,loops,5,loop_header,while step_1 < bound_1:,step_1 >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+loops/p0138.py,llm_claim_3_L5_verified_by_feedback,loops,5,loop_header,while step_1 < bound_1:,bound_1 >= 0 or step_1 >= bound_1,VERIFIED,yes,feedback,no_violation_found,,,1519
+loops/p0138.py,llm_claim_4_L8,loops,8,after_loop,assert not x % 2 != 0,x % 2 == 1,VERIFIED,no,loop_invariant,no_violation_found,,,1519
+loops/p0139.py,llm_claim_1_L4,loops,4,straight_line,if not _initial_x < y:,x == _initial_x and y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0139.py,llm_claim_2_L6,loops,6,loop_header,while x <= y:,x < y,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_x"": 0, ""_initial_y"": 1}",2,1
+loops/p0139.py,llm_claim_3_L7,loops,7,loop_body,x = x + 1,x <= y,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,819
+loops/p0139.py,llm_claim_4_L8,loops,8,after_loop,assert x == y,x == y + 1,VERIFIED,no,loop_invariant,no_violation_found,,,819
+loops/p0140.py,llm_claim_1_L5,loops,5,loop_header,while x < n:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1676
+loops/p0140.py,llm_claim_2_L5,loops,5,loop_header,while x < n:,y == _initial_y,VERIFIED,no,complete_paths,violation_found,"{""_initial_n"": 2, ""_initial_y"": 0}",2,41
+loops/p0140.py,llm_claim_3_L6,loops,6,loop_body,y = n - x,x < n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1006
+loops/p0141.py,llm_claim_1_L4,loops,4,loop_header,while x < n:,x >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1520
+loops/p0141.py,llm_claim_2_L4_verified_by_feedback,loops,4,loop_header,while x < n:,x <= n or n <= 1,VERIFIED,yes,feedback,no_violation_found,,,1520
+loops/p0141.py,llm_claim_4_L7,loops,7,branch,assert x == n,n >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1079
+loops/p0142.py,llm_claim_1_L4,loops,4,loop_header,while i < 8:,sn >= 0 and i >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1502
+loops/p0142.py,llm_claim_2_L4,loops,4,loop_header,while i < 8:,sn == i - 1,VERIFIED,no,complete_paths,no_violation_found,,,1502
+loops/p0142.py,llm_claim_3_L7,loops,7,after_loop,if sn != 0:,sn == 7,VERIFIED,no,loop_invariant,no_violation_found,,,1502
+loops/p0143.py,llm_claim_1_L5,loops,5,loop_header,while i < n:,sn == i - 1,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0143.py,llm_claim_2_L5,loops,5,loop_header,while i < n:,i >= 1,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0144.py,llm_claim_1_L5,loops,5,loop_header,while i < size:,sn == i - 1,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0144.py,llm_claim_2_L6,loops,6,loop_body,i = i + 1,i <= size,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,920
+loops/p0145.py,llm_claim_1_L3,loops,3,loop_header,while x >= 0:,x >= 0,VERIFIED,no,complete_paths,violation_found,{},102,1
+loops/p0145.py,llm_claim_2_L3,loops,3,loop_header,while x >= 0:,x <= 100,VERIFIED,no,complete_paths,no_violation_found,,,1501
+loops/p0145.py,llm_claim_4_L5,loops,5,after_loop,assert x == 0,x == -1,VERIFIED,no,loop_invariant,no_violation_found,,,1501
+loops/p0146.py,llm_claim_1_L5,loops,5,loop_header,while x < 500:,0 <= x < 500,VERIFIED,no,complete_paths,violation_found,"{""_initial_z"": 0, ""_initial_y"": 0}",501,1
+loops/p0146.py,llm_claim_2_L5,loops,5,loop_header,while x < 500:,z == _initial_z,VERIFIED,no,complete_paths,no_violation_found,,,1675
+loops/p0146.py,llm_claim_3_L7,loops,7,loop_body,if z <= y:,x >= 1,VERIFIED,no,loop_invariant,no_violation_found,,,1675
+loops/p0147.py,llm_claim_1_L5,loops,5,straight_line,if not a <= _initial_m:,a == _initial_a,VERIFIED,no,complete_paths,no_violation_found,,,1893
+loops/p0147.py,llm_claim_2_L9_verified_by_feedback,loops,9,loop_header,while k < c:,k >= 0 and (c <= 0 or k < c),VERIFIED,yes,feedback,violation_found,"{""_initial_a"": 0, ""_initial_m"": 0, ""_initial_c"": 1}",2,3
+loops/p0147.py,llm_claim_3_L10,loops,10,loop_body,if m < a:,m >= a,VERIFIED,no,loop_invariant,no_violation_found,,,619
+loops/p0148.py,llm_claim_1_L4,loops,4,loop_header,while x <= n:,x >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1521
+loops/p0148.py,llm_claim_2_L4_verified_by_feedback,loops,4,loop_header,while x <= n:,n < 0 or x <= n + 1,VERIFIED,yes,feedback,no_violation_found,,,1521
+loops/p0149.py,llm_claim_1_L7,loops,7,loop_header,while x >= 0:,x + y == n,UNKNOWN_TIMEOUT,no,undecided,no_violation_found,,,1047
+loops/p0149.py,llm_claim_2_L7,loops,7,loop_header,while x >= 0:,x >= 0,UNKNOWN_TIMEOUT,no,undecided,violation_found,"{""_initial_n"": 0}",2,1
+loops/p0149.py,llm_claim_3_L10,loops,10,after_loop,assert y == n,y == n + 1,VERIFIED,no,loop_invariant,no_violation_found,,,1047
+loops/p0150.py,llm_claim_1_L9_verified_by_feedback,loops,9,loop_header,while step_1 < bound_1:,step_1 >= 0 and (bound_1 <= 0 or step_1 < bound_1),VERIFIED,yes,feedback,violation_found,"{""_initial_n"": 1, ""_initial_bound_1"": 1, ""_initial_nd_1"": 0}",2,7
+loops/p0150.py,llm_claim_2_L10_verified_by_feedback,loops,10,loop_body,step_1 = step_1 + 1,step_1 >= 0 and step_1 <= bound_1,VERIFIED,yes,feedback,no_violation_found,,,769
+loops/p0150.py,llm_claim_3_L16,loops,16,after_loop,if c != n:,c >= 0,VERIFIED,no,loop_invariant,no_violation_found,,,1238
+loops/p0150.py,llm_claim_4_L17_verified_by_feedback,loops,17,branch,assert c > 0,c >= 0,VERIFIED,yes,feedback,no_violation_found,,,1238
+unreachable/p0001.py,llm_claim_1_L3,unreachable,3,straight_line,if a > 10 and a < 5:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0001.py,llm_claim_2_L4,unreachable,4,branch,assert 1 == 0,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0002.py,llm_claim_1_L4,unreachable,4,straight_line,if x < y and y <= x:,not (x < y and y <= x),VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0003.py,llm_claim_1_L5,unreachable,5,straight_line,if a < b and b < c and c <= a:,a == _initial_a and b == _initial_b and c == _initial_c,VERIFIED,no,complete_paths,no_violation_found,,,1892
+unreachable/p0003.py,llm_claim_2_L6,unreachable,6,branch,assert a > b,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0004.py,llm_claim_3_L4,unreachable,4,straight_line,if y <= x:,y > x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0005.py,llm_claim_2_L4,unreachable,4,straight_line,if even_v % 2 == 1:,even_v % 2 == 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0006.py,llm_claim_2_L4,unreachable,4,straight_line,if odd_v % 2 == 0:,odd_v % 2 == 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0007.py,llm_claim_1_L3,unreachable,3,straight_line,r = n % 5,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0007.py,llm_claim_2_L4,unreachable,4,straight_line,if r >= 5:,0 <= r < 5,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0007.py,llm_claim_3_L5,unreachable,5,branch,assert r < 0,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0008.py,llm_claim_1_L3,unreachable,3,straight_line,r = n % 7,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0008.py,llm_claim_2_L4,unreachable,4,straight_line,if r < 0:,0 <= r <= 6,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0009.py,llm_claim_1_L3,unreachable,3,straight_line,if x < 0:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0009.py,llm_claim_2_L7,unreachable,7,straight_line,if ax < 0:,ax >= 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0009.py,llm_claim_3_L8,unreachable,8,branch,assert ax == -1,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0010.py,llm_claim_1_L4,unreachable,4,straight_line,if a >= b:,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0010.py,llm_claim_2_L8,unreachable,8,straight_line,if m < a:,m >= a and m >= b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0010.py,llm_claim_3_L8,unreachable,8,straight_line,if m < a:,m == a or m == b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0011.py,llm_claim_1_L4,unreachable,4,straight_line,if a <= b:,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0011.py,llm_claim_2_L8,unreachable,8,straight_line,if m > b:,m <= b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0011.py,llm_claim_3_L9,unreachable,9,branch,assert b != b,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0012.py,llm_claim_1_L3,unreachable,3,straight_line,if x < 0:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0012.py,llm_claim_2_L5,unreachable,5,branch,elif x > 100:,True,VERIFIED,no,complete_paths,no_violation_found,,,1041
+unreachable/p0012.py,llm_claim_4_L9,unreachable,9,straight_line,if c < 0 or c > 100:,c >= 0 and c <= 100,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0013.py,llm_claim_3_L6,unreachable,6,straight_line,if (s + d) != 2 * x:,s + d == 2 * x,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0014.py,llm_claim_1_L3,unreachable,3,straight_line,q = n // 4,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0014.py,llm_claim_2_L4,unreachable,4,straight_line,r = n % 4,q == n // 4,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0014.py,llm_claim_3_L5,unreachable,5,straight_line,if 4 * q + r != n:,r == n % 4,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0014.py,llm_claim_4_L5,unreachable,5,straight_line,if 4 * q + r != n:,4 * q + r == n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0015.py,llm_claim_1_L4,unreachable,4,straight_line,if x + y >= 10 and x <= 3 and y <= 5:,x == _initial_x and y == _initial_y,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0015.py,llm_claim_2_L5,unreachable,5,branch,assert x > 100,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0016.py,llm_claim_2_L5,unreachable,5,branch,assert 1 == 0,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0017.py,llm_claim_2_L6,unreachable,6,branch,assert a < 0 and a > 0,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0018.py,llm_claim_3_L9,unreachable,9,straight_line,if s1 != s2:,s1 == s2,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0019.py,llm_claim_2_L3,unreachable,3,straight_line,if x > 4 and x < 5:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0019.py,llm_claim_3_L4,unreachable,4,branch,assert x == 99,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0020.py,llm_claim_2_L3,unreachable,3,straight_line,if 3 * x > 3 and 3 * x < 6:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0020.py,llm_claim_3_L4,unreachable,4,branch,assert x == 0,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0021.py,llm_claim_1_L3,unreachable,3,straight_line,if x > 0:,x == _initial_x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0021.py,llm_claim_2_L9,unreachable,9,straight_line,if s == 2 or s == -2:,s == 1 or s == -1 or s == 0,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0022.py,llm_claim_1_L5,unreachable,5,straight_line,if n >= 0:,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0022.py,llm_claim_2_L9,unreachable,9,straight_line,if f1 == 1 and f2 == 1:,not (f1 == 1 and f2 == 1),VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0023.py,llm_claim_1_L3,unreachable,3,straight_line,if n >= 0:,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0023.py,llm_claim_2_L7,unreachable,7,straight_line,if ok == 0:,ok == 1,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0023.py,llm_claim_3_L8,unreachable,8,branch,assert 0 == 1,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0024.py,llm_claim_4_L8,unreachable,8,straight_line,if asum > ax + ay:,asum <= ax + ay,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0025.py,llm_claim_1_L3,unreachable,3,straight_line,if n % 6 == 4 and n % 2 == 1:,True,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0025.py,llm_claim_2_L4,unreachable,4,branch,assert n == n + 1,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0026.py,llm_claim_1_L3,unreachable,3,straight_line,if n % 9 == 6 and n % 3 != 0:,n == _initial_n,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0027.py,llm_claim_1_L4,unreachable,4,straight_line,avg = (a + b) // 2,a == _initial_a and b == _initial_b,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0027.py,llm_claim_2_L5,unreachable,5,straight_line,if a <= b and avg > b:,avg == (a + b) // 2,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0027.py,llm_claim_3_L6,unreachable,6,branch,assert a > b,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0028.py,llm_claim_1_L5_verified_by_feedback,unreachable,5,straight_line,if a <= b and avg < a:,not (a <= b and avg < a),VERIFIED,yes,feedback,no_violation_found,,,1675
+unreachable/p0028.py,llm_claim_2_L5,unreachable,5,straight_line,if a <= b and avg < a:,avg == (a + b) // 2,VERIFIED,no,complete_paths,no_violation_found,,,1675
+unreachable/p0028.py,llm_claim_3_L6,unreachable,6,branch,assert b < a,False,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0
+unreachable/p0029.py,llm_claim_4_L5,unreachable,5,straight_line,if b != 3 * x:,b == 3 * x,VERIFIED,no,complete_paths,no_violation_found,,,1519
+unreachable/p0030.py,llm_claim_1_L6,unreachable,6,straight_line,if b > m:,m == _initial_a,VERIFIED,no,complete_paths,no_violation_found,,,1892
+unreachable/p0030.py,llm_claim_2_L8,unreachable,8,straight_line,if c > m:,"m == max(_initial_a, _initial_b)",VERIFIED,no,complete_paths,no_violation_found,,,1892
+unreachable/p0030.py,llm_claim_4_L11,unreachable,11,branch,assert 0 == 1,m >= _initial_b,UNREACHABLE,no,unsat_paths,never_reached_in_search,,,0

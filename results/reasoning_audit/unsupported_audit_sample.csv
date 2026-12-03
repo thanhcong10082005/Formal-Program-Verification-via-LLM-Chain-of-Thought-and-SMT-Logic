@@ -1,0 +1,257 @@
+program_id,claim_id,line,source_snippet,claim_text,rejection_reason,human_label,human_note,dynamic_pre_state,dynamic_post_state,AI_preliminary_judgement_NOT_human_audit,AI_preliminary_note_NOT_human_audit
+arithmetic/p0002.py,llm_claim_1_L2,2,"   1 | def main(_initial_a, _initial_b, _initial_c):
+>  2 |     a = _initial_a
+   3 |     b = _initial_b
+   4 |     c = _initial_c",a == _initial_a,name_assigned_by_this_line names: a,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0002.py,llm_claim_2_L3,3,"   1 | def main(_initial_a, _initial_b, _initial_c):
+   2 |     a = _initial_a
+>  3 |     b = _initial_b
+   4 |     c = _initial_c
+   5 |     ok = 1 if (a == b + c or b == a + c or c == a + b) else 0",b == _initial_b,name_assigned_by_this_line names: b,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0002.py,llm_claim_3_L4,4,"   1 | def main(_initial_a, _initial_b, _initial_c):
+   2 |     a = _initial_a
+   3 |     b = _initial_b
+>  4 |     c = _initial_c
+   5 |     ok = 1 if (a == b + c or b == a + c or c == a + b) else 0
+   6 |     assert (ok == 1) == (a == b + c or b == a + c or c == a + b)",c == _initial_c,name_assigned_by_this_line names: c,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0003.py,llm_claim_1_L2,2,"   1 | def main(_initial_n):
+>  2 |     n = _initial_n
+   3 |     res = 1 if (n % 2 == 0 and n >= 8) else 0
+   4 |     assert (res == 1) == (n % 2 == 0 and n >= 8)",n == _initial_n,name_assigned_by_this_line names: n,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0003.py,llm_claim_2_L3,3,"   1 | def main(_initial_n):
+   2 |     n = _initial_n
+>  3 |     res = 1 if (n % 2 == 0 and n >= 8) else 0
+   4 |     assert (res == 1) == (n % 2 == 0 and n >= 8)",res == (1 if (n % 2 == 0 and n >= 8) else 0),name_assigned_by_this_line names: res,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0005.py,llm_claim_1_L2,2,"   1 | def main(_initial_x):
+>  2 |     x = _initial_x
+   3 |     a = 2 * x
+   4 |     b = 2 * a",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0006.py,llm_claim_1_L2,2,"   1 | def main(_initial_x, _initial_y):
+>  2 |     x = _initial_x
+   3 |     y = _initial_y
+   4 |     more = x + y",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0006.py,llm_claim_2_L3,3,"   1 | def main(_initial_x, _initial_y):
+   2 |     x = _initial_x
+>  3 |     y = _initial_y
+   4 |     more = x + y
+   5 |     less = x - y",y == _initial_y,name_assigned_by_this_line names: y,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0006.py,llm_claim_3_L4,4,"   1 | def main(_initial_x, _initial_y):
+   2 |     x = _initial_x
+   3 |     y = _initial_y
+>  4 |     more = x + y
+   5 |     less = x - y
+   6 |     assert more + less == 2 * x and more - less == 2 * y",more == x + y,name_assigned_by_this_line names: more,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0007.py,llm_claim_1_L4,4,"   1 | def main(_initial_x, _initial_y):
+   2 |     x0 = _initial_x
+   3 |     y0 = _initial_y
+>  4 |     x = x0
+   5 |     y = y0
+   6 |     x = y - x",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0009.py,llm_claim_1_L2,2,"   1 | def main(_initial_x):
+>  2 |     x = _initial_x
+   3 |     y = 2 * x
+   4 |     r = y + x",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0009.py,llm_claim_3_L4,4,"   1 | def main(_initial_x):
+   2 |     x = _initial_x
+   3 |     y = 2 * x
+>  4 |     r = y + x
+   5 |     assert r == 3 * x",r == y + x,name_assigned_by_this_line names: r,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0017.py,llm_claim_2_L5,5,"   2 |     x0 = _initial_x
+   3 |     y0 = _initial_y
+   4 |     x = x0
+>  5 |     y = y0
+   6 |     x = y - x
+   7 |     y = x - y",y == _initial_y,name_assigned_by_this_line names: y,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0018.py,llm_claim_2_L3,3,"   1 | def main(_initial_x):
+   2 |     x = _initial_x
+>  3 |     a = 2 * x
+   4 |     b = a + 2
+   5 |     assert b == 4 * x",a == 2 * x,name_assigned_by_this_line names: a,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0018.py,llm_claim_3_L4,4,"   1 | def main(_initial_x):
+   2 |     x = _initial_x
+   3 |     a = 2 * x
+>  4 |     b = a + 2
+   5 |     assert b == 4 * x",b == a + 2,name_assigned_by_this_line names: b,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0019.py,llm_claim_1_L2,2,"   1 | def main(_initial_x, _initial_y):
+>  2 |     x = _initial_x
+   3 |     y = _initial_y
+   4 |     more = x + y",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0019.py,llm_claim_2_L3,3,"   1 | def main(_initial_x, _initial_y):
+   2 |     x = _initial_x
+>  3 |     y = _initial_y
+   4 |     more = x + y
+   5 |     less = y - x",y == _initial_y,name_assigned_by_this_line names: y,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0019.py,llm_claim_3_L4,4,"   1 | def main(_initial_x, _initial_y):
+   2 |     x = _initial_x
+   3 |     y = _initial_y
+>  4 |     more = x + y
+   5 |     less = y - x
+   6 |     assert more + less == 2 * x",more == x + y,name_assigned_by_this_line names: more,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0025.py,llm_claim_1_L3,3,"   1 | def main(_initial_n):
+   2 |     n = _initial_n
+>  3 |     m = n - 1
+   4 |     if n >= 0:
+   5 |         assert m >= 0",m == n - 1,name_assigned_by_this_line names: m,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0027.py,llm_claim_1_L3,3,"   1 | def main(_initial_n):
+   2 |     n = _initial_n
+>  3 |     res = 1 if n % 2 == 0 else 0
+   4 |     if n >= 0:
+   5 |         assert (res == 1) == (n % 2 == 0 and n >= 8)",res == (1 if n % 2 == 0 else 0),name_assigned_by_this_line names: res,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0028.py,llm_claim_2_L3,3,"   1 | def main(_initial_a, _initial_b, _initial_c):
+   2 |     a = _initial_a
+>  3 |     b = _initial_b
+   4 |     c = _initial_c
+   5 |     ok = 1 if (a == b + c or b == a + c) else 0",b == _initial_b,name_assigned_by_this_line names: b,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0028.py,llm_claim_3_L4,4,"   1 | def main(_initial_a, _initial_b, _initial_c):
+   2 |     a = _initial_a
+   3 |     b = _initial_b
+>  4 |     c = _initial_c
+   5 |     ok = 1 if (a == b + c or b == a + c) else 0
+   6 |     assert (ok == 1) == (a == b + c or b == a + c or c == a + b)",c == _initial_c,name_assigned_by_this_line names: c,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+arithmetic/p0028.py,llm_claim_4_L5,5,"   2 |     a = _initial_a
+   3 |     b = _initial_b
+   4 |     c = _initial_c
+>  5 |     ok = 1 if (a == b + c or b == a + c) else 0
+   6 |     assert (ok == 1) == (a == b + c or b == a + c or c == a + b)",ok == (1 if (a == b + c or b == a + c) else 0),name_assigned_by_this_line names: ok,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0005.py,llm_claim_2_L7,7,"   4 |         a = 2 * x
+   5 |         b = 4 * x
+   6 |         r = (a + b) // 2
+>  7 |     else:
+   8 |         y = 2 * x
+   9 |         r = x + y",r == 3 * x,no_statement_on_line,,,no_node,not_applicable,unclear,pre-state check: no_node; 
+conditionals/p0013.py,llm_claim_2_L6,6,"   3 |     sell = _initial_sell
+   4 |     diff = sell - cost
+   5 |     if diff == 0:
+>  6 |         be = 1
+   7 |     else:
+   8 |         be = 0",be == 1,name_assigned_by_this_line names: be,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0016.py,llm_claim_1_L4,4,"   1 | def main(_initial_cond1, _initial_cond2):
+   2 |     c1 = _initial_cond1
+   3 |     c2 = _initial_cond2
+>  4 |     lk1 = 0
+   5 |     lk2 = 0
+   6 |     if c1 != 0:",lk1 == 0,name_assigned_by_this_line names: lk1,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0016.py,llm_claim_2_L5,5,"   2 |     c1 = _initial_cond1
+   3 |     c2 = _initial_cond2
+   4 |     lk1 = 0
+>  5 |     lk2 = 0
+   6 |     if c1 != 0:
+   7 |         lk1 = 1",lk2 == 0,name_assigned_by_this_line names: lk2,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0023.py,llm_claim_2_L6,6,"   3 |     if x < 18:
+   4 |         a = 2 * x
+   5 |         b = 4 * x + 2
+>  6 |         r = (a + b) // 2
+   7 |     else:
+   8 |         r = 3 * x",r == 3 * x + 1,name_assigned_by_this_line names: r,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0030.py,llm_claim_1_L5,5,"   2 |     a = _initial_a
+   3 |     b = _initial_b
+   4 |     c = _initial_c
+>  5 |     cnt = 1
+   6 |     if a == b:
+   7 |         cnt = cnt + 1",cnt == 1,name_assigned_by_this_line names: cnt,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0032.py,llm_claim_4_L10,10,"   7 |     elif x > hi:
+   8 |         r = hi
+   9 |     else:
+> 10 |         r = x
+  11 |     assert lo <= r and r <= hi",r == x,name_assigned_by_this_line names: r,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0033.py,llm_claim_1_L5,5,"   2 |     a = _initial_a
+   3 |     b = _initial_b
+   4 |     c = _initial_c
+>  5 |     m = a
+   6 |     if b > m:
+   7 |         m = b",m == a,name_assigned_by_this_line names: m,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0034.py,llm_claim_1_L2,2,"   1 | def main(_initial_x):
+>  2 |     x = _initial_x
+   3 |     if x >= 0:
+   4 |         s = 1",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+conditionals/p0034.py,llm_claim_4_L6,6,"   3 |     if x >= 0:
+   4 |         s = 1
+   5 |     else:
+>  6 |         s = -1
+   7 |     assert (x > 0 and s == 1) or (x < 0 and s == -1) or (x == 0 and s == 0)",x < 0 and s == -1,name_assigned_by_this_line names: s,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+loops/p0026.py,llm_claim_4_L9,9,"   6 |     while x < y:
+   7 |         x = x + 100
+   8 |     assert x >= y and x <= y + 99",x >= y and x <= y + 99,no_statement_on_line,,,no_node,not_applicable,unclear,pre-state check: no_node; 
+loops/p0033.py,llm_claim_3_L9,9,"   6 |     if not (-1000 < y and y < LARGE_INT):
+   7 |         return
+   8 |     while x < 0:
+>  9 |         x = x + y
+  10 |         y = y + 1
+  11 |     assert y > 0","x == -50 + (y_initial - nd_1) * nd_1 + sum(range(nd_1, y))",outside_expression_subset nonlinear multiplication is not part of the QF-LIA subset,,,not_checkable,not_checkable,correct_rejection,outside_expression_subset: nonlinear multiplication is not part of the QF-LIA subset
+loops/p0056.py,llm_claim_2_L6,6,"   3 |     j = 0
+   4 |     i = 0
+   5 |     y = 2
+>  6 |     while i <= x:
+   7 |         i = i + 1
+   8 |         j = j + y",j == y * i,outside_expression_subset nonlinear multiplication is not part of the QF-LIA subset,,,held_on_all_samples,not_applicable,correct_rejection,outside_expression_subset: nonlinear multiplication is not part of the QF-LIA subset
+loops/p0056.py,llm_claim_4_L9,9,"   6 |     while i <= x:
+   7 |         i = i + 1
+   8 |         j = j + y
+>  9 |     if i != j:
+  10 |         assert y != 1",j == y * (x + 1),outside_expression_subset nonlinear multiplication is not part of the QF-LIA subset,,,violated,not_applicable,correct_rejection,outside_expression_subset: nonlinear multiplication is not part of the QF-LIA subset
+loops/p0070.py,llm_claim_4_L10,10,"   7 |         if z <= y:
+   8 |             y = z
+   9 |     assert z >= y",z >= y,no_statement_on_line,,,no_node,not_applicable,unclear,pre-state check: no_node; 
+loops/p0074.py,llm_claim_1_L3,3,"   1 | def main(_initial_n: int):
+   2 |     n = _initial_n
+>  3 |     x = 0
+   4 |     while x < n:
+   5 |         x = x + 1",x == 0,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+loops/p0091.py,llm_claim_3_L6,6,"   3 |     x = _initial_x
+   4 |     if y > 0:
+   5 |         while x < 100:
+>  6 |             x = x + y
+   7 |     assert y <= 0 or (y < 0 and x >= 100)",x == old_x + y,name_never_defined names: old_x,,,never_evaluable,never_evaluable,correct_rejection,name_never_defined: names: old_x
+loops/p0094.py,llm_claim_3_L8,8,"   5 |     if not (_initial_i == 0 and _initial_j == 0):
+   6 |         return
+   7 |     while i <= k:
+>  8 |         i = i + 2
+   9 |         j = j + 1
+  10 |     assert j == i",i == _initial_i + 2 * (loop_iterations),name_never_defined names: loop_iterations,,,never_evaluable,never_evaluable,correct_rejection,name_never_defined: names: loop_iterations
+unreachable/p0004.py,llm_claim_2_L3,3,"   1 | def main(_initial_x):
+   2 |     x = _initial_x
+>  3 |     y = x + 1
+   4 |     if y <= x:
+   5 |         assert y == x - 10",y == x + 1,name_assigned_by_this_line names: y,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0005.py,llm_claim_1_L3,3,"   1 | def main(_initial_k):
+   2 |     k = _initial_k
+>  3 |     even_v = 2 * k
+   4 |     if even_v % 2 == 1:
+   5 |         assert 0 == 1",even_v == 2 * k,name_assigned_by_this_line names: even_v,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0013.py,llm_claim_2_L5,5,"   2 |     x = _initial_x
+   3 |     y = _initial_y
+   4 |     s = x + y
+>  5 |     d = x - y
+   6 |     if (s + d) != 2 * x:
+   7 |         assert x == x + 100",d == x - y,name_assigned_by_this_line names: d,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0018.py,llm_claim_2_L8,8,"   5 |     t = a
+   6 |     u = b
+   7 |     v = t
+>  8 |     s2 = u + v
+   9 |     if s1 != s2:
+  10 |         assert s1 > s2 + 10",s2 == u + v,name_assigned_by_this_line names: s2,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0020.py,llm_claim_1_L2,2,"   1 | def main(_initial_x):
+>  2 |     x = _initial_x
+   3 |     if 3 * x > 3 and 3 * x < 6:
+   4 |         assert x == 0",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0024.py,llm_claim_1_L4,4,"   1 | def main(_initial_x, _initial_y):
+   2 |     x = _initial_x
+   3 |     y = _initial_y
+>  4 |     ax = -x if x < 0 else x
+   5 |     ay = -y if y < 0 else y
+   6 |     s = x + y",ax == abs(x),name_assigned_by_this_line names: ax,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0024.py,llm_claim_2_L5,5,"   2 |     x = _initial_x
+   3 |     y = _initial_y
+   4 |     ax = -x if x < 0 else x
+>  5 |     ay = -y if y < 0 else y
+   6 |     s = x + y
+   7 |     asum = -s if s < 0 else s",ay == abs(y),name_assigned_by_this_line names: ay,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0029.py,llm_claim_1_L2,2,"   1 | def main(_initial_x):
+>  2 |     x = _initial_x
+   3 |     a = x + x
+   4 |     b = a + x",x == _initial_x,name_assigned_by_this_line names: x,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)
+unreachable/p0029.py,llm_claim_2_L3,3,"   1 | def main(_initial_x):
+   2 |     x = _initial_x
+>  3 |     a = x + x
+   4 |     b = a + x
+   5 |     if b != 3 * x:",a == 2 * x,name_assigned_by_this_line names: a,,,never_evaluable,held_on_all_samples,correct_rejection,pre-state of this line lacks the name; the text holds on samples AFTER the line (off-by-one line)

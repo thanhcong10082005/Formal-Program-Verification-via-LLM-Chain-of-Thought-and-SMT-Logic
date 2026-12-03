@@ -1,0 +1,6 @@
+feedback_resolution,steps,pct_of_fed_back
+llm_error,4,1.9
+llm_rejected_ce,25,11.8
+max_iter_reached,73,34.4
+verified,29,13.7
+verified_and_replaced,81,38.2

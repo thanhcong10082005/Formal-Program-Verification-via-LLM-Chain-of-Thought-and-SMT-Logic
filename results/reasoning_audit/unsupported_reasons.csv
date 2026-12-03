@@ -1,0 +1,5 @@
+gate_rule,claims,pct,AI_prelim_correct_rejection,AI_prelim_possible_false_rejection,AI_prelim_unclear,holds_after_the_line
+name_assigned_by_this_line,78,84.8,78,0,0,78
+name_never_defined,4,4.3,4,0,0,0
+no_statement_on_line,6,6.5,0,0,6,0
+outside_expression_subset,4,4.3,4,0,0,0

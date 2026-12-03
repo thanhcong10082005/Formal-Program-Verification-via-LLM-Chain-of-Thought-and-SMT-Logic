@@ -1,0 +1,3 @@
+pipeline_status,outcome,reason,claims,of,pct
+COUNTEREXAMPLE,confirmed,,135,135,100.0
+UNKNOWN_TIMEOUT,not_reproduced,anchor not reached (an earlier assert failed),1,1,100.0

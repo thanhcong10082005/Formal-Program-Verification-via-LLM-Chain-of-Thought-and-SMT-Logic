@@ -1,0 +1,4 @@
+scope,programs,implicit_endorsement_correct,RQ2_correct_with_false_other_step,RQ2_pct,RQ2_wilson95_pct,wrong_given_false_step,wrong_given_no_false_step,risk_difference_pp,risk_difference_newcombe95_pp,fisher_p,exact_p_by_category
+all_endorsing_programs,94,67,26,38.8,"[28.0, 50.8]",12/38,15/56,4.8,"[-13.1, 23.5]",0.6478,1
+loops_only,64,44,23,52.3,"[37.9, 66.2]",11/34,9/30,2.4,"[-19.9, 23.8]",1,1
+loop_free,30,23,3,13.0,"[4.5, 32.1]",1/4,6/26,1.9,"[-26.0, 48.4]",1,1

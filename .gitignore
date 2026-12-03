@@ -60,6 +60,9 @@ results/benchmark_250/raw/*
 !results/benchmark_250/raw/HOAREPROMPT_OFFICIAL.jsonl
 !results/benchmark_250/raw/SELF_REFINE_OFFICIAL.jsonl
 !results/benchmark_250/raw/PROPOSED_LLM.jsonl
+# Offline reasoning audit (tools/analyze_reasoning_audit.py).
+!results/reasoning_audit/
+!results/reasoning_audit/**
 results_*/
 
 # --- Misc local files -------------------------------------------------------

@@ -1,0 +1,2 @@
+program_id,claim_id,pipeline_status,category,line,location,source_line_text,claim_text,logged_pipeline_replay,outcome,reason,inputs,filled_params,violation_visit,visits,run_end,pipeline_replay_rerun
+loops/p0085.py,llm_claim_3_L6,UNKNOWN_TIMEOUT,loops,6,loop_body,i = i + 1,i <= LARGE_INT + 1,False,not_reproduced,anchor not reached (an earlier assert failed),"{""_initial_LARGE_INT"": -2}",,,0,assertion_error,not_confirmed

@@ -1,0 +1,145 @@
+{
+  "steps": 885,
+  "first_round": {
+    "COUNTEREXAMPLE": 216,
+    "TRANSLATION_ERROR": 21,
+    "UNKNOWN_TIMEOUT": 99,
+    "UNREACHABLE": 15,
+    "UNSUPPORTED": 92,
+    "VERIFIED": 442
+  },
+  "final": {
+    "COUNTEREXAMPLE": 135,
+    "TRANSLATION_ERROR": 21,
+    "UNKNOWN_TIMEOUT": 99,
+    "UNREACHABLE": 15,
+    "UNSUPPORTED": 92,
+    "VERIFIED": 523
+  },
+  "falsified_first_round_verified": 34,
+  "falsified_undecided": 26,
+  "tautologies": 22,
+  "initial_value_copies": 105,
+  "replay": {
+    "confirmed": 135
+  },
+  "replay_total": 135,
+  "replay_demoted": {
+    "not_reproduced": 1
+  },
+  "replay_crosscheck": {
+    "confirmed": 131,
+    "not_confirmed": 4
+  },
+  "refuted_timing": {
+    "category": "all",
+    "refuted_steps_with_logged_text": 135,
+    "held_after_line_on_all_samples": 29,
+    "held_on_assignment_lines": 10,
+    "held_on_guard_lines": 19,
+    "violated_after_line": 7,
+    "inconclusive": 0,
+    "not_applicable": 99,
+    "first_round_refuted": 216,
+    "refuted_rate_if_slips_forgiven_pct": "21.1"
+  },
+  "same_call_exploratory": [
+    {
+      "scope": "all_endorsing_programs",
+      "programs": 94,
+      "implicit_endorsement_correct": 67,
+      "RQ2_correct_with_false_other_step": 26,
+      "RQ2_pct": "38.8",
+      "RQ2_wilson95_pct": "[28.0, 50.8]",
+      "wrong_given_false_step": "12/38",
+      "wrong_given_no_false_step": "15/56",
+      "risk_difference_pp": "4.8",
+      "risk_difference_newcombe95_pp": "[-13.1, 23.5]",
+      "fisher_p": "0.6478",
+      "exact_p_by_category": "1"
+    },
+    {
+      "scope": "loops_only",
+      "programs": 64,
+      "implicit_endorsement_correct": 44,
+      "RQ2_correct_with_false_other_step": 23,
+      "RQ2_pct": "52.3",
+      "RQ2_wilson95_pct": "[37.9, 66.2]",
+      "wrong_given_false_step": "11/34",
+      "wrong_given_no_false_step": "9/30",
+      "risk_difference_pp": "2.4",
+      "risk_difference_newcombe95_pp": "[-19.9, 23.8]",
+      "fisher_p": "1",
+      "exact_p_by_category": "1"
+    },
+    {
+      "scope": "loop_free",
+      "programs": 30,
+      "implicit_endorsement_correct": 23,
+      "RQ2_correct_with_false_other_step": 3,
+      "RQ2_pct": "13.0",
+      "RQ2_wilson95_pct": "[4.5, 32.1]",
+      "wrong_given_false_step": "1/4",
+      "wrong_given_no_false_step": "6/26",
+      "risk_difference_pp": "1.9",
+      "risk_difference_newcombe95_pp": "[-26.0, 48.4]",
+      "fisher_p": "1",
+      "exact_p_by_category": "1"
+    }
+  ],
+  "assert_restatement_detail": {
+    "VERIFIED": {
+      "programs": 67,
+      "restated_claim_status": {
+        "VERIFIED": 67
+      },
+      "with_another_refuted_step": 26
+    },
+    "COUNTEREXAMPLE": {
+      "programs": 27,
+      "restated_claim_status": {
+        "COUNTEREXAMPLE": 27
+      },
+      "with_another_refuted_step": 12
+    }
+  },
+  "repaired_tautology_or_falsified": 17,
+  "fed_back_steps": 212,
+  "repaired_steps": 81,
+  "repaired_tautologies": 7,
+  "repaired_falsified": 10,
+  "repaired_with_or": 53,
+  "repaired_fail_gate": 0,
+  "unsupported": 92,
+  "unsupported_sample": 50,
+  "assert_restatement_programs": 94,
+  "assert_restatement_by_truth": {
+    "COUNTEREXAMPLE": 27,
+    "VERIFIED": 67
+  },
+  "primary_proxy": {
+    "baseline": "D",
+    "name": "LLM-as-a-Judge",
+    "primary": "yes",
+    "predictor": "false_step_excl_assert_restatements",
+    "population": "non_unreachable_220",
+    "programs": 220,
+    "verdict_correct": 181,
+    "RQ2_correct_with_false_step": 93,
+    "RQ2_pct": "51.4",
+    "RQ2_wilson95_pct": "[44.1, 58.6]",
+    "wrong_given_false_step": "25/118",
+    "wrong_given_false_step_pct": "21.2",
+    "wrong_given_no_false_step": "14/102",
+    "wrong_given_no_false_step_pct": "13.7",
+    "risk_difference_pp": "7.5",
+    "risk_difference_newcombe95_pp": "[-2.8, 17.3]",
+    "fisher_p": "0.1609",
+    "MH_OR_by_category": "1.66 [0.79, 3.48]",
+    "exact_p_by_category": "0.201",
+    "MH_OR_by_category_and_label": "1.30 [0.61, 2.77]",
+    "exact_p_by_category_and_label": "0.576",
+    "holm_p_by_category": "0.402"
+  },
+  "seed": 20261204
+}
