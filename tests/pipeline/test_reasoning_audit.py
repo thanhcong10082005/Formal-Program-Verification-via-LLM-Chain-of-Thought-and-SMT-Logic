@@ -166,3 +166,46 @@ def test_ablation_defaults_to_dry_run(monkeypatch, capsys, tmp_path):
     assert ablation.main(["--out-dir", str(tmp_path / "out")]) == 0
     assert "DRY RUN" in capsys.readouterr().out
     assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize(
+    ("program", "line", "inputs", "first_violation", "expected"),
+    [
+        ("loops/p0145.py", 3, {}, 102, "UNKNOWN_TIMEOUT"),
+        ("loops/p0016.py", 6, {"_initial_x": -1}, 1, "COUNTEREXAMPLE"),
+    ],
+)
+def test_pipeline_does_not_prove_a_false_loop_claim(
+    program, line, inputs, first_violation, expected
+):
+    from astverifier.core.pipeline import run_pipeline
+
+    source = (audit.DATASET / program).read_text()
+    result = run_pipeline(
+        source,
+        program_id=program,
+        suggested_claims=[{"line": line, "expression": "x >= 0"}],
+        enable_feedback=False,
+    )
+    claim = next(row for row in result.claim_results if row.claim_id.startswith("llm_claim_"))
+    assert claim.status.value == expected
+    if claim.counterexample:
+        assert claim.counterexample.replay_verdict is True
+    concrete = audit.replay_claim(source, claim.anchor.node_ids[0], "x >= 0", inputs)
+    assert concrete["outcome"] == "confirmed"
+    assert concrete["violation_visit"] == first_violation
+
+
+def test_cot_pilot_keeps_control_flow_sentence_out_of_state_verification(tmp_path):
+    import run_cot_pilot
+
+    checkpoint = tmp_path / "loops_p0016.py.json"
+    checkpoint.write_text(json.dumps({"joint": {"data": {"1": {
+        "text": "Before every execution of line 5, if x is non-negative, the program has already returned.",
+        "expression": "x >= 0",
+    }}}}))
+    data = run_cot_pilot.gather(None, "loops/p0016.py", tmp_path)
+    row = run_cot_pilot.score(data)["rows"]["1"]
+    assert row["unsupported_reason"]
+    assert row["text_with_fix"] == "UNDECIDED"
+    assert "predicate" not in row

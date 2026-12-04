@@ -381,6 +381,15 @@ def _loops_in_function(
     return loops
 
 
+def _anchor_within_loop(executor: TrustedSymbolicExecutor, claim: Claim) -> bool:
+    return any(
+        node is claim.anchor_node
+        for loop in ast.walk(executor.tree)
+        if isinstance(loop, (ast.While, ast.For))
+        for node in ast.walk(loop)
+    )
+
+
 def _loop_entry_state(
     executor: TrustedSymbolicExecutor, loop_node: ast.AST
 ) -> dict[str, z3.ExprRef]:
@@ -704,15 +713,16 @@ def _process_claim(
     valid_ms = 0.0
     reachable_paths = 0
 
+    target_within_loop = _anchor_within_loop(executor, claim)
+
     # --- Loop-invariant assistance ------------------------------------------
-    # A claim that lives under a loop cannot be settled by bounded unrolling
-    # alone: the executor marks the path incomplete, so the run would end as
-    # UNKNOWN_TIMEOUT.  When a loop invariant can be synthesized and verified
-    # by Z3, it is conjoined into the path relation so that the two-query
-    # protocol can reason over all iterations instead of a bounded prefix.
+    # The invariant route summarises loop exits. A claim anchored at a
+    # loop header or in its body needs coverage of each visit instead.
     invariant_verification: InvariantVerification | None = None
-    if invariant_generator is not None and any(
-        not item.complete for item in reachability_list
+    if (
+        invariant_generator is not None
+        and not target_within_loop
+        and any(not item.complete for item in reachability_list)
     ):
         reachability_list, invariant_verification = _invariant_assisted_paths(
             claim=claim,
@@ -794,6 +804,16 @@ def _process_claim(
                 precondition=precondition,
                 feedback_on_asserts=feedback_on_asserts,
             )
+
+    if target_within_loop:
+        return ClaimResult(
+            claim_id=claim.claim_id,
+            claim_text=claim.expr_source,
+            status=StatusEnum.UNKNOWN_TIMEOUT,
+            anchor=anchor_info,
+            z3_stats={"reach_ms": reach_ms, "valid_ms": valid_ms},
+            reason="symbolic paths do not establish coverage of every visit to the loop target",
+        )
 
     if reachable_paths == 0:
         if any(not item.complete for item in reachability_list):
@@ -897,6 +917,8 @@ def _counterexample_result(
             and allow_feedback
             and feedback_loop is not None
             and claim.anchor is not None
+            and not _anchor_within_loop(executor, claim)
+            and all(path.complete for path in reachabilities)
         ):
             refined = _run_feedback_loop(
                 feedback_loop=feedback_loop,
