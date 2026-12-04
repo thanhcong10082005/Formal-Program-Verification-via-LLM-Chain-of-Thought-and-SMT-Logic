@@ -12,20 +12,20 @@ Chương này có hai phần với vai trò khác nhau. Phần chính là \textb
 Bộ \texttt{dataset\_250} gồm 30 mẫu số học, 40 mẫu rẽ nhánh, 150 mẫu thuộc nhóm vòng lặp và 30 mẫu thuộc nhóm không khả đạt. Theo nhãn chuẩn, có 110 mẫu \texttt{VERIFIED}, 110 mẫu \texttt{COUNTEREXAMPLE} và 30 mẫu \texttt{UNREACHABLE}. Nhãn chuẩn được tạo bằng \path{tools/build_ground_truth.py}, kết hợp thực thi trên CPython và một bộ chứng minh dùng Z3/Spacer, không dùng LLM. Các phương pháp dùng cùng danh sách chương trình và cùng câu lệnh \texttt{assert} gốc.
 
 \subsection{Cấu hình lượt chạy}
-Proposed và các baseline dùng LLM sử dụng MiniCPM-V-4.7-35B-A3B qua AMD Token Lab. Các baseline J, K và L chạy cục bộ. Trong lượt chạy Proposed, mỗi chương trình có một lời gọi yêu cầu chuỗi lý luận ngắn (tối đa 4 câu) và tối đa 4 khẳng định, trả về dưới dạng JSON gồm trường \texttt{cot\_trace} và danh sách cặp (dòng, biểu thức Python). Vòng phản hồi hồi cứu chạy tối đa 2 lần lặp cho mỗi khẳng định bị bác bỏ.
+Kết quả kiểm toán chính dùng lượt chạy lại ngày 04/12/2026 của \texttt{PROPOSED\_LLM} trên commit \texttt{5fc4357}, với MiniCPM-V-4.7-35B-A3B qua AMD Token Lab. Cả 250 mẫu đều có phản hồi từ mô hình, và log không ghi lỗi ở lời gọi sinh khẳng định. Kết quả các baseline lấy từ benchmark trước trên cùng tập chương trình. Các baseline dùng LLM cũng dùng MiniCPM, còn J, K và L chạy cục bộ. Trong lượt chạy Proposed, mỗi chương trình có một lời gọi yêu cầu chuỗi lý luận ngắn (tối đa 4 câu) và tối đa 4 khẳng định, trả về dưới dạng JSON gồm trường \texttt{cot\_trace} và danh sách cặp (dòng, biểu thức Python). Vòng phản hồi hồi cứu chạy tối đa 2 lần lặp cho mỗi khẳng định bị bác bỏ.
 
 \subsection{Giao thức kiểm toán bước lý luận}
 \label{sec:audit_protocol}
 
-Phép kiểm toán là một phân tích ngoại tuyến trên log của một lượt chạy Proposed (\path{tools/analyze_reasoning_audit.py}, seed 20261204, không gọi LLM). Log chứa 1135 kết quả khẳng định, gồm 250 khẳng định \texttt{assert} gốc và \textbf{885 bước} do LLM đề xuất (804 khẳng định ban đầu và 81 khẳng định thay thế sau phản hồi).
+Phép kiểm toán là một phân tích ngoại tuyến trên log của một lượt chạy Proposed (\path{tools/analyze_reasoning_audit.py}, seed 20261204, không gọi LLM). Log chứa 1130 kết quả khẳng định, gồm 250 khẳng định \texttt{assert} gốc và \textbf{880 bước} do LLM đề xuất (827 khẳng định giữ nguyên và 53 khẳng định thay thế sau phản hồi).
 
 \begin{itemize}
-    \item \textbf{Hai thời điểm.} Vòng phản hồi ghi đè khẳng định được sửa, nhưng chỉ chạy sau một phản ví dụ đã được replay xác nhận và đổi tên kết quả. Do đó \emph{trạng thái} lượt đầu của cả 885 bước khôi phục được; nội dung và đầu vào lượt đầu của 81 bước được sửa thì đã mất. RQ1--RQ3 dùng trạng thái lượt đầu.
+    \item \textbf{Hai thời điểm.} Vòng phản hồi ghi đè khẳng định được sửa, nhưng chỉ chạy sau một phản ví dụ đã được replay xác nhận và đổi tên kết quả. Do đó \emph{trạng thái} lượt đầu của cả 880 bước khôi phục được. Nhật ký chỉ giữ nội dung sau phản hồi của 53 bước được thay. RQ1--RQ3 dùng trạng thái lượt đầu.
     \item \textbf{Bước sai} là bước có trạng thái lượt đầu \texttt{COUNTEREXAMPLE} (bị Z3 bác bỏ). Các nhãn \texttt{UNSUPPORTED}, \texttt{TRANSLATION\_ERROR}, \texttt{UNKNOWN\_TIMEOUT} và \texttt{UNREACHABLE} không được tính là sai. \emph{Bước đã quyết định} là bước \texttt{VERIFIED} hoặc \texttt{COUNTEREXAMPLE}.
     \item \textbf{Ngữ nghĩa thời điểm.} Theo prompt, khẳng định tại dòng $L$ được xét ngay trước khi dòng $L$ chạy; trên dòng điều kiện \texttt{while}, nó phải đúng trước mỗi lần kiểm tra điều kiện.
     \item \textbf{Kiểm tra bằng thực thi.} Với mỗi chương trình, bộ kiểm tra chạy một lưới giá trị biên cùng 1500 đầu vào ngẫu nhiên có seed, tối đa 2000 lần lặp mỗi lượt. Một vi phạm tìm được là một nhân chứng cụ thể; không tìm thấy vi phạm không phải một chứng minh. Mọi số ``bị thực thi bác bỏ'' vì vậy là cận dưới.
     \item \textbf{Thống kê.} Khoảng tin cậy Wilson 95\% và bootstrap theo chương trình (các bước trong cùng chương trình không độc lập); kiểm định Fisher, tỷ số chênh Mantel--Haenszel phân tầng, hiệu chỉnh Holm và khoảng Newcombe.
-    \item \textbf{Nguồn gốc.} Log được tạo từ một commit nền kèm bản vá cục bộ; mã trong \texttt{src/} hiện tại có thể khác mã đã sinh ra log.
+    \item \textbf{Nguồn gốc.} Nhật ký Proposed là đầu ra của lượt chạy ngày 04/12/2026. Phân tích ghép chéo dùng phán quyết baseline đã lưu trong benchmark trước.
 \end{itemize}
 
 \section{Độ tin cậy của bộ chấm}
@@ -34,7 +34,7 @@ Phép kiểm toán là một phân tích ngoại tuyến trên log của một l
 \subsection{Bộ chấm không đúng đắn trên một phần khẳng định trong vòng lặp}
 \label{sec:soundness_defect}
 
-\noindent\fbox{\parbox{0.96\textwidth}{\textbf{Cảnh báo.} Thực thi cụ thể bác bỏ \textbf{44 trong 523} bước \texttt{VERIFIED} ở trạng thái cuối (34 trong 442 ở lượt đầu, 10 trong 81 khẳng định thay thế). Công cụ hiện tại \textbf{không} phải một bộ kiểm toán hình thức đúng đắn cho khẳng định trong vòng lặp. Mã nguồn chưa được sửa trong phạm vi các số liệu của chương này.}}
+\noindent\fbox{\parbox{0.96\textwidth}{\textbf{Giới hạn của bộ chấm.} Thực thi cụ thể bác bỏ \textbf{49 trong 516} bước \texttt{VERIFIED} ở trạng thái cuối, gồm 38/463 ở lượt đầu và 11/53 sau khi thay bằng khẳng định mới. Các vi phạm tập trung ở đầu và thân vòng lặp. Một khẳng định thay thế tại vị trí sau vòng lặp cũng bị bác bỏ.}}
 
 \begin{table}[htbp]
 \centering
@@ -45,16 +45,16 @@ Phép kiểm toán là một phân tích ngoại tuyến trên log của một l
 \toprule
 \textbf{Vị trí} & \textbf{Bị bác bỏ / \texttt{VERIFIED}} & \textbf{Nguyên nhân quan sát được} \\
 \midrule
-Dòng điều kiện \texttt{while} & 32 / 164 & \makecell[l]{Chỉ kiểm tra tại lúc vào vòng lặp; cả 32\\bị vi phạm ở lần ghé sau} \\
-Thân vòng lặp & 12 / 59 & \makecell[l]{Được kiểm tra trên trạng thái thoát vòng lặp;\\cả 12 bị vi phạm ngay lần ghé đầu} \\
-Câu lệnh tuần tự & 0 / 164 & -- \\
-Trong nhánh rẽ & 0 / 52 & -- \\
-Sau vòng lặp & 0 / 84 & -- \\
+Dòng điều kiện \texttt{while} & 31 / 146 & Vi phạm ở lần ghé sau \\
+Thân vòng lặp & 17 / 58 & Vi phạm ở lần ghé đầu \\
+Câu lệnh tuần tự & 0 / 162 & -- \\
+Trong nhánh rẽ & 0 / 54 & -- \\
+Sau vòng lặp & 1 / 96 & Khẳng định thay thế sau phản hồi \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Hai ví dụ: khẳng định $x \ge 0$ đặt trên dòng \texttt{while x >= 0:} (loops/p0145) và khẳng định $x \ge 0$ đặt trên dòng \texttt{x = x + 1} khi $x$ khởi đầu bằng $-1$ (loops/p0016) đều được báo \texttt{VERIFIED}.
+Cả 31 vi phạm ở dòng điều kiện \texttt{while} xuất hiện sau lần ghé đầu. Cả 17 vi phạm trong thân vòng lặp xuất hiện ngay lần ghé đầu. Tại vị trí sau vòng lặp, khẳng định thay thế \texttt{m == 0} trước dòng \texttt{if n > 0:} ở \path{loops/p0115.py} cũng bị bác bỏ khi thực thi.
 
 \begin{table}[htbp]
 \centering
@@ -65,28 +65,23 @@ Hai ví dụ: khẳng định $x \ge 0$ đặt trên dòng \texttt{while x >= 0:
 \toprule
 \textbf{Nhãn của bộ chấm} & \textbf{Đường chứng minh} & \textbf{Số bước} & \textbf{Tìm thấy vi phạm} \\
 \midrule
-\texttt{VERIFIED} & Bao phủ đầy đủ mọi đường & 301 & 22 \\
-\texttt{VERIFIED} & Khẳng định thay thế sau phản hồi & 81 & 10 \\
-\texttt{VERIFIED} & Bất biến vòng lặp & 141 & 12 \\
-\texttt{UNREACHABLE} & Mọi đường đều vô nghiệm & 15 & 0 \\
-\texttt{UNKNOWN\_TIMEOUT} & Chưa quyết định & 99 & 26 \\
+\texttt{VERIFIED} & Bao phủ đầy đủ mọi đường & 311 & 21 \\
+\texttt{VERIFIED} & Khẳng định thay thế sau phản hồi & 53 & 11 \\
+\texttt{VERIFIED} & Bất biến vòng lặp & 152 & 17 \\
+\texttt{UNREACHABLE} & Mọi đường đều vô nghiệm & 13 & 0 \\
+\texttt{UNKNOWN\_TIMEOUT} & Chưa quyết định & 98 & 26 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-15 bước \texttt{UNREACHABLE} không lần nào được phép tìm kiếm chạm tới; điều này phù hợp với nhãn nhưng không chứng minh nhãn. Ngoài ra 26 trong 99 bước chưa quyết định thực ra sai khi chạy. Hệ quả đối với Mục \ref{sec:tcb_soundness}: định lý đúng đắn tương đối ở đó có điều kiện về việc khẳng định được kiểm tra đúng vị trí trên đầy đủ các trạng thái tới được; bản hiện thực vi phạm điều kiện này ở các trường hợp trên. Một điểm khác chưa được đóng là phép chia nguyên của Z3 khác Python với số chia âm; không vi phạm nào tìm được được quy cho điểm này.
+Trong 13 bước mang nhãn \texttt{UNREACHABLE}, phép lấy mẫu không chạm tới nút neo nào. Trong 98 bước chưa quyết định, thực thi tìm được vi phạm cho 26 bước. Mục \ref{sec:tcb_soundness} giả định rằng mỗi khẳng định được kiểm tra tại đúng vị trí trên đầy đủ trạng thái khả đạt. Các phản ví dụ đối với nhãn \texttt{VERIFIED} cho thấy bản hiện thực vi phạm giả định này.
 
 \subsection{Tái hiện phản ví dụ trên CPython}
 \label{sec:crvr_deep_dive}
 
-Cả \textbf{135/135} bước \texttt{COUNTEREXAMPLE} ở trạng thái cuối được phân tích ngoại tuyến tái hiện đúng tại nút neo. Khi chạy lại cơ chế replay của chính pipeline trên cùng đầu vào, 131 bước được xác nhận; 4 bước còn lại (\texttt{x2 >= 0}, \texttt{x3 >= 0} trong loops/p0055 và p0122) sai ngay lúc vào vòng lặp nhưng chương trình không dừng, trong khi cơ chế replay đó chờ chương trình kết thúc. Ở mức khẳng định gốc, CPython xác nhận cả 110 phản ví dụ của Proposed.
+Ở trạng thái cuối, \textbf{152/152} phản ví dụ của các bước lý luận được tái hiện đúng tại nút neo bằng kiểm tra ngoại tuyến trên CPython. Chạy lại cơ chế replay của pipeline trên các đầu vào đã lưu cũng xác nhận 152/152. Ở mức khẳng định gốc, CPython xác nhận 110/110 phản ví dụ.
 
-Tỷ lệ 100\% này cần được hiểu đúng phạm vi:
-\begin{itemize}
-    \item Nó \textbf{chịu thiên lệch chọn mẫu}: pipeline đã hạ cấp các mô hình phản ví dụ không được xác nhận khi phạm vi bao phủ không đầy đủ. Một mô hình bị hạ cấp như vậy (loops/p0085, \texttt{i <= LARGE\_INT + 1}) cũng không tái hiện được trong phép kiểm toán; kiểm tra thủ công cho thấy đó là một trạng thái ``havoc'' của vòng lặp không tới được, tức một sản phẩm phụ của bộ chấm.
-    \item Phản ví dụ gốc của 81 bước đã được sửa không được ghi log nên không replay độc lập được.
-    \item Replay \textbf{không nói gì} về tính đúng đắn của nhãn \texttt{VERIFIED} (Mục \ref{sec:soundness_defect}).
-\end{itemize}
+Tỷ lệ này chỉ áp dụng cho các bước còn mang nhãn \texttt{COUNTEREXAMPLE}. Trong hai ứng viên mang nhãn \texttt{UNKNOWN\_TIMEOUT} có mô hình đã lưu, một lần chạy dừng ở \texttt{assert} phía trước nút neo và một lần cạn ngân sách bước. Log cũng thiếu đầu vào gốc để tái hiện độc lập 53 phản ví dụ của các khẳng định đã được thay. Độ đúng của nhãn \texttt{VERIFIED} được đánh giá riêng ở Mục \ref{sec:soundness_defect}.
 
 \subsection{Các bước không neo được}
 \label{sec:unsupported_audit}
@@ -94,23 +89,23 @@ Tỷ lệ 100\% này cần được hiểu đúng phạm vi:
 \begin{table}[htbp]
 \centering
 \small
-\caption{Quy tắc cổng neo đã từ chối 92 bước \texttt{UNSUPPORTED} (nhận định là đánh giá sơ bộ bằng AI, chưa phải kiểm toán của con người)}
+\caption{Quy tắc cổng neo đã từ chối 83 bước \texttt{UNSUPPORTED} (nhận định là đánh giá sơ bộ bằng AI, chưa phải kiểm toán của con người)}
 \label{tab:unsupported-rules}
 \begin{tabular}{@{}lrl@{}}
 \toprule
 \textbf{Quy tắc} & \textbf{Số bước} & \textbf{Nhận định sơ bộ} \\
 \midrule
-Dùng tên được gán bởi chính dòng đó & 78 & \makecell[l]{Từ chối đúng theo ngữ nghĩa trạng thái trước;\\cả 78 đúng ngay sau dòng đó} \\
-Dùng tên chưa từng được định nghĩa & 4 & Từ chối đúng \\
-Ngoài tập con biểu thức (\texttt{in}, nhân phi tuyến) & 4 & Từ chối đúng \\
-Dòng được dẫn không có câu lệnh & 6 & Chưa rõ \\
+Dùng tên được gán bởi chính dòng đó & 69 & \makecell[l]{Từ chối theo quy ước trước dòng;\\68 giữ đúng sau dòng trên mẫu thử} \\
+Dùng tên chưa từng được định nghĩa & 2 & Từ chối theo phạm vi tên \\
+Ngoài tập con biểu thức & 5 & Từ chối theo tập con được hỗ trợ \\
+Dòng được dẫn không có câu lệnh & 7 & Chưa rõ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Phần lớn nhãn \texttt{UNSUPPORTED} phản ánh việc đặt khẳng định sai dòng, không phải việc mô hình bịa ra thực thể không tồn tại. Ví dụ khẳng định \texttt{x == \_initial\_x} đặt trên dòng \texttt{x = \_initial\_x} bị từ chối đúng theo ngữ nghĩa đã khai báo, dù nó đúng sau dòng đó. Một mẫu ngẫu nhiên có seed gồm 50 bước đã được chuẩn bị để người đọc gán nhãn.
 
-\todo{(chưa đo) Kiểm toán thủ công 50 bước UNSUPPORTED; gán nhãn thủ công 81 khẳng định thay thế; độ chính xác của bước dịch khẳng định sang công thức}
+\todo{(chưa đo) Kiểm toán thủ công 50 bước UNSUPPORTED; gán nhãn thủ công 53 khẳng định thay thế; độ chính xác của bước dịch khẳng định sang công thức}
 
 \section{Kết quả kiểm toán theo câu hỏi nghiên cứu}
 \label{sec:research_question_results}
@@ -118,34 +113,34 @@ Phần lớn nhãn \texttt{UNSUPPORTED} phản ánh việc đặt khẳng địn
 \subsection{RQ1: Tỷ lệ bước sai}
 \label{sec:rq1}
 
-Ở lượt đầu, \textbf{216 trong 885 bước (24,4\%)} bị Z3 bác bỏ (Wilson 95\%: 21,7--27,3; bootstrap theo chương trình: 21,3--27,6). Tính trên 658 bước đã quyết định, tỷ lệ là \textbf{32,8\%} (Wilson 29,3--36,5; bootstrap 28,6--37,4).
+Ở lượt đầu, \textbf{205 trong 880 bước (23,3\%)} bị bộ chấm bác bỏ (Wilson 95\%: 20,6--26,2; bootstrap theo chương trình: 20,2--26,6). Tính trên 668 bước đã quyết định, tỷ lệ là \textbf{30,7\%} (Wilson 27,3--34,3; bootstrap 26,7--34,8). Lượt MiniCPM trước ghi nhận 216/885 (24,4\%) theo cùng định nghĩa. Đây là đối chiếu mô tả giữa hai lượt chạy.
 
 \begin{table}[htbp]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Nhãn của 885 bước ở lượt đầu theo nhóm chương trình, và trạng thái cuối sau phản hồi}
+\caption{Nhãn của 880 bước ở lượt đầu theo nhóm chương trình, và trạng thái cuối sau phản hồi}
 \label{tab:rq1-verdicts}
 \begin{tabular}{@{}lrrrrr|r@{}}
 \toprule
  & \multicolumn{5}{c|}{\textbf{Lượt đầu}} & \textbf{Sau phản hồi} \\
 \textbf{Nhãn} & Tất cả & Số học & Rẽ nhánh & Vòng lặp & Không khả đạt & Tất cả \\
 \midrule
-\texttt{VERIFIED} & 442 & 45 & 80 & 273 & 44 & 523 \\
-\texttt{COUNTEREXAMPLE} & 216 & 17 & 22 & 174 & 3 & 135 \\
-\texttt{UNREACHABLE} & 15 & 0 & 0 & 0 & 15 & 15 \\
-\texttt{UNSUPPORTED} & 92 & 40 & 24 & 11 & 17 & 92 \\
-\texttt{TRANSLATION\_ERROR} & 21 & 0 & 5 & 14 & 2 & 21 \\
-\texttt{UNKNOWN\_TIMEOUT} & 99 & 0 & 0 & 99 & 0 & 99 \\
+\texttt{VERIFIED} & 463 & 51 & 82 & 284 & 46 & 516 \\
+\texttt{COUNTEREXAMPLE} & 205 & 17 & 20 & 165 & 3 & 152 \\
+\texttt{UNREACHABLE} & 13 & 0 & 0 & 0 & 13 & 13 \\
+\texttt{UNSUPPORTED} & 83 & 32 & 25 & 10 & 16 & 83 \\
+\texttt{TRANSLATION\_ERROR} & 18 & 0 & 3 & 13 & 2 & 18 \\
+\texttt{UNKNOWN\_TIMEOUT} & 98 & 0 & 0 & 98 & 0 & 98 \\
 \midrule
-Tổng số bước & 885 & 102 & 131 & 571 & 81 & 885 \\
-Bị bác bỏ / tất cả (\%) & 24,4 & 16,7 & 16,8 & 30,5 & 3,7 & 15,3 \\
-Bị bác bỏ / đã quyết định (\%) & 32,8 & 27,4 & 21,6 & 38,9 & 6,4 & 20,5 \\
+Tổng số bước & 880 & 100 & 130 & 570 & 80 & 880 \\
+Bị bác bỏ / tất cả (\%) & 23,3 & 17,0 & 15,4 & 28,9 & 3,8 & 17,3 \\
+Bị bác bỏ / đã quyết định (\%) & 30,7 & 25,0 & 19,6 & 36,7 & 6,1 & 22,8 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Con số 135/885 = 15,3\% là trạng thái \emph{sau} vòng phản hồi và không được dùng làm tỷ lệ lỗi của LLM. Khoảng Wilson 95\% cho tỷ lệ bị bác bỏ trên tất cả bước ở lượt đầu: số học 10,7--25,1; rẽ nhánh 11,4--24,1; vòng lặp 26,8--34,4; không khả đạt 1,3--10,3.
+Ở trạng thái cuối, 152/880 bước (17,3\%) còn mang nhãn \texttt{COUNTEREXAMPLE}. Tỷ lệ này mô tả đầu ra sau phản hồi. Tỷ lệ 23,3\% ở lượt đầu đo các khẳng định ban đầu.
 
 \begin{figure}[htbp]
 \centering
@@ -155,7 +150,7 @@ Con số 135/885 = 15,3\% là trạng thái \emph{sau} vòng phản hồi và kh
 \end{figure}
 
 \subsubsection{Phân tích độ nhạy}
-Trong số các bước có 22 khẳng định hằng đúng (đúng với mọi giá trị của mọi tên), 105 khẳng định chỉ chép lại giá trị khởi đầu và 127 khẳng định lặp lại \texttt{assert} của chương trình. 20 trong 442 bước \texttt{VERIFIED} ở lượt đầu là hằng đúng. Ngoài ra, trong 135 bước bị bác bỏ còn nội dung trong log, \textbf{29 bước đúng trên mọi lượt chạy đã lấy mẫu ngay \emph{sau} dòng của chúng} (10 trên lệnh gán, 19 trên lệnh canh dạng \texttt{if not P: return} khẳng định $P$): đó là lỗi đặt sai dòng hơn là niềm tin sai về giá trị. 81 bước gốc bị mất không kiểm tra được theo cách này.
+Trong 880 bước có 18 khẳng định hằng đúng, 104 bản chép giá trị khởi đầu và 136 trường hợp nhận diện được là lặp lại \texttt{assert} gốc. Trong 152 bước bị bác bỏ còn nội dung trong log, 32 bước đúng trên mọi lượt chạy đã lấy mẫu ngay sau dòng đã nêu: 11 trên lệnh gán và 21 trên lệnh canh. Các trường hợp này cho thấy khả năng đặt sai dòng. Phép kiểm tra thời điểm chỉ áp dụng cho phần văn bản còn lưu.
 
 \begin{table}[htbp]
 \centering
@@ -166,18 +161,18 @@ Trong số các bước có 22 khẳng định hằng đúng (đúng với mọi
 \toprule
 \textbf{Biến thể} & \textbf{Trên mọi bước} & \textbf{Trên bước đã quyết định} \\
 \midrule
-Bị Z3 bác bỏ (số chính) & 216/885 = 24,4\% & 216/658 = 32,8\% \\
-Bỏ 22 khẳng định hằng đúng & 216/863 = 25,0\% & 216/638 = 33,9\% \\
-Bỏ hằng đúng và 105 bản chép giá trị đầu & 216/758 = 28,5\% & 216/567 = 38,1\% \\
-Bỏ 127 khẳng định lặp lại \texttt{assert} & 179/758 = 23,6\% & 179/540 = 33,1\% \\
-Bị bác bỏ, hoặc \texttt{VERIFIED} nhưng thực thi bác bỏ & 250/885 = 28,2\% & 250/658 = 38,0\% \\
-Thêm bước chưa quyết định bị thực thi bác bỏ & 276/885 = 31,2\% & -- \\
-Tha 29 lỗi đặt sai dòng & 187/885 = 21,1\% & -- \\
+Bị bộ chấm bác bỏ & 205/880 = 23,3\% & 205/668 = 30,7\% \\
+Bỏ 18 khẳng định hằng đúng & 205/862 = 23,8\% & 205/652 = 31,4\% \\
+Bỏ hằng đúng và 104 bản chép giá trị đầu & 205/758 = 27,0\% & 205/578 = 35,5\% \\
+Bỏ 136 khẳng định lặp lại \texttt{assert} & 164/744 = 22,0\% & 164/542 = 30,3\% \\
+Bị bác bỏ hoặc \texttt{VERIFIED} nhưng sai khi chạy & 243/880 = 27,6\% & 243/668 = 36,4\% \\
+Thêm bước chưa quyết định bị thực thi bác bỏ & 269/880 = 30,6\% & -- \\
+Loại 32 trường hợp có dấu hiệu đặt sai dòng & 173/880 = 19,7\% & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Khi tha các lỗi đặt sai dòng, tỷ lệ theo nhóm là: số học 13,7\%, rẽ nhánh 14,5\%, vòng lặp 26,4\%, không khả đạt 3,7\%.
+Khi loại 32 trường hợp trên khỏi tử số, tỷ lệ theo nhóm là 12,0\% ở số học, 14,6\% ở rẽ nhánh, 24,6\% ở vòng lặp và 2,5\% ở nhóm không khả đạt.
 
 \subsection{RQ2: Đúng phán quyết nhưng lý luận sai}
 \label{sec:rq2}
@@ -187,7 +182,7 @@ Khi tha các lỗi đặt sai dòng, tỷ lệ theo nhóm là: số học 13,7\%
 \todo{(chưa chạy) RQ2 và RQ3 trên cùng lượt sinh, trong đó LLM trả cả các bước lẫn phán quyết cuối}
 
 \subsubsection{Số liệu thay thế ghép chéo giữa các lượt chạy}
-Số liệu dưới đây ghép các bước của lượt chạy Proposed với phán quyết của một baseline chỉ dựa vào LLM trên cùng chương trình. \textbf{Bước và phán quyết đến từ hai lần sinh khác nhau.} Baseline chính, được khai báo trước khi ghép, là D (LLM-as-a-Judge; có thêm một bước replay nhân chứng biên có thể ép phán quyết \texttt{COUNTEREXAMPLE}, số lần ép chưa được xác định). Nhóm không khả đạt bị loại ($n = 220$) vì các baseline này theo cấu trúc không trả lời đúng nhóm đó. Biến dự báo là ``có ít nhất một bước lượt đầu bị bác bỏ mà không lặp lại \texttt{assert}''.
+Số liệu dưới đây ghép các bước của lượt Proposed ngày 04/12 với phán quyết baseline đã lưu từ benchmark trước trên cùng chương trình. \textbf{Bước và phán quyết đến từ hai lần sinh khác nhau.} Baseline chính, được khai báo trước khi ghép, là D (LLM-as-a-Judge; có thêm một bước replay nhân chứng biên có thể ép phán quyết \texttt{COUNTEREXAMPLE}, số lần ép chưa được xác định). Nhóm không khả đạt bị loại ($n = 220$) vì các baseline này theo cấu trúc không trả lời đúng nhóm đó. Biến dự báo là ``có ít nhất một bước lượt đầu bị bác bỏ mà không lặp lại \texttt{assert}''.
 
 \begin{table}[htbp]
 \centering
@@ -199,26 +194,26 @@ Số liệu dưới đây ghép các bước của lượt chạy Proposed với
 \toprule
 \textbf{Baseline} & \makecell[r]{\textbf{Có bước sai /}\\\textbf{phán quyết đúng}} & \makecell[r]{\textbf{Sai khi có}\\\textbf{bước sai}} & \makecell[r]{\textbf{Sai khi}\\\textbf{không có}} & \makecell[r]{\textbf{Fisher}\\$p$} & \makecell[r]{\textbf{MH OR}\\\textbf{theo nhóm ($p$)}} & \makecell[r]{\textbf{MH OR nhóm}\\\textbf{và nhãn ($p$)}} & \makecell[r]{\textbf{Holm}\\$p$} \\
 \midrule
-\textbf{D (chính)} & 93/181 = 51,4\% & 25/118 & 14/102 & 0,16 & 1,66 (0,20) & 1,30 (0,58) & 0,40 \\
-C & 87/174 = 50,0\% & 31/118 & 15/102 & 0,046 & 2,25 (0,037) & 1,54 (0,35) & 0,15 \\
-F (thấy kết quả test) & 102/200 = 51,0\% & 16/118 & 4/102 & 0,017 & 3,57 (0,013) & 3,39 (0,043) & 0,067 \\
-G & 71/146 = 48,6\% & 47/118 & 27/102 & 0,045 & 1,87 (0,051) & 1,53 (0,20) & 0,15 \\
-H & 102/196 = 52,0\% & 16/118 & 8/102 & 0,20 & 1,82 (0,26) & 1,36 (0,65) & 0,40 \\
-M & 75/160 = 46,9\% & 43/118 & 17/102 & 0,0013 & 2,94 (0,001) & 2,22 (0,041) & 0,006 \\
+\textbf{D (chính)} & 83/181 = 45,9\% & 28/111 & 11/109 & 0,0044 & 2,96 (0,0059) & 2,50 (0,0254) & 0,0294 \\
+C & 80/174 = 46,0\% & 31/111 & 15/109 & 0,0126 & 2,69 (0,0096) & 2,19 (0,0631) & 0,0294 \\
+F (có kết quả test) & 95/200 = 47,5\% & 16/111 & 4/109 & 0,0084 & 4,14 (0,0072) & 3,60 (0,0255) & 0,0294 \\
+G & 64/146 = 43,8\% & 47/111 & 27/109 & 0,0068 & 2,22 (0,0116) & 1,93 (0,0539) & 0,0294 \\
+H & 96/196 = 49,0\% & 15/111 & 9/109 & 0,28 & 1,67 (0,2714) & 1,35 (0,6524) & 0,2714 \\
+M & 69/160 = 43,1\% & 42/111 & 18/109 & 0,0005 & 3,06 (0,0005) & 2,73 (0,0043) & 0,0031 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Với D, tỷ lệ ``có bước bị bác bỏ khi phán quyết đúng'' là 93/181 = 51,4\% (Wilson 44,1--58,6). Tỷ lệ này khác mạnh theo nhóm: 75/122 = 61,5\% ở vòng lặp và 18/59 = 30,5\% ngoài vòng lặp. Khi loại thêm các lỗi đặt sai dòng, nó là 82/181 = 45,3\% (kiểm định Fisher cho liên hệ vẫn $p = 0{,}16$). \textbf{Các số này không chứng tỏ rằng một mô hình đã đi tới đáp án đúng thông qua lý luận sai}; chúng chỉ cho biết các chương trình mà một lần sinh tạo ra khẳng định sai cũng thường được một lần sinh khác phán quyết đúng.
+Với D, tỷ lệ có bước bị bác bỏ trong các chương trình được phán quyết đúng là 83/181 (45,9\%; Wilson 95\%: 38,8--53,1). Tỷ lệ này là 68/122 (55,7\%) ở nhóm vòng lặp và 15/59 (25,4\%) ngoài vòng lặp. Kết quả mô tả sự trùng nhau ở mức chương trình giữa hai lần sinh khác nhau.
 
 \subsubsection{Tín hiệu cùng lượt sinh (chỉ thăm dò)}
-Ở 94 chương trình, lời gọi sinh khẳng định đã lặp lại \texttt{assert} ngay trên dòng của nó. Nếu \emph{giả định} đó là lời xác nhận ``assert đúng'', thì xác nhận đúng ở 67 và sai ở 27 chương trình; trong 67 trường hợp đúng, 26 (38,8\%; Wilson 28,0--50,8) còn có một bước khác bị bác bỏ. Các chương trình này tự chọn mình vào mẫu và cách đọc phán quyết là một giả định, nên số liệu không được dùng làm câu trả lời cho RQ2.
+Ở 97 chương trình, lời gọi sinh khẳng định đã lặp lại \texttt{assert} ngay trên dòng của nó. Nếu xem đây là lời xác nhận rằng \texttt{assert} đúng, giả định này khớp nhãn ở 67 chương trình. Trong 67 chương trình đó, 28 (41,8\%; Wilson 95\%: 30,7--53,7) còn có bước khác bị bác bỏ. Phép thăm dò chỉ xét các chương trình nơi mô hình đã lặp lại \texttt{assert}.
 
 \subsection{RQ3: Bước sai có dự báo phán quyết sai không, và tập trung ở đâu}
 \label{sec:rq3}
 
 \subsubsection{Dự báo phán quyết (chỉ số liệu thay thế)}
-Với baseline chính D, phán quyết sai ở 25/118 (21,2\%) chương trình có bước bị bác bỏ và 14/102 (13,7\%) chương trình không có; hiệu rủi ro 7,5 điểm phần trăm, khoảng Newcombe 95\% $[-2{,}8;\ 17{,}3]$. \textbf{Chưa xác lập được liên hệ} (Fisher $p = 0{,}16$). Tách riêng: vòng lặp 20/95 so với 8/55 ($p = 0{,}39$); ngoài vòng lặp 5/23 so với 6/47 ($p = 0{,}49$). Trong Bảng \ref{tab:rq2-proxy}, cả sáu ước lượng phân tầng theo nhóm đều lớn hơn 1, nhưng chỉ M còn có ý nghĩa sau hiệu chỉnh Holm; M không được khai báo trước, và việc thêm nhãn chuẩn làm tầng khiến mọi ước lượng yếu đi. Nếu gộp cả 250 chương trình, dấu của chênh lệch thô đảo ngược với D (28/121 so với 41/129) do cơ cấu nhóm (hiệu ứng Simpson). Vì vậy không thể kết luận bước sai gây ra phán quyết sai.
+Trong phép ghép với D, phán quyết sai ở 28/111 chương trình (25,2\%) có bước bị bác bỏ và ở 11/109 (10,1\%) chương trình còn lại. Chênh lệch là 15,1 điểm phần trăm (Newcombe 95\%: 5,1--25,0; Fisher $p = 0{,}0044$). Khi phân tầng theo nhóm chương trình, tỷ số chênh Mantel--Haenszel là 2,96 (khoảng 95\%: 1,36--6,40; $p$ sau hiệu chỉnh Holm bằng 0,029). Phân tầng thêm theo nhãn chuẩn cho tỷ số chênh 2,50. Ở lượt Proposed trước, phép ghép với D cho chênh lệch 7,5 điểm phần trăm và Fisher $p = 0{,}161$. Kết quả mới cho thấy liên hệ trong dữ liệu ghép lần này. Khả năng dự báo trên cùng lượt sinh vẫn cần được kiểm tra.
 
 \subsubsection{Vị trí của các bước sai}
 \begin{table}[htbp]
@@ -230,16 +225,16 @@ Với baseline chính D, phán quyết sai ở 25/118 (21,2\%) chương trình c
 \toprule
 \textbf{Vị trí} & \makecell[r]{\textbf{Bị bác bỏ / tất cả}\\\textbf{(Wilson 95\%)}} & \makecell[r]{\textbf{Bị bác bỏ /}\\\textbf{đã quyết định}} & \makecell[r]{\textbf{Bị bác bỏ hoặc bị}\\\textbf{thực thi bác bỏ}} \\
 \midrule
-Câu lệnh tuần tự & 61/286 = 21,3\% (17,0--26,4) & 28,6\% & 21,3\% \\
-Trong nhánh rẽ & 30/104 = 28,8\% (21,0--38,2) & 41,1\% & 28,8\% \\
-Dòng điều kiện vòng lặp & 53/250 = 21,2\% (16,6--26,7) & 30,3\% & 30,0\% \\
-Thân vòng lặp & 15/103 = 14,6\% (9,0--22,6) & 23,8\% & 26,2\% \\
-Sau vòng lặp & 57/136 = 41,9\% (34,0--50,3) & 42,5\% & 41,9\% \\
+Câu lệnh tuần tự & 54/274 = 19,7\% (15,4--24,8) & 25,6\% & 19,7\% \\
+Trong nhánh rẽ & 26/105 = 24,8\% (17,5--33,8) & 34,7\% & 24,8\% \\
+Dòng điều kiện \texttt{while} & 48/244 = 19,7\% (15,2--25,1) & 28,4\% & 28,3\% \\
+Thân vòng lặp & 10/98 = 10,2\% (5,6--17,8) & 15,4\% & 27,6\% \\
+Sau vòng lặp & 67/152 = 44,1\% (36,4--52,0) & 45,3\% & 44,1\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Cột cuối cộng thêm các bước được báo \texttt{VERIFIED} nhưng bị thực thi bác bỏ. Còn 6 bước dẫn tới dòng không có câu lệnh.
+Cột cuối cộng thêm các bước được báo \texttt{VERIFIED} nhưng bị thực thi bác bỏ. Có thêm 7 bước dẫn tới dòng không có câu lệnh.
 
 \begin{figure}[htbp]
 \centering
@@ -248,9 +243,9 @@ Cột cuối cộng thêm các bước được báo \texttt{VERIFIED} nhưng b�
 \label{fig:false-steps-location}
 \end{figure}
 
-Về ``vòng lặp so với rẽ nhánh'': theo nhóm chương trình, nhóm vòng lặp có tỷ lệ bị bác bỏ cao hơn nhóm rẽ nhánh (30,5\% so với 16,8\%). Theo vị trí cú pháp, dòng nằm \emph{trong} vòng lặp không cao hơn dòng trong nhánh rẽ; tỷ lệ cao nhất nằm ở các dòng \emph{sau} vòng lặp. Vị trí bị trộn lẫn với nhóm chương trình và với các bước chưa quyết định (đều thuộc vòng lặp), và các hàng vòng lặp phụ thuộc vào lỗi ở Mục \ref{sec:soundness_defect}. Đây là mô tả, chưa phải kết luận nhân quả.
+Theo nhóm chương trình, tỷ lệ bị bác bỏ là 28,9\% ở nhóm vòng lặp và 15,4\% ở nhóm rẽ nhánh. Theo vị trí cú pháp, tỷ lệ cao nhất nằm ở các dòng sau vòng lặp (44,1\%), so với 24,8\% trong nhánh rẽ. Các vị trí ở đầu và thân vòng lặp cũng chứa nhiều bước chưa quyết định hoặc bị công cụ chấp nhận sai.
 
-\textbf{Phân bố theo chương trình.} 139 trong 250 chương trình có ít nhất một bước bị bác bỏ (111 không có bước nào, 81 có một, 41 có hai, 17 có từ ba trở lên). Xáo trộn trong từng nhóm dự đoán trung bình 146,8 chương trình, tức các lỗi có tập trung hơn ngẫu nhiên đôi chút (một phía $p = 0{,}035$); không nhóm đơn lẻ nào đạt ý nghĩa.
+\textbf{Phân bố theo chương trình.} Có 133/250 chương trình có ít nhất một bước bị bác bỏ: 81 có một bước, 33 có hai và 19 có từ ba trở lên. Khi xáo trộn lỗi trong từng nhóm, trung bình 142,1 chương trình có ít nhất một bước bị bác bỏ. Số chương trình quan sát được thấp hơn (kiểm định một phía $p = 0{,}019$), cho thấy các bước bị bác bỏ tập trung vào ít chương trình hơn so với phép xáo trộn.
 
 \subsection{RQ4: Phản hồi bằng phản ví dụ có sửa được bước sai không}
 \label{sec:rq4}
@@ -260,22 +255,22 @@ Về ``vòng lặp so với rẽ nhánh'': theo nhóm chương trình, nhóm vò
 \begin{table}[htbp]
 \centering
 \small
-\caption{Kết cục của 212 bước được đưa vào vòng phản hồi (quan sát, không có nhóm đối chứng)}
+\caption{Kết cục của 205 bước được đưa vào vòng phản hồi (quan sát, không có nhóm đối chứng)}
 \label{tab:rq4-observational}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 \textbf{Kết cục} & \textbf{Số bước} & \textbf{Tỷ lệ} \\
 \midrule
-Được thay bằng khẳng định đạt \texttt{VERIFIED} & 81 & 38,2\% \\
-Hết số lần lặp & 73 & 34,4\% \\
-Được báo đạt nhưng không qua cổng đúng đắn & 29 & 13,7\% \\
-LLM bác bỏ phản ví dụ & 25 & 11,8\% \\
-Lỗi lời gọi LLM & 4 & 1,9\% \\
+Hết số lần lặp & 57 & 27,8\% \\
+Được thay bằng khẳng định đạt \texttt{VERIFIED} & 53 & 25,9\% \\
+Lỗi ở lời gọi phản hồi & 38 & 18,5\% \\
+LLM bác bỏ phản ví dụ & 31 & 15,1\% \\
+Được báo đạt nhưng không qua cổng đúng đắn & 26 & 12,7\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-``Được thay'' không đồng nghĩa với ``được sửa''. Trong 81 khẳng định thay thế, 7 là hằng đúng, 10 bị thực thi bác bỏ (17 thuộc ít nhất một trong hai) và 53 chứa toán tử \texttt{or}; nhiều trường hợp có vẻ là làm yếu khẳng định hơn là sửa niềm tin sai, và chưa có nhãn của con người. Sự giảm từ 216 xuống 135 bước bị bác bỏ vì vậy không phải bằng chứng rằng phản hồi sửa được lỗi.
+Trong 53 khẳng định thay thế, 4 là hằng đúng, 11 bị thực thi bác bỏ và 21 chứa toán tử \texttt{or}. Con số 38 trong bảng là lỗi ở giai đoạn phản hồi. Lời gọi sinh khẳng định ban đầu thành công trên cả 250 chương trình. Mức giảm từ 205 xuống 152 bước bị bác bỏ mô tả thay đổi nhãn trong lượt đang bật phản hồi. Tác dụng sửa lỗi cần được đo với nhóm đối chứng.
 
 Công cụ \path{tools/run_rq4_ablation.py} đã được chuẩn bị với ba nhánh (tắt LLM; LLM không phản hồi; LLM có phản hồi) dùng chung các câu trả lời được phát lại, và ghi thêm phán quyết cuối của cùng lượt sinh. Nó mới được kiểm thử với LLM giả. Việc yêu cầu phán quyết cuối làm đổi prompt nên đó sẽ là một lượt chạy mới, và công cụ dùng pipeline hiện tại nên kế thừa lỗi trên vòng lặp.
 
@@ -284,7 +279,7 @@ Công cụ \path{tools/run_rq4_ablation.py} đã được chuẩn bị với ba 
 \subsection{RQ5: Mô hình nhỏ so với mô hình lớn}
 \label{sec:rq5}
 
-Mọi số liệu trong chương này đến từ một mô hình duy nhất và một lượt chạy.
+Cả lượt Proposed chính và lượt đối chiếu trước dùng cùng MiniCPM. Thiết kế này chưa đo được ảnh hưởng của kích thước mô hình.
 
 \todo{(chưa chạy) RQ5: lặp lại kiểm toán với một mô hình nhỏ chạy cục bộ}
 
@@ -299,14 +294,14 @@ Mỗi mẫu được 1 điểm nếu phán quyết khớp chính xác với nhã
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Số phán quyết đúng theo nhãn chuẩn và độ chính xác trên 250 mẫu, nhóm theo cơ chế quyết định}
+\caption{Độ chính xác trên 250 khẳng định gốc của Proposed ngày 04/12 và 14 baseline từ benchmark trước}
 \label{tab:benchmark-overall-expanded}
 \begin{tabular}{@{}p{0.35\textwidth}rrrrr@{}}
 \toprule
 \textbf{Phương pháp} & \makecell[r]{\texttt{VERIFIED}\\(110)} & \makecell[r]{\texttt{COUNTER-}\\\texttt{EXAMPLE} (110)} & \makecell[r]{\texttt{UNREACH-}\\\texttt{ABLE} (30)} & \makecell[r]{\textbf{Đúng}\\\textbf{/ 250}} & \makecell[r]{\textbf{Độ chính}\\\textbf{xác}} \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{Z3 trên ngữ nghĩa dựng từ mã nguồn}} \\
-Proposed + MiniCPM & 110 & 110 & 30 & 250 & 100\% \\
+Proposed + MiniCPM (04/12) & 110 & 110 & 30 & 250 & 100\% \\
 L -- Symbolic Execution (không LLM) & 91 & 87 & 23 & 201 & 80,4\% \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{LLM phán đoán (B và F có dùng thực thi; D có replay nhân chứng)}} \\
@@ -331,7 +326,7 @@ K -- Mutation Testing & 0 & 102 & 0 & 102 & 40,8\% \\
 \end{tabular}
 \end{table}
 
-Proposed với MiniCPM gán đúng nhãn cho cả 30 khẳng định gốc không khả đạt. Một lượt kiểm tra cục bộ của Proposed không dùng LLM cũng đạt 250/250 trên cùng tập, nên trên khẳng định gốc chưa thấy đóng góp của LLM vào phán quyết. Đó là lý do đề tài coi LLM là đối tượng được đo.
+Lượt chạy lại của Proposed với MiniCPM khớp cả 250/250 nhãn chuẩn, bằng lượt Proposed trước. CPython xác nhận cả 110 phản ví dụ trên các khẳng định gốc. Một lượt kiểm tra cục bộ của Proposed không dùng LLM cũng đạt 250/250 trên cùng tập, nên trên khẳng định gốc chưa thấy đóng góp của LLM vào phán quyết. Đó là lý do đề tài coi LLM là đối tượng được đo.
 
 \subsection{Tài nguyên vận hành}
 \label{sec:cost_latency_tradeoffs}
@@ -345,7 +340,7 @@ Proposed với MiniCPM gán đúng nhãn cho cả 30 khẳng định gốc khôn
 \toprule
 \textbf{Phương pháp} & \textbf{Token vào} & \textbf{Token ra} & \textbf{Tổng giây} \\
 \midrule
-Proposed + MiniCPM & 524.261 & 164.161 & 4.661,98 \\
+Proposed + MiniCPM (04/12) & 486.088 & 160.879 & 4.248,20 \\
 L -- Symbolic Execution & 0 & 0 & 97,24 \\
 C -- HoarePrompt & 3.858.535 & 1.413.189 & 45.755,29 \\
 H -- Self-Refine & 352.762 & 60.868 & 13.069,55 \\
@@ -353,7 +348,7 @@ H -- Self-Refine & 352.762 & 60.868 & 13.069,55 \\
 \end{tabular}
 \end{table}
 
-Cột thời gian cộng thời lượng ghi nhận theo từng mẫu. Thời lượng có thể bao gồm thời gian chờ API và chờ theo giới hạn tốc độ gọi. Các lượt chạy sử dụng ngân sách thực thi và tốc độ gọi khác nhau.
+Cột thời gian cộng thời lượng ghi nhận theo từng mẫu. Thời lượng có thể bao gồm thời gian chờ API và chờ theo giới hạn tốc độ gọi. Các lượt chạy sử dụng ngân sách thực thi và tốc độ gọi khác nhau. Lượt Proposed ngày 04/12 mất khoảng 1 giờ 11 phút theo thời gian thực, kể cả mẫu kiểm tra đầu tiên được tính vào 250 mẫu.
 
 \section{Các đe dọa tính hợp lệ và khả năng tái lập}
 \label{sec:threats_to_validity}
@@ -361,15 +356,15 @@ Cột thời gian cộng thời lượng ghi nhận theo từng mẫu. Thời l�
 \begin{itemize}
     \item \textbf{Tính đúng đắn của bộ chấm.} Nhãn \texttt{VERIFIED} sai trên một phần khẳng định vòng lặp (Mục \ref{sec:soundness_defect}); số vi phạm tìm được là cận dưới. Replay chỉ kiểm tra các phản ví dụ còn lại.
     \item \textbf{Độ trung thành của bước được chấm.} Đơn vị chấm là biểu thức do LLM trả về, không phải phần văn xuôi. Chưa đo biểu thức có khớp ý của câu lý luận hay không, và chưa so sánh với trọng tài LLM trên cùng tập bước.
-    \item \textbf{Ngữ nghĩa thời điểm.} Quy ước trạng thái trước dòng phạt lỗi đặt sai dòng như lỗi giá trị (29 trường hợp đã nhận diện trong phần còn nội dung log).
-    \item \textbf{Một mô hình, một lượt chạy.} Tối đa 4 khẳng định mỗi chương trình; các bước không phải toàn bộ chuỗi lý luận và không độc lập trong cùng chương trình.
+    \item \textbf{Ngữ nghĩa thời điểm.} Quy ước trạng thái trước dòng phạt lỗi đặt sai dòng như lỗi giá trị (32 trường hợp có dấu hiệu đặt sai dòng trong phần còn nội dung log).
+    \item \textbf{Một mô hình.} Tối đa 4 khẳng định mỗi chương trình; các bước không phải toàn bộ chuỗi lý luận và không độc lập trong cùng chương trình.
     \item \textbf{Nhiều phép phân tích.} Nhiều đặc tả thống kê đã được xem xét; chỉ đặc tả chính được khai báo trước.
     \item \textbf{Phạm vi dữ liệu.} Các mẫu thuộc tập con Python số nguyên. Khả năng tổng quát hóa cần được đo trên các chương trình độc lập, đa dạng hơn.
     \item \textbf{Tính vòng tròn của nhãn chuẩn.} Điểm của các phương pháp dựa trên Z3 không phải bằng chứng độc lập (Mục \ref{sec:overall_benchmark_results}).
     \item \textbf{Đóng góp riêng của LLM.} Lượt chạy có LLM và lượt chạy cục bộ không LLM dùng các phiên bản mã nguồn khác nhau, nên cần chạy cùng phiên bản với LLM bật và tắt.
-    \item \textbf{Tái lập.} Lượt chạy gốc dùng một commit nền kèm bản vá cục bộ. Phần phân tích ngoại tuyến tất định trên log đã lưu.
+    \item \textbf{Tái lập.} Lượt chạy chính dùng commit \texttt{5fc4357}. Phân tích ngoại tuyến dùng log \texttt{PROPOSED\_LLM.jsonl} ngày 04/12 và bảng phán quyết baseline của benchmark trước.
 \end{itemize}
 
 \todo{(chưa chạy) So sánh LLM bật/tắt trên cùng một phiên bản mã nguồn}
 
-Danh sách mẫu và khẳng định dùng để chấm lần lượt nằm trong \path{dataset_250/program_ids_250.json} và \path{dataset_250/claim_pool.json}. Các bảng của phép kiểm toán nằm trong \path{results/reasoning_audit/}.
+Danh sách mẫu và khẳng định dùng để chấm lần lượt nằm trong \path{dataset_250/program_ids_250.json} và \path{dataset_250/claim_pool.json}. Các bảng của lượt chạy lại nằm trong thư mục kết quả \path{benchmark_250_minicpm_2026-12-04/reasoning_audit/}. Kết quả kiểm toán của lượt trước nằm trong \path{results/reasoning_audit/}.

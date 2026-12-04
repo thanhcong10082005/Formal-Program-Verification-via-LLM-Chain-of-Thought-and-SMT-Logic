@@ -87,7 +87,7 @@ Mục tiêu của đề tài là xây dựng một công cụ kiểm toán tự 
     \item \textbf{Hình thức hóa Ngữ nghĩa Tập con Ngôn ngữ:} Đặc tả tập con an toàn Python thuộc Quantifier-Free Linear Integer Arithmetic (QF-LIA), ngữ nghĩa chuyển trạng thái và biểu diễn Static Single Assignment (SSA).
     \item \textbf{Hiện thực bộ chấm bước:} Cổng neo AST với định danh nút chính tắc (\texttt{NodeId}), trình thực thi ký hiệu và giao thức hai truy vấn Z3 tách tính khả đạt khỏi tính hợp lệ.
     \item \textbf{Kiểm tra bộ chấm:} Chạy lại phản ví dụ trong CPython và tìm vi phạm bằng thực thi cụ thể đối với các bước mà bộ chấm đã chấp nhận.
-    \item \textbf{Kiểm toán các bước lý luận:} Phân tích ngoại tuyến 885 bước do LLM đề xuất trên \texttt{dataset\_250} để trả lời các câu hỏi nghiên cứu, ghi rõ câu hỏi nào dữ liệu hiện có chưa trả lời được.
+    \item \textbf{Kiểm toán các bước lý luận:} Phân tích ngoại tuyến 880 bước do LLM đề xuất trên \texttt{dataset\_250} để trả lời các câu hỏi nghiên cứu, ghi rõ câu hỏi nào dữ liệu hiện có chưa trả lời được.
     \item \textbf{Đối chiếu ở mức phán quyết:} Duy trì \texttt{dataset\_250}, tập khẳng định gốc dùng chung và 14 baseline (A--N) để đặt công cụ trong bối cảnh các phương pháp chỉ dựa vào LLM và các phương pháp dựa trên công cụ.
     \item \textbf{Chuẩn bị thí nghiệm can thiệp:} Chuẩn bị công cụ so sánh bật/tắt LLM và bật/tắt vòng phản hồi trên cùng một phiên bản mã nguồn.
 \end{enumerate}
@@ -99,7 +99,7 @@ RQ1--RQ3 được tính trên các khẳng định ở \emph{lượt đầu tiê
 \begin{description}
     \item[\textbf{RQ1 (Tỷ lệ bước sai):}] \textit{Các bước lý luận trung gian của LLM về chương trình bị bác bỏ, không neo được, chưa quyết định hoặc rỗng với tỷ lệ bao nhiêu?} -- Có kết quả.
     \item[\textbf{RQ2 (Đúng phán quyết, sai lý luận):}] \textit{Khi phán quyết cuối của LLM đúng, lý luận từng bước còn chứa bước sai với tần suất nào?} -- Dữ liệu hiện có không có phán quyết của cùng lượt sinh; chỉ có số liệu thay thế ghép chéo giữa các lượt chạy.
-    \item[\textbf{RQ3 (Dự báo và vị trí lỗi):}] \textit{Bước sai có dự báo phán quyết cuối sai không, và bước sai tập trung ở đâu (vòng lặp hay rẽ nhánh)?} -- Phần dự báo chỉ có số liệu thay thế và chưa xác lập được liên hệ; phần vị trí có số liệu mô tả.
+    \item[\textbf{RQ3 (Dự báo và vị trí lỗi):}] \textit{Bước sai có dự báo phán quyết cuối sai không, và bước sai tập trung ở đâu (vòng lặp hay rẽ nhánh)?} -- Phép ghép với baseline D cho thấy có liên hệ ở mức chương trình. Khả năng dự báo trên cùng lượt sinh vẫn chưa được đo. Phân tích vị trí dùng nhãn của bộ chấm.
     \item[\textbf{RQ4 (Sửa sai bằng phản ví dụ):}] \textit{Phản hồi bằng phản ví dụ có sửa được các bước sai không, so với khi tắt phản hồi?} -- Thí nghiệm bật/tắt đã được chuẩn bị nhưng chưa chạy; chỉ có quan sát từ log.
     \item[\textbf{RQ5 (Kích thước mô hình):}] \textit{Mô hình nhỏ và mô hình lớn khác nhau thế nào về tỷ lệ và dạng bước sai?} -- Chưa chạy.
 \end{description}
@@ -111,15 +111,15 @@ RQ1--RQ3 được tính trên các khẳng định ở \emph{lượt đầu tiê
     \item \textbf{Cấu trúc Điều khiển:} Hỗ trợ lệnh tuần tự, gán, gán tăng giảm (\texttt{+=}, \texttt{-=}), rẽ nhánh lồng nhau (\texttt{if-elif-else}) và vòng lặp cơ bản (\texttt{while}, \texttt{for range}). Ngoại lệ, nhảy bất thường lồng phức tạp, đệ quy sâu và đồng thời không thuộc phạm vi xử lý.
     \item \textbf{Mô hình Hướng đối tượng và Thư viện Ngoài:} Đặc tính hướng đối tượng, nhập xuất và thư viện bên ngoài không được hỗ trợ.
     \item \textbf{Đơn vị được chấm:} Một bước là một khẳng định (dòng, biểu thức) do LLM đề xuất, được diễn giải trên trạng thái ngay trước dòng đó. Mỗi chương trình có tối đa 4 khẳng định được yêu cầu, nên các bước này không phải toàn bộ chuỗi lý luận.
-    \item \textbf{Ý nghĩa của nhãn \texttt{VERIFIED}:} Nhãn chỉ có giá trị tương đối theo ngữ nghĩa được mô hình hóa. Bản hiện thực hiện tại \textbf{không đúng đắn trên một phần khẳng định trong vòng lặp}: thực thi cụ thể bác bỏ 44 trong 523 bước \texttt{VERIFIED} ở trạng thái cuối (34 trong 442 ở lượt đầu), tất cả nằm ở dòng điều kiện hoặc thân vòng lặp (Mục \ref{sec:auditor_reliability}).
+    \item \textbf{Ý nghĩa của nhãn \texttt{VERIFIED}:} Nhãn chỉ có giá trị tương đối theo ngữ nghĩa được mô hình hóa. Bản hiện thực hiện tại \textbf{không đúng đắn trên một phần khẳng định trong vòng lặp}: thực thi cụ thể bác bỏ 49 trong 516 bước \texttt{VERIFIED} ở trạng thái cuối. Trong đó, 38 bước ở lượt đầu đều nằm tại đầu hoặc thân vòng lặp. Có thêm 11 khẳng định thay thế sau phản hồi bị bác bỏ, gồm một khẳng định ở vị trí sau vòng lặp (Mục \ref{sec:auditor_reliability}).
 \end{itemize}
 
 \section{Đóng góp của Đề tài}
 \label{sec:contributions}
 \begin{enumerate}
     \item \textbf{Công cụ kiểm toán bước lý luận:} Tái sử dụng kiến trúc neo AST, thực thi ký hiệu và giao thức hai truy vấn Z3 để gán nhãn cho từng khẳng định trung gian của LLM về chương trình Python, kèm phản ví dụ chạy lại được cho các bước bị bác bỏ. Đóng góp nằm ở tổ hợp này và ở số đo thực nghiệm, không nằm ở từng kỹ thuật riêng lẻ.
-    \item \textbf{Số đo trên 885 bước:} Ở lượt đầu, 216/885 bước (24{,}4\%) bị Z3 bác bỏ, tương ứng 32{,}8\% số bước đã quyết định; kết quả được kèm các phép phân tích độ nhạy.
-    \item \textbf{Kiểm tra chính bộ chấm:} 135/135 phản ví dụ còn lại ở trạng thái cuối tái hiện được trong CPython (một tỷ lệ chịu thiên lệch chọn mẫu), đồng thời phát hiện và công bố lỗi đúng đắn trên các khẳng định trong vòng lặp.
+    \item \textbf{Số đo trên 880 bước:} Ở lượt đầu, 205/880 bước (23{,}3\%) bị bộ chấm bác bỏ, tương ứng 30{,}7\% số bước đã quyết định. Kết quả được kèm các phép phân tích độ nhạy.
+    \item \textbf{Kiểm tra chính bộ chấm:} 152/152 phản ví dụ còn lại ở trạng thái cuối tái hiện được trong CPython (một tỷ lệ chịu thiên lệch chọn mẫu), đồng thời phát hiện và công bố lỗi đúng đắn trên các khẳng định trong vòng lặp.
     \item \textbf{Công cụ phân tích và thí nghiệm:} Script kiểm toán ngoại tuyến, tất định (\path{tools/analyze_reasoning_audit.py}) và công cụ so sánh bật/tắt (\path{tools/run_rq4_ablation.py}, chưa chạy với mô hình thật).
     \item \textbf{Hạ tầng đối chiếu:} \texttt{dataset\_250}, tập khẳng định dùng chung và 14 baseline (A--N).
 \end{enumerate}

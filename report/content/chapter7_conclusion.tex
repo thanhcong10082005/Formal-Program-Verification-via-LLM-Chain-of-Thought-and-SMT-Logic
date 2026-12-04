@@ -6,7 +6,7 @@
 
 Đề tài đã hiện thực \textbf{AST-Anchored Neuro-Symbolic Verification Framework} cho một tập con Python. LLM đề xuất khẳng định và bất biến ứng viên. Hệ thống xác định vị trí kiểm tra từ AST, dựng quan hệ trạng thái bằng thực thi ký hiệu và dùng Z3 để xét tính khả đạt và tìm vi phạm.
 
-Phân tích nhật ký trên 250 chương trình cho thấy 216/885 khẳng định của LLM (24,4\%) bị bộ kiểm toán bác bỏ ở lượt đầu. Thực thi cụ thể bác bỏ thêm 34/442 khẳng định mang nhãn \texttt{VERIFIED} ở lượt đầu, đều tại vị trí vòng lặp. Mức khớp 250/250 nhãn ở các khẳng định gốc là kết quả được kỳ vọng vì phương pháp và quy trình tạo nhãn dùng chung Z3 và CPython.
+Trong lượt chạy lại MiniCPM trên 250 chương trình, bộ kiểm toán bác bỏ 205/880 khẳng định (23,3\%) trước phản hồi. Cả 152 phản ví dụ còn lưu ở trạng thái cuối được tái hiện trên CPython. Thực thi cụ thể bác bỏ thêm 38/463 bước mang nhãn \texttt{VERIFIED} ở lượt đầu, đều ở đầu hoặc thân vòng lặp. Lượt chạy lại khớp 250/250 nhãn của các khẳng định gốc, như lượt trước. Mức khớp này được kỳ vọng vì phương pháp và quy trình tạo nhãn dùng chung Z3 và CPython.
 
 \section{Đóng góp của đề tài}
 \label{sec:contributions_highlight}
