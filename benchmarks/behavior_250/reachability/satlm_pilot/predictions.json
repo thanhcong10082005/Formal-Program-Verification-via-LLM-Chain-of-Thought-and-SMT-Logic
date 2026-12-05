@@ -1,0 +1,703 @@
+{
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "input_domain": [
+    -12,
+    12
+  ],
+  "sentences_sha256": "08ef00819c15c7822784c660b1a7f72a27c10eab08e56dc73c18683a899651a2",
+  "rows": [
+    {
+      "program": "arithmetic/p0015.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n equals _initial_n.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(assert (= n _initial_n))"
+        ],
+        "claim": "(= n _initial_n)"
+      }
+    },
+    {
+      "program": "arithmetic/p0015.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, d equals n modulo 10.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(declare-fun d () Int)",
+          "(assert (= n _initial_n))",
+          "(assert (= d (mod n 10)))"
+        ],
+        "claim": "(= d (mod n 10))"
+      }
+    },
+    {
+      "program": "arithmetic/p0015.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, if n is non-negative then d is between 0 and 9 inclusive.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(declare-fun d () Int)",
+          "(assert (= n _initial_n))",
+          "(assert (= d (mod n 10)))",
+          "(assert (>= n 0))"
+        ],
+        "claim": "(and (>= d 0) (< d 10))"
+      }
+    },
+    {
+      "program": "arithmetic/p0016.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, a equals _initial_a.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_a () Int)",
+          "(declare-fun _initial_b () Int)",
+          "(declare-fun a () Int)",
+          "(assert (= a _initial_a))"
+        ],
+        "claim": "(= a _initial_a)"
+      }
+    },
+    {
+      "program": "arithmetic/p0016.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, b equals _initial_b.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_a () Int)",
+          "(declare-fun _initial_b () Int)",
+          "(declare-fun b () Int)",
+          "(assert (= b _initial_b))"
+        ],
+        "claim": "(= b _initial_b)"
+      }
+    },
+    {
+      "program": "arithmetic/p0016.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, 2 * avg equals a + b.",
+      "satlm": "FALSE",
+      "solver_status": "COUNTEREXAMPLE",
+      "reason": "the solver found a model violating the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_a () Int)",
+          "(declare-fun _initial_b () Int)",
+          "(declare-fun a () Int)",
+          "(declare-fun b () Int)",
+          "(declare-fun avg () Int)",
+          "(assert (= a _initial_a))",
+          "(assert (= b _initial_b))",
+          "(assert (= avg (div (+ a b) 2)))"
+        ],
+        "claim": "(= (* 2 avg) (+ a b))"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n equals _initial_n.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(assert (= n _initial_n))"
+        ],
+        "claim": "(= n _initial_n)"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, q equals n divided by 11 using integer division.",
+      "satlm": "UNKNOWN",
+      "solver_status": "TRANSLATION_ERROR",
+      "reason": "the SMT-LIB2 translation could not be parsed: Z3Exception(b'(error \"line 5 column 23: unknown constant _div (Int Int) \")\\n(error \"line 7 column 28: unknown constant _div (Int Int) \")\\n')",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(declare-fun q () Int)",
+          "(assert (= n _initial_n))",
+          "(assert (= q (_div n 11)))"
+        ],
+        "claim": "(= q (_div n 11))"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, r equals n modulo 11.",
+      "satlm": "UNKNOWN",
+      "solver_status": "TRANSLATION_ERROR",
+      "reason": "the SMT-LIB2 translation could not be parsed: Z3Exception(b'(error \"line 6 column 23: unknown constant _div (Int Int) \")\\n(error \"line 7 column 23: unknown constant _mod (Int Int) \")\\n(error \"line 9 column 28: unknown constant _mod (Int Int) \")\\n')",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(declare-fun q () Int)",
+          "(declare-fun r () Int)",
+          "(assert (= n _initial_n))",
+          "(assert (= q (_div n 11)))",
+          "(assert (= r (_mod n 11)))"
+        ],
+        "claim": "(= r (_mod n 11))"
+      }
+    },
+    {
+      "program": "conditionals/p0009.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if a is less than or equal to b and b is less than or equal to c, then the condition is true.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_a () Int)",
+          "(declare-fun _initial_b () Int)",
+          "(declare-fun _initial_c () Int)",
+          "(declare-fun a () Int)",
+          "(declare-fun b () Int)",
+          "(declare-fun c () Int)",
+          "(assert (= a _initial_a))",
+          "(assert (= b _initial_b))",
+          "(assert (= c _initial_c))",
+          "(assert (or (and (<= a b) (<= b c)) (and (<= c b) (<= b a))))"
+        ],
+        "claim": "(or (and (<= a b) (<= b c)) (and (<= c b) (<= b a)))"
+      }
+    },
+    {
+      "program": "conditionals/p0009.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, b is the median value among a, b, and c.",
+      "satlm": "FALSE",
+      "solver_status": "COUNTEREXAMPLE",
+      "reason": "the solver found a model violating the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_a () Int)",
+          "(declare-fun _initial_b () Int)",
+          "(declare-fun _initial_c () Int)",
+          "(declare-fun a () Int)",
+          "(declare-fun b () Int)",
+          "(declare-fun c () Int)",
+          "(declare-fun med () Int)",
+          "(assert (= a _initial_a))",
+          "(assert (= b _initial_b))",
+          "(assert (= c _initial_c))",
+          "(assert (not (or (and (<= a b) (<= b c)) (and (<= c b) (<= b a)))))",
+          "(assert (or (and (<= b a) (<= a c)) (and (<= c a) (<= a b))))"
+        ],
+        "claim": "(= med b)"
+      }
+    },
+    {
+      "program": "conditionals/p0009.py",
+      "step": "3",
+      "sentence": "Before every execution of line 11, med is equal to a or med is equal to b or med is equal to c.",
+      "satlm": "UNKNOWN",
+      "solver_status": "TRANSLATION_ERROR",
+      "reason": "the model did not return SMT-LIB2 constraints and a claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_a () Int)",
+          "(declare-fun _initial_b () Int)",
+          "(declare-fun _initial_c () Int)",
+          "(declare-fun a () Int)",
+          "(declare-fun b () Int)",
+          "(declare-fun c () Int)",
+          "(declare-fun med () Int)",
+          "(assert (= a _initial_a))",
+          "(assert (= b _initial_b))",
+          "(assert (= c _initial_c))",
+          "(assert (or (and (<= a b) (<= b c)) (and (<= c b) (<= b a)) (and (<= b a) (<= a c)) (and (<= c a) (<= a b)) (not (or (and (<= a b) (<= b c)) (and (<= c b) (<= b a)) (and (<= b a) (<= a c)) (and (<= c a) (<= a b)))))",
+          "(assert (or (and (<= a b) (<= b c)) (and (<= c b) (<= b a)) med = b))",
+          "(assert (or (and (<= b a) (<= a c)) (and (<= c a) (<= a b)) med = a))",
+          "(assert (or (not (or (and (<= a b) (<= b c)) (and (<= c b) (<= b a)) (and (<= b a) (<= a c)) (and (<= c a) (<= a b)))) med = c))"
+        ],
+        "claim": "(or (= med a) (= med b) (= med c))"
+      }
+    },
+    {
+      "program": "conditionals/p0023.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, x is less than 18.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (< x 18))"
+        ],
+        "claim": "(< x 18)"
+      }
+    },
+    {
+      "program": "conditionals/p0023.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, a equals 2 times x.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(declare-fun a () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (< x 18))",
+          "(assert (= a (* 2 x)))"
+        ],
+        "claim": "(= a (* 2 x))"
+      }
+    },
+    {
+      "program": "conditionals/p0023.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, x is greater than or equal to 18.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (>= x 18))"
+        ],
+        "claim": "(>= x 18)"
+      }
+    },
+    {
+      "program": "loops/p0001.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, _initial_k is between 0 and 1 inclusive.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_k () Int)",
+          "(declare-fun _initial_i () Int)",
+          "(declare-fun _initial_bound_1 () Int)",
+          "(assert (and (<= 0 _initial_k) (<= _initial_k 1)))"
+        ],
+        "claim": "(and (<= 0 _initial_k) (<= _initial_k 1))"
+      }
+    },
+    {
+      "program": "loops/p0001.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, step_1 is non-negative.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_k () Int)",
+          "(declare-fun _initial_i () Int)",
+          "(declare-fun _initial_bound_1 () Int)",
+          "(declare-fun step_1 () Int)",
+          "(assert (>= step_1 0))"
+        ],
+        "claim": "(>= step_1 0)"
+      }
+    },
+    {
+      "program": "loops/p0001.py",
+      "step": "3",
+      "sentence": "Before every execution of line 10, i is at least _initial_i.",
+      "satlm": "FALSE",
+      "solver_status": "COUNTEREXAMPLE",
+      "reason": "the solver found a model violating the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_k () Int)",
+          "(declare-fun _initial_i () Int)",
+          "(declare-fun _initial_bound_1 () Int)",
+          "(declare-fun step_1 () Int)",
+          "(declare-fun i () Int)",
+          "(assert (= i (+ _initial_i step_1)))"
+        ],
+        "claim": "(>= i _initial_i)"
+      }
+    },
+    {
+      "program": "loops/p0009.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, step_1 is less than or equal to bound_1.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_bound_1 () Int)",
+          "(declare-fun bound_1 () Int)",
+          "(declare-fun step_1 () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= bound_1 _initial_bound_1))",
+          "(assert (= x 0))",
+          "(assert (= step_1 0))",
+          "(assert (<= step_1 bound_1))"
+        ],
+        "claim": "(<= step_1 bound_1)"
+      }
+    },
+    {
+      "program": "loops/p0009.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, x is divisible by 4.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_bound_1 () Int)",
+          "(declare-fun bound_1 () Int)",
+          "(declare-fun step_1 () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= bound_1 _initial_bound_1))",
+          "(assert (= x 0))",
+          "(assert (= step_1 0))",
+          "(assert (< step_1 bound_1))",
+          "(assert (= step_1 (+ step_1 1)))",
+          "(assert (= x (+ x 4)))"
+        ],
+        "claim": "(= (mod x 4) 0)"
+      }
+    },
+    {
+      "program": "loops/p0009.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, if step_1 is less than bound_1 then x equals 4 times step_1.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_bound_1 () Int)",
+          "(declare-fun bound_1 () Int)",
+          "(declare-fun step_1 () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= bound_1 _initial_bound_1))",
+          "(assert (= x 0))",
+          "(assert (= step_1 0))",
+          "(assert (not (< step_1 bound_1)))"
+        ],
+        "claim": "(implies (< step_1 bound_1) (= x (* 4 step_1)))"
+      }
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "1",
+      "sentence": "Before every execution of line 14, if tmp is not zero then x is less than 100.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun _initial_z () Int)",
+          "(declare-fun _initial_tmp () Int)",
+          "(declare-fun x () Int)",
+          "(declare-fun z () Int)",
+          "(declare-fun tmp () Int)",
+          "(assert (not (> _initial_x -100)))",
+          "(assert (not (> _initial_x 200)))",
+          "(assert (not (> _initial_z 100)))",
+          "(assert (not (> _initial_z 200)))",
+          "(assert (< x 100))",
+          "(assert (> z 100))",
+          "(assert (not (= tmp 0)))"
+        ],
+        "claim": "(< x 100)"
+      }
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "2",
+      "sentence": "Before every execution of line 14, if z is greater than 100 then x is less than 100.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun _initial_z () Int)",
+          "(declare-fun _initial_tmp () Int)",
+          "(declare-fun x () Int)",
+          "(declare-fun z () Int)",
+          "(declare-fun tmp () Int)",
+          "(assert (not (> _initial_x -100)))",
+          "(assert (not (> _initial_x 200)))",
+          "(assert (not (> _initial_z 100)))",
+          "(assert (not (> _initial_z 200)))",
+          "(assert (< x 100))",
+          "(assert (> z 100))"
+        ],
+        "claim": "(< x 100)"
+      }
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "3",
+      "sentence": "Before every execution of line 18, tmp is not equal to zero.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun _initial_z () Int)",
+          "(declare-fun _initial_tmp () Int)",
+          "(declare-fun x () Int)",
+          "(declare-fun z () Int)",
+          "(declare-fun tmp () Int)",
+          "(assert (not (> _initial_x -100)))",
+          "(assert (not (> _initial_x 200)))",
+          "(assert (not (> _initial_z 100)))",
+          "(assert (not (> _initial_z 200)))",
+          "(assert (< x 100))",
+          "(assert (> z 100))",
+          "(assert (= tmp 0))"
+        ],
+        "claim": "(not (= tmp 0))"
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, i is less than or equal to j.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun i () Int)",
+          "(declare-fun j () Int)",
+          "(assert (<= i j))"
+        ],
+        "claim": "(<= i j)"
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, i is odd.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun i () Int)",
+          "(declare-fun j () Int)",
+          "(assert (not (= (mod i 2) 0)))"
+        ],
+        "claim": "(not (= (mod i 2) 0))"
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "3",
+      "sentence": "Before every execution of line 6, j is even.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun i () Int)",
+          "(declare-fun j () Int)",
+          "(assert (= (mod j 2) 0))"
+        ],
+        "claim": "(= (mod j 2) 0)"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, x is less than zero.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(declare-fun c () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (< x 0))"
+        ],
+        "claim": "(< x 0)"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, x is greater than 100.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(declare-fun c () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (> x 100))"
+        ],
+        "claim": "(> x 100)"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "3",
+      "sentence": "Before every execution of line 9, c is not less than zero or c is not greater than 100.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(declare-fun c () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (or (>= x 0) (<= x 100)))",
+          "(assert (or (>= c 0) (<= c 100)))"
+        ],
+        "claim": "(or (not (< c 0)) (not (> c 100)))"
+      }
+    },
+    {
+      "program": "unreachable/p0020.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, if 3 * x is greater than 3 then 3 * x is not less than 6.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (> (* 3 x) 3))"
+        ],
+        "claim": "(not (< (* 3 x) 6))"
+      }
+    },
+    {
+      "program": "unreachable/p0020.py",
+      "step": "2",
+      "sentence": "Before every execution of line 3, x is not equal to 1.",
+      "satlm": "FALSE",
+      "solver_status": "COUNTEREXAMPLE",
+      "reason": "the solver found a model violating the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= x _initial_x))"
+        ],
+        "claim": "(not (= x 1))"
+      }
+    },
+    {
+      "program": "unreachable/p0020.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, x equals 0.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_x () Int)",
+          "(declare-fun x () Int)",
+          "(assert (= x _initial_x))",
+          "(assert (> (* 3 x) 3))",
+          "(assert (< (* 3 x) 6))"
+        ],
+        "claim": "(= x 0)"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n is an integer in [-12, 12].",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(assert (= n _initial_n))"
+        ],
+        "claim": "(and (>= n -12) (<= n 12))"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, ok equals 1.",
+      "satlm": "TRUE",
+      "solver_status": "VERIFIED",
+      "reason": "the solver proved the claim cannot be violated",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(declare-fun ok () Int)",
+          "(assert (= n _initial_n))",
+          "(assert (or (and (>= n 0) (= ok 1)) (and (< n 0) (= ok 1))))"
+        ],
+        "claim": "(= ok 1)"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, the condition ok == 0 is false.",
+      "satlm": "FALSE",
+      "solver_status": "UNREACHABLE",
+      "reason": "the SMT-LIB2 constraints contain no state reaching the claim",
+      "translation": {
+        "smt": [
+          "(declare-fun _initial_n () Int)",
+          "(declare-fun n () Int)",
+          "(declare-fun ok () Int)",
+          "(assert (= n _initial_n))",
+          "(assert (or (and (>= n 0) (= ok 1)) (and (< n 0) (= ok 1))))",
+          "(assert (= ok 0))"
+        ],
+        "claim": "false"
+      }
+    }
+  ]
+}

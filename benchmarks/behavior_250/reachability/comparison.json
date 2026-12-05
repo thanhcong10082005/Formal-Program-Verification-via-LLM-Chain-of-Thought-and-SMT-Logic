@@ -1,0 +1,229 @@
+{
+  "frozen_sentences": 750,
+  "newly_scored": [
+    [
+      "conditionals/p0005.py",
+      "3"
+    ],
+    [
+      "conditionals/p0023.py",
+      "3"
+    ],
+    [
+      "conditionals/p0035.py",
+      "2"
+    ],
+    [
+      "loops/p0025.py",
+      "1"
+    ],
+    [
+      "loops/p0025.py",
+      "2"
+    ],
+    [
+      "loops/p0025.py",
+      "3"
+    ],
+    [
+      "loops/p0061.py",
+      "2"
+    ],
+    [
+      "loops/p0061.py",
+      "3"
+    ],
+    [
+      "loops/p0090.py",
+      "2"
+    ],
+    [
+      "loops/p0090.py",
+      "3"
+    ],
+    [
+      "unreachable/p0008.py",
+      "3"
+    ],
+    [
+      "unreachable/p0009.py",
+      "3"
+    ],
+    [
+      "unreachable/p0012.py",
+      "2"
+    ],
+    [
+      "unreachable/p0019.py",
+      "3"
+    ],
+    [
+      "unreachable/p0020.py",
+      "3"
+    ],
+    [
+      "unreachable/p0023.py",
+      "3"
+    ],
+    [
+      "unreachable/p0028.py",
+      "3"
+    ]
+  ],
+  "methods": {
+    "proposed": {
+      "old_common_627": {
+        "correct": 577,
+        "wrong": 6,
+        "abstained": 44
+      },
+      "new_common_627": {
+        "correct": 577,
+        "wrong": 6,
+        "abstained": 44
+      },
+      "new_scored_644": {
+        "correct": 594,
+        "wrong": 6,
+        "abstained": 44
+      },
+      "old_unreachable_17": {
+        "UNKNOWN": 17
+      },
+      "new_unreachable_17": {
+        "FALSE": 17
+      }
+    },
+    "direct_judge": {
+      "old_common_627": {
+        "correct": 465,
+        "wrong": 155,
+        "abstained": 7
+      },
+      "new_common_627": {
+        "correct": 462,
+        "wrong": 162,
+        "abstained": 3
+      },
+      "new_scored_644": {
+        "correct": 469,
+        "wrong": 172,
+        "abstained": 3
+      },
+      "old_unreachable_17": {
+        "FALSE": 2,
+        "TRUE": 15
+      },
+      "new_unreachable_17": {
+        "FALSE": 7,
+        "TRUE": 10
+      }
+    },
+    "trace_judge": {
+      "old_common_627": {
+        "correct": 487,
+        "wrong": 133,
+        "abstained": 7
+      },
+      "new_common_627": {
+        "correct": 479,
+        "wrong": 136,
+        "abstained": 12
+      },
+      "new_scored_644": {
+        "correct": 482,
+        "wrong": 145,
+        "abstained": 17
+      },
+      "old_unreachable_17": {
+        "FALSE": 1,
+        "TRUE": 15,
+        "UNKNOWN": 1
+      },
+      "new_unreachable_17": {
+        "FALSE": 3,
+        "TRUE": 9,
+        "UNKNOWN": 5
+      }
+    },
+    "etf": {
+      "old_common_627": {
+        "correct": 308,
+        "wrong": 264,
+        "abstained": 55
+      },
+      "new_common_627": {
+        "correct": 417,
+        "wrong": 174,
+        "abstained": 36
+      },
+      "new_scored_644": {
+        "correct": 422,
+        "wrong": 186,
+        "abstained": 36
+      },
+      "old_unreachable_17": {
+        "FALSE": 12,
+        "TRUE": 3,
+        "UNKNOWN": 2
+      },
+      "new_unreachable_17": {
+        "FALSE": 5,
+        "TRUE": 12
+      }
+    },
+    "referee": {
+      "old_common_627": {
+        "correct": 426,
+        "wrong": 175,
+        "abstained": 26
+      },
+      "new_common_627": {
+        "correct": 444,
+        "wrong": 162,
+        "abstained": 21
+      },
+      "new_scored_644": {
+        "correct": 448,
+        "wrong": 175,
+        "abstained": 21
+      },
+      "old_unreachable_17": {
+        "FALSE": 3,
+        "TRUE": 13,
+        "UNKNOWN": 1
+      },
+      "new_unreachable_17": {
+        "FALSE": 4,
+        "TRUE": 13
+      }
+    },
+    "geval": {
+      "old_common_627": {
+        "correct": 441,
+        "wrong": 151,
+        "abstained": 35
+      },
+      "new_common_627": {
+        "correct": 396,
+        "wrong": 157,
+        "abstained": 74
+      },
+      "new_scored_644": {
+        "correct": 397,
+        "wrong": 169,
+        "abstained": 78
+      },
+      "old_unreachable_17": {
+        "FALSE": 1,
+        "TRUE": 12,
+        "UNKNOWN": 4
+      },
+      "new_unreachable_17": {
+        "FALSE": 1,
+        "TRUE": 12,
+        "UNKNOWN": 4
+      }
+    }
+  }
+}

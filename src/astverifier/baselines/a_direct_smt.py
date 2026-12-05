@@ -110,7 +110,7 @@ class SatLMDirectBaseline(BaseBaseline):
                 claim_spec, task="Translate the program constraints and claim into SMT-LIB2."
             )
             payload = ask_json(self.llm, prompt, system=self.system_prompt, budget=self.budget)
-            decision = self._decide(claim, payload)
+            decision = self.evaluate_translation(claim, payload)
             if self.repair_invalid and decision.status == StatusEnum.TRANSLATION_ERROR:
                 previous = json.dumps(payload, ensure_ascii=False)[:4096]
                 repair_prompt = (
@@ -125,7 +125,7 @@ class SatLMDirectBaseline(BaseBaseline):
                 payload = ask_json(
                     self.llm, repair_prompt, system=self.system_prompt, budget=self.budget
                 )
-                decision = self._decide(claim, payload)
+                decision = self.evaluate_translation(claim, payload)
             smt_text = self._smt_text(payload)
             claim_results.append(decision)
             if smt_text:
@@ -153,8 +153,10 @@ class SatLMDirectBaseline(BaseBaseline):
             return "\n".join(commands).strip()
         return ""
 
-    def _decide(self, claim, payload: Any) -> ClaimResult:
-        """Check ``Constraints AND NOT Spec`` with Z3."""
+    def evaluate_translation(
+        self, claim, payload: Any, *, classify_unreachable: bool = False
+    ) -> ClaimResult:
+        """Check reachability and then ``Constraints AND NOT Spec`` with Z3."""
         smt_text = self._smt_text(payload)
         if (
             not smt_text
@@ -174,9 +176,12 @@ class SatLMDirectBaseline(BaseBaseline):
         import z3
 
         try:
-            solver = z3.Solver()
+            context = z3.Context()
+            solver = z3.Solver(ctx=context)
             solver.set("timeout", 20_000)
-            formulas = list(z3.parse_smt2_string(f"{smt_text}\n(assert (not {claim_term}))"))
+            formulas = list(
+                z3.parse_smt2_string(f"{smt_text}\n(assert (not {claim_term}))", ctx=context)
+            )
             solver.add(*formulas[:-1])
             consistency = solver.check()
             if consistency == z3.sat:
@@ -197,7 +202,9 @@ class SatLMDirectBaseline(BaseBaseline):
             return ClaimResult(
                 claim_id=claim.claim_id,
                 claim_text=claim.text,
-                status=StatusEnum.TRANSLATION_ERROR,
+                status=(
+                    StatusEnum.UNREACHABLE if classify_unreachable else StatusEnum.TRANSLATION_ERROR
+                ),
                 anchor=self.anchor_info(claim),
                 reason="the SMT-LIB2 constraints contain no state reaching the claim",
             )

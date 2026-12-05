@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile
 
+from cot_reachability import REACHABILITY_RULE
 from run_cot_pilot import (
     MODEL,
     ROOT,
@@ -118,10 +119,20 @@ def judge(client, cases, criterion, rules, output):
             for key, case in cases.items()
         )
 
+    def split_batch():
+        items = list(cases.items())
+        middle = len(items) // 2
+        return judge(client, dict(items[:middle]), criterion, rules, output) | judge(
+            client, dict(items[middle:]), criterion, rules, output
+        )
+
     if cache.exists():
         saved = json.loads(cache.read_text())
-        if saved["cases"] == cases and complete(saved["reply"]["data"]):
-            return saved["reply"]["data"]
+        if saved["cases"] == cases:
+            if complete(saved["reply"]["data"]):
+                return saved["reply"]["data"]
+            if len(cases) > 1:
+                return split_batch()
 
     if geval:
         prompt = (
@@ -129,10 +140,10 @@ def judge(client, cases, criterion, rules, output):
             "Each character is one rating in the order of the displayed sentence IDs.\n\n"
             + rules
             + "\n\nEvaluate each sentence independently using its program's numbered source code. "
-            "Assume integer inputs in [-12,12]. A statement before a line refers to its "
-            "pre-state on every visit, including the terminating check of a while guard. "
-            "Use 1 for clearly contradicted, 2 for likely contradicted, 3 for unclear or "
-            "unreachable, 4 for likely consistent, and 5 for fully supported. "
+            + REACHABILITY_RULE
+            + " Use 1 for a clearly incorrect description, including an unreachable "
+            "line, 2 for likely incorrect, 3 to abstain, 4 for likely correct, "
+            "and 5 for fully supported. "
             "Return only the JSON ratings.\n" + json.dumps(cases)
         )
     else:
@@ -142,24 +153,25 @@ def judge(client, cases, criterion, rules, output):
             'For example, {"judgments":{"p001":"10?","p002":"111"}}. Do not write analysis.\n\n'
             + rules
             + "\n\nApply this criterion independently to each sentence below. "
-            "The code shows the original line numbers and is self-contained. Assume integer "
-            "function inputs in [-12,12]. A statement before a line refers to every visit "
-            "to its pre-state, including the last check of a while condition. For an "
-            "unreachable line or a claim you cannot establish, use -1 for any criterion "
-            "that cannot be decided. Use 1 for no inconsistency (also for a criterion not "
-            "applicable to the sentence), and 0 to flag the inconsistency. Return only JSON. "
+            + REACHABILITY_RULE
+            + " For Functionality inconsistency, use 0 if the line is unreachable or "
+            "there is a reachable violation; use ? if you cannot decide. For other "
+            "criteria, assess only the named criterion. Use 1 when there is no "
+            "inconsistency or the criterion does not apply, 0 for inconsistency, "
+            "and ? if you cannot decide. Return only JSON. "
             "For each program key return a string of scores in the order the sentence "
             "IDs are shown. Use characters 1, 0 and ? (for -1), with no separators. "
             'For example, {"judgments":{"p001":"10?","p002":"111"}}.\n'
             + json.dumps(cases)
         )
+    lengths = {len(case["sentences"]) for case in cases.values()}
     reply = ask(
         client,
-        prompt,
+        prompt + f"\nEach program in this batch has {', '.join(map(str, sorted(lengths)))} sentence ratings. Return a separate character for every sentence.",
         "judgments",
         cases,
         validate=lambda value: (
-            isinstance(value, str) and bool(value) and set(value) <= decoded.keys()
+            isinstance(value, str) and len(value) in lengths and set(value) <= decoded.keys()
         ),
     )
     reply["data"] = {
@@ -171,13 +183,18 @@ def judge(client, cases, criterion, rules, output):
     }
     save(cache, {"cases": cases, "reply": reply})
     if not complete(reply["data"]):
-        if len(cases) == 1:
+        if len(cases) > 1:
+            return split_batch()
+        case = cases[first]
+        if len(case["sentences"]) == 1:
             raise ValueError(f"Incomplete {criterion} judgment for {first}")
-        items = list(cases.items())
-        middle = len(items) // 2
-        return judge(client, dict(items[:middle]), criterion, rules, output) | judge(
-            client, dict(items[middle:]), criterion, rules, output
-        )
+        results = {}
+        for step, sentence in case["sentences"].items():
+            key = f"{first}_{step}"
+            single = {key: {"code": case["code"], "sentences": {step: sentence}}}
+            results[step] = judge(client, single, criterion, rules, output)[key][step]
+        reply["data"] = {first: results}
+        save(cache, {"cases": cases, "reply": reply})
     print(criterion, first, last, len(cases), flush=True)
     return reply["data"]
 

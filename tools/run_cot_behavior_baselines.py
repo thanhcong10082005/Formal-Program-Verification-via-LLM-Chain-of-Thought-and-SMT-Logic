@@ -9,6 +9,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from cot_reachability import REACHABILITY_RULE, proposed_verdict
 from run_cot_pilot import (
     MODEL,
     ROOT,
@@ -19,7 +20,6 @@ from run_cot_pilot import (
     save,
 )
 
-BATCH_SIZE = 2
 LABELS = {"TRUE", "FALSE", "UNKNOWN"}
 PIPELINE_LABELS = {
     "VERIFIED": "TRUE",
@@ -78,7 +78,7 @@ def trace_examples(source, target_lines):
 
 def judge_batch(client, cases, with_trace, out):
     method = "trace_judge" if with_trace else "direct_judge"
-    path = out / f"{method}_{cases[0]['id']}.json"
+    path = out / f"{method}_{cases[0]['id']}_{cases[-1]['id']}.json"
     payload = {
         case["id"]: {
             "code": case["code"],
@@ -105,13 +105,9 @@ def judge_batch(client, cases, with_trace, out):
         if "error" not in cached and complete_labels(cached["data"]):
             return cached["data"]
     prompt = (
-        "Judge each natural-language sentence about the actual behavior of its Python "
-        "function, for integer inputs in [-12,12]. A statement before a line refers to "
-        "every execution of that line, including the last evaluation of a while guard. "
-        "Return TRUE when the line is reached and the statement holds at every visit, "
-        "FALSE when you can identify a reachable violation, or UNKNOWN when the line "
-        "is unreachable or you are unsure. Existing asserts are executable code, not "
-        "assumptions. A few matching traces do not prove a statement. "
+        "Judge each natural-language sentence about its Python function. "
+        + REACHABILITY_RULE
+        + " Map correct to TRUE, incorrect to FALSE, and abstain to UNKNOWN. "
         'Each program key maps to an object like {"1":"TRUE","2":"UNKNOWN"} using its '
         "original statement IDs. Judge the natural-language text as written.\n"
         + json.dumps(payload)
@@ -130,7 +126,21 @@ def judge_batch(client, cases, with_trace, out):
         reply["error"] = "Invalid sentence IDs"
     save(path, reply)
     if "error" in reply:
-        raise ValueError(f"{method}: missing judgments for {list(payload)}")
+        if len(cases) > 1:
+            middle = len(cases) // 2
+            return judge_batch(client, cases[:middle], with_trace, out) | judge_batch(
+                client, cases[middle:], with_trace, out
+            )
+        case = cases[0]
+        if len(case["sentences"]) == 1:
+            raise ValueError(f"{method}: missing judgments for {list(payload)}")
+        verdicts = {}
+        for step, sentence in case["sentences"].items():
+            case_id = f"{case['id']}_{step}"
+            single = {**case, "id": case_id, "sentences": {step: sentence}}
+            verdicts.update(judge_batch(client, [single], with_trace, out)[case_id])
+        reply = {"data": {case["id"]: verdicts}}
+        save(path, reply)
     print(method, list(payload), flush=True)
     return reply["data"]
 
@@ -139,7 +149,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pilot", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--batch-size", type=int, default=2)
+    parser.add_argument("--rpm", type=float, default=12)
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
+    if min(args.rpm, args.workers, args.batch_size) <= 0:
+        parser.error("--rpm, --workers and --batch-size must be positive")
     args.out.mkdir(parents=True, exist_ok=True)
     pilot = json.loads(args.pilot.read_text())
     if pilot.get("errors") or pilot.get("input_domain") != [-12, 12]:
@@ -155,7 +170,7 @@ def main():
             max_retries=1,
             reasoning_effort="none",
         ),
-        rpm=12,
+        rpm=args.rpm,
     )
     cases = []
     for index, (program, batch) in enumerate(sorted(pilot["programs"].items())):
@@ -183,16 +198,18 @@ def main():
             }
         )
     save(args.out / "cases.json", cases)
-    batches = [cases[i : i + BATCH_SIZE] for i in range(0, len(cases), BATCH_SIZE)]
+    batches = [
+        cases[i : i + args.batch_size]
+        for i in range(0, len(cases), args.batch_size)
+    ]
     judgments = {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = {
-            method: [
-                pool.submit(judge_batch, client, batch, trace, args.out)
-                for batch in batches
-            ]
-            for method, trace in (("direct_judge", False), ("trace_judge", True))
-        }
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        jobs = {"direct_judge": [], "trace_judge": []}
+        for batch in batches:
+            for method, trace in (("direct_judge", False), ("trace_judge", True)):
+                jobs[method].append(
+                    pool.submit(judge_batch, client, batch, trace, args.out)
+                )
         for method, futures in jobs.items():
             judgments[method] = {k: v for f in futures for k, v in f.result().items()}
     rows = []
@@ -200,9 +217,9 @@ def main():
         for step, sentence in case["sentences"].items():
             program = case["program"]
             row = {"program": program, "step": step, "sentence": sentence}
-            row["proposed"] = PIPELINE_LABELS[
-                pilot["programs"][program]["rows"][step]["text_with_fix"]
-            ]
+            row["proposed"] = proposed_verdict(
+                pilot["programs"][program]["rows"][step], PIPELINE_LABELS
+            )
             for method, verdicts in judgments.items():
                 replies = verdicts.get(case["id"])
                 label = replies.get(step) if isinstance(replies, dict) else None
@@ -213,7 +230,7 @@ def main():
                 row[method] = label
             rows.append(row)
     summary = {m: dict(Counter(r[m] for r in rows)) for m in (*judgments, "proposed")}
-    save(args.out / "behavior_comparison.json", {"summary": summary, "rows": rows})
+    save(args.out / "behavior_comparison.json", {"batch_size": args.batch_size, "summary": summary, "rows": rows})
     print(json.dumps(summary, indent=2))
 
 
