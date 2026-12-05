@@ -14,7 +14,7 @@ import z3
 from astverifier.baselines.llm import OpenAICompatibleClient, RateLimitedClient
 from astverifier.core.pipeline import run_pipeline
 from astverifier.shared.concrete_probes import LOOP_BUDGET, Probe, Runner
-from astverifier.shared.subset import validate_expression
+from astverifier.shared.expressions import validate_expression
 from astverifier.shared.symexec import SymExecError, eval_expr
 
 ROOT = Path(__file__).resolve().parents[1]

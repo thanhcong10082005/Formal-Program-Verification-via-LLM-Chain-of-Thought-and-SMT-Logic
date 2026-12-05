@@ -19,7 +19,7 @@ from pathlib import Path
 import z3
 
 from astverifier.core.binding import bind_llm_claims, extract_asserts
-from astverifier.core.executor import TrustedSymbolicExecutor
+from astverifier.core.executor import TrustedBranchError, TrustedSymbolicExecutor
 from astverifier.core.invariants import (
     LoopInvariantGenerator,
     _as_z3_bool,
@@ -33,7 +33,6 @@ from astverifier.llm.gemini import (
     resolve_api_key,
 )
 from astverifier.shared.anchors import assign_ids
-from astverifier.shared.subset import check_and_normalize
 
 
 def print_banner(title: str, ch: str = "="):
@@ -65,24 +64,15 @@ def run_pipeline_demo(
         print(f" {i:2d} | {line}")
     print("------------------------------------------------------------------------------")
 
-    # ----------------------------------------------------
-    # GIAI ĐOẠN 1: Safe Subset Filtering & AST Normalization
-    # ----------------------------------------------------
-    print_step(1, "Safe Subset Filtering & Chuẩn hoá Cú pháp (AST)")
-    sub = check_and_normalize(source)
-    print(
-        f"  * Kết quả kiểm tra Safe Subset (Python QF-LIA): "
-        f"{'CHẤP NHẬN (accepted=True)' if sub.accepted else 'TỪ CHỐI (accepted=False)'}"
-    )
-    if not sub.accepted:
-        print(f"  * Lý do từ chối: {sub.rejected_reason}")
+    print_step(1, "Phân tích cú pháp Python (AST)")
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as exc:
+        print(f"  * Lỗi cú pháp: {exc}")
         return
 
-    # ----------------------------------------------------
-    # GIAI ĐOẠN 2: AST Node Identification (Cổng Neo Cú pháp)
-    # ----------------------------------------------------
     print_step(2, "Định danh Nút Cú pháp (AST Anchoring)")
-    ids = assign_ids(sub.tree)
+    ids = assign_ids(tree)
     print(f"  * Tổng số nút AST được gán ID duy nhất: {len(ids)} nút")
     for _node, nid in ids.items():
         print(
@@ -94,8 +84,12 @@ def run_pipeline_demo(
     # GIAI ĐOẠN 3: Trusted Symbolic Execution & SSA
     # ----------------------------------------------------
     print_step(3, "Thực thi Ký hiệu Tin cậy (Symbolic Transitions & SSA)")
-    executor = TrustedSymbolicExecutor(sub.tree, ids)
-    transitions = executor.build_all_transitions()
+    executor = TrustedSymbolicExecutor(tree, ids)
+    try:
+        transitions = executor.build_all_transitions()
+    except (TrustedBranchError, z3.Z3Exception) as exc:
+        print(f"  * Không lập được mô hình ký hiệu: {exc}")
+        return
     paths = executor.enumerate_paths(max_depth=10)
     print(f"  * Số quan hệ chuyển trạng thái xây dựng được: {len(transitions)}")
     for nid, tr in transitions.items():
@@ -108,7 +102,7 @@ def run_pipeline_demo(
     # GIAI ĐOẠN 4: Claim Extraction, CoT & Cổng Neo (Anchor Gate)
     # ----------------------------------------------------
     print_step(4, "Trích xuất Khẳng định, CoT & Thẩm định Cổng Neo (Anchor Gate)")
-    static_claims = extract_asserts(sub.tree, ids)
+    static_claims = extract_asserts(tree, ids)
     print(f"  * [Pipeline] Số assert tĩnh trích xuất từ mã nguồn: {len(static_claims)}")
     for c in static_claims:
         print(
@@ -137,7 +131,7 @@ def run_pipeline_demo(
         except Exception:
             print(f"      {llm_res.raw_text}")
 
-        bound_llm = bind_llm_claims(sub.tree, ids, llm_suggestions)
+        bound_llm = bind_llm_claims(tree, ids, llm_suggestions)
         print(f"\n  * [Pipeline Output - Giai đoạn 4] Kết quả lọc qua Cổng Neo AST ({len(bound_llm)} claims):")
         for c in bound_llm:
             anchor_txt = c.anchor.as_string() if c.anchor else "UNGROUNDED"
@@ -150,7 +144,7 @@ def run_pipeline_demo(
     # GIAI ĐOẠN 5: Loop Invariant Synthesis & k-Induction
     # ----------------------------------------------------
     print_step(5, "Tổng hợp Bất biến Vòng lặp (k-Induction & Hoare Exit)")
-    loops = [stmt for stmt in ast.walk(sub.tree) if isinstance(stmt, ast.While)]
+    loops = [stmt for stmt in ast.walk(tree) if isinstance(stmt, ast.While)]
     if loops:
         loop = loops[0]
         entry_state = dict(executor.transitions[ids[loop]].pre.bindings)

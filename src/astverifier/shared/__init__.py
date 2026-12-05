@@ -6,7 +6,7 @@ The modules in this package are used by **both** the Core Proposed Method
 * :mod:`astverifier.shared.schemas` -- the status/result data model.
 * :mod:`astverifier.shared.claims` -- the shared claim model and pool loader.
 * :mod:`astverifier.shared.anchors` -- stable AST node identifiers.
-* :mod:`astverifier.shared.subset` -- the QF-LIA subset gate.
+* :mod:`astverifier.shared.expressions` -- claim expression validation.
 * :mod:`astverifier.shared.structure` -- structural analysis of a program's shape.
 * :mod:`astverifier.shared.symexec` -- symbolic execution over the QF-LIA subset.
 * :mod:`astverifier.shared.prover` -- the exact symbolic prover (Z3/Spacer).
@@ -23,6 +23,7 @@ produces are the instrument, so the instrument must not be graded by itself.
 from .anchors import NodeId, assign_ids, lookup_containing
 from .claims import Claim, load_claim_pool
 from .claims import load_ground_truth as load_claim_ground_truth
+from .expressions import validate_expression
 from .metrics import Metrics, aggregate, load_ground_truth
 from .replay import ReplayResult, replay_counterexample
 from .schemas import (
@@ -33,12 +34,10 @@ from .schemas import (
     StatusEnum,
     make_empty_program_result,
 )
-from .subset import ClaimInfo, SubsetResult, check_and_normalize, validate_expression
 
 __all__ = [
     "AnchorInfo",
     "Claim",
-    "ClaimInfo",
     "ClaimResult",
     "CounterexampleInfo",
     "Metrics",
@@ -46,10 +45,8 @@ __all__ = [
     "ProgramResult",
     "ReplayResult",
     "StatusEnum",
-    "SubsetResult",
     "aggregate",
     "assign_ids",
-    "check_and_normalize",
     "load_claim_ground_truth",
     "load_claim_pool",
     "load_ground_truth",

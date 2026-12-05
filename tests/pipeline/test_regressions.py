@@ -1,11 +1,13 @@
 """Regression tests for the Core Proposed Method.
 
 These tests pin down the behaviour that the Baseline phase relies on:
-the anchor gate, the two-query Z3 protocol, the subset gate, the replay
+the anchor gate, the two-query Z3 protocol, the replay
 mechanism and the metric definitions.
 """
 
 from __future__ import annotations
+
+import ast
 
 import pytest
 
@@ -21,7 +23,6 @@ from astverifier.shared.schemas import (
     ProgramResult,
     StatusEnum,
 )
-from astverifier.shared.subset import check_and_normalize
 
 
 def test_anchor_requires_exact_line_and_scope():
@@ -76,11 +77,11 @@ def test_incomplete_break_path_is_not_reported_as_unreachable():
 def test_reachability_relation_contains_target_state_equations():
     """The reachability relation carries the state, not just the path condition."""
     source = "def f(n):\n    x = n + 1\n    assert x >= n\n"
-    subset = check_and_normalize(source)
-    ids = assign_ids(subset.tree)
-    executor = TrustedSymbolicExecutor(subset.tree, ids)
+    tree = ast.parse(source)
+    ids = assign_ids(tree)
+    executor = TrustedSymbolicExecutor(tree, ids)
     executor.build_all_transitions()
-    claim = extract_asserts(subset.tree, ids)[0]
+    claim = extract_asserts(tree, ids)[0]
     path, guards = executor.enumerate_target_paths(claim.anchor)[0]
     reachability = executor.build_reachability(path, guards)
 
@@ -88,18 +89,27 @@ def test_reachability_relation_contains_target_state_equations():
     assert str(reachability.state.bindings["x"]) == "n + 1"
 
 
-def test_subset_rejects_nonlinear_and_variable_division():
-    """The QF-LIA gate rejects nonlinear terms and variable divisors."""
-    assert not check_and_normalize("def f(n):\n    x = n * n\n").accepted
-    assert not check_and_normalize("def f(n, d):\n    x = n // d\n").accepted
-    assert check_and_normalize("def f(n):\n    x = n // 2\n").accepted
+def test_executor_models_nonlinear_source_without_a_source_gate():
+    source = '"""A program with a docstring."""\ndef f(n):\n    x = n * n\n    assert x >= 0\n'
+    result = run_pipeline(source, do_replay=False)
+    assert not result.rejected_by_subset
+    assert result.claim_results[0].status is StatusEnum.VERIFIED
 
 
-def test_subset_rejects_strings_lists_and_imports():
-    """Strings, lists and imports are outside the supported subset."""
-    assert not check_and_normalize("def f(n):\n    x = 'a'\n").accepted
-    assert not check_and_normalize("def f(n):\n    x = [1, 2]\n").accepted
-    assert not check_and_normalize("import os\n").accepted
+@pytest.mark.parametrize(
+    ("source", "reason"),
+    [
+        ("def f(n, d):\n    x = n // d\n    assert x >= 0\n", "nonzero constant divisor"),
+        ("import math\ndef f():\n    assert True\n", "module-level Import"),
+        ("def f():\n    xs = [1, 2]\n    assert True\n", "List"),
+        ("def f(x=abs(-2)):\n    assert x == 2\n", "function signature"),
+        ("def f(:\n    pass\n", "SyntaxError"),
+    ],
+)
+def test_unsupported_source_reports_why_modeling_cannot_continue(source, reason):
+    result = run_pipeline(source, do_replay=False)
+    assert result.rejected_by_subset
+    assert reason in result.subset_rejection_reason
 
 
 def test_llm_claims_are_checked_against_the_arithmetic_subset():
