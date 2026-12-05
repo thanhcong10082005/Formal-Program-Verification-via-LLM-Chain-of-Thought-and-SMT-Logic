@@ -1,95 +1,84 @@
 \chapter{Thực nghiệm và Đánh giá}
 \label{ch:evaluation}
 
-Chương này đánh giá các phương pháp trên cùng 250 chương trình Python. Mỗi chương trình có một khẳng định gốc và một nhãn chuẩn.
-
 \section{Thiết lập đánh giá}
 \label{sec:eval_setup}
 
-\subsection{Dữ liệu và nhãn chuẩn}
+\subsection{Tập câu và nhãn tham chiếu}
 \label{sec:datasets}
 
-Bộ \texttt{dataset\_250} gồm 30 mẫu số học, 40 mẫu rẽ nhánh, 150 mẫu thuộc nhóm vòng lặp và 30 mẫu thuộc nhóm không khả đạt. Theo nhãn chuẩn, có 110 mẫu \texttt{VERIFIED}, 110 mẫu \texttt{COUNTEREXAMPLE} và 30 mẫu \texttt{UNREACHABLE}. Các phương pháp dùng cùng danh sách chương trình và cùng câu lệnh \texttt{assert} gốc.
+Benchmark gồm 250 chương trình Python: 30 số học, 40 rẽ nhánh, 150 vòng lặp và 30 không khả đạt. MiniCPM-V-4.7-35B-A3B nhận mã đánh số dòng và sinh ba câu mô tả kèm ba biểu thức ứng viên. Mỗi câu nói về trạng thái ngay trước mọi lần thực thi một dòng. Tập 750 câu được cố định trước khi chấm. Tất cả phương pháp làm việc trên cùng câu, mã nguồn và miền số nguyên $[-12,12]$ cho từng tham số.
 
-\subsection{Cấu hình và quy tắc chấm}
+Quy trình tạo nhãn lấy vị từ tham chiếu từ câu tiếng Anh và vị trí trong mã. Bộ quy tắc xử lý các cấu trúc diễn đạt được hỗ trợ, với các hiệu chỉnh được rà soát riêng. Quy trình này dùng các vị từ riêng, độc lập với biểu thức và verdict của Proposed. Bộ gán nhãn dùng CPython quan sát trạng thái ngay trước dòng đích. Một lần quan sát làm sai vị từ đủ để gán \texttt{FALSE}. Nhãn \texttt{TRUE} đòi hỏi đã xét hết tích Descartes của miền đầu vào, có ít nhất một lần ghé dòng đích và mọi lần đánh giá vị từ đều thành công. Giới hạn mỗi chương trình là 100.000 bộ đầu vào và giới hạn mỗi bộ đầu vào là 2.000 sự kiện dòng. Câu chưa có diễn giải dùng được, không quan sát được dòng đích, hoặc thiếu bằng chứng do giới hạn tài nguyên nhận \texttt{UNKNOWN} khi chưa có phản ví dụ.
 
-Proposed và các baseline dùng LLM sử dụng MiniCPM-V-4.7-35B-A3B qua AMD Token Lab. Các baseline J, K và L chạy cục bộ.
+Có 455 câu \texttt{TRUE}, 172 câu \texttt{FALSE} và 123 câu \texttt{UNKNOWN}. Dữ liệu lưu đủ 750 câu và kết quả từng phương pháp. Các bảng so sánh dùng 627 câu có nhãn \texttt{TRUE} hoặc \texttt{FALSE}. Nhãn tham chiếu \texttt{UNKNOWN} thuộc về bộ dữ liệu. Dự đoán \texttt{UNKNOWN} trên một trong 627 câu được tính là một lần chưa kết luận của phương pháp.
 
-Mỗi mẫu được 1 điểm nếu phán quyết khớp chính xác với nhãn chuẩn của khẳng định gốc, và 0 điểm trong mọi trường hợp còn lại, kể cả khi thiếu phán quyết hoặc quá thời gian. Độ chính xác là tổng điểm chia cho 250. Các khẳng định bổ sung do LLM đề xuất nằm ngoài phép chấm này.
+\subsection{Phương pháp và đối chứng}
 
-\section{So sánh trên 250 khẳng định gốc}
+\begin{itemize}
+    \item \textbf{Proposed.} Dùng biểu thức ứng viên sinh kèm câu, đối chiếu nghĩa và có thể dịch lại câu khi cần. Biểu thức được chấp nhận đi qua cổng neo AST, kiểm chứng Z3 với chứng minh đích trong vòng lặp, và kiểm tra phản ví dụ bằng CPython. Kết quả chứng minh ánh xạ thành \texttt{TRUE}, phản ví dụ đã xác nhận thành \texttt{FALSE}, các trạng thái còn lại thành \texttt{UNKNOWN}.
+    \item \textbf{LLM judge trực tiếp.} MiniCPM chấm câu dựa trên mã nguồn đánh số dòng và miền đầu vào.
+    \item \textbf{LLM judge kèm trace.} Cùng mô hình chấm với thông tin bổ sung là vết thực thi CPython trên một số đầu vào lấy mẫu cố định.
+    \item \textbf{ETF điều chỉnh} \cite{maharaj2025etf}. Dùng hướng dẫn kiểm tra thực thể từ mã công bố, ánh xạ tên trong câu qua AST Python và tổng hợp verdict ở cấp câu.
+    \item \textbf{ReFEree điều chỉnh} \cite{bae2026referee}. Dùng bộ dựng prompt và các tiêu chí từ bản phát hành. Bác bỏ câu khi phát hiện không nhất quán về tên, kiểu hoặc chức năng. Chấp nhận câu khi mọi tiêu chí đều đạt, kể cả tiêu chí liên quan ngữ cảnh. Các trường hợp còn lại là \texttt{UNKNOWN}.
+    \item \textbf{G-Eval điều chỉnh} \cite{liu2023geval}. Dùng rubric G-Eval trong bản phát hành ReFEree để chấm mỗi câu từ 1 đến 5. Điểm 1--2 ánh xạ thành \texttt{FALSE}, 3 thành \texttt{UNKNOWN} và 4--5 thành \texttt{TRUE}.
+\end{itemize}
+
+Các đối chứng dùng MiniCPM làm mô hình chấm và nhận câu nguồn cùng mã chương trình. Biểu thức ứng viên là biểu diễn trung gian của Proposed. Các bản điều chỉnh ETF, ReFEree và G-Eval thay đổi nhiệm vụ, định dạng và cách tổng hợp để cùng trả verdict ở cấp câu.
+
+\subsection{Chỉ số}
+
+Gọi $D$ là số câu chấm đúng, $S$ là số câu chấm sai, $U$ là số câu chưa kết luận và $N=D+S+U=627$. Đề tài báo cáo ba chỉ số:
+\begin{align*}
+\text{Tỷ lệ đúng trên toàn tập chấm} &= \frac{D}{N}, &
+\text{Độ bao phủ} &= \frac{D+S}{N}, &
+\text{Độ đúng khi kết luận} &= \frac{D}{D+S}.
+\end{align*}
+Tỷ lệ đúng trên toàn tập chấm dùng chung mẫu số cho mọi phương pháp. Hai chỉ số còn lại cho thấy mức độ đánh đổi giữa việc đưa ra kết luận và độ đúng của các kết luận đó.
+
+\section{Kết quả trên cùng tập câu}
 \label{sec:overall_benchmark_results}
-
-\begin{table}[htbp]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\caption{Số phán quyết đúng theo nhãn chuẩn và độ chính xác trên 250 mẫu}
-\label{tab:benchmark-overall-expanded}
-\begin{tabular}{@{}p{0.35\textwidth}rrrrr@{}}
-\toprule
-\textbf{Phương pháp} & \makecell[r]{\texttt{VERIFIED}\\(110)} & \makecell[r]{\texttt{COUNTER-}\\\texttt{EXAMPLE} (110)} & \makecell[r]{\texttt{UNREACH-}\\\texttt{ABLE} (30)} & \makecell[r]{\textbf{Đúng}\\\textbf{/ 250}} & \makecell[r]{\textbf{Độ chính}\\\textbf{xác}} \\
-\midrule
-Proposed + MiniCPM & 110 & 110 & 30 & 250 & 100\% \\
-A -- SatLM Direct & 77 & 70 & 0 & 147 & 58,8\% \\
-B -- Execution Grounding & 96 & 88 & 0 & 184 & 73,6\% \\
-C -- HoarePrompt & 105 & 69 & 0 & 174 & 69,6\% \\
-D -- LLM-as-a-Judge & 99 & 82 & 0 & 181 & 72,4\% \\
-E -- Neuro-Symbolic & 61 & 0 & 0 & 61 & 24,4\% \\
-F -- Agentic Multi-Step & 104 & 96 & 0 & 200 & 80,0\% \\
-G -- Self-Consistency & 92 & 54 & 0 & 146 & 58,4\% \\
-H -- Self-Refine & 105 & 91 & 0 & 196 & 78,4\% \\
-\makecell[l]{I -- LLM-Guided Property-Based\\Testing} & 0 & 99 & 0 & 99 & 39,6\% \\
-J -- Deterministic Fuzzing & 0 & 99 & 0 & 99 & 39,6\% \\
-K -- Mutation Testing & 0 & 102 & 0 & 102 & 40,8\% \\
-L -- Symbolic Execution & 91 & 87 & 23 & 201 & 80,4\% \\
-\makecell[l]{M -- Hoare Triple bằng ngôn ngữ\\tự nhiên} & 99 & 61 & 0 & 160 & 64,0\% \\
-N -- Invariant Synthesis & 31 & 0 & 0 & 31 & 12,4\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Phân tích theo các câu hỏi nghiên cứu}
 \label{sec:research_question_results}
 
-\subsection{Khẳng định do LLM đề xuất và tính khả đạt (RQ1--RQ3)}
-
-Proposed với MiniCPM gán đúng nhãn cho cả 30 khẳng định gốc không khả đạt. Đánh giá độ chính xác của các khẳng định bổ sung và tỷ lệ phát hiện lỗi của cổng neo cần nhãn riêng cho từng khẳng định do LLM đề xuất.
-
-\subsection{Tái hiện phản ví dụ và phản hồi hồi cứu (RQ4)}
-\label{sec:crvr_deep_dive}
-
-CPython xác nhận cả 110 phản ví dụ của Proposed với MiniCPM tại các khẳng định gốc. Tỷ lệ tái hiện trên nhóm này là 100\%. Việc đo đóng góp riêng của vòng phản hồi hồi cứu cần một phép so sánh có kiểm soát.
-
-\subsection{Độ chính xác và tài nguyên vận hành (RQ5)}
-\label{sec:cost_latency_tradeoffs}
-
 \begin{table}[htbp]
 \centering
 \small
-\caption{Tài nguyên ghi nhận cho một số lượt chạy đã hoàn tất trên 250 mẫu}
-\label{tab:benchmark-resources}
-\begin{tabular}{@{}lrrr@{}}
+\caption{Kết quả trên 627 câu có nhãn tham chiếu xác định}
+\label{tab:cot-behavior-comparison}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-\textbf{Phương pháp} & \textbf{Token vào} & \textbf{Token ra} & \textbf{Tổng giây} \\
+Phương pháp & Đúng & Sai & \makecell{Chưa\\kết luận} &
+\makecell{Đúng /\\627} & \makecell{Bao\\phủ} & \makecell{Đúng khi\\kết luận} \\
 \midrule
-Proposed + MiniCPM & 524.261 & 164.161 & 4.661,98 \\
-L -- Symbolic Execution & 0 & 0 & 97,24 \\
-C -- HoarePrompt & 3.858.535 & 1.413.189 & 45.755,29 \\
-H -- Self-Refine & 352.762 & 60.868 & 13.069,55 \\
+\textbf{Proposed} & \textbf{577} & 6 & 44 & \textbf{92,0\%} & 93,0\% & 99,0\% \\
+LLM judge trực tiếp & 465 & 155 & 7 & 74,2\% & 98,9\% & 75,0\% \\
+LLM judge kèm trace & 487 & 133 & 7 & 77,7\% & 98,9\% & 78,5\% \\
+ETF điều chỉnh & 308 & 264 & 55 & 49,1\% & 91,2\% & 53,8\% \\
+ReFEree điều chỉnh & 426 & 175 & 26 & 67,9\% & 95,9\% & 70,9\% \\
+G-Eval điều chỉnh & 441 & 151 & 35 & 70,3\% & 94,4\% & 74,5\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Cột thời gian cộng thời lượng ghi nhận theo từng mẫu. Thời lượng có thể bao gồm thời gian chờ API và chờ theo giới hạn tốc độ gọi. Các lượt chạy sử dụng ngân sách thực thi và tốc độ gọi khác nhau.
+Proposed chấm đúng 577/627 câu, cao hơn 90 câu so với LLM judge kèm trace, đối chứng có nhiều câu đúng nhất. Proposed đưa ra 583 kết luận, trong đó 577 đúng. Hai LLM judge đưa ra 620 kết luận mỗi phương pháp. Vết chạy giúp LLM judge chấm đúng thêm 22 câu trên cùng tập chấm.
 
-\section{Phạm vi kết luận và khả năng tái lập}
+\subsection{Mô tả sai, lỗi của Proposed và trường hợp chưa kết luận}
+
+Proposed bác bỏ đúng 165/172 câu có nhãn \texttt{FALSE} và để lại 7 câu chưa kết luận. Cả 6 lỗi của Proposed đều là bác bỏ nhầm câu có nhãn \texttt{TRUE}, xuất hiện trong nhóm chương trình vòng lặp. Chẳng hạn, ở \path{loops/p0068.py}, câu mô tả yêu cầu đẳng thức giữa \texttt{m} và \texttt{a} phải sai khi \texttt{m < a}. Biểu thức ứng viên giữ đẳng thức \texttt{m == a} ở vế kết luận và bỏ mất phủ định. Trường hợp này minh họa vì sao kết quả kiểm chứng biểu thức còn phụ thuộc vào bước đối chiếu nghĩa.
+
+Trong 44 câu chưa kết luận của Proposed, 35 câu không có bản ghi phán quyết cho biểu thức sau bước tiền xử lý và đối chiếu, 6 câu có \texttt{UNKNOWN\_TIMEOUT} và 3 câu có \texttt{UNSUPPORTED}. Các nhóm này cho biết hệ thống dừng ở đâu và được đếm từ bản ghi từng câu.
+
+\subsection{Ví dụ phản ví dụ tái hiện được}
+
+Trong \path{arithmetic/p0016.py}, câu thứ ba mô tả rằng trước dòng 5, $2\cdot\texttt{avg}=\texttt{a}+\texttt{b}$. Biểu thức dùng để kiểm tra là \texttt{2 * avg == a + b}. Với đầu vào \texttt{\_initial\_a = 1}, \texttt{\_initial\_b = 0}, CPython tính \texttt{avg = 0} vì phép chia lấy phần nguyên ở dòng 4. Ngay trước dòng 5, vế trái bằng 0 và vế phải bằng 1. Kết quả lưu ghi nhận phản ví dụ do Z3 trả về và lần chạy lại xác nhận vi phạm.
+
+\section{Giới hạn và khả năng tái lập}
 \label{sec:threats_to_validity}
 
 \begin{itemize}
-    \item \textbf{Phạm vi dữ liệu.} Các mẫu thuộc tập con Python số nguyên. Khả năng tổng quát hóa cần được đo trên các chương trình độc lập, đa dạng hơn.
-    \item \textbf{Phạm vi phán quyết.} Việc tái hiện xác nhận từng đầu vào phản ví dụ cụ thể. Phép đo trên khẳng định gốc chỉ xét tính đúng từng phần tại vị trí câu lệnh.
-    \item \textbf{Đóng góp riêng của LLM.} Một lượt kiểm tra cục bộ của Proposed cũng đạt 250/250 trên cùng tập. Hai lượt dùng các phiên bản mã nguồn khác nhau, nên cần chạy cùng phiên bản với LLM bật và tắt để đo riêng tác động của LLM.
+    \item \textbf{Miền và dạng câu.} Kết quả áp dụng cho tập con Python, đầu vào số nguyên có chặn và câu theo mẫu nêu rõ vị trí. Ba câu trên cùng một chương trình có thể phụ thuộc lẫn nhau. Các tỷ lệ là thống kê mô tả của tập này.
+    \item \textbf{Nhãn tham chiếu.} CPython kiểm tra vị từ tham chiếu. Độ tin cậy của nhãn còn phụ thuộc vào cách diễn giải câu thành vị từ. Việc loại 123 nhãn chưa xác định khỏi mẫu số có thể ảnh hưởng đến kết quả khi mở rộng sang các câu khó diễn giải hơn.
+    \item \textbf{Cấu hình đối chứng.} ETF, ReFEree và G-Eval được điều chỉnh cho cấp câu và dùng cùng một mô hình. Các chênh lệch đo được áp dụng cho cấu hình này. Phép so sánh đo hiệu quả toàn pipeline và chưa tách riêng hiệu quả từng khâu đối chiếu nghĩa, bất biến hoặc replay.
 \end{itemize}
 
-Danh sách mẫu và khẳng định dùng để chấm lần lượt nằm trong \path{dataset_250/program_ids_250.json} và \path{dataset_250/claim_pool.json}.
+Tập câu, nhãn và đầu ra của sáu phương pháp được lưu ở \path{benchmarks/behavior_250/}. Bảng trên lấy số đếm từ \path{benchmarks/behavior_250/metrics/scores.json}. Phụ lục \ref{app:baselines_specification} trình bày cách chấm lại từ dữ liệu đã lưu. Thí nghiệm assert lịch sử được lưu trên nhánh \path{archive/assert-benchmark-250}.

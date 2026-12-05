@@ -1,65 +1,29 @@
 \chapter{Thiết kế và Hiện thực Hệ thống}
 \label{ch:implementation}
 
-Chương này trình bày chi tiết về mặt kỹ thuật phần mềm, cấu trúc kiến trúc mã nguồn, các lớp đối tượng cốt lõi, hiện thực của 14 baseline đối chứng, cơ chế chịu lỗi, bảo đảm an toàn và hệ thống kiểm thử tự động của hệ thống \textbf{AST-Anchored Neuro-Symbolic Verification Framework}. Toàn bộ hệ thống được lập trình bằng ngôn ngữ Python 3.12 theo các chuẩn mực kỹ thuật phần mềm tiên tiến nhất (PEP 8, Modern Type Hinting, và cấu trúc thư mục chuẩn \texttt{src-layout}).
+Chương này trình bày chi tiết về mặt kỹ thuật phần mềm, cấu trúc kiến trúc mã nguồn, các lớp đối tượng cốt lõi, hiện thực các đối chứng cấp câu, cơ chế chịu lỗi, bảo đảm an toàn và hệ thống kiểm thử tự động của hệ thống \textbf{AST-Anchored Neuro-Symbolic Verification Framework}. Toàn bộ hệ thống được lập trình bằng ngôn ngữ Python 3.12 theo các chuẩn mực kỹ thuật phần mềm tiên tiến nhất (PEP 8, Modern Type Hinting, và cấu trúc thư mục chuẩn \texttt{src-layout}).
 
 \section{Kiến trúc Phần mềm và Tổ chức Mã nguồn}
 \label{sec:software_architecture}
 
-Hệ thống được đóng gói thành một thư viện Python hoàn chỉnh mang tên \texttt{astverifier}, tổ chức theo mô hình phân tách chức năng rõ rệt gồm 4 gói (packages) độc lập như được thể hiện trong sơ đồ cây thư mục dưới đây:
+Cấu trúc dưới đây tập trung vào package và benchmark đang dùng trên nhánh \texttt{main}.
 
-\begin{center}
-\begin{minipage}{0.96\textwidth}
 \begin{verbatim}
 src/astverifier/
-|-- core/                        # CORE PROPOSED METHOD (Pipeline de xuat)
-|   |-- pipeline.py              # Bo dieu phoi chinh (Orchestrator)
-|   |-- executor.py              # Trusted symbolic executor + CFG generator
-|   |-- binding.py               # Anchor Gate: tham dinh va neo claim vao AST
-|   |-- obligations.py           # Giao thuc Hai truy van Z3: Reachability + Validity
-|   |-- invariants.py            # Bo sinh va kiem chung loop invariant (k-induction)
-|   \-- feedback.py              # Bo dieu phoi vong phan hoi hoi cuu (Retrospective)
-|-- shared/                      # MODULES DUNG CHUNG & TIEN ICH TOAN HE THONG
-|   |-- schemas.py               # Dinh nghia StatusEnum, ClaimResult, ProgramResult
-|   |-- subset.py                # Cong loc tap con QF-LIA va trich xuat assert
-|   |-- anchors.py               # Bo cap phat NodeId chinh tac cho nut AST
-|   |-- replay.py                # Sandbox CPython tai hien phan vi du voi capture_state
-|   |-- metrics.py               # Bo tinh toan chi so: FDR, F1, CRVR, HR, Token, Cost
-|   |-- claims.py                # Kieu du lieu Claim va Shared Claim Pool loader
-|   |-- hashing.py               # Bam chuan hoa chuong trinh va bo dem phuc vu doi chieu
-|   |-- preconditions.py         # Tu dong trich xuat path-precondition tu nhanh if
-|   |-- structure.py             # Trich xuat CFG skeleton va loop summary
-|   |-- symexec.py               # Trinh thuc thi ky hieu nen tang (Z3)
-|   |-- prover.py                # Bo chung minh hinh thuc chinh xac (Z3/Spacer)
-|   |-- oracle.py                # CPython execution oracle (BVA + seed PRNG)
-|   \-- oracle_runner.py         # Batch runner kem checkpointing
-|-- baselines/                   # 12 BASELINES DOC LAP VA 2 ADAPTER MA GOC
-|   |-- base.py                  # Abstract Base Class BaseBaseline va ProgramSpec
-|   |-- registry.py              # He thong dang ky @register va get_baseline
-|   |-- llm.py                   # LLMClient: StubClient, GeminiClient, OpenAICompatibleClient
-|   |-- common.py                # Utilities ho tro prompting va parsing ket qua
-|   |-- a_direct_smt.py          # Baseline A: SatLM Direct SMT-LIB2
-|   |-- b_execution.py           # Baseline B: Execution Grounding
-|   |-- hoareprompt_official.py  # Adapter chinh thuc cho Baseline C: HoarePrompt (upstream CLI)
-|   |-- d_judge.py               # Baseline D: LLM-as-a-Judge
-|   |-- e_neuro_symbolic.py      # Baseline E: Neuro-Symbolic AutoSpec
-|   |-- f_agentic.py             # Baseline F: Agentic Multi-Step (ReAct)
-|   |-- g_self_consistency.py    # Baseline G: Self-Consistency (Majority voting)
-|   |-- self_refine_official.py  # Adapter chinh thuc cho Baseline H: Self-Refine (upstream loop)
-|   |-- i_property_based.py      # Baseline I: LLM-Guided Property-Based Testing
-|   |-- j_fuzzing.py             # Baseline J: Deterministic Fuzzing (0 tokens)
-|   |-- k_mutation.py            # Baseline K: Mutation Testing (0 tokens)
-|   |-- l_symbolic.py            # Baseline L: Pure Symbolic Execution (0 tokens)
-|   |-- m_hoare_nl.py            # Baseline M: Hoare Triple Natural Language
-|   \-- n_invariant_smt.py       # Baseline N: Invariant Synthesis with SMT
-\-- llm/                         # ADAPTER KET NOI MO HINH NGON NGU
-    \-- gemini.py                # Wrapper cho Google Gemini API
+  core/                       AST binding, execution, verification
+  shared/                     Solver, replay and concrete probes
+  baselines/llm.py             Shared LLM client
+tools/
+  run_cot_pilot.py             Sentence generation and verification
+  label_cot_reference.py       Reference labeling
+  run_cot_behavior_baselines.py
+  run_etf_cot_baseline.py
+  run_cot_referee.py
+  score_cot_behavior.py
+dataset_250/                  Python programs
+benchmarks/behavior_250/
+  inputs/  reference/  predictions/  metrics/
 \end{verbatim}
-\vspace{-6pt}
-\captionof{figure}{Cấu trúc tổ chức thư mục của package \texttt{astverifier}}
-\label{fig:package_structure}
-\end{minipage}
-\end{center}
 
 \section{Hiện thực Các Mô-đun Cốt lõi của Proposed Method}
 \label{sec:core_modules_implementation}
@@ -82,69 +46,15 @@ Hàm \texttt{build\_obligations} tạo hai bộ giải Z3 với cùng các ràng
 \subsection{Replay CPython và ghi nhận trạng thái (\texttt{shared/replay.py})}
 Hàm \texttt{replay\_counterexample} khởi chạy một tiến trình con CPython bằng \texttt{subprocess.run}. Trong chế độ replay tại vị trí neo, hàm theo dõi dòng bằng \texttt{sys.settrace} và kiểm tra biểu thức claim trong trạng thái thực thi. Tùy chọn \texttt{capture\_state} lưu các giá trị số quan sát được tại điểm vi phạm để phục vụ vòng phản hồi.
 
-\section{Hiện thực Độc lập 14 Phương pháp Baseline (A--N)}
+
+\section{Hiện thực benchmark và đối chứng}
 \label{sec:baselines_implementation}
 
-Một đóng góp kỹ thuật đồ sộ của đề tài là việc hiện thực hoàn chỉnh, độc lập và có hệ thống \textbf{14 phương pháp baseline} trong thư mục \texttt{astverifier/baselines/}.
+\path{tools/run_cot_pilot.py} điều phối sinh câu, đối chiếu nghĩa và gọi \path{core/pipeline.py} với biểu thức được giữ lại. Kết quả ghi câu nguồn, số dòng, các biểu thức ứng viên, quyết định đối chiếu và bằng chứng trong \path{predictions/proposed.json}.
 
-\subsection{Bất biến Kiến trúc: ``Không lệ thuộc \texttt{core/}''}
-Để bảo đảm tính khách quan và khoa học tuyệt đối, các baseline là các thực thể độc lập hoàn toàn, không được phép sử dụng bất kỳ cơ chế nào của Proposed Method. 
+\path{tools/run_cot_behavior_baselines.py} chạy hai LLM judge với cùng mã nguồn, câu và miền đầu vào. Bản có trace cung cấp trạng thái CPython từ một số đầu vào. \path{tools/run_etf_cot_baseline.py} dùng prompt từ phiên bản ETF đã ghim và ánh xạ tên qua AST Python. \path{tools/run_cot_referee.py} lấy tiêu chí ReFEree và rubric G-Eval từ bản phát hành upstream. Các adapter trả một verdict cho mỗi cặp định danh chương trình và câu.
 
-Bất biến này không chỉ được cam kết bằng lời nói mà được \textbf{ràng buộc thành một bài kiểm thử tự động (Contract Test)} trong bộ test suite:
-\begin{lstlisting}[language=Python, caption={Kiểm thử tự động cấm baseline import module core/}]
-# tests/test_baselines.py::test_no_baseline_imports_core
-def test_no_baseline_imports_core():
-    baseline_dir = Path("src/astverifier/baselines")
-    for py_file in baseline_dir.glob("*.py"):
-        tree = ast.parse(py_file.read_text())
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                for alias in node.names:
-                    assert "core" not in alias.name, f"Vi pham: {py_file} import core!"
-            elif isinstance(node, ast.ImportFrom):
-                if node.module:
-                    assert "core" not in node.module, f"Vi pham: {py_file} importFrom core!"
-\end{lstlisting}
-Nhờ kiểm thử này, nếu bất kỳ nhà phát triển nào vô tình import một thành phần của Proposed Pipeline vào một baseline, toàn bộ hệ thống CI/CD sẽ lập tức báo lỗi.
-
-\subsection{Giao diện Chuẩn Tắc và Hệ thống Đăng ký (\texttt{baselines/base.py})}
-Các baseline hiện thực độc lập kế thừa lớp trừu tượng \texttt{BaseBaseline} và khai báo các cờ năng lực:
-\begin{lstlisting}[language=Python, caption={Cấu trúc lớp cơ sở BaseBaseline}]
-class BaseBaseline(ABC):
-    id: str                          # Dinh danh duy nhat: "A", "B", ..., "N"
-    name: str                        # Ten day du cua phuong phap
-    supports_grounding: bool = False # Co cong neo AST khong? (Mac dinh False -> HR = N/A)
-    supports_replay: bool = False    # Co sinh input chay CPython khong? (CRVR)
-    supports_reachability: bool = False # Co phat hien UNREACHABLE khong?
-    supports_precondition: bool = True
-    requires_llm: bool = True        # Co ton token LLM khong?
-
-    @abstractmethod
-    def run(self, spec: ProgramSpec) -> ProgramResult:
-        """Thuc thi kiem chung tren chuong trinh duoc chi dinh."""
-        pass
-\end{lstlisting}
-
-Hệ thống đăng ký dựa trên decorator \texttt{@register} tự động quản lý danh mục \texttt{EXPECTED\_IDS} gồm 12 baseline hiện thực độc lập. Nếu một baseline thiếu ID hoặc đăng ký ID trùng, hệ thống báo lỗi \texttt{ValueError}.
-
-\subsection{Nhóm 1: Baseline tích hợp từ mã nguồn gốc (Official / Upstream Adapters)}
-Để đối chiếu trung thực với các công trình tiêu biểu có mã nguồn công bố, gói \texttt{baselines/} cung cấp hai bộ chuyển thể bám sát mã nguồn gốc của tác giả dùng trong benchmark:
-\begin{enumerate}
-    \item \textbf{Baseline C -- HoarePrompt (\texttt{hoareprompt\_official.py}):} Kết nối trực tiếp CLI upstream của HoarePrompt (\texttt{HOAREPROMPT\_OFFICIAL}) với \texttt{LLMClient} của benchmark và ánh xạ phán quyết sang \texttt{ProgramResult}.
-    \item \textbf{Baseline H -- Self-Refine (\texttt{self\_refine\_official.py}):} Chuyển thể trực tiếp vòng lặp sinh--phản biện--tinh chỉnh upstream (\texttt{SELF\_REFINE\_OFFICIAL}) sang bài toán kiểm chứng khẳng định gốc.
-\end{enumerate}
-
-\subsection{Nhóm 2: Baseline hiện thực lại độc lập (Independent Re-implementations)}
-12 baseline còn lại được nhóm hiện thực độc lập trên cùng giao diện \texttt{BaseBaseline} và đăng ký trong \texttt{registry.py}, chia làm hai nhánh theo mức sử dụng mô hình ngôn ngữ:
-\begin{itemize}
-    \item \textbf{9 baseline sử dụng LLM (A, B, D, E, F, G, I, M, N):} Giao tiếp với mô hình thông qua giao diện \texttt{LLMClient} (\texttt{baselines/llm.py}) với ba lớp triển khai: \texttt{StubClient} (giả lập ngoại tuyến 0 token cho kiểm thử hợp đồng), \texttt{GeminiClient} (Google Gemini API), và \texttt{OpenAICompatibleClient} (kết nối endpoint chuẩn OpenAI \texttt{/chat/completions} như AMD Token Lab để chạy MiniCPM ở Chương \ref{ch:evaluation}).
-    \item \textbf{3 baseline cổ điển ngoại tuyến, 0 token (J, K, L):}
-    \begin{enumerate}
-        \item \textbf{Baseline J (\texttt{j\_fuzzing.py}):} Phân tích giá trị biên (BVA) kết hợp PRNG seed 42, sinh 256 vector thử nghiệm bao phủ các giá trị biên ($-1, 0, 1, 2, -2$, lũy thừa của 2) và chạy trực tiếp trên CPython.
-        \item \textbf{Baseline K (\texttt{k\_mutation.py}):} Tạo các đột biến cú pháp trên AST (đổi toán tử quan hệ, toán tử số học, dịch hằng số biên) và kiểm tra khả năng tiêu diệt đột biến của claim (Mutation Score).
-        \item \textbf{Baseline L (\texttt{l\_symbolic.py}):} Thực thi ký hiệu truyền thống hoàn toàn trên Z3/Spacer; đây là baseline duy nhất trong 14 baseline có cờ \texttt{supports\_reachability = True}.
-    \end{enumerate}
-\end{itemize}
+\path{tools/label_cot_reference.py} lập vị từ và nhãn tham chiếu. \path{tools/score_cot_behavior.py} ghép dự đoán theo định danh, đối chiếu câu nguồn và kiểm tra mã băm của tập câu trước khi tổng hợp chỉ số của sáu phương pháp.
 
 \section{Xử lý lỗi và giới hạn tài nguyên}
 \label{sec:safety_fault_tolerance}
@@ -156,4 +66,4 @@ Khi sinh claim qua API mô hình ngôn ngữ (Gemini hoặc endpoint tương th�
 \section{Kiểm thử hệ thống}
 \label{sec:testing_quality_assurance}
 
-Bộ kiểm thử Pytest bao gồm kiểm thử giao diện và tính độc lập của baseline, kiểm thử tính toàn vẹn của dữ liệu và tập claim, kiểm thử hồi quy cho trình thực thi ký hiệu và kiểm thử công cụ chạy benchmark. Các bài kiểm thử dữ liệu đối chiếu danh sách mẫu, vị trí neo và nhãn giữa các tệp đầu vào.
+Bộ kiểm thử Pytest kiểm tra neo AST, thực thi ký hiệu, đối chiếu nghĩa và hồi quy cho các đích trong vòng lặp. Có ca kiểm thử sai cực tính của điều kiện và ca kiểm tra phản ví dụ trên lần ghé thứ 102.

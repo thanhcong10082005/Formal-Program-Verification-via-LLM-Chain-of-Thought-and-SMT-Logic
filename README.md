@@ -12,4 +12,4 @@ Z3 để chứng minh hoặc tìm phản ví dụ. Phản ví dụ được ch�
 Cài đặt với `python -m pip install -e '.[dev]'`. Chạy kiểm thử với `python -m pytest`.
 
 Benchmark khẳng định cũ nằm trên nhánh `archive/assert-benchmark-250`.
-Bản thảo trong [report/](report/) vẫn mô tả thí nghiệm assert.
+[Báo cáo](report/main.pdf) trình bày phương pháp và kết quả của benchmark mô tả hành vi.

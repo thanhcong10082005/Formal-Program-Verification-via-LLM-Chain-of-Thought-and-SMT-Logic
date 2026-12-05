@@ -1,46 +1,20 @@
 \chapter{Kết luận và Hướng Phát triển}
 \label{ch:conclusion}
 
-\section{Kết quả hiện thực}
+\section{Kết quả và đóng góp}
 \label{sec:conclusion_summary}
-
-Đề tài đã hiện thực \textbf{AST-Anchored Neuro-Symbolic Verification Framework} cho một tập con Python. LLM đề xuất khẳng định và bất biến ứng viên. Hệ thống xác định vị trí kiểm tra từ AST, dựng quan hệ trạng thái bằng thực thi ký hiệu và dùng Z3 để xét tính khả đạt và tìm vi phạm.
-
-Trên 250 chương trình được đối chiếu bằng khẳng định gốc, Proposed với MiniCPM đạt 250/250 phán quyết đúng. CPython tái hiện được cả 110 phản ví dụ tại vị trí khẳng định gốc.
-
-\section{Đóng góp của đề tài}
 \label{sec:contributions_highlight}
 
-\begin{enumerate}
-    \item \textbf{Neo AST và giao thức hai truy vấn:} Hệ thống gắn claim với câu lệnh đích và kiểm tra tính khả đạt trước khi tìm vi phạm trên đường đã mô hình hóa.
-    \item \textbf{Replay và phản hồi hồi cứu:} Hệ thống kiểm tra phản ví dụ bằng CPython và có thể dùng trạng thái quan sát được để yêu cầu một claim khác, sau đó kiểm tra lại claim đó.
-    \item \textbf{Hạ tầng đánh giá:} Thực nghiệm sử dụng \texttt{dataset\_250}, tập khẳng định dùng chung và 14 baseline. Kết quả được chấm theo mức khớp chính xác với nhãn chuẩn trên 250 mẫu.
-\end{enumerate}
+Đồ án hiện thực pipeline kiểm chứng câu mô tả hành vi Python do LLM sinh. Pipeline đối chiếu câu với biểu thức Boolean, gắn biểu thức vào trạng thái trước một câu lệnh, tìm bằng chứng bằng Z3 và kiểm tra phản ví dụ qua thực thi cụ thể. Dữ liệu đánh giá gồm câu gốc, biểu thức tham chiếu, nhãn và dự đoán của sáu phương pháp.
 
-\section{Hạn chế của Đề tài}
+Trên 627 câu có nhãn xác định, phương pháp đề xuất chấm đúng 577 câu (92,0\%), sai 6 câu và chưa kết luận 44 câu. Độ bao phủ đạt 93,0\% và độ đúng trên các câu đã kết luận đạt 99,0\%. Đối chứng có nhiều câu đúng nhất là LLM judge kèm trace với 487/627 câu.
+
+\section{Giới hạn}
 \label{sec:limitations}
 
-Các hạn chế kỹ thuật của hệ thống gồm những điểm sau.
-\begin{itemize}
-    \item \textbf{Phạm vi Ngữ nghĩa Ngôn ngữ Hẹp:} Hệ thống hiện chỉ hỗ trợ tập con QF-LIA của Python (số nguyên toán học, biểu thức tuyến tính). Các tính năng hiện đại và phổ biến của Python như lập trình hướng đối tượng, cấu trúc dữ liệu động (danh sách lồng nhau, từ điển), số thực dấu phẩy động, xử lý chuỗi ký tự, và đệ quy sâu vẫn chưa được mô hình hóa trong TCB.
-    \item \textbf{Bộ Chuyển đổi AST-to-SMT Chưa Được Chứng minh Cơ giới hóa:} Bộ chuyển đổi có kiểm thử hồi quy, nhưng tính tương ứng giữa phép dịch và ngữ nghĩa Python chưa được chứng minh bằng một trợ lý chứng minh định lý.
-    \item \textbf{Thách thức trong Tổng hợp Bất biến Phức tạp:} Hệ thống đề xuất bất biến bằng LLM và các mẫu định sẵn, sau đó kiểm tra bảo toàn một bước bằng Z3. Các quan hệ biến phức tạp có thể khiến hệ thống chưa tìm được bất biến đủ mạnh và phải trả về \texttt{UNKNOWN\_TIMEOUT}.
-\end{itemize}
+Thực nghiệm giới hạn ở một mô hình sinh, một mẫu prompt, tập con Python và miền số nguyên $[-12,12]$. Nhãn tham chiếu chưa quyết định được trên 123/750 câu. Sáu kết luận sai còn lại là bác bỏ nhầm câu đúng. Đối chiếu nghĩa bằng LLM có thể chấp nhận bản dịch sai, đặc biệt ở câu điều kiện hoặc câu có phủ định.
 
-\section{Hướng Phát triển Tương lai}
+\section{Hướng phát triển}
 \label{sec:future_work}
 
-Từ những kết quả và hạn chế đã được nhận diện, nhóm nghiên cứu đề xuất các định hướng phát triển tiếp theo trong tương lai:
-
-\begin{enumerate}
-    \item \textbf{Mở rộng Ngữ nghĩa Sang Lý thuyết Mảng và Cấu trúc Dữ liệu Động:} Tích hợp lý thuyết mảng không lượng từ (Quantifier-Free Array Theory -- QF-AX) trong SMT-LIB2 vào Symbolic Executor để hỗ trợ đầy đủ các thao tác đọc ghi mảng và danh sách Python (\texttt{list[int]}), mở rộng khả năng kiểm chứng cho các thuật toán sắp xếp và tìm kiếm cổ điển.
-    \item \textbf{Tối ưu hóa Hiệu năng và Giảm Độ trễ:}
-    \begin{itemize}
-        \item Áp dụng kỹ thuật tỉa nhánh không khả đạt sớm (Early Dead-code Pruning): Khi một guard nhánh được Z3 xác định là \texttt{unsat}, toàn bộ cây con cú pháp bên dưới sẽ bị loại bỏ ngay lập tức khỏi quy trình phân tích SSA.
-        \item Caching ngữ nghĩa SMT: Lưu trữ băm (hash) của các mệnh đề đường đi tương đương để tái sử dụng kết quả giải của Z3 giữa các lần chạy liên tiếp.
-        \item Thu gọn Ngữ cảnh Phản hồi (Feedback Context Compaction): Rút trích chỉ các biến liên quan trực tiếp đến lát cắt lỗi (failure slice) thay vì gửi toàn bộ \texttt{locals()}, giúp giảm lượng token tiêu thụ và tăng tốc độ xử lý của LLM.
-    \end{itemize}
-    \item \textbf{Phân tích Tính Dừng và Hàm Giảm (Termination Analysis):} Bổ sung mô-đun yêu cầu LLM đề xuất các hàm giảm (Ranking Functions / Variants) $\mathcal{R}: S \rightarrow \mathbb{N}$ và sử dụng solver để chứng minh $\mathcal{R}(s') < \mathcal{R}(s)$, nâng cấp phán quyết từ tính đúng đắn từng phần (Partial Correctness) lên tính đúng đắn toàn phần (Total Correctness).
-    \item \textbf{Cơ giới hóa và Kiểm chứng Bản thân TCB trong Lean 4:} Tiến hành hình thức hóa toàn bộ ngữ nghĩa của Safe Subset và chứng minh tính đúng đắn của Trình thực thi Ký hiệu (Symbolic Executor Soundness Proof) bên trong trợ lý chứng minh định lý Lean 4, đạt tới cấp độ tin cậy cao nhất trong khoa học máy tính.
-    \item \textbf{Ứng dụng Thực tiễn trong Giáo dục và Công nghiệp:} Đóng gói framework thành tiện ích mở rộng cho Visual Studio Code (VS Code Extension) hỗ trợ lập trình viên phát hiện lỗi logic ngay trong quá trình soạn thảo, đồng thời ứng dụng làm hệ thống chấm bài và hướng dẫn sửa bài tập lập trình tự động trong các khóa học Khoa học Máy tính tại các trường đại học.
-\end{enumerate}
+Có thể đánh giá riêng độ khớp giữa câu và biểu thức bằng các nhãn ngữ nghĩa do nhiều người rà soát độc lập. Các thí nghiệm tiếp theo có thể thay đổi prompt và mô hình sinh, mở rộng phạm vi câu và so sánh các cấu hình có hoặc thiếu từng khâu trên cùng tập câu cố định.

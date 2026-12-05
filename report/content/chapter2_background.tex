@@ -218,7 +218,7 @@ Vì $R_{\pi}(s_0, s) \equiv \text{False}$, phép hội logic $\text{False} \land
 
 Theo Định lý \ref{thm:vacuous_hazard}, có thể dùng thêm truy vấn khả đạt để phân biệt hai trường hợp và báo rõ khi vị trí kiểm tra không thể đạt được.
 
-\section{Bất biến Vòng lặp và Kỹ thuật $k$-Induction}
+\section{Bất biến Vòng lặp và Kỹ thuật \texorpdfstring{$k$}{k}-Induction}
 \label{sec:loop_invariants_k_induction}
 
 Vòng lặp là nguồn gốc gây ra sự bùng nổ vô hạn của không gian trạng thái trong các chương trình máy tính. Để chứng minh một thuộc tính giữ nguyên sau một số lần lặp tùy ý mà không thể duỗi vòng lặp đầy đủ, việc tìm kiếm một \textit{Bất biến vòng lặp} (Loop Invariant) là giải pháp toán học duy nhất.
@@ -243,7 +243,7 @@ Cho vòng lặp có dạng \texttt{while Guard do Body}, với tiền điều ki
     \end{equation}
 \end{enumerate}
 
-\subsection{Kỹ thuật $k$-Induction}
+\subsection{Kỹ thuật \texorpdfstring{$k$}{k}-Induction}
 Trong thực tế, rất nhiều thuộc tính an toàn của vòng lặp là đúng đắn trên mọi vết thực thi khả đạt nhưng lại \textbf{không quy nạp được trong 1 bước} ($k=1$), do không gian trạng thái giả định bao gồm cả những trạng thái không khả đạt làm vi phạm bước bảo toàn.
 
 Kỹ thuật $k$-induction làm suy yếu giả thiết quy nạp bằng cách xem xét một chuỗi gồm $k$ bước lặp liên tiếp:
@@ -260,7 +260,7 @@ Kỹ thuật $k$-induction làm suy yếu giả thiết quy nạp bằng cách x
 
 Nếu cả hai điều kiện trên được solver chứng minh là thỏa mãn, ta kết luận thuộc tính an toàn đúng đắn trên mọi số lần lặp của vòng lặp.
 
-\section{Lý thuyết SMT (Satisfiability Modulo Theories) và Z3 Solver}
+\section{Lý thuyết SMT và bộ giải Z3}
 \label{sec:smt_and_z3}
 
 \subsection{Khái niệm SMT và Kiến trúc DPLL(T)}
@@ -287,7 +287,7 @@ Trong đó $c \in \mathbb{Z}$ là các hằng số nguyên, và $x \in \mathcal{
     \item \textbf{Thuật toán Giải quyết:} Z3 giải quyết QF-LIA bằng cách kết hợp thuật toán Dual Simplex trên số thực với các kỹ thuật cắt nhánh số nguyên chuyên sâu như Branch-and-Bound, Gomory's Cutting Planes, và GCD test.
 \end{itemize}
 
-\section{Mô hình Ngôn ngữ Lớn (LLM) và Kỹ thuật Chain-of-Thought}
+\section{Mô hình ngôn ngữ lớn và chuỗi lý luận}
 \label{sec:llm_and_cot}
 
 \subsection{Cơ chế Sinh Tự hồi quy của Mô hình Ngôn ngữ Lớn}
@@ -306,58 +306,7 @@ Trong bài toán phân tích chương trình, CoT cho phép mô hình mô phỏn
 
 Tuy nhiên, như đã phân tích, các bước CoT này hoàn toàn không có ràng buộc ngữ nghĩa hình thức bắt buộc. Mô hình có thể ``lý luận'' ra một bước chuyển trạng thái không hề tồn tại trong mã, hoặc ngộ nhận một điều kiện biên. Do đó, việc cấu trúc hóa CoT thành các bản ghi JSON có lược đồ chặt chẽ và gắn kết từng bước với AST là chìa khóa để thuần hóa LLM thành một công cụ sinh giả thuyết hữu ích.
 
-\section{Hệ thống Độ đo Đánh giá Chất lượng Kiểm chứng}
+\section{Độ đo cho đánh giá theo câu}
 \label{sec:metrics_definition}
 
-Để đánh giá toàn diện và khách quan hiệu năng của framework đề xuất cũng như so sánh với các baseline, đề tài thiết lập một hệ thống chỉ số đo lường đa chiều, kết hợp giữa các độ đo học máy cổ điển và các chỉ số đặc thù của kiểm chứng hình thức.
-
-\subsection{Ma trận Nhầm lẫn và Các Độ đo Phân loại Cổ điển}
-Trong phép phân loại nhị phân, \texttt{VERIFIED} là lớp dương. Các trạng thái dự đoán còn lại, kể cả \texttt{UNKNOWN\_TIMEOUT}, được xếp vào lớp âm. Hàm \texttt{aggregate} hiện đối chiếu từng claim kết quả với nhãn của chương trình tương ứng. Để tính chỉ số theo chương trình trên tập nhiều claim, cần xác định trước cách chọn hoặc tổng hợp phán quyết cho mỗi chương trình.
-\begin{itemize}
-    \item \textbf{True Positive (TP):} Chương trình thực tế là an toàn và hệ thống kết luận chính xác là \texttt{VERIFIED}.
-    \item \textbf{False Positive (FP):} Chương trình thực tế có chứa lỗi (hoặc vi phạm assertion), nhưng hệ thống kết luận sai lầm là \texttt{VERIFIED}. Đây là lỗi nghiêm trọng nhất trong kiểm chứng hình thức (Soundness violation).
-    \item \textbf{True Negative (TN):} Nhãn chuẩn thuộc lớp âm và dự đoán thuộc lớp âm. Chỉ trạng thái \texttt{COUNTEREXAMPLE} cho biết hệ thống đã báo một phản ví dụ.
-    \item \textbf{False Negative (FN):} Chương trình thực tế là an toàn nhưng hệ thống lại báo động giả là có \texttt{COUNTEREXAMPLE} hoặc không thể kết luận.
-\end{itemize}
-
-Từ ma trận nhầm lẫn, các chỉ số được tính toán như sau:
-\begin{align}
-\text{Accuracy} &= \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}} \\
-\text{Precision} &= \frac{\text{TP}}{\text{TP} + \text{FP}} \\
-\text{Recall} &= \frac{\text{TP}}{\text{TP} + \text{FN}} \\
-\text{F1-Score} &= 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} \\
-\text{FDR (False Discovery Rate)} &= \frac{\text{FP}}{\text{TP} + \text{FP}} = 1 - \text{Precision}
-\end{align}
-
-Bảng kết quả thực nghiệm ở Chương \ref{ch:evaluation} dùng so khớp phán quyết trên đúng một \texttt{assert} gốc cho mỗi chương trình. Các trường hợp chưa có phán quyết nằm trong mẫu số độ chính xác và được báo riêng khi tính độ phủ.
-
-\subsection{Các Chỉ số Đặc thù của Kiểm chứng Neuro-Symbolic}
-
-\begin{enumerate}
-    \item \textbf{Tỷ lệ Ảo giác (Hallucination Rate -- HR):}
-    Chỉ số này phản ánh tỷ lệ lỗi neo hoặc lỗi dịch được ghi nhận. Mẫu số gồm toàn bộ claim được tổng hợp, kể cả claim trích từ \texttt{assert} nếu lượt chạy có sử dụng.
-    \begin{equation}
-    \text{HR} = \frac{N_{\text{UNSUPPORTED}} + N_{\text{TRANSLATION\_ERROR}}}{N_{\text{total\_claims}}}
-    \end{equation}
-    HR phản ánh các lỗi cấu trúc được quy trình hiện tại phát hiện. Hàm tổng hợp trả về \texttt{N/A} khi không có kết quả claim nào ghi nhận việc neo AST.
-
-    \item \textbf{Tỷ lệ Phản ví dụ Tái hiện Hợp lệ (Counterexample Replay Validity Rate -- CRVR / Fidelity):}
-    Chỉ số này tính trên các kết quả \texttt{COUNTEREXAMPLE} có phán quyết replay.
-    \begin{equation}
-    \text{CRVR} = \frac{N_{\text{replay\_confirmed}}}{N_{\text{counterexamples\_with\_replay\_verdict}}}
-    \end{equation}
-    Khi mẫu số bằng 0, chỉ số được báo là \texttt{N/A}.
-
-    \item \textbf{Số claim không khả đạt:}
-    Số lượng các claim được định vị chính xác là nằm trên các đường đi không thể đạt (\texttt{UNREACHABLE}) nhờ vào truy vấn Reachability:
-    \begin{equation}
-    \text{DeadCode\_Count} = N_{\text{UNREACHABLE}}
-    \end{equation}
-
-    \item \textbf{Độ đo Chi phí Tài nguyên và Độ trễ (Resource \& Latency Overhead):}
-    \begin{itemize}
-        \item \textbf{Latency (s):} Thời gian thực thi trung bình để hoàn thành phân tích một chương trình.
-        \item \textbf{Token Consumption:} Số lượng token đầu vào (prompt tokens) và token đầu ra (completion tokens) tiêu thụ trung bình trên mỗi chương trình.
-        \item \textbf{API Financial Cost (USD):} Chi phí ước tính từ lượng token đầu vào và đầu ra đã ghi nhận nhân với đơn giá tương ứng của từng loại token.
-    \end{itemize}
-\end{enumerate}
+Một phương pháp có thể chấp nhận câu, bác bỏ câu hoặc chưa kết luận. Trên các câu có nhãn tham chiếu xác định, ba đại lượng cần phân biệt là số câu dự đoán đúng, số câu dự đoán sai và số câu phương pháp để lại. Tỷ lệ đúng trên toàn tập chấm dùng cả ba nhóm trong mẫu số. Độ bao phủ đo tỷ lệ có kết luận. Độ đúng khi kết luận tính trên các phán quyết đúng hoặc sai. Chương \ref{ch:evaluation} trình bày công thức và mẫu số cụ thể.

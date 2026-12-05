@@ -6,60 +6,35 @@ Chương này trình bày chi tiết và toàn diện về mặt toán học cũ
 \section{Tổng quan Kiến trúc Hệ thống}
 \label{sec:architecture_overview}
 
-Kiến trúc tổng thể của hệ thống bao gồm một chuỗi xử lý liên hoàn gồm 8 giai đoạn khép kín, được tổ chức thành hai luồng song song gặp nhau tại chốt kiểm soát chất lượng \textbf{Anchor Gate}, như được trực quan hóa trong Hình \ref{fig:system_architecture}.
+Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Trước khi đến cổng này, biểu thức ứng viên phải qua đối chiếu với câu nguồn. Hình \ref{fig:system_architecture} trình bày luồng xử lý dùng trong benchmark.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-    box/.style={draw, thick, fill=blue!5, rounded corners, align=center,
-                minimum height=0.8cm, inner xsep=5pt, font=\small},
-    trusted/.style={box, draw=red!80!black, very thick, fill=red!5, font=\small\bfseries},
-    untrusted/.style={box, draw=orange!80!black, dashed, fill=yellow!10},
-    side/.style={text width=3.7cm},
-    gate/.style={diamond, aspect=2.1, draw=purple!80!black, thick, fill=purple!10,
-                 align=center, font=\small\bfseries, inner sep=2pt},
+    stage/.style={draw, rounded corners, align=center, inner sep=5pt, text width=5.6cm, font=\small},
+    decision/.style={stage, fill=blue!8},
     arrow/.style={-{Stealth}, thick},
-    edge label/.style={font=\scriptsize, inner sep=2pt}
+    node distance=0.38cm
 ]
-
-\node[box] (code) at (0,0) {Mã nguồn Python};
-\node[trusted] (subset) at (0,-1.15) {1. Safe Subset Filter (QF-LIA)};
-\node[trusted, side] (ast) at (-4.65,-2.5) {2. AST \\ Canonicalization \& SSA};
-\node[untrusted, side] (llm) at (4.65,-2.5) {4. LLM Structured CoT};
-\node[trusted, side] (symexec) at (-4.65,-3.9) {3. Trusted Symbolic \\ Executor};
-\node[gate] (gate) at (0,-3.9) {5. Anchor Gate};
-\node[box, side] (inv) at (-4.65,-5.55) {7. Loop Invariants ($k$-ind)};
-\node[trusted] (twoquery) at (0,-5.55) {6. Two-Query Z3 Protocol};
-\node[trusted, side] (replay) at (4.65,-5.55) {8. CPython Replay};
-\node[untrusted, side] (feedback) at (4.65,-7.0) {Retrospective Feedback};
-\node[box, fill=green!10, draw=green!60!black, very thick]
-    (verdict) at (0,-8.15) {Claim Results \\ \& Roll-up Metrics};
-\coordinate (replay-lane) at (2.25,-6.32);
-
-\draw[arrow] (code.south) -- (subset.north);
-\draw[arrow] (subset.west) -| (ast.north);
-\draw[arrow] (subset.east) -| (llm.north);
-\draw[arrow] (ast.south) -- (symexec.north);
-\draw[arrow] (symexec.east) -- (gate.west);
-\draw[arrow] (llm.south) |- (gate.east);
-\draw[arrow] (gate.south) -- node[edge label, left=1mm] {Anchored Claims} (twoquery.north);
-\draw[arrow] (inv.east) -- (twoquery.west);
-\draw[arrow] (twoquery.east) -- node[edge label, above=4.5mm] {SAT (Model)} (replay.west);
-\draw[arrow] (replay.south) -- node[edge label, right] {Crash Trace} (feedback.north);
-\draw[arrow, dashed, orange!80!black] (feedback.east) -- (7,-7) |- (llm.east);
-\draw[arrow] (twoquery.south) -- (verdict.north);
-\draw[arrow] ([xshift=-1.2cm]replay.south) |- (replay-lane) |- (verdict.east);
-
+\node[stage] (generate) {Mã nguồn đánh số dòng $\rightarrow$ MiniCPM\\ Câu nguồn và biểu thức ứng viên};
+\node[decision, below=of generate] (align) {Dịch ngược và đối chiếu nghĩa hai chiều};
+\node[stage, right=0.8cm of align, text width=3.25cm] (retry) {Dịch lại câu nguồn và đối chiếu bản thay thế};
+\node[stage, below=of align] (anchor) {Neo AST và xác định trạng thái trước dòng};
+\node[stage, below=of anchor] (verify) {Z3 kiểm tra khả đạt và tìm vi phạm\\ Chứng minh đích trong vòng lặp khi áp dụng được};
+\node[stage, below=of verify] (replay) {Chạy lại phản ví dụ trên CPython};
+\node[stage, below=of replay] (label) {Phán quyết cho câu nguồn\\ \texttt{TRUE / FALSE / UNKNOWN}};
+\draw[arrow] (generate) -- (align);
+\draw[arrow] (align) -- (anchor);
+\draw[arrow] (align) -- (retry);
+\draw[arrow] (retry.south) |- (anchor.east);
+\draw[arrow] (anchor) -- (verify);
+\draw[arrow] (verify) -- (replay);
+\draw[arrow] (replay) -- (label);
+\draw[arrow] (verify.west) -- ++(-0.45,0) |- (label.west);
 \end{tikzpicture}
-\caption{Kiến trúc tổng thể của AST-Anchored Neuro-Symbolic Verification Framework}
+\caption{Luồng từ câu mô tả của MiniCPM đến verdict. Lượt dịch thay thế được dùng khi cần. Một câu thiếu bằng chứng ở bước đối chiếu, neo hoặc kiểm chứng nhận \texttt{UNKNOWN}.}
 \label{fig:system_architecture}
 \end{figure}
-
-Nguyên tắc phân định ranh giới độ tin cậy được thể hiện rõ:
-\begin{itemize}
-    \item \textbf{Cơ sở Tính toán Tin cậy (Trusted Computing Base -- TCB):} Bao gồm Bộ phân tích cú pháp AST, Bộ lọc tập con, Trình thực thi ký hiệu SSA, Cổng neo Anchor Gate, Bộ giải Z3 SMT, và Trình thông dịch CPython. Toàn bộ logic ra quyết định kiểm chứng đều nằm hoàn toàn trong TCB.
-    \item \textbf{Thành phần Không Tin cậy (Untrusted Generator):} Mô hình ngôn ngữ lớn (như MiniCPM-V-4.7-35B-A3B hoặc Gemini) chỉ có quyền hạn duy nhất là sinh ra các chuỗi văn bản gợi ý (reasoning trace, ứng viên bất biến, hoặc đề xuất sửa sai). Mọi gợi ý này bắt buộc phải chịu sự phán quyết của TCB trước khi được chấp nhận.
-\end{itemize}
 
 \section{Giai đoạn 1: Lọc Tập con An toàn (Safe Subset Filtering)}
 \label{sec:safe_subset}
@@ -121,12 +96,9 @@ Mỗi nút trong cây AST đã chuẩn hóa được gán một thuộc tính du
 \subsection{Bảng Ký hiệu và Phạm vi Từ vựng (Lexical Scope Analysis)}
 Hệ thống xây dựng một Bảng Phạm vi Ký hiệu (Lexical Scope Table) $\mathcal{T}_{\text{scope}}: \text{NodeId} \rightarrow 2^{\mathcal{V}}$. Với mỗi nút câu lệnh $v$, $\mathcal{T}_{\text{scope}}(v)$ lưu trữ tập hợp tất cả các tên biến đã được khai báo hoặc gán giá trị trên ít nhất một đường thực thi dẫn tới $v$. Nếu một biến $y$ xuất hiện trong một biểu thức tại $v$ mà $y \notin \mathcal{T}_{\text{scope}}(v)$, hệ thống xác định đây là một biến chưa khởi tạo hoặc một biến ảo giác do mô hình tự nghĩ ra.
 
-\subsection{Trích xuất Khẳng định Tiên nghiệm từ Mã nguồn}
-Cùng với các khẳng định do LLM sinh ra, hệ thống tự động trích xuất tất cả các câu lệnh \texttt{assert Condition} có sẵn trong mã nguồn:
-\begin{equation}
-\text{Claim}_{\text{assert}} = \langle \text{NodeId}(\text{assert\_node}), \text{lineno}, \text{Condition}, \text{Source} = \text{``source\_code''} \rangle
-\end{equation}
-Bộ khẳng định tiên nghiệm này được dùng để xây dựng Hồ chứa Khẳng định Dùng chung (\textit{Shared Claim Pool}), bảo đảm tính công bằng tuyệt đối khi so sánh với các baseline.
+\subsection{Vị trí quan sát trạng thái}
+
+Vị trí neo xác định câu lệnh mà trước đó biểu thức được đánh giá, kể cả khi cùng một dòng được ghé nhiều lần trong vòng lặp. Bộ kiểm chứng có thể xử lý \texttt{assert} trong mã nguồn. Benchmark hiện tại tính điểm trên câu mô tả cố định và biểu thức mà câu đó đề cập.
 
 \section{Giai đoạn 3: Thực thi Ký hiệu Đáng tin cậy (Trusted Symbolic Execution)}
 \label{sec:trusted_symbolic_execution}
@@ -172,20 +144,21 @@ PC_{\pi} = \bigwedge_{e = (u, w) \in \pi} \text{BranchGuard}(e)
 \end{equation}
 Quan hệ $R_\pi(s_0,s)$ kết hợp $PC_\pi$ với các phương trình liên hệ trạng thái đầu vào $s_0$ và trạng thái ký hiệu $s$ tại nút đích.
 
-\section{Giai đoạn 4: Sinh Chuỗi Lý luận Có Cấu trúc từ LLM}
+\section{Giai đoạn 4: Sinh câu và đối chiếu nghĩa}
 \label{sec:llm_structured_cot}
 
-Để loại bỏ tính vô tổ chức của văn bản tự do, hệ thống định nghĩa một Lược đồ JSON nghiêm ngặt (Strict JSON Schema) bắt buộc mô hình LLM phải tuân thủ trong quá trình sinh chuỗi lý luận (Reasoning Trace).
+MiniCPM nhận mã nguồn đánh số dòng và miền đầu vào rồi sinh ba cặp câu tiếng Anh và biểu thức Python ứng viên trong cùng lượt. Câu mô tả trạng thái ngay trước mọi lần thực thi dòng đã nêu. Ví dụ sau là một cặp thuộc tập benchmark:
 
-\subsection{Định dạng phản hồi của LLM}
-Phản hồi gồm một đoạn diễn giải bằng ngôn ngữ tự nhiên (\texttt{cot\_trace}) và danh sách các khẳng định (\texttt{claims}). Mỗi claim chứa số dòng (\texttt{line}) và biểu thức Python (\texttt{expression}).
-\begin{lstlisting}[caption={Ví dụ về phản hồi JSON của LLM}]
+\begin{lstlisting}[caption={Cặp câu và biểu thức trong benchmark}]
 {
-  "cot_trace": "The loop counter is nonnegative.",
-  "claims": [{"line": 5, "expression": "i >= 0"}]
+  "text": "Before every execution of line 5, 2 * avg equals a + b.",
+  "expression": "2 * avg == a + b"
 }
 \end{lstlisting}
-Claim tại dòng $L$ được diễn giải trên trạng thái ngay trước khi câu lệnh tại $L$ thực thi. Ví dụ, nếu dòng $L$ gán \texttt{x = n + 3}, khẳng định về giá trị mới của \texttt{x} phải đặt ở vị trí sau phép gán. Trình thực thi ký hiệu tự xây dựng quan hệ trạng thái từ AST. Đoạn diễn giải cung cấp ngữ cảnh cho người đọc và vòng phản hồi.
+
+Hệ thống giữ nguyên câu nguồn. Một lượt sửa cú pháp có thể được yêu cầu nếu biểu thức ứng viên không được hỗ trợ. Biểu thức được dịch ngược sang tiếng Anh. MiniCPM kiểm tra hai chiều kéo theo giữa phần thuộc tính của câu nguồn và câu dịch ngược, trên trạng thái số nguyên tùy ý. Bộ kiểm tra yêu cầu giữ biến, phép so sánh, phủ định và các điều kiện. Với mẫu câu phủ định guard mà hệ thống nhận diện được, Z3 kiểm tra thêm tương đương giữa biểu thức và phủ định guard lấy từ AST.
+
+Nếu ứng viên chưa đạt, hệ thống yêu cầu dịch lại từ câu nguồn mà không cung cấp biểu thức cũ hay trạng thái thực thi, rồi áp dụng lại các phép kiểm tương ứng cho bản dịch thay thế. Nếu vẫn thiếu căn cứ đối chiếu hoặc câu nằm ngoài phạm vi mô tả trạng thái, kết quả ở cấp câu là \texttt{UNKNOWN}. Đối chiếu hai chiều do LLM thực hiện là phép kiểm thực nghiệm về nghĩa.
 
 \section{Giai đoạn 5: Cổng neo AST (Anchor Gate)}
 \label{sec:anchor_gate}
@@ -239,7 +212,7 @@ Khi kết quả là \texttt{SAT}, hệ thống lấy mô hình để xây dựng
 \subsection{Tổng hợp theo claim}
 Nếu mọi đường được xét đều vô nghiệm ở truy vấn khả đạt, hệ thống kết luận \texttt{UNREACHABLE} khi đã bao phủ đầy đủ các đường tới nút đích. Nếu ít nhất một đường có nghiệm và truy vấn thứ hai vô nghiệm trên mọi đường có nghiệm, hệ thống có thể kết luận \texttt{VERIFIED} khi độ bao phủ đầy đủ hoặc khi có bản tóm lược vòng lặp đủ để bảo đảm độ bao phủ. Khi chỉ có một tiền tố duỗi vòng lặp hữu hạn và chưa đủ bằng chứng, hệ thống trả về \texttt{UNKNOWN\_TIMEOUT}.
 
-\section{Giai đoạn 7: Tổng hợp Bất biến Vòng lặp và Quy nạp $k$-Induction}
+\section{Giai đoạn 7: Tổng hợp Bất biến Vòng lặp và Quy nạp \texorpdfstring{$k$}{k}-Induction}
 \label{sec:loop_invariant_synthesis_method}
 
 Đối với các chương trình chứa vòng lặp không thể xác định cận lặp tĩnh, việc duỗi vòng lặp sẽ dẫn đến kết quả \texttt{UNKNOWN\_TIMEOUT}. Để đạt được kết luận \texttt{VERIFIED} đầy đủ, mô-đun \texttt{LoopInvariantGenerator} kích hoạt quy trình sinh và kiểm chứng bất biến:
@@ -272,6 +245,10 @@ G_{\mathrm{entry}}(s_0) \land E_{\mathrm{unchanged}}(s_0,s) \land I(s)
 \end{equation}
 Hệ thống chỉ dùng bản tóm lược khi đoạn từ cửa thoát đến vị trí neo có thể được mô hình hóa bằng các điều kiện rẽ nhánh mà không đổi trạng thái. Nếu đoạn này có phép gán hoặc cấu trúc chưa hỗ trợ, pipeline giữ phân tích có chặn. Khi đó, một phản ví dụ được CPython xác nhận vẫn cho phép kết luận \texttt{COUNTEREXAMPLE}. Khi chưa có bằng chứng và độ bao phủ còn thiếu, pipeline trả \texttt{UNKNOWN\_TIMEOUT}.
 
+
+\textbf{Đích ở đầu hoặc thân vòng lặp.}
+Benchmark bật \texttt{enable\_loop\_target\_invariants}. Backend có đường kiểm chứng riêng cho câu lệnh đích thuộc vòng lặp. Nó xét trạng thái đầu vòng, quan hệ chuyển qua mỗi lượt và các guard trên đường đến đích. Với đích là guard của vòng lặp, cần xét cả lần kiểm tra điều kiện cuối cùng. Backend dùng quy nạp hoặc Z3/Spacer khi mã hóa phù hợp. Nếu chưa chứng minh được và chưa có phản ví dụ chạy lại được, phán quyết có thể giữ ở trạng thái chưa kết luận.
+
 \section{Giai đoạn 8: Replay Phản ví dụ trong Sandbox CPython \& Vòng Phản hồi Hồi cứu}
 \label{sec:replay_and_retrospective_feedback}
 
@@ -289,19 +266,9 @@ Hệ thống sinh một kịch bản kiểm thử độc lập (test harness) v�
     \item \textbf{Replay thất bại (\texttt{replay = False}):} Lượt chạy không xác nhận được vi phạm, chẳng hạn vì không đến vị trí neo hoặc hết thời gian. Hệ thống hạ xuống \texttt{UNKNOWN\_TIMEOUT} nếu có đường đi chưa được bao phủ đầy đủ. Trong trường hợp còn lại, hệ thống giữ \texttt{COUNTEREXAMPLE} kèm cờ replay thất bại.
 \end{itemize}
 
-\subsection{Vòng Phản hồi Hồi cứu (Retrospective Feedback Loop)}
-Khi bật cơ chế phản hồi và CPython xác nhận vi phạm tại vị trí neo, tùy chọn \texttt{capture\_state} của mô-đun replay cho phép ghi nhận trạng thái các biến để tạo ngữ cảnh chẩn đoán.
-\begin{equation}
-\mathcal{C}_{\text{feedback}} = \langle \text{Input: } \mathbf{x}_{\text{concrete}}, \quad \text{Crash\_Line: } L, \quad \text{State\_at\_Crash: } s_{\text{concrete}}, \quad \text{Failed\_Claim: } C \rangle
-\end{equation}
+\subsection{Phản hồi và verdict của câu nguồn}
 
-Quy trình tự sửa sai diễn ra trong tối đa 3 vòng lặp (Rounds 1--3):
-\begin{enumerate}
-    \item Gửi $\mathcal{C}_{\text{feedback}}$ ngược lại cho LLM với chỉ thị: \textit{``Phản ví dụ sau đã được CPython xác nhận gây sụp đổ chương trình với đầu vào $\mathbf{x}_{\text{concrete}}$. Hãy phân tích nguyên nhân vì sao khẳng định ban đầu bị sai, và đề xuất lại khẳng định hoặc bất biến đã được sửa đổi.''}
-    \item Nhận phản hồi mới từ LLM, đưa qua Anchor Gate để kiểm định lại.
-    \item Chạy lại Giao thức Hai Truy vấn Z3 trên claim mới.
-    \item Nếu claim mới vượt qua bước kiểm tra lại trên các đường đi đã mô hình hóa, kết quả \texttt{VERIFIED} được gắn với nội dung claim mới. Phản ví dụ tiếp tục áp dụng cho claim ban đầu. Nếu không chấp nhận được đề xuất mới, hệ thống giữ kết quả của claim ban đầu.
-\end{enumerate}
+Lượt benchmark tắt vòng phản hồi sửa claim sau phản ví dụ của API tổng quát. Phản hồi dùng để yêu cầu sửa cú pháp hoặc dịch lại ở bước đối chiếu nghĩa, trước lúc gửi biểu thức tới backend. Một phản ví dụ xác nhận được là bằng chứng để bác bỏ biểu thức đang xét. Với một số phán quyết đã chứng minh, hết thời gian hoặc có phản ví dụ chưa xác nhận, runner kiểm tra thêm bằng thực thi cụ thể có chặn. Khi tìm thấy vi phạm tại đúng neo, lần chạy cụ thể đó cung cấp phản ví dụ. Nếu không đủ bằng chứng, kết quả cho câu nguồn là \texttt{UNKNOWN}.
 
 \section{Cơ sở Tính toán Tin cậy (TCB) và Phân tích Tính Đúng đắn (Soundness)}
 \label{sec:tcb_soundness}
