@@ -1,0 +1,7 @@
+{
+  "program": "unreachable/p0003.py",
+  "source_sha256": "7aae04a1e706227e3c28b8df2550aecbcfc4c9d4ee2e261694922afe5dd057ff",
+  "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, assigning them to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic resides in the conditional statement on line 5, which checks if `a` is strictly less than `b`, `b` is strictly less than `c`, and `c` is less than or equal to `a`.\n\nFor any integer inputs, this condition `a < b and b < c and c <= a` is logically impossible to satisfy. If `a < b` and `b < c` are true, then by transitivity, `a < c` must be true. However, the third part of the condition requires `c <= a`, which contradicts `a < c`. Therefore, the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input.\n\nSince the condition on line 5 always evaluates to `False` for integers in the range [-12, 12] (or any other integers), the program simply completes the function definition and returns without triggering the assertion error. The assertion is effectively dead code in this context because the prerequisite condition cannot be met. There are no loops or other branches, so the execution flow is straightforward: assign values, evaluate the impossible condition, and exit.",
+  "narrative_sha256": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+  "reused_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json"
+}

@@ -1,0 +1,58 @@
+{
+  "protocol": "narrative_250_v1",
+  "input_domain": [
+    -12,
+    12
+  ],
+  "primary_unit": "entire frozen natural-language CoT, all factual assertions",
+  "programs": 250,
+  "splits": {
+    "development15": 15,
+    "evaluation235": 235
+  },
+  "unknown_prediction_mapping": "FALSE",
+  "positive_class": "TRUE",
+  "methods": [
+    "proposed_scoped_ir",
+    "baseline_a"
+  ],
+  "reference_source": "Assistant semantic review of frozen prose and actual code, with independent CPython checks. AI-reviewed, not human gold; no method predictions/votes used.",
+  "reference_lock_required_before_methods": true,
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "temperature": 0,
+  "seed": 42,
+  "requested_rpm_ceiling": 30,
+  "effective_rpm": 15,
+  "workers": 4,
+  "generation_max_tokens": 1200,
+  "method_max_tokens": 3000,
+  "generation_prompt": "Explain how this Python program works for integer inputs in [-12,12],\nas if you were reading and checking the code for another developer. Relate the\nexplanation to the relevant line numbers, follow variable values through branches\nand loops, and explain which parts can or cannot execute and why when relevant.\nWrite a natural, connected explanation in prose. Do not output a list of claims,\nverification expressions, labels, or JSON. There is no required number of facts\nor sentences. Keep the explanation focused on this program, about 150-300 words.\n\nNumbered program:\n",
+  "reuse_15_narratives_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json",
+  "no_tuning_on_evaluation235": true,
+  "report": [
+    "all250",
+    "evaluation235",
+    "development15",
+    "by_category",
+    "raw_UNKNOWN_causes",
+    "confusion_matrix",
+    "accuracy",
+    "f1_TRUE",
+    "macro_F1",
+    "per_method_latency_tokens_requests"
+  ],
+  "source_sha256": {
+    "src/astverifier/core/scoped_ir.py": "bef122009d23e3424244c9585d50a22c710efe717d2eb14859c969560b08a926",
+    "src/astverifier/core/claim_ir.py": "bfe4eb4dee0e01d709b55ad194c20cfb4a20699cd101a0f239afcf4ac95ad2b0",
+    "src/astverifier/core/executor.py": "a39a27b52ddfac68257a6bc8653b0a10bafafd2e13b8769f8ad220d333aa012a",
+    "src/astverifier/core/pipeline.py": "e5562186ddfaee35fe151099ce08aa45a68798494aadf27967585414980077df",
+    "src/astverifier/core/obligations.py": "cf9a242bab7c6cdd542fdd13338c44dccbc6efb81e632bafc6742c1a45590b32",
+    "src/astverifier/core/binding.py": "5c55d240d543b62dc11bd5a2774b7ce5707d478ecf15b52db8166eae9d2ca713",
+    "src/astverifier/shared/prover.py": "e05281bc512548bedb2bce37cce4879883f7de8c1c573f6c50fbfd2cf8b9befc",
+    "src/astverifier/shared/schemas.py": "44b7cfd5fd9fd2ea0728507abb46a68a475e402d98e5727b383a0231b10d2a34",
+    "src/astverifier/baselines/a_direct_smt.py": "832f6cccbc850cd8dab6a28f77f0a1b927c8642a8607e9cd8b7a72762f6a1b02",
+    "tools/run_scoped_ir_pilot.py": "a440cf5f7137f3137ea83149f0decbe60abf10f3aaad91efee642039bd43ae4b",
+    "tools/run_narrative_baseline_a.py": "f155ea842a31299c9d870202febd4b9106bc0631da99b36049aad308046903f2"
+  }
+}

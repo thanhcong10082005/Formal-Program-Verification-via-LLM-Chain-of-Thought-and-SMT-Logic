@@ -1,0 +1,49 @@
+{
+  "program": "arithmetic/p0022.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 25,
+  "inputs_tried": 25,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 13,
+    "assertion_error": 12
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {
+        "_initial_h": 0
+      },
+      "last_observed": {
+        "line": 4,
+        "state": {
+          "_initial_h": 0,
+          "h": 0,
+          "d": 0
+        }
+      }
+    },
+    "assertion_error": {
+      "inputs": {
+        "_initial_h": -1
+      },
+      "last_observed": {
+        "line": 4,
+        "state": {
+          "_initial_h": -1,
+          "h": -1,
+          "d": -7
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

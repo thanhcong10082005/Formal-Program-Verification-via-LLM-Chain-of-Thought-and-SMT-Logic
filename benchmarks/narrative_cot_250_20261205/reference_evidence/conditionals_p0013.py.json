@@ -1,0 +1,43 @@
+{
+  "program": "conditionals/p0013.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 625,
+  "inputs_tried": 625,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 625
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {
+        "_initial_cost": 0,
+        "_initial_sell": 0
+      },
+      "last_observed": {
+        "line": 9,
+        "state": {
+          "_initial_cost": 0,
+          "_initial_sell": 0,
+          "cost": 0,
+          "sell": 0,
+          "diff": 0,
+          "be": 1
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

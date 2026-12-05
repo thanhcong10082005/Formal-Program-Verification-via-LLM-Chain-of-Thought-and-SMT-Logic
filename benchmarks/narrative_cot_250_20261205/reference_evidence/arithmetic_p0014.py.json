@@ -1,0 +1,40 @@
+{
+  "program": "arithmetic/p0014.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 625,
+  "inputs_tried": 625,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 625
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {
+        "_initial_a": 0,
+        "_initial_b": 0
+      },
+      "last_observed": {
+        "line": 5,
+        "state": {
+          "_initial_a": 0,
+          "_initial_b": 0,
+          "a": 0,
+          "b": 0,
+          "med": 0
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

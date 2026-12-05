@@ -1,0 +1,7 @@
+{
+  "program": "unreachable/p0015.py",
+  "source_sha256": "44f2b7144146b3fe85fc18ef9526fd4c94dde17a3a4a27e91091fe0ca0909a60",
+  "narrative": "This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3. The core logic resides in the conditional statement on line 4, which checks if the sum of `x` and `y` is at least 10, while simultaneously ensuring `x` is no greater than 3 and `y` is no greater than 5.\n\nFor integer inputs within the range [-12, 12], we must determine if this condition can ever be true. If `x` is at most 3 and `y` is at most 5, the maximum possible sum of `x + y` is 3 + 5 = 8. However, the condition requires `x + y >= 10`. Since 8 is strictly less than 10, the condition on line 4 can never evaluate to true for any valid inputs in the specified range. Consequently, the code block inside the `if` statement, specifically the `assert x > 100` on line 5, is unreachable and will never execute. The program effectively acts as a no-op for all inputs in [-12, 12], proceeding past the conditional without triggering an assertion error or any other side effects.",
+  "narrative_sha256": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+  "reused_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json"
+}

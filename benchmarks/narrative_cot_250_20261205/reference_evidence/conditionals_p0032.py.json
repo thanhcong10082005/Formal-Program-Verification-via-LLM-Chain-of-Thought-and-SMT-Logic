@@ -1,0 +1,67 @@
+{
+  "program": "conditionals/p0032.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 15625,
+  "inputs_tried": 15625,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 8125,
+    "assertion_error": 7500
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {
+        "_initial_x": 0,
+        "_initial_lo": 0,
+        "_initial_hi": 0
+      },
+      "last_observed": {
+        "line": 11,
+        "state": {
+          "_initial_x": 0,
+          "_initial_lo": 0,
+          "_initial_hi": 0,
+          "x": 0,
+          "lo": 0,
+          "hi": 0,
+          "r": 0
+        }
+      }
+    },
+    "assertion_error": {
+      "inputs": {
+        "_initial_x": 0,
+        "_initial_lo": 0,
+        "_initial_hi": -1
+      },
+      "last_observed": {
+        "line": 11,
+        "state": {
+          "_initial_x": 0,
+          "_initial_lo": 0,
+          "_initial_hi": -1,
+          "x": 0,
+          "lo": 0,
+          "hi": -1,
+          "r": -1
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

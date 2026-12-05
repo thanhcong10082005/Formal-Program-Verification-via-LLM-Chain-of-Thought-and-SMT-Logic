@@ -1,0 +1,74 @@
+{
+  "program": "loops/p0112.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 15625,
+  "inputs_tried": 15625,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 15000,
+    "assertion_error": 625
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {
+        "_initial_n": 0,
+        "_initial_bound_1": 0,
+        "_initial_nd_1": 0
+      },
+      "last_observed": {
+        "line": 7,
+        "state": {
+          "_initial_n": 0,
+          "_initial_bound_1": 0,
+          "_initial_nd_1": 0,
+          "n": 0,
+          "bound_1": 0,
+          "nd_1": 0,
+          "c": 1
+        }
+      }
+    },
+    "assertion_error": {
+      "inputs": {
+        "_initial_n": 1,
+        "_initial_bound_1": 0,
+        "_initial_nd_1": 0
+      },
+      "last_observed": {
+        "line": 17,
+        "state": {
+          "_initial_n": 1,
+          "_initial_bound_1": 0,
+          "_initial_nd_1": 0,
+          "n": 1,
+          "bound_1": 0,
+          "nd_1": 0,
+          "c": 1,
+          "step_1": 0
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

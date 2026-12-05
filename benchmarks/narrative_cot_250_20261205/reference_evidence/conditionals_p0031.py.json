@@ -1,0 +1,60 @@
+{
+  "program": "conditionals/p0031.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 625,
+  "inputs_tried": 625,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 601,
+    "assertion_error": 24
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {
+        "_initial_c1": 0,
+        "_initial_c2": 0
+      },
+      "last_observed": {
+        "line": 9,
+        "state": {
+          "_initial_c1": 0,
+          "_initial_c2": 0,
+          "c1": 0,
+          "c2": 0,
+          "lk": 0
+        }
+      }
+    },
+    "assertion_error": {
+      "inputs": {
+        "_initial_c1": 1,
+        "_initial_c2": 0
+      },
+      "last_observed": {
+        "line": 9,
+        "state": {
+          "_initial_c1": 1,
+          "_initial_c2": 0,
+          "c1": 1,
+          "c2": 0,
+          "lk": 1
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

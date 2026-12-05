@@ -1,0 +1,7 @@
+{
+  "program": "unreachable/p0009.py",
+  "source_sha256": "b4fe22a945ef776560689637026757f7ee6060ec6593e0d16416a5c2f7f79452",
+  "narrative": "This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\n\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.",
+  "narrative_sha256": "3d741947e7f3384f572655a83012132704063c1386c1d94c2dc9ef8b06bc2809",
+  "reused_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json"
+}

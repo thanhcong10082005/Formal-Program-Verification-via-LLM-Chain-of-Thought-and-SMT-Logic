@@ -1,0 +1,28 @@
+{
+  "status": "BEFORE_METHOD_EXECUTION",
+  "files_sha256": {
+    "tools/benchmark_narrative_250.py": "2d0d701fcfeae5fc1e306404a248086795c149597159d3a675fd549d63050852",
+    "tools/reference_evidence_250.py": "d37eecdeba0fa390a0ae24bf25ac7a6e1fb7d1fbda4375de52d19e818667cc74",
+    "tools/run_benchmark250_methods.py": "cef966a69854572694d6ee0b6889f670c20ce39568f2e349ff7322960d1849ba",
+    "tools/score_benchmark250.py": "88df0b48e3f79ec4d645bdeb69a8c832c0cdbd304bf951b88b159fff8f63f046",
+    "tests/test_benchmark250_protocol.py": "42c73647c0efa9007eb3b9ea1ae20c1b0f3df41a5ab268050e780bd25c038ae2",
+    "src/astverifier/core/scoped_ir.py": "bef122009d23e3424244c9585d50a22c710efe717d2eb14859c969560b08a926",
+    "src/astverifier/core/claim_ir.py": "bfe4eb4dee0e01d709b55ad194c20cfb4a20699cd101a0f239afcf4ac95ad2b0",
+    "src/astverifier/core/executor.py": "a39a27b52ddfac68257a6bc8653b0a10bafafd2e13b8769f8ad220d333aa012a",
+    "src/astverifier/core/pipeline.py": "e5562186ddfaee35fe151099ce08aa45a68798494aadf27967585414980077df",
+    "src/astverifier/core/obligations.py": "cf9a242bab7c6cdd542fdd13338c44dccbc6efb81e632bafc6742c1a45590b32",
+    "src/astverifier/core/binding.py": "5c55d240d543b62dc11bd5a2774b7ce5707d478ecf15b52db8166eae9d2ca713",
+    "src/astverifier/shared/prover.py": "e05281bc512548bedb2bce37cce4879883f7de8c1c573f6c50fbfd2cf8b9befc",
+    "src/astverifier/shared/schemas.py": "44b7cfd5fd9fd2ea0728507abb46a68a475e402d98e5727b383a0231b10d2a34",
+    "src/astverifier/baselines/a_direct_smt.py": "832f6cccbc850cd8dab6a28f77f0a1b927c8642a8607e9cd8b7a72762f6a1b02",
+    "tools/run_scoped_ir_pilot.py": "a440cf5f7137f3137ea83149f0decbe60abf10f3aaad91efee642039bd43ae4b",
+    "tools/run_narrative_baseline_a.py": "f155ea842a31299c9d870202febd4b9106bc0631da99b36049aad308046903f2"
+  },
+  "artifacts_sha256": {
+    "cohort.json": "1e29c4c86585f18813f062526bba945324645a0810bb824086d9db174207fd24",
+    "reference.json": "def413ec85176e2b1b214e69581a7e1a6fd2b0b287c2f62d8e0d8e2cccaefe6e",
+    "protocol.json": "1b2cd49c8b6337b34dc9ff9e62f70a8252c444a2391e0c5c3febc0c59aed815e",
+    "manifest.json": "3c7da6afb0be88048a1b8f4a5262558e6a5dfb6bb9433179792d3fc8c8bb50f4",
+    "REFERENCE_RUBRIC.md": "01a02056a402e4ad95a0edca0668cb5da95eb572c4796976ecd204dc3657f637"
+  }
+}

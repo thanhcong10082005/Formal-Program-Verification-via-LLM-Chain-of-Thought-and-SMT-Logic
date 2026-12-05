@@ -1,0 +1,7 @@
+{
+  "program": "unreachable/p0012.py",
+  "source_sha256": "6066896469be42e65197b6e909097388b6d959b32eb249555eddde487ab39ef9",
+  "narrative": "When `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.",
+  "narrative_sha256": "a4e3ef1d88a7043388aa7164b0912993a278bff92a5a35024a645038d584a086",
+  "reused_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json"
+}

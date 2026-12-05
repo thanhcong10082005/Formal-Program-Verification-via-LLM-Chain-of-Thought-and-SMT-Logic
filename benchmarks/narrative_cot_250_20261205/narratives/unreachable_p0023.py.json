@@ -1,0 +1,7 @@
+{
+  "program": "unreachable/p0023.py",
+  "source_sha256": "a4a5f77f3103f93ccc7e01aa76400a7b5543e56b14860963625d9eb7319b9c7c",
+  "narrative": "When this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].",
+  "narrative_sha256": "7b2a9f35e4bf2fa4f825c4e17b8ca2d563859bcd59479ebdbfcc2a64e7c7cf37",
+  "reused_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json"
+}

@@ -1,0 +1,70 @@
+{
+  "program": "loops/p0081.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 15625,
+  "inputs_tried": 15625,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 11725,
+    "assertion_error": 3900
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {
+        "_initial_a": 0,
+        "_initial_m": 0,
+        "_initial_j": 0
+      },
+      "last_observed": {
+        "line": 14,
+        "state": {
+          "_initial_a": 0,
+          "_initial_m": 0,
+          "_initial_j": 0,
+          "a": 0,
+          "m": 0,
+          "j": 0,
+          "k": 1
+        }
+      }
+    },
+    "assertion_error": {
+      "inputs": {
+        "_initial_a": 0,
+        "_initial_m": 1,
+        "_initial_j": 0
+      },
+      "last_observed": {
+        "line": 14,
+        "state": {
+          "_initial_a": 0,
+          "_initial_m": 1,
+          "_initial_j": 0,
+          "a": 0,
+          "m": 1,
+          "j": 0,
+          "k": 1
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

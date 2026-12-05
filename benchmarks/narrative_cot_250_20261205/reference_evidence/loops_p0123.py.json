@@ -1,0 +1,91 @@
+{
+  "program": "loops/p0123.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 625,
+  "inputs_tried": 44,
+  "exhaustive_inputs": false,
+  "all_executions_finished": false,
+  "outcomes": {
+    "budget_exceeded": 32,
+    "assertion_error": 1,
+    "returned": 11
+  },
+  "witnesses": {
+    "budget_exceeded": {
+      "inputs": {
+        "_initial_x2": 0,
+        "_initial_x3": 0
+      },
+      "last_observed": {
+        "line": 8,
+        "state": {
+          "_initial_x2": 0,
+          "_initial_x3": 0,
+          "x2": 0,
+          "x3": 0,
+          "d1": 1,
+          "d2": 1,
+          "d3": 1,
+          "x1": 1
+        }
+      }
+    },
+    "assertion_error": {
+      "inputs": {
+        "_initial_x2": 1,
+        "_initial_x3": 1
+      },
+      "last_observed": {
+        "line": 14,
+        "state": {
+          "_initial_x2": 1,
+          "_initial_x3": 1,
+          "x2": 0,
+          "x3": 0,
+          "d1": 1,
+          "d2": 1,
+          "d3": 1,
+          "x1": 0
+        }
+      }
+    },
+    "returned": {
+      "inputs": {
+        "_initial_x2": 1,
+        "_initial_x3": 2
+      },
+      "last_observed": {
+        "line": 14,
+        "state": {
+          "_initial_x2": 1,
+          "_initial_x3": 2,
+          "x2": 0,
+          "x3": 1,
+          "d1": 1,
+          "d2": 1,
+          "d3": 1,
+          "x1": 0
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}

@@ -1,0 +1,2333 @@
+{
+  "label_source": "Assistant semantic review before evaluated methods; not human gold",
+  "programs": {
+    "arithmetic/p0001.py": {
+      "label": "TRUE",
+      "reason": "L2-L3 preserve inputs; res=x+y is in [-24,24]; the identical assert always passes and implicit return is None.",
+      "narrative_sha256": "ef42b556991c60ca56cdecdcae471d0f58b11383b9a228d85655b2ba070d20f4",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0002.py": {
+      "label": "TRUE",
+      "reason": "ok is exactly the Boolean sum-relation indicator on L5; L6 tests that same relation; example(3,1,2) is correct.",
+      "narrative_sha256": "13cd2a59a2e8f5130e75cf8bde13b8aa8b2cd771629e4fa54404be233edfda98",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0003.py": {
+      "label": "TRUE",
+      "reason": "Even n>=8 within domain are exactly8,10,12; all other inputs give0; equivalence assertion follows by assignment.",
+      "narrative_sha256": "b0922537d65da24b0278aca4d516ae8ebe2f6932e427110e4b03aa7d96e12da8",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0004.py": {
+      "label": "TRUE",
+      "reason": "For s=a+b, q=floor(s/2) implies2q<=s<=2q+1 even for negative s. Outside-integer hypotheticals are outside the declared input domain.",
+      "narrative_sha256": "665826f59b55d1b6391cbb93167cd564fc55f1c607acfbf489cd672ff17d4977",
+      "reviewer": "assistant",
+      "wording_sensitive": true
+    },
+    "arithmetic/p0005.py": {
+      "label": "TRUE",
+      "reason": "a=2x,b=2a=4x, so both asserted identities hold for every allowed input.",
+      "narrative_sha256": "84a798f756985dd03829f29bd193895be8b8806ee50d2ba954e3c99e439fe934",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0006.py": {
+      "label": "TRUE",
+      "reason": "more=x+y,less=x-y give sum2x and difference2y, with no control branches.",
+      "narrative_sha256": "76f7059d7c50819c8dafdfb282e4bd4b2ff556021dc9d42232bd77b3eafec89e",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0007.py": {
+      "label": "TRUE",
+      "reason": "After successive assignments: x=y0-x0, y=x0, x=y0; original x0,y0 unchanged; assert always holds.",
+      "narrative_sha256": "02ed0d2a66dd319ce3455423c1d204fbe1d51a7c131a0f3c0401b4e700bd99e4",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0008.py": {
+      "label": "TRUE",
+      "reason": "r=3x implies r-x=2x, x unchanged, all statements reached.",
+      "narrative_sha256": "d10f879b5029f724d1760d4edbed1c21acaae3536551b3dbed5be79e36d9cb74",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0009.py": {
+      "label": "TRUE",
+      "reason": "y=2x and r=y+x=3x; examplex5 givesy10; assert is tautological.",
+      "narrative_sha256": "3f5c37f6bc57fca558a85515f01cd45c6231fb3654dddf970bb80f15a37e27c9",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0010.py": {
+      "label": "TRUE",
+      "reason": "side>0 holds exactly1..12; perimeter4side>=4 there; nonpositive cases skip assertion.",
+      "narrative_sha256": "9aec07e45dccc66f505e540d900fe00b6cf5cae59fa435ce4b705b6aec3409af",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0011.py": {
+      "label": "TRUE",
+      "reason": "Positive side implies5side>side; else skips assertion; assignments and phase descriptions match.",
+      "narrative_sha256": "f69d1358cc130f1480186fbd5d99f582e2320b84460968bcb59d462c35babb1f",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0012.py": {
+      "label": "TRUE",
+      "reason": "h>=0 implies7h>=h with equality at0; negative h skips assert.",
+      "narrative_sha256": "78d711df265e85794746a5ce15dbad03553189f6b19cd58dd3ec480793ae3dc6",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0013.py": {
+      "label": "TRUE",
+      "reason": "With actual divisor2, n%2 is0 or1 for every integer in domain; all program-specific claims match.",
+      "narrative_sha256": "b93cc2416ee6f6d0d0ffb2db39abf241803931327cce8e4b7efa0d3687628d93",
+      "reviewer": "assistant",
+      "wording_sensitive": true
+    },
+    "arithmetic/p0014.py": {
+      "label": "TRUE",
+      "reason": "For positive a,b, s>=2 and floor(s/2)>=1,2floor(s/2)<=s; other inputs skip assertion.",
+      "narrative_sha256": "d3356c78de981de69d2408c5ccdfcf21ba0e3e7b67c662494bbfaafe7124e662",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0015.py": {
+      "label": "TRUE",
+      "reason": "d=n%10 gives0..9 (including -12->8); assertion only runs for n>=0 and divisibility follows. Last-digit wording is interpreted using its explicit Python-modulo qualification.",
+      "narrative_sha256": "1437b4c99a14f7ca5f45eb01c3977d0e0fc75df4dd8e5a112e93ecbf77b32cb6",
+      "reviewer": "assistant",
+      "wording_sensitive": true
+    },
+    "arithmetic/p0016.py": {
+      "label": "TRUE",
+      "reason": "For sum s,2floor(s/2)=s iff s is even; examples4+6 and4+5 correct.",
+      "narrative_sha256": "6b230c27ce2e39663f8cbd1617e66ae1ac74f3587242de92014d29493ed881e7",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0018.py": {
+      "label": "TRUE",
+      "reason": "b=2x+2=4x iff x=1; example2 fails as described.",
+      "narrative_sha256": "96736b183ab3eed3fb75c80f9d5108d397fcfd3d1630267251e24d9145e90ff4",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0019.py": {
+      "label": "TRUE",
+      "reason": "more+less=(x+y)+(y-x)=2y; assertion equivalent to x=y; exactly diagonal inputs pass.",
+      "narrative_sha256": "b5eac8ae1c723b0ba816122d5f8a57224e8504400da6a0d0f266e0e0981ffbe1",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0020.py": {
+      "label": "FALSE",
+      "reason": "The CoT asserts all nonnegative inputs satisfy perimeter>=4, then notes0 fails; this unqualified universal is false and self-contradictory.",
+      "narrative_sha256": "ee7b4b3d58bb807ff4c7b675d476482827cb4246062d3de7071569602f44f767",
+      "reviewer": "assistant",
+      "wording_sensitive": true,
+      "false_quote": "This assertion will hold true for any non-negative integer input",
+      "witness": {
+        "_initial_side": 0,
+        "perimeter": 0
+      }
+    },
+    "arithmetic/p0021.py": {
+      "label": "TRUE",
+      "reason": "5side>side iff side>0; zero and all negative values fail; examples2 and-2 correct.",
+      "narrative_sha256": "528275cec635db55246def9cd03fc85b9ee0b5a82373a0ff769b76e2cb6c8b4a",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0022.py": {
+      "label": "TRUE",
+      "reason": "7h>=h iff h>=0; negative inputs fail with example-1->-7.",
+      "narrative_sha256": "441948c613c65597b9dea3e1a4fed20219ac7232fc5e35be88eb6c35487194a4",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0023.py": {
+      "label": "TRUE",
+      "reason": "med=a+floor(b/2), not floor((a+b)/2); guard positive; example(3,3) produces4 and8<=7 fails. The phrase must hold describes the assertion requirement, not guaranteed success.",
+      "narrative_sha256": "0d6b99e2fd25ae7849c5f15d7d27c9834afe94a9a8756dab495c8bd3c01e0b4c",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0029.py": {
+      "label": "TRUE",
+      "reason": "For x>0, floor(7x/2)=3x iff x=1; x<=0 skips; examples1and2 and parity derivation correct.",
+      "narrative_sha256": "bd60d8ed9c44eb04277f272ad15f1c9e66dcb15ca6d0c984b95dcde54663f393",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0030.py": {
+      "label": "FALSE",
+      "reason": "q=floor((n+1)/3) is not ceil(n/3) and fails3q>=n for n=1; narrative claims assertion never fails.",
+      "narrative_sha256": "4a414192af20ddba3ee767f90787300c08390390850f87311189faf336f7460d",
+      "reviewer": "assistant",
+      "wording_sensitive": false,
+      "false_quote": "The assertion will never fail for the given input range",
+      "witness": {
+        "_initial_n": 1,
+        "q": 0
+      }
+    },
+    "arithmetic/p0026.py": {
+      "label": "FALSE",
+      "reason": "The CoT says successful execution except n=-12 or10. n=-1 is in domain, yields r=10 and raises AssertionError at L5; it is missing from that exhaustive conclusion.",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false,
+      "false_quote": "the program executes successfully only when `n` is not -12 and not 10.",
+      "witness": {
+        "_initial_n": -1,
+        "r": 10,
+        "exception": "AssertionError"
+      }
+    },
+    "conditionals/p0011.py": {
+      "label": "FALSE",
+      "reason": "Under a literal reading, the final paragraph says res may be0 for negative numbers or12. At m=12, membership in the first list deterministically yields res=1. The parenthetical notes membership but does not replace the stated res=0 consequence. This is a wording-sensitive whole-CoT annotation.",
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": true,
+      "false_quote": "potentially leading to `res` being 0 for negative numbers or 12",
+      "witness": {
+        "_initial_m": 12,
+        "res": 1
+      }
+    },
+    "conditionals/p0018.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "loops/p0029.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "loops/p0080.py": {
+      "label": "FALSE",
+      "reason": "The explanation mistakes while-else for an inner-if else and claims x+y always equals3*n. With n=0,nd_1=0 the while body is skipped but the while-else sets x=2,y=1, so assertion0==3 fails.",
+      "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false,
+      "false_quote": "This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1).",
+      "witness": {
+        "_initial_n": 0,
+        "_initial_nd_1": 0,
+        "x": 2,
+        "y": 1,
+        "exception": "AssertionError"
+      }
+    },
+    "unreachable/p0001.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "ec3d434710d3e7e456eb84b3d465fdfe78608a37ccab817b54bf5bb83a72cd81",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0003.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0005.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0007.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "e7d8ca7b8fa8dde58f4f54f9bc4875d491bc72178a3590b2093ce35910915074",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0009.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "3d741947e7f3384f572655a83012132704063c1386c1d94c2dc9ef8b06bc2809",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0012.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "a4e3ef1d88a7043388aa7164b0912993a278bff92a5a35024a645038d584a086",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0015.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0018.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "2d94bffcc97f29e721e697fd30e37c537a2892f831be0d38d6d629a83804c109",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0023.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "7b2a9f35e4bf2fa4f825c4e17b8ca2d563859bcd59479ebdbfcc2a64e7c7cf37",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "unreachable/p0030.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "9a64ad026c23d7822d7ee6fd96faa2e1c0bb71819b15ab881ef85bd1fd6b6392",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "conditionals/p0020.py": {
+      "label": "FALSE",
+      "reason": "The local signum s is computed correctly but main has no return statement; it returns None, not1,-1,0.",
+      "narrative_sha256": "9f2504c8c4458e888585ffdecb9f7c2fcaee14f73b85e44bd3d7ceb889bbac96",
+      "reviewer": "assistant",
+      "wording_sensitive": false,
+      "false_quote": "returning 1, -1, or 0 based on the sign of the input",
+      "witness": {
+        "_initial_x": 1,
+        "actual_return": null
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0021.py": {
+      "label": "TRUE",
+      "reason": "y=abs(x); y>0 fails exactlyx=0. All25 inputs and described branch values agree.",
+      "narrative_sha256": "226df30cee89211425c58da0feedc8ce82866103436ac06b35cfb52a872046f0",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "conditionals/p0022.py": {
+      "label": "FALSE",
+      "reason": "z=max(x,y), not minimum; assertion holds iff x=y. Final statement incorrectly says all x<=y pass.",
+      "narrative_sha256": "89f9665e69b709982008b3563cac6d34e5fc9e102c4095a43706007debdbdc1d",
+      "reviewer": "assistant",
+      "wording_sensitive": false,
+      "false_quote": "The code only passes the assertion when `x <= y`",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 1,
+        "z": 1,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0023.py": {
+      "label": "TRUE",
+      "reason": "All domain x<18, so r=(6x+2)//2=3x+1 and assert always fails; else is dead.",
+      "narrative_sha256": "0d0ca7fcdb3b753e612f0de415b05fddac740b431b7b4f45af1e747b18435fab",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "loops/p0005.py": {
+      "label": "TRUE",
+      "reason": "After guard j=k=n>0; n unchanged; n decrements of j,k give both0; other inputs return.",
+      "narrative_sha256": "e3248551640a7608e478d30459372bda052360fc3c2df9b260a97e29a1895fb1",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "loops/p0006.py": {
+      "label": "TRUE",
+      "reason": "Guard i0<j,k0>0; j-i0 increments give i=j and k=k0+j-i0>0; j-i=0, assert true.",
+      "narrative_sha256": "0d89a640200a1b1241c1747fea2152c9a43c999bbda0f8fc735ba8108df944e2",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "loops/p0007.py": {
+      "label": "TRUE",
+      "reason": "Guard fixes i=k=0. Positive n gives i=k=n; nonpositive n gives k0>=n, explicitly handled in final paragraph.",
+      "narrative_sha256": "dab6e1e700e9958476bc158cc4aa53e6b97ad7e787ce5c09dadfa31ab428451a",
+      "reviewer": "assistant",
+      "wording_sensitive": true
+    },
+    "loops/p0008.py": {
+      "label": "FALSE",
+      "reason": "Execution behavior is correct but quote anchors assertion to line10; actual source assertion is line9 and source has no line10.",
+      "narrative_sha256": "4a8986454d995cb07afddf8c2710e4e22952906cef956ec3cc4dffdbc46ae28d",
+      "reviewer": "assistant",
+      "wording_sensitive": false,
+      "false_quote": "the program reaches the assertion on line 10",
+      "witness": {
+        "actual_assert_line": 9,
+        "claimed_assert_line": 10
+      },
+      "error_type": "line_anchor_only"
+    },
+    "loops/p0009.py": {
+      "label": "TRUE",
+      "reason": "x=4*max(bound,0), step=max(bound,0), so divisibility assert always true.",
+      "narrative_sha256": "e6aa36295b7cab937e18853dba2a3a98ee053616fb97e0887cb6546ff92d47dd",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "loops/p0010.py": {
+      "label": "TRUE",
+      "reason": "Early guard ensures r>i0+j0; loop preserves i+j and terminates aftermax(i0,0) decrements; assert holds.",
+      "narrative_sha256": "aafb91a9d40cc3c2dde9404380ba64a1ba5590d6ab39353f1a91e5f522cd3c2e",
+      "reviewer": "assistant",
+      "wording_sensitive": false
+    },
+    "loops/p0011.py": {
+      "label": "FALSE",
+      "reason": "Guard for b is L6, not L7. The assertion/addition reasoning is otherwise correct; source L7 is return.",
+      "reviewer": "assistant",
+      "narrative_sha256": "e3a5bf45a0395ed23a3b514bc772fc5d81d767558abadf6a2a6c2757450f72d4",
+      "wording_sensitive": true,
+      "false_quote": "Similarly, line 7 checks if `b` is outside the range",
+      "witness": {
+        "actual_guard_line": 6,
+        "claimed_guard_line": 7
+      },
+      "error_type": "line_anchor_only"
+    },
+    "loops/p0012.py": {
+      "label": "FALSE",
+      "reason": "Negative bound is allowed and causes zero iterations, not exactly bound iterations; equality invariant still true.",
+      "reviewer": "assistant",
+      "narrative_sha256": "e09c1880eb44851cdc9fe4940c8c584db7e859d7c50943a79a5684637e0aa0de",
+      "wording_sensitive": false,
+      "false_quote": "which iterates exactly `bound_1` times.",
+      "witness": {
+        "_initial_w": 0,
+        "_initial_y": 0,
+        "_initial_bound_1": -1,
+        "_initial_nd_1": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0013.py": {
+      "label": "TRUE",
+      "reason": "Positive bound gives1+2bound; nonpositive bound explicitly leavesx1; parity remainsodd, all25 runs agree.",
+      "reviewer": "assistant",
+      "narrative_sha256": "670699f9544e3c839dfe2294b6348006a4036ec8b436d422d4e32c54c6269504",
+      "wording_sensitive": false
+    },
+    "loops/p0014.py": {
+      "label": "FALSE",
+      "reason": "The loop runs max(bound,0), so the unqualified exact-bound iteration claim is false for bound=-1; branch effects and guarded assertion are correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "0a9d63c4a1500b9fa1a656f5e255a76753ac0944df9b2011879b734c21c087f3",
+      "wording_sensitive": false,
+      "false_quote": "which executes exactly `bound_1` times.",
+      "witness": {
+        "_initial_bound_1": -1,
+        "_initial_x": 0,
+        "_initial_nd_1": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0015.py": {
+      "label": "FALSE",
+      "reason": "Only x+y=k is guarded; bound may be negative, so exact-bound count is false; also else update lines are17-18, not16-17.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2199d23f3ccba7c19fc79e292b1a2fe2ad8e157b3222f32af47d53e41dd336c4",
+      "wording_sensitive": false,
+      "false_quote": "The loop executes exactly `bound_1` times",
+      "witness": {
+        "_initial_k": 0,
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "_initial_bound_1": -1,
+        "_initial_i": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0016.py": {
+      "label": "TRUE",
+      "reason": "Inputs>=0 return, negative x increments to10 in10-x0 visits, thenassertx10; all25 runs agree.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3507302421c9270a73c2ed99af06ea15218ddd0e1a37f6becaef53d3ba58e6ef",
+      "wording_sensitive": false
+    },
+    "loops/p0017.py": {
+      "label": "TRUE",
+      "reason": "All domain inputs pass initial<100 guard; both counters increase equally untilmax hits100 exactly; invariant difference fixed; assertion true.",
+      "reviewer": "assistant",
+      "narrative_sha256": "96a8c895c4f804c9798ca09bb7bc25862600c8ecf15777b1ac50793ea712f0ce",
+      "wording_sensitive": false
+    },
+    "loops/p0018.py": {
+      "label": "FALSE",
+      "reason": "Negative bound is not excluded by initial zero-value guard; final x,y remain0 rather than4bound,bound.",
+      "reviewer": "assistant",
+      "narrative_sha256": "293e9199499aa8656d9ddb172a034d5b664e8696027138215648327a95798ad6",
+      "wording_sensitive": false,
+      "false_quote": "This loop runs exactly `bound_1` times.",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "_initial_bound_1": -1,
+        "x": 0,
+        "y": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0019.py": {
+      "label": "FALSE",
+      "reason": "With initialx=y=0 and bound=-1, no iterations occur; stated exact-bound count is false, though asserted invariant always holds.",
+      "reviewer": "assistant",
+      "narrative_sha256": "9c2009c187dbf52d69e5ea139e6c0f3b6d9cef7f2c7b1b9c2647cb09ffc367a1",
+      "wording_sensitive": false,
+      "false_quote": "The loop runs exactly `bound_1` times.",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "_initial_bound_1": -1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0020.py": {
+      "label": "FALSE",
+      "reason": "An unqualified exact-bound count is false for negative bound; final paragraph acknowledges zero iterations but does not make prior universal count true. Mark wording-sensitive.",
+      "reviewer": "assistant",
+      "narrative_sha256": "dc34b2d08687ddebd6429ec3cb2922390980fd69c261ac0efa519b9d01a6df9f",
+      "wording_sensitive": true,
+      "false_quote": "This loop effectively executes `bound_1` times.",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "_initial_z": 0,
+        "_initial_bound_1": -1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0021.py": {
+      "label": "TRUE",
+      "reason": "Initial positivity guard and monotone increments preserve x>0 ory>0; no claim of a negative iteration count.",
+      "reviewer": "assistant",
+      "narrative_sha256": "46a18e12dd9a955270d766fc5eb2f494d665b3e66be5b7f972984a95e584845d",
+      "wording_sensitive": false
+    },
+    "loops/p0022.py": {
+      "label": "FALSE",
+      "reason": "bound may be negative although some x,y,z is positive; zero iterations contradicts unqualified bound-times claim.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3c38ef47c2075704bc3bd042c1d3097e45677ec84ffb7c46fb89cae6b4e2854f",
+      "wording_sensitive": false,
+      "false_quote": "the program enters a `while` loop that runs `bound_1` times.",
+      "witness": {
+        "_initial_y": 1,
+        "_initial_x": 0,
+        "_initial_z": 0,
+        "_initial_bound_1": -1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0023.py": {
+      "label": "TRUE",
+      "reason": "Negative x returns,0..9 counts to10,10..12 skips loop; finalx>=10 as stated.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a59ca83e01914a86db38bb56fdfe21ad24596ae760295c5706be17401f1d10e0",
+      "wording_sensitive": false
+    },
+    "loops/p0024.py": {
+      "label": "TRUE",
+      "reason": "Nonnegative domain values all<=12 and count to100; negatives return; assertion holds.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b1cbf69d9f2f898c8a05f93a0b47099e51820b0664e7be6c4f4bbf16120533e8",
+      "wording_sensitive": false
+    },
+    "loops/p0025.py": {
+      "label": "FALSE",
+      "reason": "Domain z<=12 always returns at10, as described, but assertion is L19, not L20.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7138012ab36a6ef41c678e179329338efcaa31fb253add895f6c0c73f674d5b3",
+      "wording_sensitive": false,
+      "false_quote": "the assertion at line 20 never execute",
+      "witness": {
+        "actual_assert_line": 19,
+        "claimed_assert_line": 20
+      },
+      "error_type": "line_anchor_only"
+    },
+    "loops/p0026.py": {
+      "label": "TRUE",
+      "reason": "Initialx<y and gap<=24 imply exactlyone100-step, finalx in[y,y+99]. At-most-once-or-twice is a loose upper bound; general overshoot argument correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f5c25776b609dc87a442995adfa4113de167f81542c1b8bedfade1671d43a6b9",
+      "wording_sensitive": true
+    },
+    "loops/p0027.py": {
+      "label": "TRUE",
+      "reason": "y=z=w+1 initially and same updates; positive bound iterations, nonpositive explicitly skipped.",
+      "reviewer": "assistant",
+      "narrative_sha256": "32121901ace62cf5aab7927a9e2c8f14d06b770306844afa9437af203a194722",
+      "wording_sensitive": false
+    },
+    "loops/p0028.py": {
+      "label": "TRUE",
+      "reason": "Guard fixesx=y=1; iterationdoublesboth usingupdatedx; nonpositivebound leaves1; y>=1 always.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3ff27a4c73c2e31dc98ca2248f5b55d30ef9b4a8fa4be1796f49dd7dc135f010",
+      "wording_sensitive": false
+    },
+    "loops/p0030.py": {
+      "label": "TRUE",
+      "reason": "x starts0 increments2, stays even; nonpositiveN skips,positiveN reachesleast even>=N; assert holds.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2e979d7f0013f4c85cd33d78f3ce9c9d14c96c16e01e87299690785d3a9294ac",
+      "wording_sensitive": false
+    },
+    "loops/p0031.py": {
+      "label": "TRUE",
+      "reason": "Input guard permits exactlyx0=0,n>0; then unitincrementsreachn. Parenthetical explicitly means validation succeeds, not negated return guard.",
+      "reviewer": "assistant",
+      "narrative_sha256": "99650543c8f57443eac996a5385a50ff41116e2fff462b388fdd7acd6d054e1e",
+      "wording_sensitive": true
+    },
+    "loops/p0032.py": {
+      "label": "TRUE",
+      "reason": "x=y maintained throughunitincrements; domainx<=12 forces endpoint1024 and all25 executions finish.",
+      "reviewer": "assistant",
+      "narrative_sha256": "c84da7bdf0ec53488b656ab3490e2e7108471736002e469763349c0766f5d7df",
+      "wording_sensitive": false
+    },
+    "loops/p0033.py": {
+      "label": "TRUE",
+      "reason": "Validation requiresnd<LARGE; startingx=-50, y increasing ensures eventual nonnegative x only after some positive added term, hence finaly>0.",
+      "reviewer": "assistant",
+      "narrative_sha256": "9dd71c476908ba32427a425490fb388307cd729719f1720eba3e510886e7d96d",
+      "wording_sensitive": true
+    },
+    "loops/p0034.py": {
+      "label": "TRUE",
+      "reason": "Onlyequalnonnegativeinputs reachloop; synchronizeddecrementsmake x=y=0, so assert holds.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a470d10ca3de5b679f4a5b9ceeb900b1a9470b50248b0ae36eb693cf028b11b9",
+      "wording_sensitive": true
+    },
+    "loops/p0035.py": {
+      "label": "FALSE",
+      "reason": "bound is unconstrained and maynegative; unqualified bound-times loop count is false evenwithguards0<=y<=x.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3131874e336262e30ad4f982b317890094bd659cffacb1c35974dd85e4f2a3d6",
+      "wording_sensitive": false,
+      "false_quote": "a `while` loop (line 13) that iterates `bound_1` times.",
+      "witness": {
+        "_initial_x": 1,
+        "_initial_y": 1,
+        "_initial_bound_1": -1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0036.py": {
+      "label": "FALSE",
+      "reason": "Guardrequirespositive n, not positive bound. Negative bound giveszeroiterations, contradicting statedcount. c0 and finalassertdescription otherwise correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2968560767f3d47e58b366252e5d129f591016d7a7a4c645397fd754d2dd38c4",
+      "wording_sensitive": false,
+      "false_quote": "the code enters a `while` loop that runs `bound_1` times.",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_bound_1": -1,
+        "_initial_nd_1": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0037.py": {
+      "label": "TRUE",
+      "reason": "For nonzerond,c=min(max(bound,0),4); nd0 leavesc0 because cannotreach4; explicitnonpositivebound handling and assertedboundcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2d1c2864cab7297fe25a12838c32727e937ec746f526ccb97381e9a7fe540cd8",
+      "wording_sensitive": false
+    },
+    "loops/p0038.py": {
+      "label": "TRUE",
+      "reason": "Counterincrementscap40; actualdomainpositivebound<=12 so cannotreach40; nonpositivebounds correctly described as zeroiterations. Reset is described only conditionally.",
+      "reviewer": "assistant",
+      "narrative_sha256": "cc076f99d2e6b317ae03eefab82996548bd0061bcd94affc58fdfe9bf195a33c",
+      "wording_sensitive": true
+    },
+    "loops/p0039.py": {
+      "label": "FALSE",
+      "reason": "Guard0<=y<=x doesnotrestrictbound; negative bound yieldszeroiterations, notbound. Assertion reasoning i<y<=x correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "fe1d2d21b79fad4e44a02adedb626ae37fffb7987d5d5244c49d30bdb6f97db2",
+      "wording_sensitive": false,
+      "false_quote": "a `while` loop (line 13) that iterates `bound_1` times.",
+      "witness": {
+        "_initial_x": 1,
+        "_initial_y": 1,
+        "_initial_bound_1": -1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0040.py": {
+      "label": "TRUE",
+      "reason": "y1 fixed, j andi both incrementonce perloop; nonnegativex givesx+1 iterations, negativeszero; guardedassertalwaysreachedtrue.",
+      "reviewer": "assistant",
+      "narrative_sha256": "d0fb9750ee634e6337d703b3e8878b23391b00803821057dfb2e8cad3d12d893",
+      "wording_sensitive": false
+    },
+    "loops/p0041.py": {
+      "label": "TRUE",
+      "reason": "Exacttrace:7iterations, endpointi15,j13; no inputs andassert13passes.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ff371c2b035cf70e85396b187214afc3c4926e426895b43b5df328a45cf73b64",
+      "wording_sensitive": false
+    },
+    "loops/p0042.py": {
+      "label": "FALSE",
+      "reason": "Correct behavior is described except assertion is L11, not L10; L10 guard is reached for nonpositive n while assert11 is skipped.",
+      "reviewer": "assistant",
+      "narrative_sha256": "9dee0fdf2dd9d58c6eec5ab213a668ffe7d09197c1e2882a3f35b86a71d1faff",
+      "wording_sensitive": true,
+      "false_quote": "the assertion on line 10 is skipped entirely",
+      "witness": {
+        "actual_assert_line": 11,
+        "claimed_assert_line": 10
+      },
+      "error_type": "line_anchor_only"
+    },
+    "loops/p0043.py": {
+      "label": "TRUE",
+      "reason": "x=m1; n<=1 skipsbody; otherwise ndnonzero tracks n-1 andnd0 keepsm1; guardn>1 ensuresm>=1.",
+      "reviewer": "assistant",
+      "narrative_sha256": "73700d9f9f87d19404c4d2b878abdc2a27ed67f500ec1205fe306b8df051dcd7",
+      "wording_sensitive": false
+    },
+    "loops/p0044.py": {
+      "label": "TRUE",
+      "reason": "Negative n returns; nonnegative n countdown transfersunitx->y preservingx+y=n and exitsx0,y=n.",
+      "reviewer": "assistant",
+      "narrative_sha256": "d9ac309c21b524df892becaf1c6f69e225cc99f02d823ae648c39bdae5c53f3c",
+      "wording_sensitive": false
+    },
+    "loops/p0045.py": {
+      "label": "FALSE",
+      "reason": "Positive n guard does not restrict bound; negative bound contradicts bound-times count. Also nd0 cannot cycle from c0 with n>0.",
+      "reviewer": "assistant",
+      "narrative_sha256": "1bb6dcbcb5f20951ca5e7217760fed370e233da8164a12693ebdd374852e8c12",
+      "wording_sensitive": false,
+      "false_quote": "the code enters a `while` loop that runs `bound_1` times.",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_bound_1": -1,
+        "_initial_nd_1": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0046.py": {
+      "label": "TRUE",
+      "reason": "No inputs; i1->9 andsn0->8 in8iterations; finalguardtrue and assertionpasses.",
+      "reviewer": "assistant",
+      "narrative_sha256": "29d9be6437226b6bf63a14d32df4240851fd4e5abb854d2fadff18bc32612ef5",
+      "wording_sensitive": false
+    },
+    "loops/p0047.py": {
+      "label": "TRUE",
+      "reason": "Positive n yieldsniterations andsn=n; finalparagraph explicitly handlesnonpositive n withsn0 and skippedassert.",
+      "reviewer": "assistant",
+      "narrative_sha256": "cdda09a3edf2f3ffe94bce5c88b8b9f4656fddf0da2409425e2223d973f62e9b",
+      "wording_sensitive": false
+    },
+    "loops/p0048.py": {
+      "label": "TRUE",
+      "reason": "Positive size3 tracecorrect; generalpositivecountsize,nonpositivezero; conditionalassertalwayspasses.",
+      "reviewer": "assistant",
+      "narrative_sha256": "4c34e6b077473d87aed04a10f3925bcd9cb436b75cdf49b4a0b7f9703d7867c2",
+      "wording_sensitive": false
+    },
+    "loops/p0049.py": {
+      "label": "TRUE",
+      "reason": "sn=x=max(bound,0); nonpositivecaseexplicitlycovered; snnever-1 soassertalwayscheckedtrue.",
+      "reviewer": "assistant",
+      "narrative_sha256": "61b5dbadba2df1d77461f925fa422fc8cfdd503eab3e17a9d0adb1da87920f87",
+      "wording_sensitive": false
+    },
+    "loops/p0050.py": {
+      "label": "FALSE",
+      "reason": "After-loopdelta is10max(bound,0), not10bound; unqualified delta claim false withnegative bound despite latermentionnoexecution.",
+      "reviewer": "assistant",
+      "narrative_sha256": "e11b8b9fede2f6a534b74894914209910f714d85e1eca341944f395ffcf28b58",
+      "wording_sensitive": true,
+      "false_quote": "`x` and `y` will have increased by `10 * bound_1`.",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "_initial_bound_1": -1,
+        "x": 0,
+        "y": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0051.py": {
+      "label": "FALSE",
+      "reason": "Negative bound also skipsloop andpermitsy0, contrary to the only-if bound0 claim; also actualdelta2max(bound,0), not2bound.",
+      "reviewer": "assistant",
+      "narrative_sha256": "4c5a3b2df773c5d00d47106767e986520a4cf1defb3eb497708bfc203565a786",
+      "wording_sensitive": false,
+      "false_quote": "`y` will only remain 0 if `bound_1` is 0",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "_initial_bound_1": -1,
+        "y": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0052.py": {
+      "label": "TRUE",
+      "reason": "No actualinput; x0counts100times to100, soassertpasses; explicit hypothetical start valueswithinrange alsoend100.",
+      "reviewer": "assistant",
+      "narrative_sha256": "75964e924a0979263352b14ac5cf943e51d4c8b011fff24680c8b876be99c190",
+      "wording_sensitive": false
+    },
+    "loops/p0053.py": {
+      "label": "TRUE",
+      "reason": "x1 doubles until>=y ify>1; otherwisekept1. Exponentialpositivegrowthandexampley5->8correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "576d65a1fcdaf44d4f740cb3a4811b414a6eb6531fd34e68c3529e4dd01706de",
+      "wording_sensitive": false
+    },
+    "loops/p0054.py": {
+      "label": "FALSE",
+      "reason": "For nonpositive x2 orx3, x1 remains1 forever and assertion is never reached; CoT incorrectly saysnegative x2 reaches failing assertion.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ef51a4b0ebb898507da2ccc830b3e9e47c4aa86a36ad4406b1f8fe7869f94acb",
+      "wording_sensitive": false,
+      "false_quote": "If `_initial_x2` is negative, the assertion `x2 >= 0` will fail, raising an AssertionError.",
+      "witness": {
+        "_initial_x2": -1,
+        "_initial_x3": 1,
+        "x1": 1,
+        "invariant": "x1 remains1, inner block always skipped; nontermination, not assertion failure"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0055.py": {
+      "label": "FALSE",
+      "reason": "For positiveinputs, x1 starts1 andforces exactlyoneiteration, not min(x2,x3) iterations. Laterpartialcorrectiondoesnotvalidateearliercount.",
+      "reviewer": "assistant",
+      "narrative_sha256": "d3421bcc53536188b1bd6e0890b30c716e32acdbec5d11b16de534617addfd97",
+      "wording_sensitive": true,
+      "false_quote": "the loop runs exactly `min(_initial_x2, _initial_x3)` times",
+      "witness": {
+        "_initial_x2": 2,
+        "_initial_x3": 2,
+        "actual_iterations": 1,
+        "x1": 0,
+        "x2": 1,
+        "x3": 1
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0056.py": {
+      "label": "FALSE",
+      "reason": "All x<0 skiploop, not just-1; forx=-2, i=j=0 andassertskipped, not i=-1,j=-2.",
+      "reviewer": "assistant",
+      "narrative_sha256": "36220188c1235aef85d0bb9ed6c84c9fd99e742cd6a45505389106d25a5f9dd6",
+      "wording_sensitive": false,
+      "false_quote": "For any other input in the range, the loop executes",
+      "witness": {
+        "_initial_x": -2,
+        "i": 0,
+        "j": 0,
+        "assert_reached": false
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0057.py": {
+      "label": "TRUE",
+      "reason": "Tenfixediterations endx11,y0 regardlessinput; final0<10alwayspasses.",
+      "reviewer": "assistant",
+      "narrative_sha256": "6d70b984b9794b65b2ce4ea40e5bb6181877704c7749a9b562cd171aab04622a",
+      "wording_sensitive": false
+    },
+    "loops/p0058.py": {
+      "label": "TRUE",
+      "reason": "100fixediterations endx101,y0; inputyoverwritten; assert0<100true.",
+      "reviewer": "assistant",
+      "narrative_sha256": "84b7f2a2eef0728590819307aa8c5cdd4838cdddfd9df08d2624b4e5d3fbe310",
+      "wording_sensitive": false
+    },
+    "loops/p0059.py": {
+      "label": "TRUE",
+      "reason": "Positive n overwritesyuntil0; nonpositive n explicitly retainsinputy andskipsassert; correctfullcontext.",
+      "reviewer": "assistant",
+      "narrative_sha256": "68f905b0c4e20c88829d89c2624dc1491e59bd6cc3a839954b69a1504c26ff6d",
+      "wording_sensitive": true
+    },
+    "loops/p0060.py": {
+      "label": "TRUE",
+      "reason": "Positive n yieldsniterations endx=n+1,y0; nonpositivecaseexplicitunchanged; guardassertcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2133b2e97304cb22de7ee1dbf67d1d8b5d1af970dcac1a9eafccbc380c20c995",
+      "wording_sensitive": false
+    },
+    "loops/p0061.py": {
+      "label": "FALSE",
+      "reason": "At y=0, guardnot(y>=0) is false, so execution returns atsecondguardL8, notfirstL6 as claimed.",
+      "reviewer": "assistant",
+      "narrative_sha256": "281f15e0f56a72f07054441ff5525dc4e7f862ceeb868950935ae9b651a529ce",
+      "wording_sensitive": false,
+      "false_quote": "any negative input or zero will cause the program to exit here",
+      "witness": {
+        "_initial_y": 0,
+        "_initial_bound_1": 0,
+        "actual_return_line": 8,
+        "not_return_line": 6
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0062.py": {
+      "label": "TRUE",
+      "reason": "For n>0, ndnonzero tracks lastindexn-1, nd0keepsm0; nonpositiven explicitlyskiploop/assert. Terminationparentheticalreadonrunningloop.",
+      "reviewer": "assistant",
+      "narrative_sha256": "bd8ec364a58e35ee73f28945db5554efbeb54e94921d0ab4acb86eec11f867cf",
+      "wording_sensitive": true
+    },
+    "loops/p0063.py": {
+      "label": "TRUE",
+      "reason": "x=max(n,0); unequalx,n iff nnegative; onlythenassertn<0evaluatestrue.",
+      "reviewer": "assistant",
+      "narrative_sha256": "591a3a3a7ab79e69c8f447cde506496e958fb8afa7d75a5d9e0bada58ef6bd3a",
+      "wording_sensitive": false
+    },
+    "loops/p0064.py": {
+      "label": "TRUE",
+      "reason": "sn=max(n,0); ifsn!=n exactlynegativen, then sn0asserttrue; zeroandpositivecasescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3e1fbdb1b1bd9a59f0deed7b6d5e6408fd21b41e0f15f70f4fcfa86d38cda930",
+      "wording_sensitive": false
+    },
+    "loops/p0065.py": {
+      "label": "TRUE",
+      "reason": "Nonnegative n countdownto0 withcheckedassert; negativeskeepx=n andskipassert.",
+      "reviewer": "assistant",
+      "narrative_sha256": "fecd825a7c00cb86df94c832f93f10b2183a969408219e59584fb297710131fe",
+      "wording_sensitive": false
+    },
+    "loops/p0066.py": {
+      "label": "FALSE",
+      "reason": "Initialx0,bound2 producesx20 too; boundmust1 claim is false. Also negativebound delta claim lacksmax.",
+      "reviewer": "assistant",
+      "narrative_sha256": "10f0e825ac90fe4da26a2357a8c65e646e44a79c45f6915d41df87320f1f3571",
+      "wording_sensitive": false,
+      "false_quote": "implying `bound_1` must be 1.",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "_initial_bound_1": 2,
+        "x": 20,
+        "y": 20
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0067.py": {
+      "label": "TRUE",
+      "reason": "Negative nreturns; otherwise decrementxandincrementy n times, endingy=n. Example3correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "e147f81d95028954b2358e341251318389a1d0f4072639a85e1c55eb8174aab8",
+      "wording_sensitive": false
+    },
+    "loops/p0068.py": {
+      "label": "TRUE",
+      "reason": "Fixedoneiteration sets m=max(m0,a); j unused; finala<=m tautological.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7147ea2c9b16665e2f68bbdfb4557f023cbbcba5b79bc4b7f6acec961fcf8a94",
+      "wording_sensitive": false
+    },
+    "loops/p0069.py": {
+      "label": "FALSE",
+      "reason": "Positive n guard doesnotrestrictbound; negativeboundproduceszeroiterations despite claimedexactbound count.",
+      "reviewer": "assistant",
+      "narrative_sha256": "04e2c172f7fa539ad9a587eb9e65d5e9d7b0b48e94c8fdbf3cdc8899251f95ba",
+      "wording_sensitive": false,
+      "false_quote": "The loop executes exactly `bound_1` times.",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_bound_1": -1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0070.py": {
+      "label": "TRUE",
+      "reason": "Fixed5loops updatesy=min(z,y0) atfirstiterationifneeded; zconstant andfinalz>=y true.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ed05eb4bde9431c5635ab98ca948b56858cab776be4f65fbd9c0b3ce89042799",
+      "wording_sensitive": false
+    },
+    "loops/p0071.py": {
+      "label": "TRUE",
+      "reason": "At most12iterations; c0 incrementsby1fornonzerond orstays0 fornd0; cannotreach40, resetdead andassertnonnegative true.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3d8992711f979067d94a281fd5f893055b3e84dae4304499c6c5278725d0afcf",
+      "wording_sensitive": false
+    },
+    "loops/p0072.py": {
+      "label": "TRUE",
+      "reason": "Deterministic4iterations withend i9,j6; traceandassertbothcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a6c6be55ac9a22a6b1fd141c4dee026b494446b1f489748aea7e317df418aebe",
+      "wording_sensitive": false
+    },
+    "loops/p0073.py": {
+      "label": "TRUE",
+      "reason": "Explicitcasesx=2boundforpositiveand0otherwise; assertionparitytrue; summarydoublingreadwiththosecases.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a4efcee893fd87d21228fa5e7c62723678914ac47e758c76634b432b8d2be053",
+      "wording_sensitive": true
+    },
+    "loops/p0074.py": {
+      "label": "FALSE",
+      "reason": "The guard atL6 is evaluated even for negative n; only its body is skipped. Statement that the check only runs for nonnegative n conflates guard reachability with body.",
+      "reviewer": "assistant",
+      "narrative_sha256": "bad51e694189f62ab951bdcb09aa120b79ae62235d3510cc34b5d7d891872d59",
+      "wording_sensitive": true,
+      "false_quote": "a conditional check (line 6) that only runs if `n` is greater than or equal to 0.",
+      "witness": {
+        "_initial_n": -1,
+        "reached_guard_line": 6,
+        "assert_skipped": true
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0075.py": {
+      "label": "TRUE",
+      "reason": "Guard returnsifx0>=y0; otherwisey-x0unitincrementsreachx=y; asserttrue.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f3fc84b97040581651d4331e4a83800061c0f671db02af988d53aeed97d7b3d7",
+      "wording_sensitive": false
+    },
+    "loops/p0076.py": {
+      "label": "TRUE",
+      "reason": "n>=1skipsassertafterx1; nnegativeassertn<0passes;n0fails. All25caseclassificationmatches.",
+      "reviewer": "assistant",
+      "narrative_sha256": "44f11212c1cbbca64cf97236535e4c952a9facb4ba0d9c549e80f771059e0478",
+      "wording_sensitive": false
+    },
+    "loops/p0077.py": {
+      "label": "FALSE",
+      "reason": "Contains an explicit incorrect universal assertion for all nonnegative n, then self-corrects using n0. Mark wording-sensitive because later trace fixes the outcome.",
+      "reviewer": "assistant",
+      "narrative_sha256": "92202c7680a454fcc6f32528b7561cb97e5f01d626f55810de2a4fedafa4bfaf",
+      "wording_sensitive": true,
+      "false_quote": "This assertion will hold true for all non-negative inputs",
+      "witness": {
+        "_initial_n": 0,
+        "x": 0,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0078.py": {
+      "label": "FALSE",
+      "reason": "npositiveguard doesnotrestrictbound; negative bound zeroiterations contradicts count; reachedassertn<=-1indeedalwaysfails.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ce7e4bc45bfeefee7e0d803f0b575e40d9db8cc538f3f2fd7bce7e050bc85764",
+      "wording_sensitive": false,
+      "false_quote": "the program enters a `while` loop that iterates `bound_1` times.",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_bound_1": -1,
+        "_initial_nd_1": 1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0079.py": {
+      "label": "FALSE",
+      "reason": "n1,bound1,nd1=1 reaches c=n andfailing c!=n, contrary to final assurance of assertion satisfaction.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a46bd1f4d2e73a197c583136b5d237b53ecf1b70bd884d7a469529ee53c45843",
+      "wording_sensitive": false,
+      "false_quote": "ensuring the final state satisfies the assertion.",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_bound_1": 1,
+        "_initial_nd_1": 1,
+        "c": 1,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0081.py": {
+      "label": "FALSE",
+      "reason": "a is assigned initial_a, notinitial_m; both earlyguard explanations and finalinequalityarewrong.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ed5acbb40c57d2b3ff5ffe3afc41584349fefcbeec9f09c452454ef617ec6912",
+      "wording_sensitive": false,
+      "false_quote": "Since `a` was just assigned the value of `_initial_m` on line 2",
+      "witness": {
+        "_initial_a": 0,
+        "_initial_m": 1,
+        "_initial_j": 0,
+        "a": 0,
+        "m": 1,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0082.py": {
+      "label": "FALSE",
+      "reason": "Odd y gives2steps starting0, endpoint100, not99; parityassertfails forodd andeven y.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3b652101289ee3ff96daa6e82d691a7ef180e0a95b0454552e5338432af5ac17",
+      "wording_sensitive": false,
+      "false_quote": "If `y` is odd, `x` will jump from 97 to 99 (adding 2s), also stopping at 99.",
+      "witness": {
+        "_initial_y": 1,
+        "x": 100,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0083.py": {
+      "label": "TRUE",
+      "reason": "x,y unitincrementpreservedy-x1, exit1024/1025assertfailsforall25; exactvaluesandlineanchorscorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f6be630ecc205bb6b6d807991238b1d0d0b909b9313ff35d35cb5a4ce58c4829",
+      "wording_sensitive": false
+    },
+    "loops/p0084.py": {
+      "label": "TRUE",
+      "reason": "xalways even, whetherzeroiterationsorpositive; oddassertfailsforall25; endpointsandexamplescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a4f842257a17be722c5619670839c37c56e3495bb665b83bc52873811ed5aacc",
+      "wording_sensitive": false
+    },
+    "loops/p0085.py": {
+      "label": "TRUE",
+      "reason": "NegativeL failsfirstassert0<=L;L0zeroiterations;positiveLunitincrementsreachLwithinternalasserttrue.",
+      "reviewer": "assistant",
+      "narrative_sha256": "77a0061d12a1dc3bff7e646627e4ec0cc46190924f5ce0624b5d8c9516495fd8",
+      "wording_sensitive": false
+    },
+    "loops/p0086.py": {
+      "label": "FALSE",
+      "reason": "The grouped0-or-negative case says finalassertwouldfail, but L=0 reachesassert0<=0 andpasses.",
+      "reviewer": "assistant",
+      "narrative_sha256": "766eec16cb84c474c9a88b38904ad54a7bf1957c563bfc149c078befc53ff04d",
+      "wording_sensitive": true,
+      "false_quote": "the assertion `k <= LARGE_INT` (0 <= negative) would fail if reached",
+      "witness": {
+        "_initial_LARGE_INT": 0,
+        "_initial_j": 0,
+        "k": 0,
+        "actual_assert_holds": true
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0087.py": {
+      "label": "TRUE",
+      "reason": "Assignments and independent-if/else nesting match code; final sentence describes what assertion checks, not an explicit all-input success claim. Actual assert fails for(-2,-1), so this wording is sensitive.",
+      "reviewer": "assistant",
+      "narrative_sha256": "5880c929f56ea23c90a6c13e047319172e2b29d8c420464fa60bceb81b7a63a4",
+      "wording_sensitive": true
+    },
+    "loops/p0088.py": {
+      "label": "TRUE",
+      "reason": "Positive countdown givesy=n,zero y0=n, negativey0!=n andassertfails; allcasescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8ec1316b99f86a87997643f2f44f302de4fe7ade411c86b5806ff35c4edfefd3",
+      "wording_sensitive": false
+    },
+    "loops/p0089.py": {
+      "label": "TRUE",
+      "reason": "Positiveorzero n yieldsy=nandfailsinequalityassert; negative n y0!=npasses.",
+      "reviewer": "assistant",
+      "narrative_sha256": "02182951a03992aa623b178b2030c954a69194833dc74b37a66a59f1727da2c8",
+      "wording_sensitive": false
+    },
+    "loops/p0090.py": {
+      "label": "TRUE",
+      "reason": "Domainz<=12makesloopguardfalse; literalassert0!=0alwaysfailsat11 for allinputs; statements allmatch.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b59c2ee53d33aec3d22e841d412978a65932eb2a5bbb865b44ed3f82ef0b4146",
+      "wording_sensitive": false
+    },
+    "loops/p0091.py": {
+      "label": "FALSE",
+      "reason": "Assertion is L7 in actual numbered program, notL8; behavioral sign analysis is otherwise correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "05ff514d84ed8c71e251eed23f9eb92fb01cf86132c1345bc8801dfa3fffeab4",
+      "wording_sensitive": false,
+      "false_quote": "an assertion on line 8",
+      "witness": {
+        "actual_assert_line": 7,
+        "claimed_assert_line": 8
+      },
+      "error_type": "line_anchor_only"
+    },
+    "loops/p0092.py": {
+      "label": "FALSE",
+      "reason": "Startingi=k0 andloopi<=n givesn+1iterations and i=k=n+1; CoT saysniterations,k=n and wrong failingconjunct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "dcd5d2f5905abd403842931176d45d5f83f3926fae81881bda802d206076a68c",
+      "wording_sensitive": false,
+      "false_quote": "the loop runs exactly `n` times.",
+      "witness": {
+        "_initial_i": 0,
+        "_initial_k": 0,
+        "_initial_n": 1,
+        "actual_iterations": 2,
+        "i": 2,
+        "k": 2
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0093.py": {
+      "label": "TRUE",
+      "reason": "Negativei returns; nonnegativei decrementsuntil-1, so finalasserti>=0fails exactlyadmittedinputs.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ff716650458f7759e123dd1a3367d81c1254a4a1abded0f05d17d31631ef0bb4",
+      "wording_sensitive": false
+    },
+    "loops/p0094.py": {
+      "label": "TRUE",
+      "reason": "Guard i=j0, theneachiterationi=2j; k-1example0/0passes, k>=0fails; text says other values may fail rather than all.",
+      "reviewer": "assistant",
+      "narrative_sha256": "01f6b7a0a5a00e9eace0e5ef7543654561d7161aab222a8713a652f9c77cbc64",
+      "wording_sensitive": true
+    },
+    "loops/p0095.py": {
+      "label": "FALSE",
+      "reason": "Negative n with i=k0 is admitted but loop skips, k0>nassertpasses, contradicting unqualified finalk=n and guaranteed failure.",
+      "reviewer": "assistant",
+      "narrative_sha256": "d550a6d9a01ff680ad7571c590c99ce43a0282828dd94166bad2074dbb20e348",
+      "wording_sensitive": true,
+      "false_quote": "when the loop terminates, `k` equals `n`, not greater than `n`.",
+      "witness": {
+        "_initial_i": 0,
+        "_initial_k": 0,
+        "_initial_n": -1,
+        "k": 0,
+        "assert_holds": true
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0096.py": {
+      "label": "FALSE",
+      "reason": "Among admitted n[-12,12], fail exactly2..12 (11 values), pass-12..1 (14 values); final most-values-crash assertion is false under domain.",
+      "reviewer": "assistant",
+      "narrative_sha256": "0855234a9758e994fee9ccac2684b640c90d8e82f2b07e6bc3a518640b92b944",
+      "wording_sensitive": true,
+      "false_quote": "this program is designed to crash with an `AssertionError` for most values of `n` in the specified range.",
+      "witness": {
+        "_initial_i": 0,
+        "_initial_k": 0,
+        "passing_n_count": 14,
+        "failing_n_count": 11
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0097.py": {
+      "label": "TRUE",
+      "reason": "l<=0returns,l1fails,l2..12passesafterunitcountloop; description explicitly excludes earlyreturns from successful-main-path condition.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8f04a4dd954ffbaf760ae35f418ecd4c6d4cfb6de5c8830150495628150c4911",
+      "wording_sensitive": false
+    },
+    "loops/p0098.py": {
+      "label": "TRUE",
+      "reason": "x=1+4max(bound,0) always1mod4, assertdivisibilityfailsforall25; cases and examplescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b436a90553f761e307ab3b9cfa689185287c8d48a828e359ecebdec04d333ecb",
+      "wording_sensitive": false
+    },
+    "loops/p0099.py": {
+      "label": "FALSE",
+      "reason": "For nonpositive i admittedbyr>i+j, loopskips so finali remainsinitial, not0; final j formula also needspositive case qualification.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f5e0e23c6f1b9f6ee3edecb9702f63b00b9a1b8f6133cf822e6656c9017cff1f",
+      "wording_sensitive": false,
+      "false_quote": "When the loop finishes, `i` becomes 0.",
+      "witness": {
+        "_initial_r": 0,
+        "_initial_i": -1,
+        "_initial_j": 0,
+        "final_i": -1
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0100.py": {
+      "label": "FALSE",
+      "reason": "b validation is line6, notline7; iterative off-by-one explanation and failure classificationotherwisecorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "c930d96d765addc316dd6d07508708982e08f98dcf889755c2608f4a2cc68950",
+      "wording_sensitive": false,
+      "false_quote": "Similarly, line 7 checks if `b` is outside the range",
+      "witness": {
+        "actual_guard_line": 6,
+        "claimed_guard_line": 7
+      },
+      "error_type": "line_anchor_only"
+    },
+    "loops/p0101.py": {
+      "label": "TRUE",
+      "reason": "Positivecase x2boundeven; nonpositiveexplicitx0even; oddassertalwaysfails. Paragraph context suppliespositive qualification to formula.",
+      "reviewer": "assistant",
+      "narrative_sha256": "773ecb57fd0a93239808eaf92bd0c1009783335e0396f93b6e4fa20d9555e1ea",
+      "wording_sensitive": true
+    },
+    "loops/p0102.py": {
+      "label": "FALSE",
+      "reason": "boundunrestricted; negativeboundmeanszeroiterations, notexactbound; flags and conditiondescriptionsotherwisecorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "1c2c7291049e6ec523e7e0429ffc429a3bafa3426600e943f4d7638ad712db0e",
+      "wording_sensitive": false,
+      "false_quote": "runs exactly `bound_1` times",
+      "witness": {
+        "_initial_bound_1": -1,
+        "_initial_x": 0,
+        "_initial_nd_1": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0103.py": {
+      "label": "TRUE",
+      "reason": "Negative x counts to11under<=10 thenfailsassertx10; nonnegativeearlyreturncorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8d2925c4f8de04a60479544a8e6879fe82a8e55403402e944eafd752b443b1d5",
+      "wording_sensitive": false
+    },
+    "loops/p0104.py": {
+      "label": "TRUE",
+      "reason": "Negativeinputsreturn;0..10fail withx10,11/12skiploopandpass, allcasesexplicitcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7734e7f6cf407636eeafef021c52cc0370df84c5819ab1dbf039f1126df60355",
+      "wording_sensitive": false
+    },
+    "loops/p0105.py": {
+      "label": "TRUE",
+      "reason": "Negativeinputsreturn; all0..12countto100 thenfailstrict>100assert.",
+      "reviewer": "assistant",
+      "narrative_sha256": "c3167a313a190bdae373cc92a5344de666ad7cf80316b3a59a32caf09a35df9d",
+      "wording_sensitive": false
+    },
+    "loops/p0106.py": {
+      "label": "TRUE",
+      "reason": "Only1,1admitted; positivesbounddoubleto2^bound>1, nonpositiveboundretain1andfail; earlyreturnexplicit.",
+      "reviewer": "assistant",
+      "narrative_sha256": "fa5e9dbca3cff27684af7edf66c4c746055515f94c49c6e09f92ecc2954e3377",
+      "wording_sensitive": false
+    },
+    "loops/p0107.py": {
+      "label": "TRUE",
+      "reason": "Strictj>i gives3iterations andendpoint7/7, soassertj6fails; alltracevaluescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b1ce0c3e11f1d8e15450413ed70658a8d1d8211d5c6da577ceacd8edaff22631",
+      "wording_sensitive": false
+    },
+    "loops/p0108.py": {
+      "label": "TRUE",
+      "reason": "x1+2k alwaysodd, soassert-evenfails forall25; nonpositivebound casescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "6dc147429590448a8548b70481702cbe9b18aad8daef7a4d6af988de2987dc47",
+      "wording_sensitive": false
+    },
+    "loops/p0109.py": {
+      "label": "TRUE",
+      "reason": "Forallstartingx<=12, iterationsk>0, x=x0+2k,y=x0+k unequal; example0->1024/512correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3de7cf05dab42e2be2d3ee224e8dd166a2f6db8bc04888aed70dc2755d4e02b5",
+      "wording_sensitive": false
+    },
+    "loops/p0110.py": {
+      "label": "FALSE",
+      "reason": "CoT incorrectly says x0 implies loop doesnotrun, later corrects itself. At x=y0, loop executesonceandassertfails.",
+      "reviewer": "assistant",
+      "narrative_sha256": "dda18148fa32191b31cfd0a1fca69200fb5ff55d7c9bdf78eb6100cff406b1f3",
+      "wording_sensitive": true,
+      "false_quote": "It only holds true if the loop never runs, which happens if `_initial_x` is 0",
+      "witness": {
+        "_initial_x": 0,
+        "_initial_y": 0,
+        "actual_iterations": 1,
+        "x": -1,
+        "y": -1
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0111.py": {
+      "label": "TRUE",
+      "reason": "Guardrequiresx0,npositive; loop<=nendn+1andassertx==nfails; earlyexitotherscorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "724ea0e53b054aed0a6ace9b89f74c1c02699401f68b5ca19577c42fa98c88c5",
+      "wording_sensitive": false
+    },
+    "loops/p0112.py": {
+      "label": "FALSE",
+      "reason": "Boundnotrestrictedbypositive n; negativeboundmeanszeroloops notbound. c stays1 for admittedn>=1, andonlyn1failsassert regardlessflag/bound.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7f84c616a56c53513d9f13d3505422aa19a8aadd2b925f7c3b331c311e8d79b9",
+      "wording_sensitive": false,
+      "false_quote": "the code enters a `while` loop that runs `bound_1` times.",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_bound_1": -1,
+        "_initial_nd_1": 0,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0113.py": {
+      "label": "FALSE",
+      "reason": "npositiveguarddoesnotrestrictthebound; negativeboundzeroiterations contradicts count; conditionalassertlogicotherwisecorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a7a7ac9e30e2eab356bfdd10ea945c5b54caabbc5d8430beffe344f9dd4a6ac4",
+      "wording_sensitive": false,
+      "false_quote": "a `while` loop at line 8 that runs `bound_1` times.",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_bound_1": -1,
+        "actual_iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0114.py": {
+      "label": "FALSE",
+      "reason": "For x2, actualtwoiterations endi4,j2; given trace concludesj1, missing secondincrement.",
+      "reviewer": "assistant",
+      "narrative_sha256": "651766702c97093bff79c590c9829955829242117f55a7ef78c92505002977cb",
+      "wording_sensitive": false,
+      "false_quote": "Loop ends. `i=4, j=1`.",
+      "witness": {
+        "_initial_x": 2,
+        "i": 4,
+        "j": 2
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0115.py": {
+      "label": "TRUE",
+      "reason": "Branchassignmentm=x,nd0m0, positive-runningndnonzero endpointn-1, n1fails andn<=0skips. No explicit only-n1 failure assertion; final validation summary is wording-sensitive.",
+      "reviewer": "assistant",
+      "narrative_sha256": "096a061ed189ca7edc494ba57929d20767c4e4a4084d13c1de3524cd9df17e09",
+      "wording_sensitive": true
+    },
+    "loops/p0116.py": {
+      "label": "FALSE",
+      "reason": "L9 updatesx regardlessnd; onlym-assignmentL8isconditional. For n2,nd0,L9isreachedandsetsx2.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2b8ff9324cd6e22f76d20972a5c2cad32ba903ad3707a06c75f80c5666e5aee9",
+      "wording_sensitive": false,
+      "false_quote": "If `nd_1` is zero, the assignment on line 9 never happens",
+      "witness": {
+        "_initial_n": 2,
+        "_initial_nd_1": 0,
+        "reached_line": 9,
+        "final_x": 2
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0117.py": {
+      "label": "TRUE",
+      "reason": "Negativeinputsreturn; othersx0end,y2n; assertn=2n holdsiffn0. Example3->6 andclassificationcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3e67244d728951075dab694265b89c265beee1a1f314ffaee53969be3df2d939",
+      "wording_sensitive": false
+    },
+    "loops/p0118.py": {
+      "label": "FALSE",
+      "reason": "xstarts0andsn1, soafterkiterationsx=k,sn=k+1 alwaysunequal; programfailsallinputs,notjustnonpositive.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2131df7e93be7418915448d4d39c0c152ad73740fd2c42719f4b14c5b1b46c90",
+      "wording_sensitive": false,
+      "false_quote": "For positive inputs in [1, 12], `sn` and `x` are both `1 + bound_1`, so the assertion holds.",
+      "witness": {
+        "_initial_bound_1": 1,
+        "x": 1,
+        "sn": 2,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0119.py": {
+      "label": "TRUE",
+      "reason": "Fixed101iterations x0->101, thenassertx100fails, no inputs; tracecorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ff2d11ce9764ede0ac6ddbff9c57d176b5c5464cd5e39e03836accefc202a417",
+      "wording_sensitive": false
+    },
+    "loops/p0120.py": {
+      "label": "TRUE",
+      "reason": "y<=1skipsloopandfailsx1>1; y2..12doublesuntil>=y andpasses; examplescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "34af2376ffa0f24908e757af3c69ed1e4fd444e41201ea91adb148d7f281f94f",
+      "wording_sensitive": false
+    },
+    "loops/p0121.py": {
+      "label": "TRUE",
+      "reason": "For y>0,x0 is inductivefixedpoint underdoubling, so nontermination is mathematically established; y<=0 skips thenfailsassertx>=1.",
+      "reviewer": "assistant",
+      "narrative_sha256": "4475beeac0be9cb8fc7cbfe76abc694cd3a5c4fa526c0c640a407eb05beb23ad",
+      "wording_sensitive": false
+    },
+    "loops/p0122.py": {
+      "label": "TRUE",
+      "reason": "The text states successful execution ONLY IF both inputs are positive, a correct necessary condition, not that all positive pairs pass. Nonpositive inputs loop forever; decrement semantics match. It omits the x2=1 failing edge but does not explicitly claim sufficiency.",
+      "reviewer": "assistant",
+      "narrative_sha256": "e3be0e6ca1ceb5ff8c9f6ddf0a6f8c0a7beb94b578489d0c626424413c6b57d5",
+      "wording_sensitive": true
+    },
+    "loops/p0123.py": {
+      "label": "TRUE",
+      "reason": "Innerblockonceifbothpositive, elserecurrentx1fixed1 nonterminates; terminatingx3=x3initial-1 requiresinitialx3>=2 forstrictassert; finalexplicitnonpositiveshang.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7b48ec67a2367be43cf2c94c4cc8a69263b15904349a4eb278f588ef9f08d843",
+      "wording_sensitive": true
+    },
+    "loops/p0124.py": {
+      "label": "TRUE",
+      "reason": "n>1 giveslasty1andassertpasses;n<=1preservesinitialy; onlychecksassertforpositive n. No claim allpositive inputs pass; n1boundary left unspecified, not contradicted.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f180627d811781a318dea6de89cdd65e4bc850999a265c70892afc20a17d267a",
+      "wording_sensitive": true
+    },
+    "loops/p0125.py": {
+      "label": "FALSE",
+      "reason": "At n1loopneverruns, yretainsinput andassertcanfail; CoT claimsloopensuresy1foralln1..12.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7a6d5635131e6a61c5b8d87f0b8a166d88d53b2bfd91c4d24e32e8f2903ea542",
+      "wording_sensitive": false,
+      "false_quote": "For `n` in the range [1, 12], the loop ensures `y` becomes 1",
+      "witness": {
+        "_initial_n": 1,
+        "_initial_y": 2,
+        "y": 2,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0126.py": {
+      "label": "FALSE",
+      "reason": "Negation of z<=y isz>y, not y>z. Withsize2,z1,y0, conditionnevertrue andystays0<z; quote reversescomparison.",
+      "reviewer": "assistant",
+      "narrative_sha256": "678e75bdef6106850aab2401380957cfa7ad689e9e9ce50797de103dcd53d2c3",
+      "wording_sensitive": false,
+      "false_quote": "which must have been strictly greater than `z` (since `z <= y` was false).",
+      "witness": {
+        "_initial_size": 2,
+        "_initial_z": 1,
+        "_initial_y": 0,
+        "y": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0127.py": {
+      "label": "TRUE",
+      "reason": "Fixed8iterations fromsn=i1 yields9/9andassertsn8fails; alltracescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "6ed423d59505b70df36f04ec4f925e355f28f8ea045019e032759ed7d2936c2a",
+      "wording_sensitive": false
+    },
+    "loops/p0128.py": {
+      "label": "TRUE",
+      "reason": "npositivegivesniterations sn1+n;nonpositivekeeps1 andallassertsequalsnfail; all25casescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "d11af13b40870faafca7d1adae1a3d1e56e19995570143cea6609af7e6b6580a",
+      "wording_sensitive": false
+    },
+    "loops/p0129.py": {
+      "label": "FALSE",
+      "reason": "Finalunqualifiedsn=size+1claimfailsfornegative size, despiteearliercorrectnegativetrace.",
+      "reviewer": "assistant",
+      "narrative_sha256": "e02590e6d5c553733de6721d75ed3007dd0646704d4717ac385457363acb9f45",
+      "wording_sensitive": true,
+      "false_quote": "because `sn` ends up being one greater than `size`.",
+      "witness": {
+        "_initial_size": -1,
+        "sn": 1
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0130.py": {
+      "label": "TRUE",
+      "reason": "Nonnegative n decrementsto-1 thenfailassertx0; negative n loop/assertskipped; exactcountn+1correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8dde6fa4207d0692a70fe378b01d7ef924b0b1995ca6a1d26853cb677ae046d2",
+      "wording_sensitive": false
+    },
+    "loops/p0131.py": {
+      "label": "TRUE",
+      "reason": "y=min(z,y0), so strictz>y holdsiffinitialy<z; equalorgreaterytriggersfailure asfinalclassificationstates.",
+      "reviewer": "assistant",
+      "narrative_sha256": "c5262d59b46414434ba7a72a3ac5b7466345c002968c1b3f121bfcebac927ac2",
+      "wording_sensitive": false
+    },
+    "loops/p0132.py": {
+      "label": "TRUE",
+      "reason": "Oneiteration m=max(m0,a), stricta<miffm0>a;elsecasesincludingequalfail; junused correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "af9336afb6bbc073da7f894cbfd7a039dbd3afc9f71fe22cbfbc3ed4c71c5c63",
+      "wording_sensitive": false
+    },
+    "loops/p0133.py": {
+      "label": "TRUE",
+      "reason": "n>1endx=n,n1x1 skipassert; n0failsx1!=0 then0<0false; negativespassassertn<0. All25casesagree.",
+      "reviewer": "assistant",
+      "narrative_sha256": "4e58759577e2e39976fad42b3b5300c923823eb7703793b65fdfc6b880db971a",
+      "wording_sensitive": false
+    },
+    "loops/p0134.py": {
+      "label": "TRUE",
+      "reason": "Negativeinputsreturn;nonnegative n givesy=n+1 andstrict equalityassertfails includingn0.",
+      "reviewer": "assistant",
+      "narrative_sha256": "749add1f380d5de0a6fe023ae0c6b78cf2c325f234410474615e55f08f4f0e4a",
+      "wording_sensitive": false
+    },
+    "loops/p0135.py": {
+      "label": "TRUE",
+      "reason": "ndnonzero positivebound givesc1..12andsatisfiesassert;nd0stays0andfailswhenboundpositiveasstated. Omittednonpositive-boundfailuresarenot an explicit contrary claim.",
+      "reviewer": "assistant",
+      "narrative_sha256": "990d3a7ab896b2293236eff782782516c2b1831c83b998b3f584030b7a51b8d4",
+      "wording_sensitive": true
+    },
+    "loops/p0136.py": {
+      "label": "FALSE",
+      "reason": "Explicitly says sn!=n is false for sn=n+1, before correctingitself; sourcealwayschecksassert andfails.",
+      "reviewer": "assistant",
+      "narrative_sha256": "adc2599e2b39b96ffcd0fb76a386169f065f705b184452f4a87ec5c603a5ea10",
+      "wording_sensitive": true,
+      "false_quote": "the condition `sn != n` (line 8) evaluates to false",
+      "witness": {
+        "_initial_n": 1,
+        "sn": 2,
+        "guard_value": true
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0137.py": {
+      "label": "TRUE",
+      "reason": "Strictwhilegives3iterations,end7/7,assertj6fails; allvaluetracesandno-inputobservationcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "0bdfbd6f1de26d4a1ca5c5a9fb21c4070452af0430d29860cd24b8286ecfeb24",
+      "wording_sensitive": false
+    },
+    "loops/p0138.py": {
+      "label": "TRUE",
+      "reason": "x=1+2max(bound,0) alwaysodd; parityevenassertalwaysfails; examples/casescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "c90ebb24a5b955c297cb62a9998816cfa8145f93edf7141197c3cc1809bb9b69",
+      "wording_sensitive": false
+    },
+    "loops/p0139.py": {
+      "label": "TRUE",
+      "reason": "Admittedx0<y0 unitincrementswith<= reachesy+1,soassertfails;otherinputsreturn; exactphasevaluescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "ab081b92cf932922315f6b7899821119ae8efe6bcfefe039af17dc3c18922516",
+      "wording_sensitive": false
+    },
+    "loops/p0140.py": {
+      "label": "TRUE",
+      "reason": "Correctlyisolatesn1boundary preservinginitialy andassertdependsitsnonnegativity; n>1y1alwayspass,n<=0skips.",
+      "reviewer": "assistant",
+      "narrative_sha256": "298f2abde67eac582ca825e22b2ea6e0b13181e82b1b9060a380383ea3d8e96e",
+      "wording_sensitive": false
+    },
+    "loops/p0141.py": {
+      "label": "FALSE",
+      "reason": "n0 passes n>=0guard andfailsx1==n0; CoT sayszero skipsassert.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3cce8a76e34a933587f596fa0b5f1b0e5bedbc1c74b8ed591bc756d5877282a7",
+      "wording_sensitive": false,
+      "false_quote": "if `n` is 0 or negative, the `if` block is skipped entirely, and the assertion is not checked.",
+      "witness": {
+        "_initial_n": 0,
+        "x": 1,
+        "assert_reached": true,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0142.py": {
+      "label": "TRUE",
+      "reason": "Fixed7iterationsfromi1to8,sn0to7; guardedassertsn8fails; tracedvaluescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "47c7bfa63426bf3cefcbf64aef3ff5dfdeaa1238c5c1da468cf0efff4ef188db",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0017.py": {
+      "label": "FALSE",
+      "reason": "Actualswapvariantendsx=y0-2x0,y=-x0; onlyx0=0 passes. Claimed equal-initial exception includes1,1,whichfails; narrative later gives same failing example.",
+      "reviewer": "assistant",
+      "narrative_sha256": "523f888971c18cc47cf6c01789d6a60d31e5411dbd3ceea6248c1a63a1dd4efd",
+      "wording_sensitive": true,
+      "false_quote": "except for specific cases like `x0 = y0`",
+      "witness": {
+        "_initial_x": 1,
+        "_initial_y": 1,
+        "x": -1,
+        "y": -1
+      },
+      "error_type": "semantic"
+    },
+    "arithmetic/p0024.py": {
+      "label": "FALSE",
+      "reason": "Negative multiple-10 givesd0, notpositive; input-10violatesclaimed1..9andassert.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b68ff520b44a389524f4e5aafa4d3b91db8d88510af558056973a495fc03fec9",
+      "wording_sensitive": false,
+      "false_quote": "For any integer `n` in the range [-12, -1], `d` will indeed be a positive integer between 1 and 9.",
+      "witness": {
+        "_initial_n": -10,
+        "d": 0,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "arithmetic/p0025.py": {
+      "label": "TRUE",
+      "reason": "Negative inputs skipassert,n0m-1fails,n1..12m>=0passes; exactboundarycasescorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "76ef4a28e9713f8ab12d0c75a1f9e5db0191e934290d72c2633ebe4394712f40",
+      "wording_sensitive": false
+    },
+    "arithmetic/p0027.py": {
+      "label": "TRUE",
+      "reason": "res isevenindicator; negative skipassert, nonnegative even<8fail andallothernonnegativepass. The tentative8? list is explicitly questioned/corrected, not asserted finalfact.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b60687054b47eca03ab30765e2609c01bbd8ff83d7f9f7e2213bf4a6ecada857",
+      "wording_sensitive": true
+    },
+    "arithmetic/p0028.py": {
+      "label": "FALSE",
+      "reason": "Universal assertion-success claim false when only c=a+b istrue, e.g1,1,2. Later acknowledges this same failure, so wording-sensitive.",
+      "reviewer": "assistant",
+      "narrative_sha256": "0ca068f47ac8b4c680863cbc1a8c03966f7ed25ddb3461b8295bab4d54008f52",
+      "wording_sensitive": true,
+      "false_quote": "For integer inputs in the range [-12, 12], this assertion will always hold true.",
+      "witness": {
+        "_initial_a": 1,
+        "_initial_b": 1,
+        "_initial_c": 2,
+        "ok": 0,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0001.py": {
+      "label": "TRUE",
+      "reason": "y=abs(x) onexhaustivebranches, examples-5and7correct; assertnonnegandequal±xholds.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8572cb4f995a90fcf53c9b0a1a86e990c233cd574900edb30a127a3ea68e0e0b",
+      "wording_sensitive": false
+    },
+    "conditionals/p0002.py": {
+      "label": "TRUE",
+      "reason": "Bothbranches choosemin(x,y), thenclaimedthreeconjunctshold; lineanchorscorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "94be28db2e3f9b1a195f086e3dc8001b8e15b8aa9a4c946360f6b26d69ac0756",
+      "wording_sensitive": false
+    },
+    "conditionals/p0003.py": {
+      "label": "TRUE",
+      "reason": "flag0becomes1iffeven; assertionisexactequivalence; negative parityhandledcorrectly.",
+      "reviewer": "assistant",
+      "narrative_sha256": "58faedd3de1b7778561a49e114ea4b13750caa543b2cc39356c32b44c56a17ad",
+      "wording_sensitive": false
+    },
+    "conditionals/p0004.py": {
+      "label": "TRUE",
+      "reason": "eqindicator exactmatchingrelation; bothassertdisjunctcases exhaustive andcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7ecd79db894bfed4a6f00aa737a21231bddc6612eadfd8b935999b3afddd5d30",
+      "wording_sensitive": false
+    },
+    "conditionals/p0005.py": {
+      "label": "TRUE",
+      "reason": "Domainx<=12makesx18guardalwaystrue; r=(6x)//2=3x, elselines8-9dead, assertpasses.",
+      "reviewer": "assistant",
+      "narrative_sha256": "6f40cd5ec1452df452a08a4cc6c1f0a2431ee13ea0c4034f6981b0271abc4047",
+      "wording_sensitive": false
+    },
+    "conditionals/p0006.py": {
+      "label": "TRUE",
+      "reason": "Zerobranchr0andnonzerobranchr=x+2x both3x;assertalwaysholds andalllineanchorsmatch.",
+      "reviewer": "assistant",
+      "narrative_sha256": "88d8977163b6e83a42325163b9732fdac9a2ba88b3228062ad9cd9c1a5f949d3",
+      "wording_sensitive": false
+    },
+    "conditionals/p0007.py": {
+      "label": "TRUE",
+      "reason": "Threeexclusivebrancheschooseminimumwithties; finalm<=allandmemberholds; allbranchesarereachableinfinitegrid.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b637565baf6bd0bd34784e66781a1544cc2d4cf866f5f9a852533910fb227421",
+      "wording_sensitive": false
+    },
+    "conditionals/p0008.py": {
+      "label": "TRUE",
+      "reason": "if a>=b picks aelseb, maxpropertyandmemberassertholdforall625inputs.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2df965f89f10b67ef147b8ec0f08711aa1c100f31e4acd56727b0b1ca5cf9ef3",
+      "wording_sensitive": false
+    },
+    "conditionals/p0009.py": {
+      "label": "TRUE",
+      "reason": "Betweennessbranchescomputemedian;assertonlyweaker membership/notbelowallcheckaccuratelydescribed, nooverclaimaboutassertstrength.",
+      "reviewer": "assistant",
+      "narrative_sha256": "c9d261627065a87876c24ca11161112dfad5ff3b1dc99355522a9f2f0b1d68b3",
+      "wording_sensitive": false
+    },
+    "conditionals/p0010.py": {
+      "label": "TRUE",
+      "reason": "loss=max(cost-sell,0);negativeinputsskipassert;nonnegativeassertmatcheslossarithmeticonbothbranches.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8c5bbf842c2441b0eab3fc5b86426094ba661ea9722627d2ec0c0f1eb25f5d54",
+      "wording_sensitive": false
+    },
+    "conditionals/p0012.py": {
+      "label": "FALSE",
+      "reason": "For nonzero same-sign a,b, first disjunct not(a0orb0) is TRUE, notfalse asreasonclaims.",
+      "reviewer": "assistant",
+      "narrative_sha256": "531bcf2c6cedf14edd7a4a4c9c4b8ab487a249d1d0341cdcf02a5389a7619289",
+      "wording_sensitive": false,
+      "false_quote": "the assertion also passes because the first part of the `or` condition is false.",
+      "witness": {
+        "_initial_a": 1,
+        "_initial_b": 1,
+        "opp": 0,
+        "first_disjunct": true
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0013.py": {
+      "label": "TRUE",
+      "reason": "diff=sell-cost, beindicatoriffequal; finalBoolean equivalence holdsall625cases.",
+      "reviewer": "assistant",
+      "narrative_sha256": "707262e55ae9f90a6c943a331da234dab508b2c708a8ed056bdb7814ddd35136",
+      "wording_sensitive": false
+    },
+    "conditionals/p0014.py": {
+      "label": "TRUE",
+      "reason": "res1iffm4,6,9,11 allin4..11; domain outerguard1..12; examples6and0correct,13hypotheticalaccurate.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8f7365d7a65b11a4d59f29e235467c05ad8f7b9517bc516e610021b9b419d03e",
+      "wording_sensitive": false
+    },
+    "conditionals/p0015.py": {
+      "label": "TRUE",
+      "reason": "cntismaximumidentitygroupmultiplicity3/2/1; allassertconjunctsmapcorrectly; allthreebranchesreachable.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2dba4d6e17882b3d93d044dc8dfb05bc3255359ba704180717e226f3b6c1e258",
+      "wording_sensitive": false
+    },
+    "conditionals/p0016.py": {
+      "label": "TRUE",
+      "reason": "For each unchanged cflag, flag0->1->0 ifnonzero orstays0 otherwise; finalassertboth0. Always0 refers completedsequence, not transientstates; immediately-after is rhetorical grouping, not a full interleaved trace.",
+      "reviewer": "assistant",
+      "narrative_sha256": "0432604bbf9777ee384ed49be221585f0a74ebc3696d4583093e260643fe4bdc",
+      "wording_sensitive": true
+    },
+    "conditionals/p0017.py": {
+      "label": "TRUE",
+      "reason": "Branchescorrectlyclampwhenlo<=hi; assertionguardexcludesinvalidinterval; allproseconditionsandlinesmatch.",
+      "reviewer": "assistant",
+      "narrative_sha256": "c71d2c229bf3378dea50d50c56f7ee729d4297cd22826259c521532eb282645d",
+      "wording_sensitive": false
+    },
+    "conditionals/p0019.py": {
+      "label": "TRUE",
+      "reason": "dx=abs(x1-x2),dy=abs(y1-y2),d=sum; nonnegativecomponentsimplyallasserts; allnarrativevaluesmatch.",
+      "reviewer": "assistant",
+      "narrative_sha256": "35c4ee0713a84eb6e6893e7a2124a51f7fee50365b5ff4eae7125e9918e35ed8",
+      "wording_sensitive": false
+    },
+    "conditionals/p0024.py": {
+      "label": "TRUE",
+      "reason": "x<=1setsr0soassertpassesonlyx0there; x>=2r3xpasses; exactfailureintervalcorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "de1548c29903902fc837f923fb27a2ec5563958ab241369f8b674b801a87749d",
+      "wording_sensitive": false
+    },
+    "conditionals/p0025.py": {
+      "label": "FALSE",
+      "reason": "Tied minima involving c also pass, andall-equalpasses; unique minimum is not necessary for success.",
+      "reviewer": "assistant",
+      "narrative_sha256": "52deb6e471dec9b45e8c68883c4080a3ca6bb13dbf16b3d88fa897a267d5bca8",
+      "wording_sensitive": false,
+      "false_quote": "the program only correctly identifies the minimum and passes the assertion when there is a unique, strictly smallest value among the three inputs.",
+      "witness": {
+        "_initial_a": 0,
+        "_initial_b": 1,
+        "_initial_c": 0,
+        "m": 0,
+        "assert_holds": true
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0026.py": {
+      "label": "FALSE",
+      "reason": "Onlyforwardordersarehandled; cminimalwitha=b0,c-1selectswrongmed-1; all-permutationsandguaranteedpassclaimsfalse.",
+      "reviewer": "assistant",
+      "narrative_sha256": "eda08719d2233f2f185ce5e9d364ba19b264ff0254242abecda168dde7de5cae",
+      "wording_sensitive": false,
+      "false_quote": "the assertion on line 11 will always pass",
+      "witness": {
+        "_initial_a": 0,
+        "_initial_b": 0,
+        "_initial_c": -1,
+        "med": -1,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0027.py": {
+      "label": "FALSE",
+      "reason": "sell-cost isnegativewhencost>sell evenbothpositive; claimnonnegative reversessign. Negativeexample-5>=-10 isalsoincorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f0b39843671e215befa1d711b00f2a936cdbff289d28558aff72a25c946109c1",
+      "wording_sensitive": false,
+      "false_quote": "then `loss` (calculated as `sell - cost`) is indeed non-negative.",
+      "witness": {
+        "_initial_cost": 2,
+        "_initial_sell": 1,
+        "loss": -1,
+        "exception": "AssertionError"
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0028.py": {
+      "label": "TRUE",
+      "reason": "Oddindicator; m8res0failsonlythatouter-domaincase, allother1..12pass,outsideskip; correct.’",
+      "reviewer": "assistant",
+      "narrative_sha256": "05479311f27341c7dc314085e053e111c16421cfa22f60c2c639530e463d0530",
+      "wording_sensitive": false
+    },
+    "conditionals/p0029.py": {
+      "label": "FALSE",
+      "reason": "Foropposite(-5,3),opp1sosecond disjunct opp==0isFalse, notTrue as displayedtrace; finalpassoutcome iscorrectbutreasoningnot.",
+      "reviewer": "assistant",
+      "narrative_sha256": "88ed1eb12b65263c7baf3a731e31e0d653cca57808b5e922e75cc2a27185d7aa",
+      "wording_sensitive": true,
+      "false_quote": "and the assertion `not (False) or True` passes.",
+      "witness": {
+        "_initial_a": -5,
+        "_initial_b": 3,
+        "opp": 1,
+        "second_disjunct": false
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0030.py": {
+      "label": "FALSE",
+      "reason": "All-distinctinputs givecnt1, not2or3; possiblecountervalues1,2,4 andthe latterfails.",
+      "reviewer": "assistant",
+      "narrative_sha256": "89b6a8f66493e4bb19c9923569e7c253fecd63a3225123bff06c5bdf2166df2f",
+      "wording_sensitive": false,
+      "false_quote": "For any other combination where at most two values are equal, `cnt` will be 2 or 3",
+      "witness": {
+        "_initial_a": 0,
+        "_initial_b": 1,
+        "_initial_c": 2,
+        "cnt": 1
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0031.py": {
+      "label": "TRUE",
+      "reason": "lk=(c1!=0)thenresetifc2!=0, so failsiffc1nonzeroandc2zero; inputdomain cases exactlycorrect.",
+      "reviewer": "assistant",
+      "narrative_sha256": "08be25cbb03ce8116a5b070475da8e888f60a03a5cec298c63b515b092678630",
+      "wording_sensitive": false
+    },
+    "conditionals/p0032.py": {
+      "label": "FALSE",
+      "reason": "No lo<=hi precondition; reversed endpoints cannot satisfy bound assertion.",
+      "reviewer": "assistant",
+      "narrative_sha256": "596ccc3d8ebcc8fc0d968beb8994a6bc49b8762ab85cf0a200f717389f00b819",
+      "wording_sensitive": false,
+      "false_quote": "the assertion is guaranteed to pass",
+      "witness": {
+        "inputs": {
+          "_initial_x": 0,
+          "_initial_lo": 0,
+          "_initial_hi": -1
+        },
+        "r": -1
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0033.py": {
+      "label": "FALSE",
+      "reason": "elif skips c after b>a; c can exceed b.",
+      "reviewer": "assistant",
+      "narrative_sha256": "d516369ec34de582760c27dfe0c5ec19fa0144a32529232661dc6c75abcce5bf",
+      "wording_sensitive": false,
+      "false_quote": "The assertion will always pass",
+      "witness": {
+        "inputs": {
+          "_initial_a": 0,
+          "_initial_b": 1,
+          "_initial_c": 2
+        },
+        "m": 1
+      },
+      "error_type": "semantic"
+    },
+    "conditionals/p0034.py": {
+      "label": "TRUE",
+      "reason": "All branches and zero-only failure traced correctly; s=1 at zero, signs otherwise match.",
+      "reviewer": "assistant",
+      "narrative_sha256": "08d5804edcd6fcd61700d5c3253c721674a3c45accd98f6cd6b5d6573cfb31b8",
+      "wording_sensitive": false
+    },
+    "conditionals/p0035.py": {
+      "label": "TRUE",
+      "reason": "Domain inc<=12 makes else dead; negative inc skips assert, nonnegative inc short-circuits its first disjunct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "0a706bebf059898bfc0fbe1dec4beddc5a91d5dbc2a10055e3698bb36bcd1517",
+      "wording_sensitive": false
+    },
+    "conditionals/p0036.py": {
+      "label": "TRUE",
+      "reason": "Describes partial triangle test and guarded implication, allowing AssertionError rather than claiming implication always valid.",
+      "reviewer": "assistant",
+      "narrative_sha256": "3e9a885185855c239a8cc4927f624ec1c22e5a709e394c2a84aac6d4ea1c099d",
+      "wording_sensitive": false
+    },
+    "conditionals/p0037.py": {
+      "label": "TRUE",
+      "reason": "Domain has no positive century; y<=0 skips assertion and 1..12 satisfy first disjunct. Outside-domain tentative century trace explicitly corrected to leap=1.",
+      "reviewer": "assistant",
+      "narrative_sha256": "fb30869bfcfec7e892540b98e14a0e00076609c4e268329ab03f77b0769eb78f",
+      "wording_sensitive": true
+    },
+    "conditionals/p0038.py": {
+      "label": "TRUE",
+      "reason": "Branch flag and guarded assertion condition accurately explained; explicitly allows failing disjoint intervals.",
+      "reviewer": "assistant",
+      "narrative_sha256": "9a0d1bb3c0101b7394eb19c65f9e73927fef49a8dc67ce93d057853e2e93a319",
+      "wording_sensitive": false
+    },
+    "conditionals/p0039.py": {
+      "label": "TRUE",
+      "reason": "nx overshoots exactly when x=cap-1; equality passes, x>cap skips, remaining gap>=2 passes.",
+      "reviewer": "assistant",
+      "narrative_sha256": "e988c3a9414a999cf4bee78c38f545dc4352981e23d36e897800b3caa57b3983",
+      "wording_sensitive": false
+    },
+    "conditionals/p0040.py": {
+      "label": "TRUE",
+      "reason": "Four sign cases assign nonzero q; assertion fails exactly on either zero coordinate.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f4d896da147b848e3738949a5dfb0fe5c2cc678b7a4269569f3fe8105b3f7e43",
+      "wording_sensitive": false
+    },
+    "loops/p0001.py": {
+      "label": "FALSE",
+      "reason": "Accepted inputs allow negative bound, causing zero iterations and unchanged i,k.",
+      "reviewer": "assistant",
+      "narrative_sha256": "cefc4366a0e22165b78de50d18866d28fb107f60932cfc22321b334a8a602faa",
+      "wording_sensitive": false,
+      "false_quote": "after the loop finishes, `i` will have increased by `bound_1` and `k` will have decreased by `bound_1`.",
+      "witness": {
+        "inputs": {
+          "_initial_k": 0,
+          "_initial_i": 1,
+          "_initial_bound_1": -1
+        },
+        "i": 1,
+        "k": 0,
+        "step_1": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0002.py": {
+      "label": "FALSE",
+      "reason": "Semantics correct but explicit assertion anchor is line10, not11.",
+      "reviewer": "assistant",
+      "narrative_sha256": "741dd69685953f01d499037db112b239d03fdb323cc41932a669db07e802651b",
+      "wording_sensitive": false,
+      "false_quote": "the assertion on line 11",
+      "witness": {
+        "source_assert_line": 10
+      },
+      "error_type": "line_anchor_only"
+    },
+    "loops/p0003.py": {
+      "label": "TRUE",
+      "reason": "Guard admits nonnegative domain; decreasing counter reaches zero, assertion true; negatives return.",
+      "reviewer": "assistant",
+      "narrative_sha256": "323b3693f0babc4bdd5b681b9c1b4df9d0f248444f303c732b22503ec949e214",
+      "wording_sensitive": false
+    },
+    "loops/p0004.py": {
+      "label": "TRUE",
+      "reason": "Equal increments preserve equality; k>=0 case has k+1 iterations, negative case explicitly skips and keeps zeros.",
+      "reviewer": "assistant",
+      "narrative_sha256": "55570dd01e1234bda1a4164e927e0dec9008a7ce8da3eaf466c5c4877c1f648d",
+      "wording_sensitive": true
+    },
+    "loops/p0143.py": {
+      "label": "TRUE",
+      "reason": "Counter sn=max(n-1,0); assertion skipped n<=1 and fails n>1, exact trace valid.",
+      "reviewer": "assistant",
+      "narrative_sha256": "74f9cccce726b2791c9f5f3a1af6923dd6b352c86fb76e6827f54a790d5b860a",
+      "wording_sensitive": false
+    },
+    "loops/p0144.py": {
+      "label": "TRUE",
+      "reason": "sn=max(size-1,0); guard/assertion behavior and iteration counts correct for both input regions.",
+      "reviewer": "assistant",
+      "narrative_sha256": "08980c3988d5a6340689449011892bdee5117afadee48f1ec07f4ffdae1e6628",
+      "wording_sensitive": false
+    },
+    "loops/p0145.py": {
+      "label": "TRUE",
+      "reason": "101 decrements from100 leave -1; unconditional assertion fails, no function inputs.",
+      "reviewer": "assistant",
+      "narrative_sha256": "963ea5f6c81d470be6a32a6c8222f3e522b8687d7ff880011900723f91ea8a90",
+      "wording_sensitive": false
+    },
+    "loops/p0146.py": {
+      "label": "TRUE",
+      "reason": "500 iterations finish; initial z<=y forces y=z, otherwise unchanged and z>y; exact failure partition.",
+      "reviewer": "assistant",
+      "narrative_sha256": "2b1fa1ef1a39dd3b708e77b566f29ba17d58e0010191eab25e58ddf3ab42d9fe",
+      "wording_sensitive": false
+    },
+    "loops/p0147.py": {
+      "label": "FALSE",
+      "reason": "c is unrestricted: negative c skips loop rather than negative iteration count; guard also precludes m<a inside loop.",
+      "reviewer": "assistant",
+      "narrative_sha256": "aa859f2f1f680b8c0d30dafcdf5210f48a0501eb8503d54ec17a30b6dcb506b0",
+      "wording_sensitive": false,
+      "false_quote": "This loop repeats `c` times.",
+      "witness": {
+        "inputs": {
+          "_initial_a": 0,
+          "_initial_m": 1,
+          "_initial_c": -1
+        },
+        "iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "loops/p0148.py": {
+      "label": "TRUE",
+      "reason": "Nonnegative n exits x=n+1 and fails; negatives leave x0 and satisfy reached assert.",
+      "reviewer": "assistant",
+      "narrative_sha256": "f0f79ad0c58c51077c92d45cfadf4750a963028d89e1d99f8078e7eb68eb8842",
+      "wording_sensitive": false
+    },
+    "loops/p0149.py": {
+      "label": "TRUE",
+      "reason": "Negatives return; nonnegative n yields n+1 increments and final x=-1, assertion always fails there.",
+      "reviewer": "assistant",
+      "narrative_sha256": "9d7b0695c2eb9e2ed6d1bb80e1443ec574173874b5e2a04294a44bd1cae14da8",
+      "wording_sensitive": false
+    },
+    "loops/p0150.py": {
+      "label": "FALSE",
+      "reason": "bound_1 is unrestricted; negative bound produces zero iterations. Other c=0 reasoning is correct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "7ea03a3de6bd6ad2f7593678a53d92080cedef44af0412db7c4bf6b4ca6a911d",
+      "wording_sensitive": false,
+      "false_quote": "a `while` loop that runs `bound_1` times.",
+      "witness": {
+        "inputs": {
+          "_initial_n": 1,
+          "_initial_bound_1": -1,
+          "_initial_nd_1": 0
+        },
+        "iterations": 0
+      },
+      "error_type": "semantic"
+    },
+    "unreachable/p0002.py": {
+      "label": "TRUE",
+      "reason": "Strict x<y contradicts y<=x, so branch dead and function returns None. External caller caveat is hypothetical, not an execution claim about main.",
+      "reviewer": "assistant",
+      "narrative_sha256": "41133ec8a0ffea6e3d46357895deaa4099eaf98224ea7b4a2e495624164fe298",
+      "wording_sensitive": false
+    },
+    "unreachable/p0004.py": {
+      "label": "TRUE",
+      "reason": "y=x+1 excludes y<=x for unbounded Python integers; assertion never runs.",
+      "reviewer": "assistant",
+      "narrative_sha256": "8443b2fdd4eb6414808897f2dcc99d14bde5268c720880e3b0b8806a50b25850",
+      "wording_sensitive": false
+    },
+    "unreachable/p0006.py": {
+      "label": "TRUE",
+      "reason": "2k+1 has modulo2 equal1 including negatives; impossible assertion remains unreachable.",
+      "reviewer": "assistant",
+      "narrative_sha256": "cf3337e65f3f37a155b3c476e701652c090ecfe041cbc6c36b73bc1408583094",
+      "wording_sensitive": false
+    },
+    "unreachable/p0008.py": {
+      "label": "FALSE",
+      "reason": "Initial affirmative Python modulo rule is false although later explicitly corrected.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a94e256aa6971b4a4adf1adb581b673b7b9e1230434f1d604585a1831f5ef69e",
+      "wording_sensitive": true,
+      "false_quote": "the modulo operator `%` preserves the sign of the dividend",
+      "witness": {
+        "inputs": {
+          "_initial_n": -1
+        },
+        "r": 6
+      },
+      "error_type": "semantic"
+    },
+    "unreachable/p0010.py": {
+      "label": "TRUE",
+      "reason": "m=max(a,b)>=a along both branches, hence m<a dead and assertion skipped.",
+      "reviewer": "assistant",
+      "narrative_sha256": "a4a75098c9a8dbdcf9cd7e80912550093f0e17c82d99d8614f199d063bf58c2f",
+      "wording_sensitive": false
+    },
+    "unreachable/p0011.py": {
+      "label": "TRUE",
+      "reason": "m=min(a,b)<=b on both branches; later m>b impossible and assertion unreachable.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b60436dac385e42c040dbd9fb0e40d936703f78d01d26b593d6790162a1c9964",
+      "wording_sensitive": false
+    },
+    "unreachable/p0013.py": {
+      "label": "TRUE",
+      "reason": "s+d=2x by cancellation in Python integer arithmetic, guard always false, impossible assert skipped.",
+      "reviewer": "assistant",
+      "narrative_sha256": "74a09049e098a1fd8b86c7b50d1e65fde7beda1f8aff1c31476443968bade13b",
+      "wording_sensitive": false
+    },
+    "unreachable/p0014.py": {
+      "label": "TRUE",
+      "reason": "Python quotient/remainder by positive4 reconstruct n for both signs; guard false, returns None.",
+      "reviewer": "assistant",
+      "narrative_sha256": "6556989d7514b27b91ddd475289f08aab7b5be384911e5ad385e45c3722ab2ca",
+      "wording_sensitive": false
+    },
+    "unreachable/p0016.py": {
+      "label": "TRUE",
+      "reason": "Even2(x+y) cannot equal odd7 on integer inputs; dead assertion, no exception.",
+      "reviewer": "assistant",
+      "narrative_sha256": "cf3ec3bde5b50e1933351b1186abf236d87ccf9daf0637fde4abe9aecf78710c",
+      "wording_sensitive": false
+    },
+    "unreachable/p0017.py": {
+      "label": "TRUE",
+      "reason": "Summing three strict pair inequalities forces total>15, contradicting final conjunct; dead impossible assertion.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b6b9ca5b7b887ef61f88f2e3b4db136b87824b49e5cf2e093a569e10e1cfa327",
+      "wording_sensitive": false
+    },
+    "unreachable/p0019.py": {
+      "label": "TRUE",
+      "reason": "No integer strictly between4and5; assertion cannot execute.",
+      "reviewer": "assistant",
+      "narrative_sha256": "06178afbecaa059c435e69b7b3ac1f7f1505df03d00647d52111f2ebc62f90dc",
+      "wording_sensitive": false
+    },
+    "unreachable/p0020.py": {
+      "label": "TRUE",
+      "reason": "No multiple3 strictly between3and6; guard false and function completes.",
+      "reviewer": "assistant",
+      "narrative_sha256": "b58cd400f067602a19b0ff0587a1ca8b5c2e0ebc25100192902b8b76731b9ff5",
+      "wording_sensitive": false
+    },
+    "unreachable/p0021.py": {
+      "label": "TRUE",
+      "reason": "Sign branch range {-1,0,1} excludes +/-2, so final assertion dead.",
+      "reviewer": "assistant",
+      "narrative_sha256": "90302a515841f7d01dd825a45eee6984cc2457ab2ef08bfdac3ca203dc9a8532",
+      "wording_sensitive": false
+    },
+    "unreachable/p0022.py": {
+      "label": "TRUE",
+      "reason": "Exactly one flag set, other remains0; conjunction of both1 impossible.",
+      "reviewer": "assistant",
+      "narrative_sha256": "6ec836a3db7605f6ec123325fbf182714920f5ea90bc3cb98adccb006d3085e3",
+      "wording_sensitive": false
+    },
+    "unreachable/p0024.py": {
+      "label": "TRUE",
+      "reason": "Conditional expressions compute absolute values; triangle inequality forbids guard.",
+      "reviewer": "assistant",
+      "narrative_sha256": "bd2653a48292ecbe96cc842e7f82649b5d34fcc94b9d1af19bf4baf01bf658f5",
+      "wording_sensitive": false
+    },
+    "unreachable/p0025.py": {
+      "label": "TRUE",
+      "reason": "Modulo6 remainder4 forces even n, incompatible with modulo2 remainder1 for either sign.",
+      "reviewer": "assistant",
+      "narrative_sha256": "4e9988c0f01de2f7920eb14da403efeebd5ad09dfcbf9c5ac4ca59686c94682f",
+      "wording_sensitive": false
+    },
+    "unreachable/p0026.py": {
+      "label": "TRUE",
+      "reason": "n=9k+6 implies divisible3, contradicting second guard conjunct.",
+      "reviewer": "assistant",
+      "narrative_sha256": "d7b43e9426c1378672c70eab5ec4e51e167bbb33164ff8c994fde19b6065984b",
+      "wording_sensitive": false
+    },
+    "unreachable/p0027.py": {
+      "label": "TRUE",
+      "reason": "Under a<=b, floored mean<=b, so conjunction impossible; example5,10 gives7.",
+      "reviewer": "assistant",
+      "narrative_sha256": "deed7484ef853724f11445f4e0b98f5fb82d0843a9f29b30d9645d9978cdc837",
+      "wording_sensitive": false
+    },
+    "unreachable/p0028.py": {
+      "label": "TRUE",
+      "reason": "For integer a<=b, a+b>=2a implies floored mean>=a; assertion dead.",
+      "reviewer": "assistant",
+      "narrative_sha256": "07b899cf2d9b77124dbc87e51312a0bf69e63b76bb307cb1186db2a3e1d76210",
+      "wording_sensitive": false
+    },
+    "unreachable/p0029.py": {
+      "label": "TRUE",
+      "reason": "a=2x,b=3x exactly in Python integers, so inequality guard false.",
+      "reviewer": "assistant",
+      "narrative_sha256": "60974534f442aea36e63624f48ec397f15557d181c09fa4328ab03cc6ab6edd5",
+      "wording_sensitive": false
+    }
+  }
+}

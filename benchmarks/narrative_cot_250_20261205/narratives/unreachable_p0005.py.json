@@ -1,0 +1,7 @@
+{
+  "program": "unreachable/p0005.py",
+  "source_sha256": "5da03d99f1da947a8da47546479e8c973112676b6b0b83e06a12da0bcf6edd0b",
+  "narrative": "This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\n\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement—specifically the `assert 0 == 1` on line 5—will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.",
+  "narrative_sha256": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+  "reused_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json"
+}

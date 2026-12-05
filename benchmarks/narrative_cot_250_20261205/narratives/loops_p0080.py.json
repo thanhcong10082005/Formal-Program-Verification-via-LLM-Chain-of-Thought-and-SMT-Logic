@@ -1,0 +1,7 @@
+{
+  "program": "loops/p0080.py",
+  "source_sha256": "31ba7efbb9ac0b8979e2d48696043bfa0740015aaf5c83564fd1c49f9056f1e3",
+  "narrative": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+  "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+  "reused_from": "benchmarks/narrative_cot_baselines_20261205/cohort.json"
+}

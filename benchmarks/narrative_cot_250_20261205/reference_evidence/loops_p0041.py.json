@@ -1,0 +1,35 @@
+{
+  "program": "loops/p0041.py",
+  "domain": [
+    -12,
+    12
+  ],
+  "domain_size": 1,
+  "inputs_tried": 1,
+  "exhaustive_inputs": true,
+  "all_executions_finished": true,
+  "outcomes": {
+    "returned": 1
+  },
+  "witnesses": {
+    "returned": {
+      "inputs": {},
+      "last_observed": {
+        "line": 7,
+        "state": {
+          "i": 15,
+          "j": 13
+        }
+      }
+    }
+  },
+  "reached_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "note": "CPython observations only; no CoT labels, SMT formula, or method verdict used. Step-budget exhaustion is not proof of nontermination."
+}
