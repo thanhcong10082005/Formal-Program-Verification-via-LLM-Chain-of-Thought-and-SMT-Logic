@@ -1,0 +1,38 @@
+{
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "original_pilot_sha256": "fb95f2b389d9daf5c0a0197bf8e5bdc444b80989e7f0a2cbd5210a2724c68ced",
+  "unknowns": 55,
+  "blocked_stage_counts": {
+    "semantic_audit": 34,
+    "syntax": 15,
+    "guard_false_constant": 1,
+    "reachability_translation_or_wording": 3,
+    "anchor_gate": 1,
+    "boolean_identity_subset": 1
+  },
+  "root_cause_counts": {
+    "assignment_after_mapped_to_before": 21,
+    "code_description_is_not_state_truth": 7,
+    "non_python_implication_or_control_flow": 15,
+    "transition_needs_pre_and_post_state": 3,
+    "initial_visit_strengthened_to_every_visit": 1,
+    "falsity_of_expression_is_not_False": 1,
+    "false_guard_misclassified_as_dead_line": 2,
+    "audit_lost_fixed_input_domain": 2,
+    "typed_boolean_identity_can_be_normalized": 1,
+    "audit_flags_contradict_valid_mapping_and_reason": 1,
+    "never_triggered_wording_ambiguous": 1
+  },
+  "z3_unknown_or_timeout": 0,
+  "reached_z3": 0,
+  "reviewed_examples": 11,
+  "negative_controls": 2,
+  "reviewed_example_statuses": {
+    "VERIFIED": 10,
+    "TRANSLATION_ERROR": 1
+  },
+  "negative_control_statuses": {
+    "COUNTEREXAMPLE": 2
+  },
+  "scope": "Manual diagnostic examples, not an automatic repair evaluation; no original CoT, candidate, prediction or metric was overwritten."
+}

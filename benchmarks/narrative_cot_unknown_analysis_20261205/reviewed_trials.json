@@ -1,0 +1,569 @@
+[
+  {
+    "program": "arithmetic/p0026.py",
+    "id": "2",
+    "quote": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+    "negative_control": false,
+    "rationale": "after assignment L3, before L4 in the same basic block",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 3,
+      "expression": "q == n // 11"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 4,
+      "expression": "q == n // 11"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L4",
+      "claim_text": "q == n // 11",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@Assign:L4:C4#0"
+        ],
+        "source_lines": [
+          4
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 1.425083726644516,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0018.py",
+    "id": "1",
+    "quote": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+    "negative_control": false,
+    "rationale": "after assignment L4, before L5; s1 is now initialized",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 4,
+      "expression": "s1 == a + b"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 5,
+      "expression": "s1 == a + b"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L5",
+      "claim_text": "s1 == a + b",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@Assign:L5:C4#0"
+        ],
+        "source_lines": [
+          5
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 3.5044592805206776,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0012.py",
+    "id": "2",
+    "quote": "the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)",
+    "negative_control": false,
+    "rationale": "encode Boolean implication as not A or B; no timing change",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 3,
+      "expression": "(-12 <= _initial_x <= -1) implies (x < 0)"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 3,
+      "expression": "(not (-12 <= _initial_x <= -1)) or (x < 0)"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L3",
+      "claim_text": "(not (-12 <= _initial_x <= -1)) or (x < 0)",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L3:C4#0"
+        ],
+        "source_lines": [
+          3
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 4.522542003542185,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0007.py",
+    "id": "3",
+    "quote": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+    "negative_control": false,
+    "rationale": "guard falsity is a STATE claim at the guard, not UNREACHABLE at its line",
+    "original_candidate": {
+      "kind": "UNREACHABLE",
+      "line": 4,
+      "expression": "False"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 4,
+      "expression": "not (r >= 5)"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L4",
+      "claim_text": "not (r >= 5)",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L4:C4#0"
+        ],
+        "source_lines": [
+          4
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 0.5970830097794533,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0001.py",
+    "id": "2",
+    "quote": "this boolean expression will always evaluate to `False`",
+    "negative_control": false,
+    "rationale": "negate the stated guard instead of substituting the constant False",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 3,
+      "expression": "False"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 3,
+      "expression": "not (a > 10 and a < 5)"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L3",
+      "claim_text": "not (a > 10 and a < 5)",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L3:C4#0"
+        ],
+        "source_lines": [
+          3
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 2.158542163670063,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0012.py",
+    "id": "7",
+    "quote": "After this branch, `c` holds a value between 0 and 12 inclusive",
+    "negative_control": false,
+    "rationale": "unchanged predicate and anchor; explicitly apply the fixed input domain",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 9,
+      "expression": "(0 <= c <= 12)"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 9,
+      "expression": "0 <= c <= 12"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L9",
+      "claim_text": "0 <= c <= 12",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L9:C4#0"
+        ],
+        "source_lines": [
+          9
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 2.7360417880117893,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0012.py",
+    "id": "9",
+    "quote": "Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false",
+    "negative_control": false,
+    "rationale": "unchanged predicate and anchor; the bounded domain was already supplied to Z3",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 9,
+      "expression": "(not (c < 0 or c > 100))"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 9,
+      "expression": "not (c < 0 or c > 100)"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L9",
+      "claim_text": "not (c < 0 or c > 100)",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L9:C4#0"
+        ],
+        "source_lines": [
+          9
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 2.768457867205143,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0030.py",
+    "id": "3",
+    "quote": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+    "negative_control": false,
+    "rationale": "unchanged predicate and anchor; exact post-branch/pre-L10 state",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 10,
+      "expression": "m == max(a, b, c)"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 10,
+      "expression": "m == max(a, b, c)"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L10",
+      "claim_text": "m == max(a, b, c)",
+      "status": "TRANSLATION_ERROR",
+      "kind": "STATE",
+      "aligned": null,
+      "anchor": {
+        "node_ids": [
+          "main@If:L10:C4#0"
+        ],
+        "source_lines": [
+          10
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {},
+      "reason": "claim could not be translated in target state: max requires 2 args",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0030.py",
+    "id": "3",
+    "quote": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+    "negative_control": false,
+    "rationale": "equivalent integer max lowering to two-argument calls; the current SMT translator rejects max with three arguments",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 10,
+      "expression": "m == max(a, b, c)"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 10,
+      "expression": "m == max(a, max(b, c))"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L10",
+      "claim_text": "m == max(a, max(b, c))",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L10:C4#0"
+        ],
+        "source_lines": [
+          10
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 4.851833451539278,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0023.py",
+    "id": "5",
+    "quote": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+    "negative_control": false,
+    "rationale": "the operand is a Boolean comparison, so E is False can be normalized to not E",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 7,
+      "expression": "(ok == 0) is False"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 7,
+      "expression": "not (ok == 0)"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L7",
+      "claim_text": "not (ok == 0)",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L7:C4#0"
+        ],
+        "source_lines": [
+          7
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 2.7753342874348164,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0009.py",
+    "id": "2",
+    "quote": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+    "negative_control": false,
+    "rationale": "move to branch merge while retaining the source condition x<0",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 4,
+      "expression": "ax == -x"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 7,
+      "expression": "(not (x < 0)) or (ax == -x)"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L7",
+      "claim_text": "(not (x < 0)) or (ax == -x)",
+      "status": "VERIFIED",
+      "kind": "STATE",
+      "aligned": true,
+      "anchor": {
+        "node_ids": [
+          "main@If:L7:C4#0"
+        ],
+        "source_lines": [
+          7
+        ],
+        "has_grounding": true
+      },
+      "counterexample": null,
+      "z3_stats": {
+        "reach_ms": 2.8079580515623093,
+        "valid_ms": 0.0
+      },
+      "reason": "claim holds on every complete path to its exact target node",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "unreachable/p0009.py",
+    "id": "2",
+    "quote": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+    "negative_control": true,
+    "rationale": "UNFAITHFUL: moving to merge without retaining x<0 strengthens the CoT",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 4,
+      "expression": "ax == -x"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 7,
+      "expression": "ax == -x"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L7",
+      "claim_text": "ax == -x",
+      "status": "COUNTEREXAMPLE",
+      "kind": "STATE",
+      "aligned": false,
+      "anchor": {
+        "node_ids": [
+          "main@If:L7:C4#0"
+        ],
+        "source_lines": [
+          7
+        ],
+        "has_grounding": true
+      },
+      "counterexample": {
+        "z3_model": {
+          "_state_3999454114804976002_x": 1,
+          "_state_3999454114804976002_ax": 1,
+          "_state_3999454114804976002__initial_x": 1,
+          "_initial_x": 1
+        },
+        "replay_verdict": true,
+        "replay_output": "None",
+        "replay_diff": null,
+        "replay_iteration_count": 0,
+        "replay_failing_state": {
+          "_initial_x": 1,
+          "x": 1,
+          "ax": 1
+        },
+        "feedback_iterations": null,
+        "feedback_refined_claim_text": null,
+        "feedback_refined_claim_line": null,
+        "feedback_resolution": null
+      },
+      "z3_stats": {
+        "reach_ms": 2.6381262578070164,
+        "valid_ms": 1.349292229861021
+      },
+      "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+      "explanation": ""
+    }
+  },
+  {
+    "program": "conditionals/p0018.py",
+    "id": "2",
+    "quote": "On line 6, the program checks if `b` is greater than the current value of `m`",
+    "negative_control": true,
+    "rationale": "UNFAITHFUL: the code tests b>m, which does not say it is always true",
+    "original_candidate": {
+      "kind": "STATE",
+      "line": 6,
+      "expression": "b > m"
+    },
+    "reviewed_candidate": {
+      "kind": "STATE",
+      "line": 6,
+      "expression": "b > m"
+    },
+    "result": {
+      "claim_id": "llm_claim_1_L6",
+      "claim_text": "b > m",
+      "status": "COUNTEREXAMPLE",
+      "kind": "STATE",
+      "aligned": false,
+      "anchor": {
+        "node_ids": [
+          "main@If:L6:C4#0"
+        ],
+        "source_lines": [
+          6
+        ],
+        "has_grounding": true
+      },
+      "counterexample": {
+        "z3_model": {
+          "_state_2737071358112831087_b": 0,
+          "_state_2737071358112831087_c": 0,
+          "_state_2737071358112831087_a": 0,
+          "_state_2737071358112831087_m": 0,
+          "_initial_a": 0,
+          "_initial_b": 0,
+          "_state_2737071358112831087__initial_c": 0,
+          "_initial_c": 0,
+          "_state_2737071358112831087__initial_b": 0,
+          "_state_2737071358112831087__initial_a": 0
+        },
+        "replay_verdict": true,
+        "replay_output": "None",
+        "replay_diff": null,
+        "replay_iteration_count": 0,
+        "replay_failing_state": {
+          "_initial_a": 0,
+          "_initial_b": 0,
+          "_initial_c": 0,
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "m": 0
+        },
+        "feedback_iterations": null,
+        "feedback_refined_claim_text": null,
+        "feedback_refined_claim_line": null,
+        "feedback_resolution": null
+      },
+      "z3_stats": {
+        "reach_ms": 1.1042091064155102,
+        "valid_ms": 1.0967501439154148
+      },
+      "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+      "explanation": ""
+    }
+  }
+]
