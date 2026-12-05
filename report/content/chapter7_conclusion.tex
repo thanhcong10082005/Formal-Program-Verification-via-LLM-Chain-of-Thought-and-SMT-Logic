@@ -5,14 +5,14 @@
 \label{sec:conclusion_summary}
 \label{sec:contributions_highlight}
 
-Đồ án hiện thực pipeline kiểm chứng câu mô tả hành vi Python do LLM sinh. Pipeline đối chiếu câu với biểu thức Boolean, gắn biểu thức vào trạng thái trước một câu lệnh, tìm bằng chứng bằng Z3 và kiểm tra phản ví dụ qua thực thi cụ thể. Dữ liệu đánh giá gồm câu gốc, biểu thức tham chiếu, nhãn và dự đoán của sáu phương pháp.
+Đồ án hiện thực pipeline kiểm chứng câu mô tả hành vi Python do LLM sinh. Pipeline đối chiếu câu với biểu thức Boolean, gắn biểu thức vào trạng thái trước một câu lệnh, tìm bằng chứng bằng hai truy vấn Z3 và kiểm tra phản ví dụ qua thực thi cụ thể. Dữ liệu đánh giá gồm câu gốc, biểu thức tham chiếu, nhãn và dự đoán của bảy phương pháp.
 
-Trên 627 câu có nhãn xác định, phương pháp đề xuất chấm đúng 577 câu (92,0\%), sai 6 câu và chưa kết luận 44 câu. Độ bao phủ đạt 93,0\% và độ đúng trên các câu đã kết luận đạt 99,0\%. Đối chứng có nhiều câu đúng nhất là LLM judge kèm trace với 487/627 câu.
+Trên 644 câu mô tả hành vi, phương pháp đề xuất chấm đúng 594 câu (92,2\%), sai 6 câu và chưa kết luận 44 câu, trong đó phát hiện chính xác cả 17/17 câu trên nhánh không khả đạt. Độ bao phủ đạt 93,2\% và độ đúng trên các câu đã kết luận đạt 99,0\%. Đối chứng có nhiều câu đúng nhất là LLM judge kèm trace với 482/644 câu (74,8\%).
 
 \section{Giới hạn}
 \label{sec:limitations}
 
-Thực nghiệm giới hạn ở một mô hình sinh, một mẫu prompt, tập con Python và miền số nguyên $[-12,12]$. Nhãn tham chiếu chưa quyết định được trên 123/750 câu. Sáu kết luận sai còn lại là bác bỏ nhầm câu đúng. Đối chiếu nghĩa bằng LLM có thể chấp nhận bản dịch sai, đặc biệt ở câu điều kiện hoặc câu có phủ định.
+Thực nghiệm giới hạn ở một mô hình sinh, một mẫu prompt, tập con Python và miền số nguyên $[-12,12]$. Sáu kết luận sai còn lại là bác bỏ nhầm câu đúng. Đối chiếu nghĩa bằng LLM có thể chấp nhận bản dịch sai, đặc biệt ở câu điều kiện hoặc câu có phủ định.
 
 \section{Hướng phát triển}
 \label{sec:future_work}

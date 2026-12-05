@@ -68,7 +68,7 @@ MiniCPM sinh câu tiếng Anh và biểu thức Python ứng viên trong cùng l
 Mục tiêu là đánh giá độ đúng của những câu mô tả hành vi chương trình do LLM sinh. Hai câu hỏi được khảo sát trên cùng tập câu:
 
 \begin{description}
-    \item[\textbf{RQ1.}] Pipeline đề xuất chấm đúng bao nhiêu câu và bao phủ được bao nhiêu câu so với năm đối chứng?
+    \item[\textbf{RQ1.}] Pipeline đề xuất chấm đúng bao nhiêu câu và bao phủ được bao nhiêu câu so với sáu đối chứng?
     \item[\textbf{RQ2.}] Pipeline bác bỏ đúng bao nhiêu mô tả sai, và các trường hợp chấm sai hoặc chưa kết luận xuất hiện ở đâu?
 \end{description}
 
@@ -82,11 +82,6 @@ Hệ thống khảo sát một tập con Python gồm số nguyên, trạng thá
 
 \begin{enumerate}
     \item Pipeline đánh giá câu mô tả bằng đối chiếu nghĩa, neo AST, Z3 và thực thi cụ thể.
-    \item Bộ benchmark gồm 750 câu nguồn trên 250 chương trình, cùng các vị từ và nhãn tham chiếu được xây dựng độc lập với dự đoán của Proposed.
-    \item Đối chiếu Proposed với năm baseline trên cùng tập câu, đo độ đúng, độ bao phủ và báo cáo các trường hợp còn sai hoặc chưa kết luận.
+    \item Bộ benchmark gồm 644 câu mô tả hành vi trên 250 chương trình, cùng các vị từ và nhãn tham chiếu \texttt{TRUE}/\texttt{FALSE} được xây dựng độc lập với dự đoán của Proposed.
+    \item Đối chiếu Proposed với sáu baseline trên cùng tập câu, đo độ đúng, độ bao phủ, khả năng phát hiện nhánh chết và báo cáo các trường hợp còn sai hoặc chưa kết luận.
 \end{enumerate}
-
-\section{Bố cục báo cáo}
-\label{sec:report_organization}
-
-Chương 2 và 3 trình bày cơ sở lý thuyết và các công trình liên quan. Chương 4 và 5 mô tả phương pháp và hiện thực. Chương 6 trình bày giao thức gán nhãn, đối chứng và kết quả. Chương 7 tổng kết và nêu giới hạn. Các phụ lục cung cấp đặc tả, mẫu prompt và cách tái lập kết quả.

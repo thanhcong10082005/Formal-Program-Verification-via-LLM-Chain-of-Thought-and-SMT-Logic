@@ -211,7 +211,7 @@ Hệ thống sinh một kịch bản kiểm thử độc lập (test harness) v�
 
 \subsection{Phản hồi và verdict của câu nguồn}
 
-Lượt benchmark tắt vòng phản hồi sửa claim sau phản ví dụ của API tổng quát. Phản hồi dùng để yêu cầu sửa cú pháp hoặc dịch lại ở bước đối chiếu nghĩa, trước lúc gửi biểu thức tới backend. Một phản ví dụ xác nhận được là bằng chứng để bác bỏ biểu thức đang xét. Với một số phán quyết đã chứng minh, hết thời gian hoặc có phản ví dụ chưa xác nhận, runner kiểm tra thêm bằng thực thi cụ thể có chặn. Khi tìm thấy vi phạm tại đúng neo, lần chạy cụ thể đó cung cấp phản ví dụ. Nếu không đủ bằng chứng, kết quả cho câu nguồn là \texttt{UNKNOWN}.
+Lượt benchmark tắt vòng phản hồi sửa claim sau phản ví dụ của API tổng quát. Phản hồi dùng để yêu cầu sửa cú pháp hoặc dịch lại ở bước đối chiếu nghĩa, trước lúc gửi biểu thức tới backend. Một phản ví dụ xác nhận được hoặc kết luận không khả đạt (\texttt{UNREACHABLE}) là bằng chứng để bác bỏ câu nguồn (\texttt{FALSE}). Với một số phán quyết đã chứng minh, hết thời gian hoặc có phản ví dụ chưa xác nhận, runner kiểm tra thêm bằng thực thi cụ thể có chặn. Khi tìm thấy vi phạm tại đúng neo, lần chạy cụ thể đó cung cấp phản ví dụ. Nếu không đủ bằng chứng, kết quả cho câu nguồn là \texttt{UNKNOWN}.
 
 \section{Cơ sở Tính toán Tin cậy (TCB) và Phân tích Tính Đúng đắn (Soundness)}
 \label{sec:tcb_soundness}

@@ -19,10 +19,11 @@ tools/
   run_cot_behavior_baselines.py
   run_etf_cot_baseline.py
   run_cot_referee.py
+  run_satlm_cot_baseline.py
   score_cot_behavior.py
 dataset_250/                  Python programs
 benchmarks/behavior_250/
-  inputs/  reference/  predictions/  metrics/
+  inputs/  reference/  predictions/  metrics/  reachability/
 \end{verbatim}
 
 \section{Hiện thực Các Mô-đun Cốt lõi của Proposed Method}
@@ -52,9 +53,9 @@ Hàm \texttt{replay\_counterexample} khởi chạy một tiến trình con CPyth
 
 \path{tools/run_cot_pilot.py} điều phối sinh câu, đối chiếu nghĩa và gọi \path{core/pipeline.py} với biểu thức được giữ lại. Kết quả ghi câu nguồn, số dòng, các biểu thức ứng viên, quyết định đối chiếu và bằng chứng trong \path{predictions/proposed.json}.
 
-\path{tools/run_cot_behavior_baselines.py} chạy hai LLM judge với cùng mã nguồn, câu và miền đầu vào. Bản có trace cung cấp trạng thái CPython từ một số đầu vào. \path{tools/run_etf_cot_baseline.py} dùng prompt từ phiên bản ETF đã ghim và ánh xạ tên qua AST Python. \path{tools/run_cot_referee.py} lấy tiêu chí ReFEree và rubric G-Eval từ bản phát hành upstream. Các adapter trả một verdict cho mỗi cặp định danh chương trình và câu.
+\path{tools/run_cot_behavior_baselines.py} chạy hai LLM judge với cùng mã nguồn, câu và miền đầu vào. Bản có trace cung cấp trạng thái CPython từ một số đầu vào. \path{tools/run_etf_cot_baseline.py} dùng prompt từ phiên bản ETF đã ghim và ánh xạ tên qua AST Python. \path{tools/run_cot_referee.py} lấy tiêu chí ReFEree và rubric G-Eval từ bản phát hành upstream. \path{tools/run_satlm_cot_baseline.py} dùng LLM dịch trực tiếp chương trình và câu mô tả sang SMT-LIB2 rồi kiểm tra bằng Z3. Các adapter trả một verdict cho mỗi cặp định danh chương trình và câu.
 
-\path{tools/label_cot_reference.py} lập vị từ và nhãn tham chiếu. \path{tools/score_cot_behavior.py} ghép dự đoán theo định danh, đối chiếu câu nguồn và kiểm tra mã băm của tập câu trước khi tổng hợp chỉ số của sáu phương pháp.
+\path{tools/label_cot_reference.py} lập vị từ và nhãn tham chiếu. \path{tools/score_cot_behavior.py} ghép dự đoán theo định danh, đối chiếu câu nguồn và kiểm tra mã băm của tập câu trước khi tổng hợp chỉ số của bảy phương pháp.
 
 \section{Xử lý lỗi và giới hạn tài nguyên}
 \label{sec:safety_fault_tolerance}

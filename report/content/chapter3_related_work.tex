@@ -81,6 +81,8 @@ CRUXEval \cite{gu2024cruxeval} chấm dự đoán đầu vào hoặc đầu ra. 
 
 \textbf{G-Eval} dùng LLM để đánh giá văn bản sinh theo tiêu chí và thang điểm định sẵn \cite{liu2023geval}. Bản đối chứng dùng rubric G-Eval từ bản phát hành ReFEree và quy đổi thang điểm thành ba verdict ở cấp câu.
 
+\textbf{SatLM điều chỉnh} vận dụng ý tưởng dịch trực tiếp sang đặc tả khai báo của SatLM \cite{ye2023satlm}: LLM dịch trực tiếp chương trình và câu mô tả sang công thức SMT-LIB2 rồi chuyển cho Z3 kiểm tra tính khả đạt và vi phạm mà không qua Cổng neo AST hay trình thực thi ký hiệu độc lập.
+
 Jdoctor \cite{blasi2018jdoctor}, nl2postcond \cite{endres2024nl2postcond} và \texttt{nl2spec} \cite{cosler2023nl2spec} là tiền lệ ở tầng dịch. CrossHair, công cụ mà AutoBug dùng để đối chiếu hợp đồng Python \cite{li2025autobug}, là công cụ liên quan ở tầng kiểm chứng biểu thức.
 
 \section{Tổng hợp và Xác định Khoảng trống Nghiên cứu (Research Gaps)}

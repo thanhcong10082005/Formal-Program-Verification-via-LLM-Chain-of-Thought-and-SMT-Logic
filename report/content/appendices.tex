@@ -97,18 +97,19 @@ Chạy từ thư mục gốc sau khi cài package. Lệnh dùng dự đoán đã
 
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
 bench=benchmarks/behavior_250
+exp="$bench/reachability"
 mkdir -p results
 python tools/score_cot_behavior.py \
-  "$bench/predictions/comparison.json" "$bench/reference/expressions.json" \
-  results/behavior_250_scores.json \
-  --precomputed-labels "$bench/reference/labels.json" \
-  --etf "$bench/predictions/etf.json" \
-  --referee "$bench/predictions/referee.json" \
-  --geval "$bench/predictions/geval.json"
-cmp results/behavior_250_scores.json "$bench/metrics/scores.json"
+  "$exp/predictions/judges.json" "$bench/reference/expressions.json" \
+  results/reachability_scores.json \
+  --precomputed-labels "$exp/reference_labels.json" \
+  --etf "$exp/predictions/etf.json" \
+  --referee "$exp/predictions/referee.json" \
+  --geval "$exp/predictions/geval.json" \
+  --satlm "$exp/satlm_250/predictions.json"
 \end{lstlisting}
 
-Các bước chạy mới và phụ thuộc đầu vào của từng adapter được ghi tại \path{benchmarks/behavior_250/README.md}. Dữ liệu và script benchmark assert lịch sử nằm trên nhánh \path{archive/assert-benchmark-250}.
+Các bước chạy mới và phụ thuộc đầu vào của từng adapter được ghi tại \path{benchmarks/behavior_250/reachability/README.md} và \path{benchmarks/behavior_250/reachability/satlm_250/README.md}. Dữ liệu và script benchmark assert lịch sử nằm trên nhánh \path{archive/assert-benchmark-250}.
 
 \chapter{Mẫu Nhắc lệnh}
 \label{app:prompt_templates}
