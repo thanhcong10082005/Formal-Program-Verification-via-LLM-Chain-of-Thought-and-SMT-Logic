@@ -1,0 +1,232 @@
+{
+  "stages": {
+    "typed_extraction_v1": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nPOST variables all denote the AFTER state. A transition needing old/new values\nthat cannot be encoded faithfully with current-state variables is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 0:\\n4:         ax = -x\\n5:     else:\\n6:         ax = x\\n7:     if ax < 0:\\n8:         assert ax == -1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\\n\\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.\", \"excerpts\": {\"1\": \"It begins by assigning this input to a local variable `x` on line 2.\", \"2\": \"If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.\", \"3\": \"Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.\", \"4\": \"At this point, `ax` holds the non-negative absolute value of the input.\", \"5\": \"the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"ax\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 0:\\n    ax = -x\\nelse:\\n    ax = x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"ax = -x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 6, \"statement\": \"ax = x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 7, \"statement\": \"if ax < 0:\\n    assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 8, \"statement\": \"assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}]}",
+      "prompt_sha256": "ad866eb107224fa45752ee61bcd0ad52be8566e0cd1a403be544eaade71ad045",
+      "data": {
+        "1": {
+          "kind": "STATE",
+          "line": 2,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "x",
+            "_initial_x"
+          ]
+        },
+        "2": {
+          "kind": "STATE",
+          "line": 4,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "ax",
+            [
+              "neg",
+              "x"
+            ]
+          ]
+        },
+        "3": {
+          "kind": "STATE",
+          "line": 6,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "ax",
+            "x"
+          ]
+        },
+        "4": {
+          "unsupported": "reason"
+        },
+        "5": {
+          "kind": "UNREACHABLE",
+          "line": 8,
+          "phase": "PRE",
+          "predicate": false
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",\"_initial_x\"]},\"2\":{\"kind\":\"STATE\",\"line\":4,\"phase\":\"POST\",\"predicate\":[\"eq\",\"ax\",[\"neg\",\"x\"]]},\"3\":{\"kind\":\"STATE\",\"line\":6,\"phase\":\"POST\",\"predicate\":[\"eq\",\"ax\",\"x\"]},\"4\":{\"unsupported\":\"reason\"},\"5\":{\"kind\":\"UNREACHABLE\",\"line\":8,\"phase\":\"PRE\",\"predicate\":false}}}",
+          "tokens_in": 1500,
+          "tokens_out": 106
+        }
+      ]
+    },
+    "typed_audit_v1": {
+      "prompt": "Audit fidelity of a typed formalization against the original CoT, NOT\nwhether its proposition is true in the code. The CoT may be factually false;\npreserve its false claims. Each candidate's canonical_meaning is generated\nfrom the actual compiled predicate and phase, not a model paraphrase.\nAll claims are scoped to integer FUNCTION INPUTS in [-12,12]. Never interpret\nEVERY execution as unrestricted inputs beyond this domain. Use the full frozen\nCoT to resolve pronouns, clauses, branch conditions and timing.\n\nPRE L means immediately before every execution of L; a while header includes\nthe last failed condition test. POST L means immediately after every execution\nof that exact simple assignment. An assignment description can be formalized\nby its value effect at POST that assignment; do NOT reject POST merely because\nthe CoT says 'on line L' instead of 'after'. A branch-specific POST point only\napplies to executions of that branch, not all inputs at the branch merge.\nCheck every substantive condition and clause, not only a convenient consequence.\nCode is supplied for program-point timing only; do not assume code truths to\nmake an inequivalent formula match the English. Do not repair a false CoT.\n\nFor STATE, 'the guard g is always false' means not g, NEVER the constant False;\n'the code tests/asserts g' does NOT mean g always holds; True does not capture\nthe structural claim. For UNREACHABLE, the stated statement itself must be\nexplicitly said not to execute, rather than its guard merely being false.\nInitial values are not automatically invariants over ALL loop-header visits.\nIf a variable changes, don't mistake post-state guards for old guard values.\n\nReturn ONLY JSON {\"checks\":{\"1\":{\"source_implies_reverse\":true,\n\"reverse_implies_source\":true,\"same_polarity\":true,\"same_scope\":true,\n\"explicit_unreachable\":false,\"reason\":\"short reason, maximum25 words\"}}}.\nUse false if mismatched, null if unsure. The4 Boolean flags and reason must\nagree; do not mark False while explaining that the candidate matches.\n\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 0:\\n4:         ax = -x\\n5:     else:\\n6:         ax = x\\n7:     if ax < 0:\\n8:         assert ax == -1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\\n\\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.\", \"excerpts\": {\"1\": \"It begins by assigning this input to a local variable `x` on line 2.\", \"2\": \"If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.\", \"3\": \"Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.\", \"4\": \"At this point, `ax` holds the non-negative absolute value of the input.\", \"5\": \"the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"ax\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 0:\\n    ax = -x\\nelse:\\n    ax = x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"ax = -x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 6, \"statement\": \"ax = x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 7, \"statement\": \"if ax < 0:\\n    assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 8, \"statement\": \"assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}], \"candidates\": {\"1\": {\"source_quote\": \"It begins by assigning this input to a local variable `x` on line 2.\", \"ir\": {\"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"predicate\": [\"eq\", \"x\", \"_initial_x\"]}, \"expression\": \"x == _initial_x\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 2, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L2, (x == _initial_x) holds.\"}, \"2\": {\"source_quote\": \"If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.\", \"ir\": {\"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"predicate\": [\"eq\", \"ax\", [\"neg\", \"x\"]]}, \"expression\": \"ax == -x\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 4, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L4, (ax == -x) holds.\"}, \"3\": {\"source_quote\": \"Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.\", \"ir\": {\"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"predicate\": [\"eq\", \"ax\", \"x\"]}, \"expression\": \"ax == x\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 6, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L6, (ax == x) holds.\"}, \"5\": {\"source_quote\": \"the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.\", \"ir\": {\"kind\": \"UNREACHABLE\", \"line\": 8, \"phase\": \"PRE\", \"predicate\": false}, \"expression\": \"False\", \"kind\": \"UNREACHABLE\", \"phase\": \"PRE\", \"line\": 8, \"canonical_meaning\": \"For function inputs in [-12,12], statement L8 is never executed.\"}}}",
+      "prompt_sha256": "1cc7b8d82c44114aa0e2838cbdfdc6819159d69a7e4c9e43aecc8d2e91c24159",
+      "data": {
+        "1": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 1 correctly formalizes the POST-L2 state x == _initial_x as described in the CoT."
+        },
+        "2": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 2 correctly formalizes the POST-L4 state ax == -x under the condition x < 0 implied by the execution of L4."
+        },
+        "3": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 3 correctly formalizes the POST-L6 state ax == x under the condition x >= 0 implied by the execution of L6."
+        },
+        "5": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": true,
+          "reason": "Candidate 5 correctly formalizes the UNREACHABLE status of L8. The CoT explicitly states the assertion 'is unreachable and will never execute'."
+        }
+      },
+      "attempts": [
+        {
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 1 correctly formalizes the POST-L2 state x == _initial_x as described in the CoT.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 2 correctly formalizes the POST-L4 state ax == -x under the condition x < 0 implied by the execution of L4.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 3 correctly formalizes the POST-L6 state ax == x under the condition x >= 0 implied by the execution of L6.\"\n    },\n    \"5\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"Candidate 5 correctly formalizes the UNREACHABLE status of L8. The CoT explicitly states the assertion 'is unreachable and will never execute'.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1779,
+          "tokens_out": 376
+        }
+      ]
+    },
+    "typed_extraction_v2": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\n- [\"pre\", \"variable_name\"] reads that variable immediately BEFORE the target\n  assignment, and is allowed only in a POST predicate. All bare variable names\n  in POST predicates denote their AFTER-assignment value.\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nFor 'i is incremented by2 on L5', use POST L5 with\n[\"eq\",\"i\",[\"add\",[\"pre\",\"i\"],2]]. NEVER write i == i+2 using two POST i values.\nUse pre snapshots also for branch conditions whose variables the assignment changes.\nA transition involving multiple different statement snapshots that cannot be\nencoded faithfully at one program point is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 0:\\n4:         ax = -x\\n5:     else:\\n6:         ax = x\\n7:     if ax < 0:\\n8:         assert ax == -1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\\n\\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.\", \"excerpts\": {\"1\": \"It begins by assigning this input to a local variable `x` on line 2.\", \"2\": \"If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.\", \"3\": \"Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.\", \"4\": \"At this point, `ax` holds the non-negative absolute value of the input.\", \"5\": \"the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"ax\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 0:\\n    ax = -x\\nelse:\\n    ax = x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"ax = -x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 6, \"statement\": \"ax = x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 7, \"statement\": \"if ax < 0:\\n    assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 8, \"statement\": \"assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}]}",
+      "prompt_sha256": "c079ebfa73f39556063c96c795495d3357870518c49746c151a375284b2b3d15",
+      "data": {
+        "1": {
+          "kind": "STATE",
+          "line": 2,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "x",
+            [
+              "_initial_x"
+            ]
+          ]
+        },
+        "2": {
+          "kind": "STATE",
+          "line": 4,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "ax",
+            [
+              "neg",
+              "x"
+            ]
+          ]
+        },
+        "3": {
+          "kind": "STATE",
+          "line": 6,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "ax",
+            [
+              "pre",
+              "x"
+            ]
+          ]
+        },
+        "4": {
+          "unsupported": "reason"
+        },
+        "5": {
+          "kind": "UNREACHABLE",
+          "line": 8,
+          "phase": "PRE",
+          "predicate": false
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"_initial_x\"]]},\"2\":{\"kind\":\"STATE\",\"line\":4,\"phase\":\"POST\",\"predicate\":[\"eq\",\"ax\",[\"neg\",\"x\"]]},\"3\":{\"kind\":\"STATE\",\"line\":6,\"phase\":\"POST\",\"predicate\":[\"eq\",\"ax\",[\"pre\",\"x\"]]},\"4\":{\"unsupported\":\"reason\"},\"5\":{\"kind\":\"UNREACHABLE\",\"line\":8,\"phase\":\"PRE\",\"predicate\":false}}}",
+          "tokens_in": 1598,
+          "tokens_out": 111
+        }
+      ]
+    },
+    "type_repair_v2": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\n- [\"pre\", \"variable_name\"] reads that variable immediately BEFORE the target\n  assignment, and is allowed only in a POST predicate. All bare variable names\n  in POST predicates denote their AFTER-assignment value.\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nFor 'i is incremented by2 on L5', use POST L5 with\n[\"eq\",\"i\",[\"add\",[\"pre\",\"i\"],2]]. NEVER write i == i+2 using two POST i values.\nUse pre snapshots also for branch conditions whose variables the assignment changes.\nA transition involving multiple different statement snapshots that cannot be\nencoded faithfully at one program point is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\nRepair only these invalid IR entries from compiler diagnostics. Keep the same source meaning; no solver outcomes are provided.\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 0:\\n4:         ax = -x\\n5:     else:\\n6:         ax = x\\n7:     if ax < 0:\\n8:         assert ax == -1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\\n\\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.\", \"excerpts\": {\"1\": \"It begins by assigning this input to a local variable `x` on line 2.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"ax\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 0:\\n    ax = -x\\nelse:\\n    ax = x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"ax = -x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 6, \"statement\": \"ax = x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 7, \"statement\": \"if ax < 0:\\n    assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 8, \"statement\": \"assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}], \"invalid_entries\": {\"1\": {\"candidate\": {\"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"predicate\": [\"eq\", \"x\", [\"_initial_x\"]]}, \"diagnostic\": \"Unsupported IR operator: _initial_x\", \"quote\": \"It begins by assigning this input to a local variable `x` on line 2.\"}}}",
+      "prompt_sha256": "bcebadedf323629935c55a27ca324935277050ca0300b3cf75fac4835f382557",
+      "data": {
+        "1": {
+          "kind": "STATE",
+          "line": 2,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "x",
+            "_initial_x"
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",\"_initial_x\"]}}}",
+          "tokens_in": 1584,
+          "tokens_out": 29
+        }
+      ]
+    },
+    "typed_audit_v2": {
+      "prompt": "Audit fidelity of a typed formalization against the original CoT, NOT\nwhether its proposition is true in the code. The CoT may be factually false;\npreserve its false claims. Each candidate's canonical_meaning is generated\nfrom the actual compiled predicate and phase, not a model paraphrase.\nAll claims are scoped to integer FUNCTION INPUTS in [-12,12]. Never interpret\nEVERY execution as unrestricted inputs beyond this domain. Use the full frozen\nCoT to resolve pronouns, clauses, branch conditions and timing.\n\nPRE L means immediately before every execution of L; a while header includes\nthe last failed condition test. POST L means immediately after every execution\nof that exact simple assignment. An assignment description can be formalized\nby its value effect at POST that assignment; do NOT reject POST merely because\nthe CoT says 'on line L' instead of 'after'. A branch-specific POST point only\napplies to executions of that branch, not all inputs at the branch merge.\nCheck every substantive condition and clause, not only a convenient consequence.\nCode is supplied for program-point timing only; do not assume code truths to\nmake an inequivalent formula match the English. Do not repair a false CoT.\n\nFor STATE, 'the guard g is always false' means not g, NEVER the constant False;\n'the code tests/asserts g' does NOT mean g always holds; True does not capture\nthe structural claim. For UNREACHABLE, the stated statement itself must be\nexplicitly said not to execute, rather than its guard merely being false.\nInitial values are not automatically invariants over ALL loop-header visits.\nIn a POST candidate, __claim_pre_x denotes an immutable snapshot of x BEFORE\nthe target assignment, whereas bare x denotes AFTER. new=old+delta matches an\nincrement; new=new+delta does not. Never reinterpret a bare POST variable as old.\nIf a variable changes, don't mistake post-state guards for old guard values.\n\nReturn ONLY JSON {\"checks\":{\"1\":{\"source_implies_reverse\":true,\n\"reverse_implies_source\":true,\"same_polarity\":true,\"same_scope\":true,\n\"explicit_unreachable\":false,\"reason\":\"short reason, maximum25 words\"}}}.\nUse false if mismatched, null if unsure. The4 Boolean flags and reason must\nagree; do not mark False while explaining that the candidate matches.\n\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 0:\\n4:         ax = -x\\n5:     else:\\n6:         ax = x\\n7:     if ax < 0:\\n8:         assert ax == -1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\\n\\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.\", \"excerpts\": {\"1\": \"It begins by assigning this input to a local variable `x` on line 2.\", \"2\": \"If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.\", \"3\": \"Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.\", \"4\": \"At this point, `ax` holds the non-negative absolute value of the input.\", \"5\": \"the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"ax\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 0:\\n    ax = -x\\nelse:\\n    ax = x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"ax = -x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 6, \"statement\": \"ax = x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 7, \"statement\": \"if ax < 0:\\n    assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}, {\"line\": 8, \"statement\": \"assert ax == -1\", \"PRE\": [\"_initial_x\", \"ax\", \"x\"]}], \"candidates\": {\"2\": {\"source_quote\": \"If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.\", \"ir\": {\"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"predicate\": [\"eq\", \"ax\", [\"neg\", \"x\"]]}, \"expression\": \"ax == -x\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 4, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L4, (ax == -x) holds.\"}, \"3\": {\"source_quote\": \"Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.\", \"ir\": {\"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"predicate\": [\"eq\", \"ax\", [\"pre\", \"x\"]]}, \"expression\": \"ax == __claim_pre_x\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 6, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L6, (ax == __claim_pre_x) holds.\"}, \"5\": {\"source_quote\": \"the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.\", \"ir\": {\"kind\": \"UNREACHABLE\", \"line\": 8, \"phase\": \"PRE\", \"predicate\": false}, \"expression\": \"False\", \"kind\": \"UNREACHABLE\", \"phase\": \"PRE\", \"line\": 8, \"canonical_meaning\": \"For function inputs in [-12,12], statement L8 is never executed.\"}, \"1\": {\"source_quote\": \"It begins by assigning this input to a local variable `x` on line 2.\", \"ir\": {\"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"predicate\": [\"eq\", \"x\", \"_initial_x\"]}, \"expression\": \"x == _initial_x\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 2, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L2, (x == _initial_x) holds.\"}}}",
+      "prompt_sha256": "2fdd209234d506459f7c54b4c7e34fba0ead2f23423b7e137f4a73bee5c2150f",
+      "data": {
+        "2": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 2 correctly formalizes ax = -x at POST L4. The predicate ax == -x matches the CoT claim and code semantics for the branch x < 0."
+        },
+        "3": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 3 correctly formalizes ax = x at POST L6. The predicate ax == __claim_pre_x (snapshot of x before L6) matches the CoT claim and code semantics for the branch x >= 0."
+        },
+        "5": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": true,
+          "reason": "Candidate 5 correctly formalizes the unreachableability of L8. The CoT explicitly states the assertion never executes, and the predicate False captures this UNREACHABLE claim."
+        },
+        "1": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 1 correctly formalizes the assignment x = _initial_x at POST L2. The predicate x == _initial_x matches the CoT claim and code semantics."
+        }
+      },
+      "attempts": [
+        {
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 1 correctly formalizes the assignment x = _initial_x at POST L2. The predicate x == _initial_x matches the CoT claim and code semantics.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 2 correctly formalizes ax = -x at POST L4. The predicate ax == -x matches the CoT claim and code semantics for the branch x < 0.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 3 correctly formalizes ax = x at POST L6. The predicate ax == __claim_pre_x (snapshot of x before L6) matches the CoT claim and code semantics for the branch x >= 0.\"\n    },\n    \"5\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"Candidate 5 correctly formalizes the unreachableability of L8. The CoT explicitly states the assertion never executes, and the predicate False captures this UNREACHABLE claim.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1842,
+          "tokens_out": 414
+        }
+      ]
+    }
+  }
+}

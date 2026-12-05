@@ -28,6 +28,7 @@ from ..shared.replay import replay_counterexample
 from ..shared.schemas import (
     AnchorInfo,
     ClaimKind,
+    ClaimPhase,
     ClaimResult,
     CounterexampleInfo,
     ProgramResult,
@@ -35,7 +36,7 @@ from ..shared.schemas import (
     make_empty_program_result,
 )
 from ..shared.subset import check_and_normalize
-from .binding import Claim, bind_llm_claims, extract_asserts
+from .binding import Claim, bind_llm_claims, extract_asserts, verification_expression
 from .executor import Reachability, TrustedSymbolicExecutor
 from .invariants import InvariantVerification
 from .obligations import build_obligations, run_reachability, run_validity
@@ -231,7 +232,7 @@ def run_pipeline(
                 reachabilities=reachability.get(claim.claim_id, []),
                 source=source,
                 do_replay=do_replay,
-                feedback_loop=feedback_loop if claim.kind == ClaimKind.STATE else None,
+                feedback_loop=feedback_loop if claim.kind == ClaimKind.STATE and claim.phase == ClaimPhase.PRE else None,
                 invariant_generator=invariant_generator,
                 cot_trace=cot_trace,
                 precondition=precondition,
@@ -243,6 +244,7 @@ def run_pipeline(
     # Preserve claim semantics across all solver routes, including loop proofs.
     for claim, result in zip(claims, claim_results, strict=True):
         result.kind = claim.kind
+        result.phase = claim.phase
         result.derive_alignment()
 
     # Record rejected claims so the Hallucination Rate reflects them.
@@ -258,6 +260,7 @@ def run_pipeline(
                 claim_text=claim.expr_source,
                 status=status,
                 kind=claim.kind,
+                phase=claim.phase,
                 anchor=AnchorInfo(
                     node_ids=[],
                     source_lines=[claim.source_line],
@@ -339,6 +342,7 @@ def _coerce_claim_inputs(raw_claims: Iterable) -> list:
                     line=claim.get("line", 0),
                     expression=claim.get("expression", ""),
                     kind=claim.get("kind", ClaimKind.STATE),
+                    phase=claim.get("phase", ClaimPhase.PRE),
                 )
             )
         else:
@@ -645,7 +649,7 @@ def _invariant_assisted_paths(
             verification = invariant_generator.generate_and_verify(
                 source=source,
                 loop_node=loop_node,
-                post_assertion=claim.expr_node,
+                post_assertion=verification_expression(claim),
                 state=state,
                 entry_state=entry_state,
                 pre_condition=pre_cond,
@@ -655,7 +659,7 @@ def _invariant_assisted_paths(
             verification = invariant_generator.generate_and_verify(
                 source=source,
                 loop_node=loop_node,
-                post_assertion=claim.expr_node,
+                post_assertion=verification_expression(claim),
                 state=state,
                 entry_state=entry_state,
             )
@@ -906,7 +910,7 @@ def _prove_loop_target_claim(source, claim, anchor_info, *, precondition, do_rep
     from ..shared.prover import VERDICT_INCONCLUSIVE, prove_loop_target
 
     proof = prove_loop_target(
-        source, claim.anchor_node, claim.expr_node, precondition=precondition
+        source, claim.anchor_node, verification_expression(claim), precondition=precondition
     )
     if proof.verdict == VERDICT_INCONCLUSIVE:
         return None
@@ -957,7 +961,7 @@ def _counterexample_result(
     counterexample = _counterexample_from_model(model, claim)
     replay_verdict: bool | None = None
 
-    if do_replay and counterexample.z3_model:
+    if do_replay and (counterexample.z3_model or claim.phase == ClaimPhase.POST):
         replay = _replay_with_model(source, counterexample.z3_model, claim)
         replay_verdict = replay.success
         counterexample.replay_verdict = replay_verdict
@@ -1165,6 +1169,25 @@ def _replay_with_model(source: str, model_bindings: dict[str, int], claim: Claim
         for name, value in model_bindings.items()
         if name in parameters and isinstance(value, int)
     }
+    if claim.phase == ClaimPhase.POST:
+        from ..shared.concrete_probes import REPLAY_LOOP_BUDGET, Probe, Runner
+
+        started = time.perf_counter()
+        probe = Probe("post_claim", claim.anchor.as_string(), claim.expr_source, mode="post", capture_pre=True)
+        runner = Runner(source, [probe])
+        records, end = runner.run(
+            {name: int(model_bindings.get(name, 0)) for name in parameters},
+            [probe.key], REPLAY_LOOP_BUDGET,
+        )
+        record = records[probe.key]
+        success = record["violation"] is not None
+        return ReplayResult(
+            success, end, 0 if success else 1,
+            None if success else record["error"] or "POST violation not reproduced",
+            (time.perf_counter() - started) * 1000,
+            failing_variable_state=record["state"],
+            failing_iteration_count=record["violation"],
+        )
     return replay_counterexample(
         source,
         function.name,

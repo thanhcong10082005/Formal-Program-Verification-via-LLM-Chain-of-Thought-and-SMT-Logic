@@ -8,6 +8,7 @@ import operator
 from collections import defaultdict
 
 from .anchors import assign_ids
+from .schemas import PRE_STATE_PREFIX
 
 LOOP_BUDGET = 2_000
 REPLAY_LOOP_BUDGET = 200_000
@@ -133,8 +134,9 @@ def compile_claim(text: str):
 class Probe:
     """One claim observed at one program point."""
 
-    def __init__(self, key: str, node_id: str, text: str, mode: str = "pre"):
+    def __init__(self, key: str, node_id: str, text: str, mode: str = "pre", capture_pre: bool = False):
         self.key, self.node_id, self.text, self.mode = key, node_id, text, mode
+        self.capture_pre = capture_pre
         try:
             self.fn, self.unsupported = compile_claim(text), None
         except UnsupportedClaimError as exc:
@@ -180,6 +182,10 @@ def instrument(source: str, probes: list[Probe]):
                     op=ast.And(), values=[*[hook(p) for p in pre], stmt.test])
             else:
                 out.extend(ast.Expr(hook(p)) for p in pre)
+            out.extend(
+                ast.Expr(_call("__audit_snapshot__", ast.Constant(p.key), _call("locals")))
+                for p in post if p.capture_pre
+            )
             out.append(stmt)
             out.extend(ast.Expr(hook(p)) for p in post)
         return out
@@ -203,6 +209,7 @@ class Runner:
                              "max": max, "range": range, "len": len, "locals": locals},
             "__audit_hook__": self._hook,
             "__audit_tick__": self._tick,
+            "__audit_snapshot__": self._snapshot,
         }
         exec(code, self.namespace)  # trusted dataset source, not model text
         self.function = self.namespace[name]
@@ -211,6 +218,8 @@ class Runner:
         record = self.run_record[key]
         record["visits"] += 1
         probe = self.probes[key]
+        if probe.capture_pre:
+            env = {**env, **{PRE_STATE_PREFIX + name: value for name, value in self.pre_snapshots.get(key, {}).items()}}
         if probe.fn is None or record["violation"] is not None:
             return True
         try:
@@ -227,6 +236,9 @@ class Runner:
                 raise _Done
         return True
 
+    def _snapshot(self, key, env):
+        self.pre_snapshots[key] = dict(env)
+
     def _tick(self, env):
         self.iterations += 1
         if self.iterations > self.budget or any(
@@ -242,6 +254,7 @@ class Runner:
         for key in keys:
             self.run_record[key]
         self.iterations, self.budget = 0, budget
+        self.pre_snapshots = {}
         try:
             self.function(**inputs)
             end = "returned"

@@ -1,0 +1,517 @@
+{
+  "input_domain": [
+    -12,
+    12
+  ],
+  "programs": {
+    "loops/p0029.py": {
+      "inputs_checked": 1,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 1,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 4,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "4": {
+          "visits": 4,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        }
+      }
+    },
+    "conditionals/p0018.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 7500,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "6": {
+          "visits": 4900,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "8": {
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        }
+      }
+    },
+    "conditionals/p0011.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        }
+      }
+    },
+    "unreachable/p0001.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "2": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        },
+        "4": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        }
+      }
+    },
+    "unreachable/p0003.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "2": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    },
+    "loops/p0080.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "2": {
+          "visits": 325,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNKNOWN_TIMEOUT",
+          "kind": "STATE"
+        },
+        "4": {
+          "visits": 1950,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "5": {
+          "visits": 1872,
+          "violation_witness": {
+            "inputs": {
+              "_initial_n": 1,
+              "_initial_nd_1": -12
+            },
+            "state": {
+              "_initial_n": 1,
+              "_initial_nd_1": -12,
+              "n": 1,
+              "nd_1": -12,
+              "i": 1,
+              "x": 1,
+              "y": 2,
+              "__claim_pre__initial_n": 1,
+              "__claim_pre__initial_nd_1": -12,
+              "__claim_pre_n": 1,
+              "__claim_pre_nd_1": -12,
+              "__claim_pre_i": 1,
+              "__claim_pre_x": 1,
+              "__claim_pre_y": 0
+            },
+            "visit": 1
+          },
+          "evaluation_errors": 0,
+          "status": "COUNTEREXAMPLE",
+          "kind": "STATE"
+        }
+      }
+    },
+    "unreachable/p0005.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "2": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    },
+    "unreachable/p0007.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "4": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    },
+    "unreachable/p0012.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 12,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "6": {
+          "visits": 13,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "7": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "8": {
+          "visits": 25,
+          "violation_witness": {
+            "inputs": {
+              "_initial_x": -12
+            },
+            "state": {
+              "_initial_x": -12,
+              "x": -12,
+              "c": 0
+            },
+            "visit": 1
+          },
+          "evaluation_errors": 0,
+          "status": "COUNTEREXAMPLE",
+          "kind": "STATE"
+        },
+        "9": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "10": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    },
+    "unreachable/p0009.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "2": {
+          "visits": 12,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 13,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "5": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    },
+    "unreachable/p0015.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "3": {
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "4": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    },
+    "unreachable/p0018.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "2": {
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "4": {
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "5": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    },
+    "unreachable/p0030.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "2": {
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "4": {
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        }
+      }
+    },
+    "arithmetic/p0026.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "2": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "4": {
+          "visits": 25,
+          "violation_witness": {
+            "inputs": {
+              "_initial_n": -12
+            },
+            "state": {
+              "_initial_n": -12,
+              "n": -12,
+              "q": -2,
+              "r": 10
+            },
+            "visit": 1
+          },
+          "evaluation_errors": 0,
+          "status": "COUNTEREXAMPLE",
+          "kind": "STATE"
+        }
+      }
+    },
+    "unreachable/p0023.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "solver_disagreements": [],
+      "claims": {
+        "1": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "2": {
+          "visits": 13,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "3": {
+          "visits": 12,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "5": {
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "VERIFIED",
+          "kind": "STATE"
+        },
+        "6": {
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "status": "UNREACHABLE",
+          "kind": "UNREACHABLE"
+        }
+      }
+    }
+  },
+  "inputs_checked": 48951,
+  "incomplete_inputs": 0,
+  "solver_disagreements": {},
+  "scope": "Concrete checks validate predicates and phase semantics, not the English translation; UNKNOWN predictions remain unchanged."
+}

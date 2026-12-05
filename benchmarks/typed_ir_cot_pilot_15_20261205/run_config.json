@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-05",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "rpm": 30,
+  "workers": 4,
+  "protocol": "typed_ir_pre_post_v2",
+  "python": "3.13.5",
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens_per_request": 4000,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "reference_sha256": "a9d1f0d1b6d88fb6368af5e31853b69fbc4a439b2f95c6e32cd1170fc664248b",
+  "cohort": "benchmarks/narrative_cot_baselines_20261205/cohort.json",
+  "frozen_cot_hashes": {
+    "arithmetic/p0026.py": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+    "conditionals/p0011.py": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+    "conditionals/p0018.py": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+    "loops/p0029.py": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+    "loops/p0080.py": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+    "unreachable/p0001.py": "ec3d434710d3e7e456eb84b3d465fdfe78608a37ccab817b54bf5bb83a72cd81",
+    "unreachable/p0003.py": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+    "unreachable/p0005.py": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+    "unreachable/p0007.py": "e7d8ca7b8fa8dde58f4f54f9bc4875d491bc72178a3590b2093ce35910915074",
+    "unreachable/p0009.py": "3d741947e7f3384f572655a83012132704063c1386c1d94c2dc9ef8b06bc2809",
+    "unreachable/p0012.py": "a4e3ef1d88a7043388aa7164b0912993a278bff92a5a35024a645038d584a086",
+    "unreachable/p0015.py": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+    "unreachable/p0018.py": "2d94bffcc97f29e721e697fd30e37c537a2892f831be0d38d6d629a83804c109",
+    "unreachable/p0023.py": "7b2a9f35e4bf2fa4f825c4e17b8ca2d563859bcd59479ebdbfcc2a64e7c7cf37",
+    "unreachable/p0030.py": "9a64ad026c23d7822d7ee6fd96faa2e1c0bb71819b15ab881ef85bd1fd6b6392"
+  },
+  "implementation_base_commit": "78d953aa",
+  "implementation_file_sha256": {
+    "src/astverifier/core/claim_ir.py": "bfe4eb4dee0e01d709b55ad194c20cfb4a20699cd101a0f239afcf4ac95ad2b0",
+    "src/astverifier/core/binding.py": "5c55d240d543b62dc11bd5a2774b7ce5707d478ecf15b52db8166eae9d2ca713",
+    "src/astverifier/core/obligations.py": "cf9a242bab7c6cdd542fdd13338c44dccbc6efb81e632bafc6742c1a45590b32",
+    "src/astverifier/core/pipeline.py": "e5562186ddfaee35fe151099ce08aa45a68798494aadf27967585414980077df",
+    "src/astverifier/shared/schemas.py": "44b7cfd5fd9fd2ea0728507abb46a68a475e402d98e5727b383a0231b10d2a34",
+    "src/astverifier/shared/concrete_probes.py": "df3027684661bb9b6214c56dc3d77c9f1fc65db94ba9f4696d875f38e1d40f47",
+    "src/astverifier/llm/gemini.py": "ad2bd24886bf4801caeaf9ad491bc62d0498718c1e1c60ad3e882b09af9f9d13",
+    "tools/run_typed_ir_pilot.py": "b08bfe5d0aae4a8f40c39b5d9592573567cdbaf01134e2eaeab9a47597d48a8a"
+  },
+  "scope": "STATE and UNREACHABLE; PRE and POST single-name total assignments; pre-state snapshots within POST; no new CODE_TEST checker or multi-statement transition snapshots",
+  "unknown_prediction_mapping": "FALSE",
+  "new_generation_calls": 0,
+  "reference_labels_sent_to_model": false,
+  "verifier_invariant_generation": "deterministic local fallback only, no Gemini",
+  "stages": [
+    "typed extraction from original excerpts",
+    "at most one compiler-diagnostic repair batch",
+    "phase/domain-aware semantic audit",
+    "SMT validity/reachability and phase-correct replay"
+  ],
+  "response_history": "The initial v1 trial is retained. v2 adds explicit pre snapshots. Cached successful stages are reused; failed JSON stages were resumed with parser diagnostics."
+}

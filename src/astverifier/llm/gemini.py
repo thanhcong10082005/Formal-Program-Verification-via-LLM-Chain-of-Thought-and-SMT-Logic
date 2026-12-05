@@ -25,7 +25,7 @@ except ImportError:  # Gemini is optional for offline benchmark methods.
     types = None
 from pydantic import BaseModel, Field, model_validator
 
-from ..shared.schemas import ClaimKind
+from ..shared.schemas import ClaimKind, ClaimPhase
 
 REQUEST_TIMEOUT_MS = 120_000
 MAX_ATTEMPTS = 2
@@ -36,14 +36,18 @@ class SuggestedClaim(BaseModel):
 
     line: int = Field(
         description=(
-            "The source code line number where this claim holds in the PRE-STATE "
-            "(immediately BEFORE the statement on that line executes)."
+            "The exact statement line. PRE (default) means immediately before; "
+            "POST means immediately after a supported simple assignment."
         )
     )
     expression: str = Field(
         description="The Python boolean expression for the claim, e.g. 'x >= 0'."
     )
     kind: ClaimKind = ClaimKind.STATE
+    phase: ClaimPhase = Field(
+        default=ClaimPhase.PRE,
+        description="PRE by default; POST for assignment results at the same source line.",
+    )
 
     @model_validator(mode="after")
     def normalize_unreachable(self) -> SuggestedClaim:

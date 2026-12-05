@@ -11,12 +11,21 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
+PRE_STATE_PREFIX = "__claim_pre_"
+
 
 class ClaimKind(StrEnum):
     """Meaning of the claim; a bare False expression remains a state claim."""
 
     STATE = "STATE"
     UNREACHABLE = "UNREACHABLE"
+
+
+class ClaimPhase(StrEnum):
+    """Statement state used by a claim; PRE preserves the original API."""
+
+    PRE = "PRE"
+    POST = "POST"
 
 
 class StatusEnum(StrEnum):
@@ -83,6 +92,7 @@ class ClaimResult(BaseModel):
     claim_text: str
     status: StatusEnum
     kind: ClaimKind = ClaimKind.STATE
+    phase: ClaimPhase = ClaimPhase.PRE
     aligned: bool | None = None
     anchor: AnchorInfo
     counterexample: CounterexampleInfo | None = None
@@ -152,6 +162,7 @@ __all__ = [
     "AnchorInfo",
     "ClaimResult",
     "ClaimKind",
+    "ClaimPhase",
     "claim_alignment",
     "CounterexampleInfo",
     "ProgramResult",

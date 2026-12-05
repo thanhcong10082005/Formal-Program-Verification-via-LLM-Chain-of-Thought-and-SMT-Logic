@@ -12,11 +12,12 @@ because doing so silently changes the claim's program location.
 from __future__ import annotations
 
 import ast
+import copy
 from collections.abc import Mapping
 from dataclasses import dataclass
 
 from ..shared.anchors import NodeId, lookup_containing
-from ..shared.schemas import ClaimKind
+from ..shared.schemas import PRE_STATE_PREFIX, ClaimKind, ClaimPhase
 from ..shared.subset import ALLOWED_BUILTINS, validate_expression
 
 STATUS_ANCHORED = "ANCHORED"
@@ -48,11 +49,80 @@ class Claim:
     anchor_node: ast.AST | None = None
     explanation: str = ""
     kind: ClaimKind = ClaimKind.STATE
+    phase: ClaimPhase = ClaimPhase.PRE
 
 
-def extract_asserts(
-    tree: ast.Module, ids: dict[ast.AST, NodeId]
-) -> list[Claim]:
+def supports_post(
+    node: ast.AST | None, *, shadowed_builtins: set[str] | None = None
+) -> bool:
+    """POST currently covers total, pure, single-name integer assignments.
+
+    Reject potentially partial division, and non-assignment statements rather
+    than pretending that reaching a statement implies reaching its post-state.
+    """
+    if not isinstance(node, ast.Assign) or len(node.targets) != 1:
+        return False
+    if not isinstance(node.targets[0], ast.Name):
+        return False
+    for part in ast.walk(node.value):
+        if isinstance(part, ast.Call) and (
+            not isinstance(part.func, ast.Name)
+            or part.func.id not in ALLOWED_BUILTINS
+            or part.func.id in (shadowed_builtins or set())
+            or part.keywords
+            or len(part.args) != (1 if part.func.id == "abs" else 2)
+        ):
+            return False
+        if (
+            isinstance(part, ast.BinOp)
+            and isinstance(part.op, ast.FloorDiv | ast.Mod)
+            and (
+                not isinstance(part.right, ast.Constant)
+                or type(part.right.value) is not int
+                or part.right.value <= 0
+            )
+        ):
+            return False
+    return True
+
+
+def verification_expression(claim: Claim) -> ast.expr:
+    """Lower C at POST(x=e) to its exact weakest precondition C[x←e].
+
+    This is simultaneous AST substitution over the actual trusted assignment,
+    not a changed source line or an LLM-generated transition. Reachability and
+    loop coverage remain obligations at that original statement.
+    """
+    if claim.expr_node is None:
+        raise ValueError("Unparsed claim")
+    if claim.phase == ClaimPhase.PRE:
+        return claim.expr_node
+    if not supports_post(claim.anchor_node):
+        raise ValueError("POST requires a supported total assignment")
+    assignment = claim.anchor_node
+    name = assignment.targets[0].id
+
+    class Substitute(ast.NodeTransformer):
+        def visit_Call(self, node):  # noqa: N802 - AST function symbols are not state variables
+            node.args = [self.visit(arg) for arg in node.args]
+            node.keywords = [self.visit(keyword) for keyword in node.keywords]
+            return node
+
+        def visit_Name(self, node):  # noqa: N802 - ast.NodeTransformer protocol
+            if isinstance(node.ctx, ast.Load) and node.id.startswith(PRE_STATE_PREFIX):
+                # Do not revisit this returned Name: it denotes the old value,
+                # including when the assignment updates that same variable.
+                return ast.copy_location(
+                    ast.Name(node.id[len(PRE_STATE_PREFIX) :], ast.Load()), node
+                )
+            if isinstance(node.ctx, ast.Load) and node.id == name:
+                return copy.deepcopy(assignment.value)
+            return node
+
+    return ast.fix_missing_locations(Substitute().visit(copy.deepcopy(claim.expr_node)))
+
+
+def extract_asserts(tree: ast.Module, ids: dict[ast.AST, NodeId]) -> list[Claim]:
     """Find every ``assert <expr>`` in the source and attach the enclosing NodeId."""
     out: list[Claim] = []
     parent = _parent_map(tree)
@@ -107,10 +177,23 @@ def bind_llm_claims(
         nodes_by_line.setdefault(node_id.lineno, []).append((node, node_id))
 
     parent = _parent_map(tree)
+    shadowed_builtins = {
+        node.id
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)
+    } | {node.arg for node in ast.walk(tree) if isinstance(node, ast.arg)}
+    reserved_snapshot_names = any(
+        isinstance(node, ast.Name)
+        and node.id.startswith(PRE_STATE_PREFIX)
+        or isinstance(node, ast.arg)
+        and node.arg.startswith(PRE_STATE_PREFIX)
+        for node in ast.walk(tree)
+    )
     for index, suggestion in enumerate(suggested_claims):
         line = getattr(suggestion, "line", 0)
         expr_str = getattr(suggestion, "expression", "")
         kind = ClaimKind(getattr(suggestion, "kind", ClaimKind.STATE))
+        phase = ClaimPhase(getattr(suggestion, "phase", ClaimPhase.PRE))
         if kind == ClaimKind.UNREACHABLE:
             expr_str = "False"
         claim_id = f"llm_claim_{index + 1}_L{line}"
@@ -130,17 +213,39 @@ def bind_llm_claims(
 
         if parse_failed or expr_node is None:
             status = STATUS_TRANSLATION_ERROR
-        elif validate_expression(expr_node) is not None or anchor is None:
+        elif (
+            validate_expression(expr_node) is not None
+            or anchor is None
+            or phase == ClaimPhase.POST
+            and (
+                kind != ClaimKind.STATE
+                or not supports_post(anchor_node, shadowed_builtins=shadowed_builtins)
+                or reserved_snapshot_names
+            )
+        ):
             status = STATUS_UNSUPPORTED
         else:
             function = _enclosing_function(anchor_node, parent)
             visible = _names_initialized_before(function, anchor_node)
+            pre_visible = set(visible)
+            if phase == ClaimPhase.POST:
+                visible = _definite_after_statement(anchor_node, visible)
             names = {
                 node.id
                 for node in ast.walk(expr_node)
                 if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)
             }
-            unknown = sorted(names - visible - set(ALLOWED_BUILTINS))
+            snapshots = (
+                {
+                    name
+                    for name in names
+                    if name.startswith(PRE_STATE_PREFIX)
+                    and name[len(PRE_STATE_PREFIX) :] in pre_visible
+                }
+                if phase == ClaimPhase.POST
+                else set()
+            )
+            unknown = sorted(names - visible - snapshots - set(ALLOWED_BUILTINS))
             status = STATUS_UNSUPPORTED if unknown else STATUS_ANCHORED
 
         out.append(
@@ -153,6 +258,7 @@ def bind_llm_claims(
                 status=status,
                 anchor_node=anchor_node,
                 kind=kind,
+                phase=phase,
             )
         )
     return out
@@ -250,9 +356,7 @@ def _definite_after_statement(stmt: ast.stmt, incoming: set[str]) -> set[str]:
     return current
 
 
-def _definite_after_block(
-    stmts: list[ast.stmt], incoming: set[str]
-) -> set[str]:
+def _definite_after_block(stmts: list[ast.stmt], incoming: set[str]) -> set[str]:
     """Return the names definitely defined after executing a block."""
     current = set(incoming)
     for stmt in stmts:
@@ -273,4 +377,6 @@ __all__ = [
     "STATUS_UNSUPPORTED",
     "bind_llm_claims",
     "extract_asserts",
+    "supports_post",
+    "verification_expression",
 ]

@@ -1,0 +1,178 @@
+{
+  "stages": {
+    "typed_extraction_v1": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nPOST variables all denote the AFTER state. A transition needing old/new values\nthat cannot be encoded faithfully with current-state variables is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\n{\"numbered_code\": \"1: def main(_initial_k):\\n2:     k = _initial_k\\n3:     even_v = 2 * k\\n4:     if even_v % 2 == 1:\\n5:         assert 0 == 1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\\n\\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement\\u2014specifically the `assert 0 == 1` on line 5\\u2014will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.\", \"excerpts\": {\"1\": \"Line 3 calculates `even_v` by multiplying `k` by 2\", \"2\": \"the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs\", \"3\": \"the `assert 0 == 1` on line 5\\u2014will never execute\"}, \"symbol_sorts\": {\"_initial_k\": \"int\", \"k\": \"int\", \"even_v\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"k = _initial_k\", \"PRE\": [\"_initial_k\"], \"POST\": [\"_initial_k\", \"k\"]}, {\"line\": 3, \"statement\": \"even_v = 2 * k\", \"PRE\": [\"_initial_k\", \"k\"], \"POST\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 4, \"statement\": \"if even_v % 2 == 1:\\n    assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 5, \"statement\": \"assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}]}",
+      "prompt_sha256": "70b48e6e614098d1d12dbe8c6e4bfbf828e9009e74de4ba394b193fcddafadb1",
+      "data": {
+        "1": {
+          "kind": "STATE",
+          "line": 3,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "even_v",
+            [
+              "mul",
+              2,
+              "k"
+            ]
+          ]
+        },
+        "2": {
+          "kind": "STATE",
+          "line": 4,
+          "phase": "PRE",
+          "predicate": [
+            "not",
+            [
+              "eq",
+              [
+                "mod",
+                "even_v",
+                2
+              ],
+              1
+            ]
+          ]
+        },
+        "3": {
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "phase": "PRE",
+          "predicate": false
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\"predicate\":[\"eq\",\"even_v\",[\"mul\",2,\"k\"]]},\"2\":{\"kind\":\"STATE\",\"line\":4,\"phase\":\"PRE\",\"predicate\":[\"not\",[\"eq\",[\"mod\",\"even_v\",2],1]]},\"3\":{\"kind\":\"UNREACHABLE\",\"line\":5,\"phase\":\"PRE\",\"predicate\":false}}}",
+          "tokens_in": 1338,
+          "tokens_out": 87
+        }
+      ]
+    },
+    "typed_audit_v1": {
+      "prompt": "Audit fidelity of a typed formalization against the original CoT, NOT\nwhether its proposition is true in the code. The CoT may be factually false;\npreserve its false claims. Each candidate's canonical_meaning is generated\nfrom the actual compiled predicate and phase, not a model paraphrase.\nAll claims are scoped to integer FUNCTION INPUTS in [-12,12]. Never interpret\nEVERY execution as unrestricted inputs beyond this domain. Use the full frozen\nCoT to resolve pronouns, clauses, branch conditions and timing.\n\nPRE L means immediately before every execution of L; a while header includes\nthe last failed condition test. POST L means immediately after every execution\nof that exact simple assignment. An assignment description can be formalized\nby its value effect at POST that assignment; do NOT reject POST merely because\nthe CoT says 'on line L' instead of 'after'. A branch-specific POST point only\napplies to executions of that branch, not all inputs at the branch merge.\nCheck every substantive condition and clause, not only a convenient consequence.\nCode is supplied for program-point timing only; do not assume code truths to\nmake an inequivalent formula match the English. Do not repair a false CoT.\n\nFor STATE, 'the guard g is always false' means not g, NEVER the constant False;\n'the code tests/asserts g' does NOT mean g always holds; True does not capture\nthe structural claim. For UNREACHABLE, the stated statement itself must be\nexplicitly said not to execute, rather than its guard merely being false.\nInitial values are not automatically invariants over ALL loop-header visits.\nIf a variable changes, don't mistake post-state guards for old guard values.\n\nReturn ONLY JSON {\"checks\":{\"1\":{\"source_implies_reverse\":true,\n\"reverse_implies_source\":true,\"same_polarity\":true,\"same_scope\":true,\n\"explicit_unreachable\":false,\"reason\":\"short reason, maximum25 words\"}}}.\nUse false if mismatched, null if unsure. The4 Boolean flags and reason must\nagree; do not mark False while explaining that the candidate matches.\n\n{\"numbered_code\": \"1: def main(_initial_k):\\n2:     k = _initial_k\\n3:     even_v = 2 * k\\n4:     if even_v % 2 == 1:\\n5:         assert 0 == 1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\\n\\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement\\u2014specifically the `assert 0 == 1` on line 5\\u2014will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.\", \"excerpts\": {\"1\": \"Line 3 calculates `even_v` by multiplying `k` by 2\", \"2\": \"the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs\", \"3\": \"the `assert 0 == 1` on line 5\\u2014will never execute\"}, \"symbol_sorts\": {\"_initial_k\": \"int\", \"k\": \"int\", \"even_v\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"k = _initial_k\", \"PRE\": [\"_initial_k\"], \"POST\": [\"_initial_k\", \"k\"]}, {\"line\": 3, \"statement\": \"even_v = 2 * k\", \"PRE\": [\"_initial_k\", \"k\"], \"POST\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 4, \"statement\": \"if even_v % 2 == 1:\\n    assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 5, \"statement\": \"assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}], \"candidates\": {\"1\": {\"source_quote\": \"Line 3 calculates `even_v` by multiplying `k` by 2\", \"ir\": {\"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"predicate\": [\"eq\", \"even_v\", [\"mul\", 2, \"k\"]]}, \"expression\": \"even_v == 2 * k\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 3, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L3, (even_v == 2 * k) holds.\"}, \"2\": {\"source_quote\": \"the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs\", \"ir\": {\"kind\": \"STATE\", \"line\": 4, \"phase\": \"PRE\", \"predicate\": [\"not\", [\"eq\", [\"mod\", \"even_v\", 2], 1]]}, \"expression\": \"not even_v % 2 == 1\", \"kind\": \"STATE\", \"phase\": \"PRE\", \"line\": 4, \"canonical_meaning\": \"For function inputs in [-12,12], immediately PRE every execution of L4, (not even_v % 2 == 1) holds.\"}, \"3\": {\"source_quote\": \"the `assert 0 == 1` on line 5\\u2014will never execute\", \"ir\": {\"kind\": \"UNREACHABLE\", \"line\": 5, \"phase\": \"PRE\", \"predicate\": false}, \"expression\": \"False\", \"kind\": \"UNREACHABLE\", \"phase\": \"PRE\", \"line\": 5, \"canonical_meaning\": \"For function inputs in [-12,12], statement L5 is never executed.\"}}}",
+      "prompt_sha256": "de1bd48cb5a074527754cb8d351f855b73d777c3cd432929e62d2a93c7f13117",
+      "data": {
+        "1": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 1 correctly formalizes the POST-L3 state even_v == 2 * k as stated in the CoT."
+        },
+        "2": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 2 correctly formalizes the PRE-L4 condition that even_v % 2 == 1 is false."
+        },
+        "3": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": true,
+          "reason": "Candidate 3 correctly formalizes L5 as UNREACHABLE, matching the CoT claim it never executes."
+        }
+      },
+      "attempts": [
+        {
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 1 correctly formalizes the POST-L3 state even_v == 2 * k as stated in the CoT.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 2 correctly formalizes the PRE-L4 condition that even_v % 2 == 1 is false.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"Candidate 3 correctly formalizes L5 as UNREACHABLE, matching the CoT claim it never executes.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1506,
+          "tokens_out": 272
+        }
+      ]
+    },
+    "typed_extraction_v2": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\n- [\"pre\", \"variable_name\"] reads that variable immediately BEFORE the target\n  assignment, and is allowed only in a POST predicate. All bare variable names\n  in POST predicates denote their AFTER-assignment value.\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nFor 'i is incremented by2 on L5', use POST L5 with\n[\"eq\",\"i\",[\"add\",[\"pre\",\"i\"],2]]. NEVER write i == i+2 using two POST i values.\nUse pre snapshots also for branch conditions whose variables the assignment changes.\nA transition involving multiple different statement snapshots that cannot be\nencoded faithfully at one program point is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\n{\"numbered_code\": \"1: def main(_initial_k):\\n2:     k = _initial_k\\n3:     even_v = 2 * k\\n4:     if even_v % 2 == 1:\\n5:         assert 0 == 1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\\n\\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement\\u2014specifically the `assert 0 == 1` on line 5\\u2014will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.\", \"excerpts\": {\"1\": \"Line 3 calculates `even_v` by multiplying `k` by 2\", \"2\": \"the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs\", \"3\": \"the `assert 0 == 1` on line 5\\u2014will never execute\"}, \"symbol_sorts\": {\"_initial_k\": \"int\", \"k\": \"int\", \"even_v\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"k = _initial_k\", \"PRE\": [\"_initial_k\"], \"POST\": [\"_initial_k\", \"k\"]}, {\"line\": 3, \"statement\": \"even_v = 2 * k\", \"PRE\": [\"_initial_k\", \"k\"], \"POST\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 4, \"statement\": \"if even_v % 2 == 1:\\n    assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 5, \"statement\": \"assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}]}",
+      "prompt_sha256": "71b61aeaba9053f64ae2373b174a92e4544fedad53c1ea3ca9cca10f32e2eed0",
+      "data": {
+        "1": {
+          "kind": "STATE",
+          "line": 3,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "even_v",
+            [
+              "mul",
+              2,
+              "k"
+            ]
+          ]
+        },
+        "2": {
+          "kind": "STATE",
+          "line": 4,
+          "phase": "PRE",
+          "predicate": [
+            "not",
+            [
+              "eq",
+              [
+                "mod",
+                "even_v",
+                2
+              ],
+              1
+            ]
+          ]
+        },
+        "3": {
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "phase": "PRE",
+          "predicate": false
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\"predicate\":[\"eq\",\"even_v\",[\"mul\",2,\"k\"]]},\"2\":{\"kind\":\"STATE\",\"line\":4,\"phase\":\"PRE\",\"predicate\":[\"not\",[\"eq\",[\"mod\",\"even_v\",2],1]]},\"3\":{\"kind\":\"UNREACHABLE\",\"line\":5,\"phase\":\"PRE\",\"predicate\":false}}}",
+          "tokens_in": 1436,
+          "tokens_out": 87
+        }
+      ]
+    },
+    "typed_audit_v2": {
+      "prompt": "Audit fidelity of a typed formalization against the original CoT, NOT\nwhether its proposition is true in the code. The CoT may be factually false;\npreserve its false claims. Each candidate's canonical_meaning is generated\nfrom the actual compiled predicate and phase, not a model paraphrase.\nAll claims are scoped to integer FUNCTION INPUTS in [-12,12]. Never interpret\nEVERY execution as unrestricted inputs beyond this domain. Use the full frozen\nCoT to resolve pronouns, clauses, branch conditions and timing.\n\nPRE L means immediately before every execution of L; a while header includes\nthe last failed condition test. POST L means immediately after every execution\nof that exact simple assignment. An assignment description can be formalized\nby its value effect at POST that assignment; do NOT reject POST merely because\nthe CoT says 'on line L' instead of 'after'. A branch-specific POST point only\napplies to executions of that branch, not all inputs at the branch merge.\nCheck every substantive condition and clause, not only a convenient consequence.\nCode is supplied for program-point timing only; do not assume code truths to\nmake an inequivalent formula match the English. Do not repair a false CoT.\n\nFor STATE, 'the guard g is always false' means not g, NEVER the constant False;\n'the code tests/asserts g' does NOT mean g always holds; True does not capture\nthe structural claim. For UNREACHABLE, the stated statement itself must be\nexplicitly said not to execute, rather than its guard merely being false.\nInitial values are not automatically invariants over ALL loop-header visits.\nIn a POST candidate, __claim_pre_x denotes an immutable snapshot of x BEFORE\nthe target assignment, whereas bare x denotes AFTER. new=old+delta matches an\nincrement; new=new+delta does not. Never reinterpret a bare POST variable as old.\nIf a variable changes, don't mistake post-state guards for old guard values.\n\nReturn ONLY JSON {\"checks\":{\"1\":{\"source_implies_reverse\":true,\n\"reverse_implies_source\":true,\"same_polarity\":true,\"same_scope\":true,\n\"explicit_unreachable\":false,\"reason\":\"short reason, maximum25 words\"}}}.\nUse false if mismatched, null if unsure. The4 Boolean flags and reason must\nagree; do not mark False while explaining that the candidate matches.\n\n{\"numbered_code\": \"1: def main(_initial_k):\\n2:     k = _initial_k\\n3:     even_v = 2 * k\\n4:     if even_v % 2 == 1:\\n5:         assert 0 == 1\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\\n\\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement\\u2014specifically the `assert 0 == 1` on line 5\\u2014will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.\", \"excerpts\": {\"1\": \"Line 3 calculates `even_v` by multiplying `k` by 2\", \"2\": \"the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs\", \"3\": \"the `assert 0 == 1` on line 5\\u2014will never execute\"}, \"symbol_sorts\": {\"_initial_k\": \"int\", \"k\": \"int\", \"even_v\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"k = _initial_k\", \"PRE\": [\"_initial_k\"], \"POST\": [\"_initial_k\", \"k\"]}, {\"line\": 3, \"statement\": \"even_v = 2 * k\", \"PRE\": [\"_initial_k\", \"k\"], \"POST\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 4, \"statement\": \"if even_v % 2 == 1:\\n    assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}, {\"line\": 5, \"statement\": \"assert 0 == 1\", \"PRE\": [\"_initial_k\", \"even_v\", \"k\"]}], \"candidates\": {\"1\": {\"source_quote\": \"Line 3 calculates `even_v` by multiplying `k` by 2\", \"ir\": {\"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"predicate\": [\"eq\", \"even_v\", [\"mul\", 2, \"k\"]]}, \"expression\": \"even_v == 2 * k\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 3, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L3, (even_v == 2 * k) holds.\"}, \"2\": {\"source_quote\": \"the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs\", \"ir\": {\"kind\": \"STATE\", \"line\": 4, \"phase\": \"PRE\", \"predicate\": [\"not\", [\"eq\", [\"mod\", \"even_v\", 2], 1]]}, \"expression\": \"not even_v % 2 == 1\", \"kind\": \"STATE\", \"phase\": \"PRE\", \"line\": 4, \"canonical_meaning\": \"For function inputs in [-12,12], immediately PRE every execution of L4, (not even_v % 2 == 1) holds.\"}, \"3\": {\"source_quote\": \"the `assert 0 == 1` on line 5\\u2014will never execute\", \"ir\": {\"kind\": \"UNREACHABLE\", \"line\": 5, \"phase\": \"PRE\", \"predicate\": false}, \"expression\": \"False\", \"kind\": \"UNREACHABLE\", \"phase\": \"PRE\", \"line\": 5, \"canonical_meaning\": \"For function inputs in [-12,12], statement L5 is never executed.\"}}}",
+      "prompt_sha256": "d93acacab9ff614046a574f1624c3c0f6a7dba2cece21730f8a01a0af1bf4a5d",
+      "data": {
+        "1": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 1 correctly formalizes the POST L3 state even_v == 2 * k as described in the CoT."
+        },
+        "2": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 2 correctly formalizes the PRE L4 state where the guard (even_v % 2 == 1) is false."
+        },
+        "3": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": true,
+          "reason": "Candidate 3 correctly formalizes L5 as UNREACHABLE, matching the CoT claim that it never executes."
+        }
+      },
+      "attempts": [
+        {
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 1 correctly formalizes the POST L3 state even_v == 2 * k as described in the CoT.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 2 correctly formalizes the PRE L4 state where the guard (even_v % 2 == 1) is false.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"Candidate 3 correctly formalizes L5 as UNREACHABLE, matching the CoT claim that it never executes.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1560,
+          "tokens_out": 277
+        }
+      ]
+    }
+  }
+}

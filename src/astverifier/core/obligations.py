@@ -19,7 +19,7 @@ from dataclasses import dataclass
 
 import z3
 
-from .binding import Claim
+from .binding import Claim, verification_expression
 from .executor import Reachability, SymState, TrustedSymbolicExecutor
 
 Z3_TIMEOUT_MS = 5000
@@ -89,14 +89,15 @@ def build_obligations(
     # The claim is translated against `reachability.state`, so Z3 checks the
     # state at the target rather than a fresh unconstrained local.
     valid_solver.add(reachability.relation)
+    expression = verification_expression(claim)
     if state_symbols:
         claim_state = SymState(dict(state_symbols))
         valid_solver.add(
-            z3.Not(_claim_to_z3(claim.expr_node, executor, state=claim_state))
+            z3.Not(_claim_to_z3(expression, executor, state=claim_state))
         )
     else:
         valid_solver.add(
-            z3.Not(_claim_to_z3(claim.expr_node, executor, state=reachability.state))
+            z3.Not(_claim_to_z3(expression, executor, state=reachability.state))
         )
     if precondition is not None:
         if isinstance(precondition, str):

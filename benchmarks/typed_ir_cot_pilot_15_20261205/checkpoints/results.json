@@ -1,0 +1,3883 @@
+{
+  "protocol": "typed_ir_pre_post_v2",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30.0,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "programs": {
+    "loops/p0029.py": {
+      "program": "loops/p0029.py",
+      "narrative": "This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\n\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\n\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.",
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "rows": {
+        "1": {
+          "sentence": "initializes two integer variables, `i` to 1 and `j` to 10",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "POST",
+            "predicate": [
+              "and",
+              [
+                "eq",
+                "i",
+                1
+              ],
+              [
+                "eq",
+                "j",
+                10
+              ]
+            ]
+          },
+          "expression": "i == 1 and j == 10",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L3, (i == 1 and j == 10) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 correctly formalizes the POST state of L3 as i=1 and j=10, matching the CoT's initialization claim."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "i == 1 and j == 10",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.724458135664463,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 44,
+            "end": 101
+          }
+        },
+        "3": {
+          "sentence": "`i` is incremented by 2 in each iteration",
+          "ir": {
+            "kind": "STATE",
+            "line": 5,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "i",
+              [
+                "add",
+                [
+                  "pre",
+                  "i"
+                ],
+                2
+              ]
+            ]
+          },
+          "expression": "i == __claim_pre_i + 2",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L5, (i == __claim_pre_i + 2) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 3 correctly formalizes the POST state of L5 as i incrementing by 2, matching the CoT's description of iteration."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "i == __claim_pre_i + 2",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "loop_proof_ms": 8.911333978176117
+            },
+            "reason": "induction proved the claim before every visit to the loop target",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 223,
+            "end": 264
+          }
+        },
+        "4": {
+          "sentence": "`j` is decremented by 1",
+          "ir": {
+            "kind": "STATE",
+            "line": 6,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "j",
+              [
+                "add",
+                [
+                  "pre",
+                  "j"
+                ],
+                -1
+              ]
+            ]
+          },
+          "expression": "j == __claim_pre_j + -1",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L6, (j == __claim_pre_j + -1) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 4 correctly formalizes the POST state of L6 as j decrementing by 1, matching the CoT's description of iteration."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "j == __claim_pre_j + -1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "loop_proof_ms": 4.120165947824717
+            },
+            "reason": "induction proved the claim before every visit to the loop target",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 272,
+            "end": 295
+          }
+        }
+      }
+    },
+    "conditionals/p0018.py": {
+      "program": "conditionals/p0018.py",
+      "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "rows": {
+        "1": {
+          "sentence": "variable `m` is initialized to the value of `a`",
+          "ir": {
+            "kind": "STATE",
+            "line": 5,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "m",
+              "a"
+            ]
+          },
+          "expression": "m == a",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L5, (m == a) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "m is assigned a at L5; POST L5, m==a holds for all inputs in [-12,12]."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "m == a",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L5:C4#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.2311250902712345,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 243,
+            "end": 290
+          }
+        },
+        "2": {
+          "sentence": "On line 6, the program checks if `b` is greater than the current value of `m`",
+          "ir": {
+            "kind": "STATE",
+            "line": 6,
+            "phase": "PRE",
+            "predicate": [
+              "gt",
+              "b",
+              "m"
+            ]
+          },
+          "expression": "b > m",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L6, (b > m) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT says 'checks if', implying condition varies; candidate claims (b>m) always holds PRE L6, which is false."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 365,
+            "end": 442
+          }
+        },
+        "3": {
+          "sentence": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+          "ir": {
+            "kind": "STATE",
+            "line": 7,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "m",
+              "b"
+            ]
+          },
+          "expression": "m == b",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 7,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L7, (m == b) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "L7 executes only if b>m, setting m=b; POST L7, m==b holds for executions of that branch."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "m == b",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L7:C8#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.3407496735453606,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 444,
+            "end": 525
+          }
+        },
+        "4": {
+          "sentence": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+          "ir": {
+            "kind": "STATE",
+            "line": 6,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "gt",
+                "b",
+                "m"
+              ]
+            ]
+          },
+          "expression": "not b > m",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L6, (not b > m) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT describes skip case (not b>m); candidate claims (not b>m) always holds PRE L6, ignoring true branch."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 527,
+            "end": 616
+          }
+        },
+        "5": {
+          "sentence": "on line 8, the program checks if `c` is greater than the current `m`",
+          "ir": {
+            "kind": "STATE",
+            "line": 8,
+            "phase": "PRE",
+            "predicate": [
+              "gt",
+              "c",
+              "m"
+            ]
+          },
+          "expression": "c > m",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 8,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L8, (c > m) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT says 'checks if', implying condition varies; candidate claims (c>m) always holds PRE L8, which is false."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 624,
+            "end": 692
+          }
+        },
+        "6": {
+          "sentence": "If true, line 9 executes, updating `m` to the value of `c`",
+          "ir": {
+            "kind": "STATE",
+            "line": 9,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "m",
+              "c"
+            ]
+          },
+          "expression": "m == c",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 9,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L9, (m == c) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "L9 executes only if c>m, setting m=c; POST L9, m==c holds for executions of that branch."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "m == c",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L9:C8#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.5015841238200665,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 694,
+            "end": 752
+          }
+        },
+        "7": {
+          "sentence": "If false, this block is also skipped",
+          "ir": {
+            "kind": "STATE",
+            "line": 8,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "gt",
+                "c",
+                "m"
+              ]
+            ]
+          },
+          "expression": "not c > m",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 8,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L8, (not c > m) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT describes skip case (not c>m); candidate claims (not c>m) always holds PRE L8, ignoring true branch."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 754,
+            "end": 790
+          }
+        },
+        "8": {
+          "sentence": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+          "ir": {
+            "kind": "STATE",
+            "line": 10,
+            "phase": "PRE",
+            "predicate": [
+              "and",
+              [
+                "ge",
+                "m",
+                "a"
+              ],
+              [
+                "and",
+                [
+                  "ge",
+                  "m",
+                  "b"
+                ],
+                [
+                  "and",
+                  [
+                    "ge",
+                    "m",
+                    "c"
+                  ],
+                  [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      "a"
+                    ],
+                    [
+                      "or",
+                      [
+                        "eq",
+                        "m",
+                        "b"
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        "c"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          },
+          "expression": "m >= a and (m >= b and (m >= c and (m == a or (m == b or m == c))))",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 10,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L10, (m >= a and (m >= b and (m >= c and (m == a or (m == b or m == c))))) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Assertion at L10 checks m is max and equals one input; PRE L10, this conjunction holds for all inputs."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "m >= a and (m >= b and (m >= c and (m == a or (m == b or m == c))))",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L10:C4#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 4.755333065986633,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 891,
+            "end": 1075
+          }
+        }
+      }
+    },
+    "conditionals/p0011.py": {
+      "program": "conditionals/p0011.py",
+      "narrative": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\n\nFollowing this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \"positive\" months or days defined in the first condition.",
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "rows": {
+        "1": {
+          "sentence": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+          "ir": {
+            "kind": "STATE",
+            "line": 2,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "m",
+              "_initial_m"
+            ]
+          },
+          "expression": "m == _initial_m",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 2,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L2, (m == _initial_m) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 correctly formalizes the assignment m = _initial_m at POST L2. The predicate (m == _initial_m) holds for all inputs in [-12, 12] after this execution."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L2",
+            "claim_text": "m == _initial_m",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L2:C4#0"
+              ],
+              "source_lines": [
+                2
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.6152081079781055,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 0,
+            "end": 135
+          }
+        },
+        "2": {
+          "sentence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "res",
+              1
+            ]
+          },
+          "expression": "res == 1",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L4, (res == 1) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Candidate 2 claims (res == 1) holds POST every execution of L4. However, L4 only executes when the condition at L3 is true. For inputs where L3 is false, L4 is not executed, so the claim 'POST every execution of L4' is vacuously true for those inputs, but the CoT implies res is set to 1 *only* when matching. More critically, the canonical meaning says 'POST every execution of L4', which is technically true (if L4 runs, res=1), but the CoT describes the *effect* of the branch. The mismatch is that the candidate formalizes the *result* of the branch as a universal post-state for L4, which is tautologically true by definition of L4, but fails to capture the conditional nature described in the CoT ('If m matches...'). Actually, looking closer: 'POST every execution of L4, (res==1) holds' is logically true. But does it match the CoT? The CoT says 'res is set to 1'. The candidate says 'res==1 after L4'. This seems correct. Wait, the instruction says 'Audit fidelity... NOT whether its proposition is true in the code'. The CoT says 'If m matches... res is set to 1'. The candidate formalizes 'POST L4, res==1'. This is a faithful formalization of the assignment's effect. However, let's look at Candidate 3."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 255,
+            "end": 376
+          }
+        },
+        "3": {
+          "sentence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "ir": {
+            "kind": "STATE",
+            "line": 6,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "res",
+              0
+            ]
+          },
+          "expression": "res == 0",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L6, (res == 0) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Similar to Candidate 2, Candidate 3 formalizes 'POST L6, res==0'. This is tautologically true for executions of L6. However, the CoT describes the *conditional* assignment. The candidates miss the *condition* under which these assignments happen, reducing a conditional statement to a post-condition of the assignment line itself. While technically the post-condition of L4 is res==1, the CoT's meaning is 'res becomes 1 IF condition'. The candidate loses the 'IF' context, making it an incomplete representation of the CoT's logical structure."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 255,
+            "end": 376
+          }
+        },
+        "4": {
+          "sentence": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8.",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 498,
+            "end": 667
+          }
+        }
+      }
+    },
+    "unreachable/p0001.py": {
+      "program": "unreachable/p0001.py",
+      "narrative": "When reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it\u2014containing the assertion `assert 1 == 0` at line 4\u2014will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.",
+      "narrative_sha256": "ec3d434710d3e7e456eb84b3d465fdfe78608a37ccab817b54bf5bb83a72cd81",
+      "rows": {
+        "1": {
+          "sentence": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "PRE",
+            "predicate": [
+              "and",
+              [
+                "gt",
+                "a",
+                10
+              ],
+              [
+                "lt",
+                "a",
+                5
+              ]
+            ]
+          },
+          "expression": "a > 10 and a < 5",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L3, (a > 10 and a < 5) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": true,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Source claims condition holds; canonical meaning asserts it holds. CoT says it's always False. Mismatch in truth value/polarity."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 144,
+            "end": 261
+          }
+        },
+        "2": {
+          "sentence": "this boolean expression will always evaluate to `False`",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "and",
+                [
+                  "gt",
+                  "a",
+                  10
+                ],
+                [
+                  "lt",
+                  "a",
+                  5
+                ]
+              ]
+            ]
+          },
+          "expression": "not (a > 10 and a < 5)",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L3, (not (a > 10 and a < 5)) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Source claims expression always False. Canonical meaning asserts not(expression) holds. These are equivalent."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "not (a > 10 and a < 5)",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.428666990250349,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 368,
+            "end": 423
+          }
+        },
+        "3": {
+          "sentence": "the code block indented beneath it\u2014containing the assertion `assert 1 == 0` at line 4\u2014will never execute",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 4,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], statement L4 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Source claims block never executes. Canonical meaning states L4 is never executed. Matches UNREACHABLE claim."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 473,
+            "end": 577
+          }
+        },
+        "4": {
+          "sentence": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+          "ir": {
+            "kind": "STATE",
+            "line": 2,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "a",
+              "_initial_a"
+            ]
+          },
+          "expression": "a == _initial_a",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 2,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L2, (a == _initial_a) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Source claims a assigned _initial_a. Canonical meaning asserts a == _initial_a POST L2. Matches assignment effect."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L2",
+            "claim_text": "a == _initial_a",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L2:C4#0"
+              ],
+              "source_lines": [
+                2
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.4840001240372658,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 703,
+            "end": 774
+          }
+        }
+      }
+    },
+    "unreachable/p0003.py": {
+      "program": "unreachable/p0003.py",
+      "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, assigning them to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic resides in the conditional statement on line 5, which checks if `a` is strictly less than `b`, `b` is strictly less than `c`, and `c` is less than or equal to `a`.\n\nFor any integer inputs, this condition `a < b and b < c and c <= a` is logically impossible to satisfy. If `a < b` and `b < c` are true, then by transitivity, `a < c` must be true. However, the third part of the condition requires `c <= a`, which contradicts `a < c`. Therefore, the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input.\n\nSince the condition on line 5 always evaluates to `False` for integers in the range [-12, 12] (or any other integers), the program simply completes the function definition and returns without triggering the assertion error. The assertion is effectively dead code in this context because the prerequisite condition cannot be met. There are no loops or other branches, so the execution flow is straightforward: assign values, evaluate the impossible condition, and exit.",
+      "narrative_sha256": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+      "rows": {
+        "1": {
+          "sentence": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "a",
+              [
+                "_initial_a"
+              ]
+            ],
+            "unsupported": "partial_assignment_description"
+          },
+          "unsupported_reason": "partial_assignment_description",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 126,
+            "end": 198
+          }
+        },
+        "2": {
+          "sentence": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 6,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], statement L6 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "CoT explicitly states L6 body never executes; candidate formalizes this as UNREACHABLE at PRE L6."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 659,
+            "end": 790
+          }
+        }
+      }
+    },
+    "loops/p0080.py": {
+      "program": "loops/p0080.py",
+      "narrative": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6\u20138.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14\u201316) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+      "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+      "rows": {
+        "1": {
+          "sentence": "line 4 checks if `n` is negative; if so, the function returns early",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "PRE",
+            "predicate": [
+              "implies",
+              [
+                "lt",
+                "n",
+                0
+              ],
+              false
+            ]
+          },
+          "expression": "not n < 0 or False",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L4, (not n < 0 or False) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": true,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT says 'if n is negative... returns'. Candidate formalizes 'not n < 0 or False' (i.e., n >= 0). This is the negation of the guard condition for the return, not the implication of the return itself. The CoT claims the return happens when n < 0. The candidate claims n >= 0 holds PRE L4. If n < 0, the CoT says we return. The candidate says n >= 0 is true. These are contradictory/polar opposite regarding the state when the return path is taken. Specifically, 'if n < 0 then return' does not imply 'n >= 0' is true PRE the check; it implies the check fails. The candidate's predicate `not n < 0 or False` simplifies to `n >= 0`. The CoT describes the behavior when `n < 0`. The candidate asserts `n >= 0`. This is a polarity mismatch and logical mismatch."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 188,
+            "end": 255
+          }
+        },
+        "2": {
+          "sentence": "initializes counters `i`, `x`, and `y` to zero on lines 6\u20138",
+          "ir": {
+            "kind": "STATE",
+            "line": 8,
+            "phase": "POST",
+            "predicate": [
+              "and",
+              [
+                "eq",
+                "i",
+                0
+              ],
+              [
+                "and",
+                [
+                  "eq",
+                  "x",
+                  0
+                ],
+                [
+                  "eq",
+                  "y",
+                  0
+                ]
+              ]
+            ]
+          },
+          "expression": "i == 0 and (x == 0 and y == 0)",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 8,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L8, (i == 0 and (x == 0 and y == 0)) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT states i, x, y are initialized to 0 on lines 6-8. Candidate formalizes POST L8: i==0 and x==0 and y==0. This matches exactly."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "i == 0 and (x == 0 and y == 0)",
+            "status": "UNKNOWN_TIMEOUT",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L8:C4#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.4720000326633453,
+              "valid_ms": 0.0
+            },
+            "reason": "all modeled paths satisfy the claim, but loop/control-flow coverage is incomplete",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 354,
+            "end": 413
+          }
+        },
+        "4": {
+          "sentence": "Inside the loop, `i` is incremented on line 10",
+          "ir": {
+            "kind": "STATE",
+            "line": 10,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "i",
+              [
+                "add",
+                [
+                  "pre",
+                  "i"
+                ],
+                1
+              ]
+            ]
+          },
+          "expression": "i == __claim_pre_i + 1",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 10,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L10, (i == __claim_pre_i + 1) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT states i is incremented on line 10. Candidate formalizes POST L10: i == __claim_pre_i + 1. This matches the increment semantics."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "i == __claim_pre_i + 1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L10:C8#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "loop_proof_ms": 6.184333004057407
+            },
+            "reason": "induction proved the claim before every visit to the loop target",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 491,
+            "end": 537
+          }
+        },
+        "5": {
+          "sentence": "if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2",
+          "ir": {
+            "kind": "STATE",
+            "line": 13,
+            "phase": "POST",
+            "predicate": [
+              "and",
+              [
+                "ne",
+                "nd_1",
+                0
+              ],
+              [
+                "and",
+                [
+                  "eq",
+                  "x",
+                  [
+                    "add",
+                    [
+                      "pre",
+                      "x"
+                    ],
+                    1
+                  ]
+                ],
+                [
+                  "eq",
+                  "y",
+                  [
+                    "add",
+                    [
+                      "pre",
+                      "y"
+                    ],
+                    2
+                  ]
+                ]
+              ]
+            ]
+          },
+          "expression": "nd_1 != 0 and (x == __claim_pre_x + 1 and y == __claim_pre_y + 2)",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 13,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L13, (nd_1 != 0 and (x == __claim_pre_x + 1 and y == __claim_pre_y + 2)) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT states if nd_1 != 0, execute lines 12-13 (x+=1, y+=2). Candidate formalizes POST L13 under condition nd_1 != 0 with x and y incremented correctly. This matches."
+          },
+          "aligned": false,
+          "label": "FALSE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L13",
+            "claim_text": "nd_1 != 0 and (x == __claim_pre_x + 1 and y == __claim_pre_y + 2)",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L13:C12#0"
+              ],
+              "source_lines": [
+                13
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_8309665869223627777_nd_1": 1,
+                "_state_8309665869223627777_n": 1,
+                "_state_8309665869223627777_y": 0,
+                "_state_8309665869223627777__initial_nd_1": 1,
+                "_initial_nd_1": 1,
+                "_state_8309665869223627777__initial_n": 1,
+                "_state_8309665869223627777_i": 1,
+                "_initial_n": 1,
+                "_state_8309665869223627777_x": 1
+              },
+              "replay_verdict": true,
+              "replay_output": "stopped_after_violation",
+              "replay_diff": null,
+              "replay_iteration_count": 1,
+              "replay_failing_state": {
+                "_initial_n": 1,
+                "_initial_nd_1": 1,
+                "n": 1,
+                "nd_1": 1,
+                "i": 1,
+                "x": 1,
+                "y": 2,
+                "__claim_pre__initial_n": 1,
+                "__claim_pre__initial_nd_1": 1,
+                "__claim_pre_n": 1,
+                "__claim_pre_nd_1": 1,
+                "__claim_pre_i": 1,
+                "__claim_pre_x": 1,
+                "__claim_pre_y": 0
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 1.5153340063989162,
+              "valid_ms": 1.238458789885044
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 582,
+            "end": 674
+          }
+        },
+        "6": {
+          "sentence": "if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14\u201316) executes instead, incrementing `x` by 2 and `y` by 1",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 685,
+            "end": 822
+          }
+        },
+        "7": {
+          "sentence": "line 17 asserts that `3 * n` equals `x + y`",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 952,
+            "end": 995
+          }
+        }
+      }
+    },
+    "unreachable/p0005.py": {
+      "program": "unreachable/p0005.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\n\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement\u2014specifically the `assert 0 == 1` on line 5\u2014will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.",
+      "narrative_sha256": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+      "rows": {
+        "1": {
+          "sentence": "Line 3 calculates `even_v` by multiplying `k` by 2",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "even_v",
+              [
+                "mul",
+                2,
+                "k"
+              ]
+            ]
+          },
+          "expression": "even_v == 2 * k",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L3, (even_v == 2 * k) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 correctly formalizes the POST L3 state even_v == 2 * k as described in the CoT."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "even_v == 2 * k",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.330875024199486,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 144,
+            "end": 194
+          }
+        },
+        "2": {
+          "sentence": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "eq",
+                [
+                  "mod",
+                  "even_v",
+                  2
+                ],
+                1
+              ]
+            ]
+          },
+          "expression": "not even_v % 2 == 1",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L4, (not even_v % 2 == 1) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 2 correctly formalizes the PRE L4 state where the guard (even_v % 2 == 1) is false."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "not even_v % 2 == 1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.9267499446868896,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 572,
+            "end": 664
+          }
+        },
+        "3": {
+          "sentence": "the `assert 0 == 1` on line 5\u2014will never execute",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 5,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], statement L5 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Candidate 3 correctly formalizes L5 as UNREACHABLE, matching the CoT claim that it never executes."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 757,
+            "end": 805
+          }
+        }
+      }
+    },
+    "unreachable/p0007.py": {
+      "program": "unreachable/p0007.py",
+      "narrative": "Looking at this code, I see a function `main` that takes an initial integer input. On line 2, it assigns this input to variable `n`. Line 3 calculates `r` as `n % 5`, which is the remainder when `n` is divided by 5. In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.\n\nThis means the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5. Consequently, the code block inside this `if` statement, specifically the `assert r < 0` on line 5, will never execute. Since the condition is impossible to satisfy, the assertion is unreachable code.\n\nFor any integer input in the range [-12, 12], the program will simply calculate `n % 5` and store it in `r`, then finish execution without entering the `if` block or triggering the assertion. The logic seems flawed or incomplete, as the assertion checks for a negative `r`, but `r` can never be negative or greater than or equal to 5 in this context. The program effectively does nothing but compute a modulo operation and exit, regardless of the input value within the specified range.",
+      "narrative_sha256": "e7d8ca7b8fa8dde58f4f54f9bc4875d491bc72178a3590b2093ce35910915074",
+      "rows": {
+        "1": {
+          "sentence": "Line 3 calculates `r` as `n % 5`",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "r",
+              [
+                "mod",
+                "n",
+                5
+              ]
+            ]
+          },
+          "expression": "r == n % 5",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L3, (r == n % 5) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 correctly formalizes the POST-state assignment r = n % 5. The canonical meaning matches the source quote exactly."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "r == n % 5",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.5463330782949924,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 133,
+            "end": 165
+          }
+        },
+        "2": {
+          "sentence": "In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 216,
+            "end": 401
+          }
+        },
+        "3": {
+          "sentence": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "ge",
+                "r",
+                5
+              ]
+            ]
+          },
+          "expression": "not r >= 5",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L4, (not r >= 5) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 3 correctly formalizes the PRE-state condition that r >= 5 is false. This matches the CoT claim that the condition can never be true."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "not r >= 5",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.6478750146925449,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 414,
+            "end": 505
+          }
+        },
+        "4": {
+          "sentence": "the `assert r < 0` on line 5, will never execute",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 5,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], statement L5 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Candidate 4 correctly formalizes the UNREACHABLE claim for L5. The CoT explicitly states the assert will never execute, and the predicate False captures this unreachable state."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 577,
+            "end": 625
+          }
+        }
+      }
+    },
+    "unreachable/p0012.py": {
+      "program": "unreachable/p0012.py",
+      "narrative": "When `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.",
+      "narrative_sha256": "a4e3ef1d88a7043388aa7164b0912993a278bff92a5a35024a645038d584a086",
+      "rows": {
+        "1": {
+          "sentence": "the variable `x` is initialized to this value on line 2",
+          "ir": {
+            "kind": "STATE",
+            "line": 2,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "x",
+              "_initial_x"
+            ]
+          },
+          "expression": "x == _initial_x",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 2,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L2, (x == _initial_x) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 correctly formalizes the POST-L2 state x == _initial_x as described in the CoT."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L2",
+            "claim_text": "x == _initial_x",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L2:C4#0"
+              ],
+              "source_lines": [
+                2
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.5503750182688236,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 81,
+            "end": 136
+          }
+        },
+        "2": {
+          "sentence": "the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "PRE",
+            "predicate": [
+              "lt",
+              "x",
+              0
+            ]
+          },
+          "expression": "x < 0",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L3, (x < 0) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": true,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT claims x<0 is true for negative inputs, but candidate asserts it holds for ALL inputs PRE-L3. Mismatch in scope/polarity."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 252,
+            "end": 329
+          }
+        },
+        "3": {
+          "sentence": "causing the code to execute line 4 where `c` is set to 0",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "c",
+              0
+            ]
+          },
+          "expression": "c == 0",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L4, (c == 0) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 3 correctly formalizes POST-L4 state c == 0, consistent with the CoT's description of line 4 execution."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "c == 0",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.530124805867672,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 331,
+            "end": 387
+          }
+        },
+        "4": {
+          "sentence": "For non-negative inputs (0 to 12), the condition `x < 0` is false",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "lt",
+                "x",
+                0
+              ]
+            ]
+          },
+          "expression": "not x < 0",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L3, (not x < 0) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": true,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT says x<0 is false for non-negative inputs. Candidate claims not(x<0) holds for ALL inputs PRE-L3. Scope mismatch."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 389,
+            "end": 454
+          }
+        },
+        "5": {
+          "sentence": "checks `x > 100` on line 5, which is also false for all values in this range",
+          "ir": {
+            "kind": "STATE",
+            "line": 5,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "gt",
+                "x",
+                100
+              ]
+            ]
+          },
+          "expression": "not x > 100",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L5, (not x > 100) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": true,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT says x>100 is false for the input range. Candidate claims not(x>100) holds for ALL inputs PRE-L5. Scope mismatch."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 462,
+            "end": 538
+          }
+        },
+        "6": {
+          "sentence": "the `else` block on line 8 executes, setting `c` equal to `x`",
+          "ir": {
+            "kind": "STATE",
+            "line": 8,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "c",
+              "x"
+            ]
+          },
+          "expression": "c == x",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 8,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L8, (c == x) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 6 correctly formalizes POST-L8 state c == x, matching the CoT's description of the else block."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "c == x",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L8:C8#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.7047501169145107,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 554,
+            "end": 615
+          }
+        },
+        "7": {
+          "sentence": "After this branch, `c` holds a value between 0 and 12 inclusive",
+          "ir": {
+            "kind": "STATE",
+            "line": 9,
+            "phase": "PRE",
+            "predicate": [
+              "and",
+              [
+                "ge",
+                "c",
+                0
+              ],
+              [
+                "le",
+                "c",
+                12
+              ]
+            ]
+          },
+          "expression": "c >= 0 and c <= 12",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 9,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L9, (c >= 0 and c <= 12) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 7 correctly formalizes PRE-L9 state 0 <= c <= 12, matching the CoT's claim about c's value after the branch."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "c >= 0 and c <= 12",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 3.2622916623950005,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 618,
+            "end": 681
+          }
+        },
+        "8": {
+          "sentence": "The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`",
+          "ir": {
+            "kind": "STATE",
+            "line": 9,
+            "phase": "PRE",
+            "predicate": [
+              "or",
+              [
+                "lt",
+                "c",
+                0
+              ],
+              [
+                "gt",
+                "c",
+                100
+              ]
+            ]
+          },
+          "expression": "c < 0 or c > 100",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 9,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L9, (c < 0 or c > 100) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 8 correctly formalizes the condition checked PRE-L9 as (c < 0 or c > 100), matching the CoT's description."
+          },
+          "aligned": false,
+          "label": "FALSE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "c < 0 or c > 100",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@If:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_1789880164879295957_x": -12,
+                "_state_1789880164879295957__initial_x": -12,
+                "_state_1789880164879295957_c": 0,
+                "_initial_x": -12
+              },
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 0,
+              "replay_failing_state": {
+                "_initial_x": -12,
+                "x": -12,
+                "c": 0
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 1.5482502058148384,
+              "valid_ms": 1.5143342316150665
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 683,
+            "end": 782
+          }
+        },
+        "9": {
+          "sentence": "Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false",
+          "ir": {
+            "kind": "STATE",
+            "line": 9,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "or",
+                [
+                  "lt",
+                  "c",
+                  0
+                ],
+                [
+                  "gt",
+                  "c",
+                  100
+                ]
+              ]
+            ]
+          },
+          "expression": "not (c < 0 or c > 100)",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 9,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L9, (not (c < 0 or c > 100)) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 9 correctly formalizes that the condition PRE-L9 is always false, matching the CoT's deduction."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "not (c < 0 or c > 100)",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 4.253999795764685,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 784,
+            "end": 892
+          }
+        },
+        "10": {
+          "sentence": "the assertion on line 10 (`assert 1 == 2`) never executes",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 10,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 10,
+          "canonical_meaning": "For function inputs in [-12,12], statement L10 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Candidate 10 correctly formalizes L10 as UNREACHABLE, matching the CoT's claim that the assertion never executes."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L10:C8#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 905,
+            "end": 962
+          }
+        }
+      }
+    },
+    "unreachable/p0009.py": {
+      "program": "unreachable/p0009.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\n\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.",
+      "narrative_sha256": "3d741947e7f3384f572655a83012132704063c1386c1d94c2dc9ef8b06bc2809",
+      "rows": {
+        "1": {
+          "sentence": "It begins by assigning this input to a local variable `x` on line 2.",
+          "ir": {
+            "kind": "STATE",
+            "line": 2,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "x",
+              "_initial_x"
+            ]
+          },
+          "expression": "x == _initial_x",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 2,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L2, (x == _initial_x) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 correctly formalizes the assignment x = _initial_x at POST L2. The predicate x == _initial_x matches the CoT claim and code semantics."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L2",
+            "claim_text": "x == _initial_x",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L2:C4#0"
+              ],
+              "source_lines": [
+                2
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.5374589711427689,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 89,
+            "end": 157
+          }
+        },
+        "2": {
+          "sentence": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "ax",
+              [
+                "neg",
+                "x"
+              ]
+            ]
+          },
+          "expression": "ax == -x",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L4, (ax == -x) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 2 correctly formalizes ax = -x at POST L4. The predicate ax == -x matches the CoT claim and code semantics for the branch x < 0."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "ax == -x",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.5062498860061169,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 209,
+            "end": 317
+          }
+        },
+        "3": {
+          "sentence": "Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.",
+          "ir": {
+            "kind": "STATE",
+            "line": 6,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "ax",
+              [
+                "pre",
+                "x"
+              ]
+            ]
+          },
+          "expression": "ax == __claim_pre_x",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L6, (ax == __claim_pre_x) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 3 correctly formalizes ax = x at POST L6. The predicate ax == __claim_pre_x (snapshot of x before L6) matches the CoT claim and code semantics for the branch x >= 0."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "ax == __claim_pre_x",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.5939581207931042,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 318,
+            "end": 397
+          }
+        },
+        "4": {
+          "sentence": "At this point, `ax` holds the non-negative absolute value of the input.",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 398,
+            "end": 469
+          }
+        },
+        "5": {
+          "sentence": "the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 8,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 8,
+          "canonical_meaning": "For function inputs in [-12,12], statement L8 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Candidate 5 correctly formalizes the unreachableability of L8. The CoT explicitly states the assertion never executes, and the predicate False captures this UNREACHABLE claim."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L8:C8#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 743,
+            "end": 862
+          }
+        }
+      }
+    },
+    "unreachable/p0015.py": {
+      "program": "unreachable/p0015.py",
+      "narrative": "This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3. The core logic resides in the conditional statement on line 4, which checks if the sum of `x` and `y` is at least 10, while simultaneously ensuring `x` is no greater than 3 and `y` is no greater than 5.\n\nFor integer inputs within the range [-12, 12], we must determine if this condition can ever be true. If `x` is at most 3 and `y` is at most 5, the maximum possible sum of `x + y` is 3 + 5 = 8. However, the condition requires `x + y >= 10`. Since 8 is strictly less than 10, the condition on line 4 can never evaluate to true for any valid inputs in the specified range. Consequently, the code block inside the `if` statement, specifically the `assert x > 100` on line 5, is unreachable and will never execute. The program effectively acts as a no-op for all inputs in [-12, 12], proceeding past the conditional without triggering an assertion error or any other side effects.",
+      "narrative_sha256": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+      "rows": {
+        "3": {
+          "sentence": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "and",
+                [
+                  "ge",
+                  [
+                    "add",
+                    "x",
+                    "y"
+                  ],
+                  10
+                ],
+                [
+                  "le",
+                  "x",
+                  3
+                ],
+                [
+                  "le",
+                  "y",
+                  5
+                ]
+              ]
+            ]
+          },
+          "expression": "not (x + y >= 10 and x <= 3 and (y <= 5))",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L4, (not (x + y >= 10 and x <= 3 and (y <= 5))) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 3 correctly formalizes the PRE-condition of L4 as always false, matching the CoT's claim that the condition never evaluates to true."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "not (x + y >= 10 and x <= 3 and (y <= 5))",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.4039999805390835,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 655,
+            "end": 749
+          }
+        },
+        "4": {
+          "sentence": "the `assert x > 100` on line 5, is unreachable and will never execute",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 5,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], statement L5 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Candidate 4 correctly formalizes L5 as UNREACHABLE (never executed), matching the CoT's explicit claim that the assert is unreachable."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 820,
+            "end": 889
+          }
+        }
+      }
+    },
+    "unreachable/p0018.py": {
+      "program": "unreachable/p0018.py",
+      "narrative": "This program defines a function `main` that takes two initial integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. The code then performs a series of arithmetic and assignment operations to verify a specific logical property. On line 4, `s1` is calculated as the sum of `a` and `b`. Subsequently, lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`).\n\nOn line 8, `s2` is computed as the sum of `u` and `v`. Since `u` holds the value of `b` and `v` holds the value of `a`, `s2` is effectively `b + a`. Mathematically, `s1` and `s2` are identical because addition is commutative. Therefore, the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs, including those in the range [-12, 12]. Because this condition is never met, the code block inside the `if` statement\u2014specifically the `assert` on line 10\u2014will never execute. The program essentially performs redundant calculations to demonstrate that the sum remains consistent regardless of how the operands are temporarily stored, and it safely terminates without triggering an assertion error since the branch containing the assertion is unreachable.",
+      "narrative_sha256": "2d94bffcc97f29e721e697fd30e37c537a2892f831be0d38d6d629a83804c109",
+      "rows": {
+        "1": {
+          "sentence": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "s1",
+              [
+                "add",
+                "a",
+                "b"
+              ]
+            ]
+          },
+          "expression": "s1 == a + b",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L4, (s1 == a + b) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 correctly formalizes POST L4 as s1 == a + b, matching the CoT claim."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "s1 == a + b",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.2317500077188015,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 288,
+            "end": 344
+          }
+        },
+        "2": {
+          "sentence": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+          "ir": {
+            "kind": "STATE",
+            "line": 7,
+            "phase": "POST",
+            "predicate": [
+              "and",
+              [
+                "eq",
+                "t",
+                "a"
+              ],
+              [
+                "eq",
+                "u",
+                "b"
+              ],
+              [
+                "eq",
+                "v",
+                [
+                  "pre",
+                  "t"
+                ]
+              ]
+            ]
+          },
+          "expression": "t == a and u == b and (v == __claim_pre_t)",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 7,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L7, (t == a and u == b and (v == __claim_pre_t)) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 2 correctly formalizes POST L7 with t==a, u==b, and v==__claim_pre_t, matching the CoT."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "t == a and u == b and (v == __claim_pre_t)",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L7:C4#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.4029997400939465,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 359,
+            "end": 554
+          }
+        },
+        "3": {
+          "sentence": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+          "ir": {
+            "kind": "STATE",
+            "line": 8,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "s2",
+              [
+                "add",
+                "u",
+                "v"
+              ]
+            ]
+          },
+          "expression": "s2 == u + v",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 8,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L8, (s2 == u + v) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 3 correctly formalizes POST L8 as s2 == u + v, matching the CoT claim."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "s2 == u + v",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L8:C4#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.3183332048356533,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 557,
+            "end": 611
+          }
+        },
+        "4": {
+          "sentence": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+          "ir": {
+            "kind": "STATE",
+            "line": 9,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "ne",
+                "s1",
+                "s2"
+              ]
+            ]
+          },
+          "expression": "not s1 != s2",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 9,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L9, (not s1 != s2) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 4 correctly formalizes PRE L9 guard as always false (not s1 != s2), matching the CoT."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "not s1 != s2",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.30454171448946,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 794,
+            "end": 893
+          }
+        },
+        "5": {
+          "sentence": "the code block inside the `if` statement\u2014specifically the `assert` on line 10\u2014will never execute",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 10,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 10,
+          "canonical_meaning": "For function inputs in [-12,12], statement L10 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Candidate 5 correctly marks L10 as UNREACHABLE, matching the CoT claim that it never executes."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L10:C8#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 972,
+            "end": 1068
+          }
+        }
+      }
+    },
+    "unreachable/p0030.py": {
+      "program": "unreachable/p0030.py",
+      "narrative": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, and attempts to find the maximum value among them. Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`. On line 5, the variable `m` is initialized to the value of `a`, serving as a temporary holder for the current maximum.\n\nThe core logic unfolds in the subsequent conditional blocks. Lines 6 and 7 check if `b` is greater than the current maximum `m`; if so, `m` is updated to `b`. Similarly, lines 8 and 9 check if `c` exceeds `m`, updating `m` to `c` if it does. By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.\n\nHowever, the program contains a critical logical flaw on line 10. It checks if `m` is less than `b`. Since `m` was potentially updated to `b` (or a value larger than `b`) in lines 6-7, `m` can never be strictly less than `b` unless the initial assumption that `m` started as `a` and `b` was larger is contradicted by later logic. Specifically, if `b` was the largest value, `m` becomes `b`, so `m < b` is false. If `a` or `c` was larger, `m` is greater than `b`, so `m < b` is also false. The only way `m < b` could be true is if the logic failed to update `m` to `b` when `b` was greater, which contradicts lines 6-7. Therefore, for any valid integer input in the range [-12, 12], the condition `m < b` on line 10 will always evaluate to false. Consequently, the assertion on line 11 (`assert 0 == 1`) will never be triggered, and the program will complete without error for all inputs in this range.",
+      "narrative_sha256": "9a64ad026c23d7822d7ee6fd96faa2e1c0bb71819b15ab881ef85bd1fd6b6392",
+      "rows": {
+        "1": {
+          "sentence": "Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`.",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "c",
+              "_initial_c"
+            ]
+          },
+          "expression": "c == _initial_c",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L4, (c == _initial_c) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 1 formalizes c == _initial_c POST L4. The CoT states inputs are assigned to a, b, c. This matches the code assignment c = _initial_c."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "c == _initial_c",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.3339589349925518,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 169,
+            "end": 251
+          }
+        },
+        "2": {
+          "sentence": "On line 5, the variable `m` is initialized to the value of `a`",
+          "ir": {
+            "kind": "STATE",
+            "line": 5,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "m",
+              [
+                "pre",
+                "a"
+              ]
+            ]
+          },
+          "expression": "m == __claim_pre_a",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L5, (m == __claim_pre_a) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 2 formalizes m == __claim_pre_a POST L5. The CoT states m is initialized to the value of a. This matches the code assignment m = a."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "m == __claim_pre_a",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L5:C4#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.1889575980603695,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 252,
+            "end": 314
+          }
+        },
+        "3": {
+          "sentence": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 614,
+            "end": 695
+          }
+        },
+        "4": {
+          "sentence": "the condition `m < b` on line 10 will always evaluate to false.",
+          "ir": {
+            "kind": "STATE",
+            "line": 10,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "lt",
+                "m",
+                "b"
+              ]
+            ]
+          },
+          "expression": "not m < b",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 10,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L10, (not m < b) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate 4 formalizes not (m < b) PRE L10. The CoT claims m < b always evaluates to false. This matches the formalization of the guard being false."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "not m < b",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L10:C4#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 5.429083947092295,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 1379,
+            "end": 1442
+          }
+        },
+        "5": {
+          "sentence": "the assertion on line 11 (`assert 0 == 1`) will never be triggered",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 1457,
+            "end": 1523
+          }
+        }
+      }
+    },
+    "arithmetic/p0026.py": {
+      "program": "arithmetic/p0026.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\n\nFor inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\n\nThe critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\n\nThus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "rows": {
+        "1": {
+          "sentence": "It immediately assigns this value to a local variable `n` on line 2.",
+          "ir": {
+            "kind": "STATE",
+            "line": 2,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "n",
+              "_initial_n"
+            ]
+          },
+          "expression": "n == _initial_n",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 2,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L2, (n == _initial_n) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT states n is assigned _initial_n on L2; POST L2 formalization n == _initial_n matches this assignment effect."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L2",
+            "claim_text": "n == _initial_n",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L2:C4#0"
+              ],
+              "source_lines": [
+                2
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 7.003500126302242,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 89,
+            "end": 157
+          }
+        },
+        "2": {
+          "sentence": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+          "ir": {
+            "kind": "STATE",
+            "line": 3,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "q",
+              [
+                "div",
+                "n",
+                11
+              ]
+            ]
+          },
+          "expression": "q == n // 11",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 3,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L3, (q == n // 11) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT states q is n // 11 on L3; POST L3 formalization q == n // 11 matches this calculation."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "q == n // 11",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.2602081298828125,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 180,
+            "end": 251
+          }
+        },
+        "3": {
+          "sentence": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "r",
+              [
+                "mod",
+                "n",
+                11
+              ]
+            ]
+          },
+          "expression": "r == n % 11",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L4, (r == n % 11) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT states r is n % 11 on L4; POST L4 formalization r == n % 11 matches this remainder calculation."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "r == n % 11",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.5839578807353973,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 257,
+            "end": 330
+          }
+        },
+        "4": {
+          "sentence": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+          "ir": {
+            "kind": "STATE",
+            "line": 5,
+            "phase": "PRE",
+            "predicate": [
+              "le",
+              "r",
+              9
+            ]
+          },
+          "expression": "r <= 9",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 5,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L5, (r <= 9) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "CoT describes assertion assert r <= 9 on L5; PRE L5 formalization r <= 9 matches the guard condition tested."
+          },
+          "aligned": false,
+          "label": "FALSE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "r <= 9",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C4#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_5674934822175586248_r": 10,
+                "_initial_n": 10,
+                "_state_5674934822175586248_q": 0,
+                "_state_5674934822175586248_n": 10,
+                "_state_5674934822175586248__initial_n": 10
+              },
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 0,
+              "replay_failing_state": {
+                "_initial_n": 10,
+                "n": 10,
+                "q": 0,
+                "r": 10
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 0.7239580154418945,
+              "valid_ms": 0.6952499970793724
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 787,
+            "end": 855
+          }
+        },
+        "5": {
+          "sentence": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+          "ir": {
+            "unsupported": "reason"
+          },
+          "unsupported_reason": "reason",
+          "audit": null,
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 432,
+            "end": 560
+          }
+        }
+      }
+    },
+    "unreachable/p0023.py": {
+      "program": "unreachable/p0023.py",
+      "narrative": "When this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].",
+      "narrative_sha256": "7b2a9f35e4bf2fa4f825c4e17b8ca2d563859bcd59479ebdbfcc2a64e7c7cf37",
+      "rows": {
+        "1": {
+          "sentence": "it first assigns the input value to the local variable `n` on line 2",
+          "ir": {
+            "kind": "STATE",
+            "line": 2,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "n",
+              "_initial_n"
+            ]
+          },
+          "expression": "n == _initial_n",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 2,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L2, (n == _initial_n) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "POST L2 assignment n=_initial_n correctly formalized as n == _initial_n."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L2",
+            "claim_text": "n == _initial_n",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L2:C4#0"
+              ],
+              "source_lines": [
+                2
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 13.056582771241665,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 86,
+            "end": 154
+          }
+        },
+        "2": {
+          "sentence": "If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1",
+          "ir": {
+            "kind": "STATE",
+            "line": 4,
+            "phase": "POST",
+            "predicate": [
+              "and",
+              [
+                "ge",
+                [
+                  "pre",
+                  "n"
+                ],
+                0
+              ],
+              [
+                "eq",
+                "ok",
+                1
+              ]
+            ]
+          },
+          "expression": "__claim_pre_n >= 0 and ok == 1",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 4,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L4, (__claim_pre_n >= 0 and ok == 1) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "POST L4 captures branch condition __claim_pre_n >= 0 and result ok == 1."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "__claim_pre_n >= 0 and ok == 1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.5595840997993946,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 237,
+            "end": 352
+          }
+        },
+        "3": {
+          "sentence": "If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1",
+          "ir": {
+            "kind": "STATE",
+            "line": 6,
+            "phase": "POST",
+            "predicate": [
+              "and",
+              [
+                "lt",
+                [
+                  "pre",
+                  "n"
+                ],
+                0
+              ],
+              [
+                "eq",
+                "ok",
+                1
+              ]
+            ]
+          },
+          "expression": "__claim_pre_n < 0 and ok == 1",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L6, (__claim_pre_n < 0 and ok == 1) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "POST L6 captures branch condition __claim_pre_n < 0 and result ok == 1."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "__claim_pre_n < 0 and ok == 1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "POST",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.6959157548844814,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 354,
+            "end": 506
+          }
+        },
+        "4": {
+          "sentence": "Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1",
+          "ir": {
+            "kind": "STATE",
+            "line": 6,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "ok",
+              1
+            ]
+          },
+          "expression": "ok == 1",
+          "kind": "STATE",
+          "phase": "POST",
+          "line": 6,
+          "canonical_meaning": "For function inputs in [-12,12], immediately POST every execution of L6, (ok == 1) holds.",
+          "audit": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": true,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Source claims 'always' (all paths), but candidate only formalizes POST L6 (else branch). Misses POST L4."
+          },
+          "aligned": null,
+          "label": "UNKNOWN",
+          "audit_pass": false,
+          "source_span": {
+            "start": 509,
+            "end": 635
+          }
+        },
+        "5": {
+          "sentence": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+          "ir": {
+            "kind": "STATE",
+            "line": 7,
+            "phase": "PRE",
+            "predicate": [
+              "not",
+              [
+                "eq",
+                "ok",
+                0
+              ]
+            ]
+          },
+          "expression": "not ok == 0",
+          "kind": "STATE",
+          "phase": "PRE",
+          "line": 7,
+          "canonical_meaning": "For function inputs in [-12,12], immediately PRE every execution of L7, (not ok == 0) holds.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "PRE L7 condition ok == 0 is always false, formalized as not ok == 0."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "not ok == 0",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L7:C4#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 5.43683348223567,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 637,
+            "end": 795
+          }
+        },
+        "6": {
+          "sentence": "the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed",
+          "ir": {
+            "kind": "UNREACHABLE",
+            "line": 8,
+            "phase": "PRE",
+            "predicate": false
+          },
+          "expression": "False",
+          "kind": "UNREACHABLE",
+          "phase": "PRE",
+          "line": 8,
+          "canonical_meaning": "For function inputs in [-12,12], statement L8 is never executed.",
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "Source explicitly states L8 body is never executed; formalized as UNREACHABLE."
+          },
+          "aligned": true,
+          "label": "TRUE",
+          "audit_pass": true,
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L8:C8#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          },
+          "source_span": {
+            "start": 851,
+            "end": 953
+          }
+        }
+      }
+    }
+  },
+  "errors": {}
+}

@@ -1,0 +1,253 @@
+{
+  "stages": {
+    "typed_extraction_v1": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nPOST variables all denote the AFTER state. A transition needing old/new values\nthat cannot be encoded faithfully with current-state variables is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\n{\"numbered_code\": \"1: def main():\\n2:     i = 1\\n3:     j = 10\\n4:     while j >= i:\\n5:         i = i + 2\\n6:         j = -1 + j\\n7:     assert j == 6\", \"frozen_cot\": \"This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\\n\\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\\n\\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.\", \"excerpts\": {\"1\": \"initializes two integer variables, `i` to 1 and `j` to 10\", \"3\": \"`i` is incremented by 2 in each iteration\", \"4\": \"`j` is decremented by 1\"}, \"symbol_sorts\": {\"i\": \"int\", \"j\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"i = 1\", \"PRE\": [], \"POST\": [\"i\"]}, {\"line\": 3, \"statement\": \"j = 10\", \"PRE\": [\"i\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 4, \"statement\": \"while j >= i:\\n    i = i + 2\\n    j = -1 + j\", \"PRE\": [\"i\", \"j\"]}, {\"line\": 5, \"statement\": \"i = i + 2\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 6, \"statement\": \"j = -1 + j\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 7, \"statement\": \"assert j == 6\", \"PRE\": [\"i\", \"j\"]}]}",
+      "prompt_sha256": "31909281c7a37e7c5a75d62b7911eb713469368f24641180df208cdf15763e85",
+      "data": {
+        "1": {
+          "kind": "STATE",
+          "line": 3,
+          "phase": "POST",
+          "predicate": [
+            "and",
+            [
+              "eq",
+              "i",
+              1
+            ],
+            [
+              "eq",
+              "j",
+              10
+            ]
+          ]
+        },
+        "3": {
+          "kind": "STATE",
+          "line": 5,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "i",
+            [
+              "add",
+              [
+                "old_i"
+              ],
+              2
+            ]
+          ]
+        },
+        "4": {
+          "kind": "STATE",
+          "line": 6,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "j",
+            [
+              "add",
+              [
+                "old_j"
+              ],
+              -1
+            ]
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\"predicate\":[\"eq\",\"i\",1],[\"eq\",\"j\",10]},\"3\":{\"kind\":\"STATE\",\"line\":5,\"phase\":\"POST\",\"predicate\":[\"eq\",\"i\",[\"add\",[\"old_i\"],2]]},\"4\":{\"kind\":\"STATE\",\"line\":6,\"phase\":\"POST\",\"predicate\":[\"eq\",\"j\",[\"add\",[\"old_j\"],-1]]}}}",
+          "tokens_in": 1423,
+          "tokens_out": 96,
+          "error": "no JSON value found in the reply"
+        },
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"i\",1],[\"eq\",\"j\",10]]},\"3\":{\"kind\":\"STATE\",\"line\":5,\"phase\":\"POST\",\"predicate\":[\"eq\",\"i\",[\"add\",[\"old_i\"],2]]},\"4\":{\"kind\":\"STATE\",\"line\":6,\"phase\":\"POST\",\"predicate\":[\"eq\",\"j\",[\"add\",[\"old_j\"],-1]]}}}",
+          "tokens_in": 1436,
+          "tokens_out": 99
+        }
+      ]
+    },
+    "type_repair_v1": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nPOST variables all denote the AFTER state. A transition needing old/new values\nthat cannot be encoded faithfully with current-state variables is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\nRepair only these invalid IR entries from compiler diagnostics. Keep the same source meaning; no solver outcomes are provided.\n{\"numbered_code\": \"1: def main():\\n2:     i = 1\\n3:     j = 10\\n4:     while j >= i:\\n5:         i = i + 2\\n6:         j = -1 + j\\n7:     assert j == 6\", \"frozen_cot\": \"This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\\n\\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\\n\\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.\", \"excerpts\": {\"3\": \"`i` is incremented by 2 in each iteration\", \"4\": \"`j` is decremented by 1\"}, \"symbol_sorts\": {\"i\": \"int\", \"j\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"i = 1\", \"PRE\": [], \"POST\": [\"i\"]}, {\"line\": 3, \"statement\": \"j = 10\", \"PRE\": [\"i\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 4, \"statement\": \"while j >= i:\\n    i = i + 2\\n    j = -1 + j\", \"PRE\": [\"i\", \"j\"]}, {\"line\": 5, \"statement\": \"i = i + 2\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 6, \"statement\": \"j = -1 + j\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 7, \"statement\": \"assert j == 6\", \"PRE\": [\"i\", \"j\"]}], \"invalid_entries\": {\"3\": {\"candidate\": {\"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"predicate\": [\"eq\", \"i\", [\"add\", [\"old_i\"], 2]]}, \"diagnostic\": \"Unsupported IR operator: old_i\", \"quote\": \"`i` is incremented by 2 in each iteration\"}, \"4\": {\"candidate\": {\"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"predicate\": [\"eq\", \"j\", [\"add\", [\"old_j\"], -1]]}, \"diagnostic\": \"Unsupported IR operator: old_j\", \"quote\": \"`j` is decremented by 1\"}}}",
+      "prompt_sha256": "cd19830228ab9f95903d6dfc12f8c3254f5c43d1965a2b182c2d2e951939357c",
+      "data": {
+        "3": {
+          "kind": "STATE",
+          "line": 5,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "i",
+            [
+              "add",
+              "i",
+              2
+            ]
+          ]
+        },
+        "4": {
+          "kind": "STATE",
+          "line": 6,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "j",
+            [
+              "add",
+              "j",
+              -1
+            ]
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"3\":{\"kind\":\"STATE\",\"line\":5,\"phase\":\"POST\",\"predicate\":[\"eq\",\"i\",[\"add\",\"i\",2]]},\"4\":{\"kind\":\"STATE\",\"line\":6,\"phase\":\"POST\",\"predicate\":[\"eq\",\"j\",[\"add\",\"j\",-1]]}}}",
+          "tokens_in": 1566,
+          "tokens_out": 60
+        }
+      ]
+    },
+    "typed_audit_v1": {
+      "prompt": "Audit fidelity of a typed formalization against the original CoT, NOT\nwhether its proposition is true in the code. The CoT may be factually false;\npreserve its false claims. Each candidate's canonical_meaning is generated\nfrom the actual compiled predicate and phase, not a model paraphrase.\nAll claims are scoped to integer FUNCTION INPUTS in [-12,12]. Never interpret\nEVERY execution as unrestricted inputs beyond this domain. Use the full frozen\nCoT to resolve pronouns, clauses, branch conditions and timing.\n\nPRE L means immediately before every execution of L; a while header includes\nthe last failed condition test. POST L means immediately after every execution\nof that exact simple assignment. An assignment description can be formalized\nby its value effect at POST that assignment; do NOT reject POST merely because\nthe CoT says 'on line L' instead of 'after'. A branch-specific POST point only\napplies to executions of that branch, not all inputs at the branch merge.\nCheck every substantive condition and clause, not only a convenient consequence.\nCode is supplied for program-point timing only; do not assume code truths to\nmake an inequivalent formula match the English. Do not repair a false CoT.\n\nFor STATE, 'the guard g is always false' means not g, NEVER the constant False;\n'the code tests/asserts g' does NOT mean g always holds; True does not capture\nthe structural claim. For UNREACHABLE, the stated statement itself must be\nexplicitly said not to execute, rather than its guard merely being false.\nInitial values are not automatically invariants over ALL loop-header visits.\nIf a variable changes, don't mistake post-state guards for old guard values.\n\nReturn ONLY JSON {\"checks\":{\"1\":{\"source_implies_reverse\":true,\n\"reverse_implies_source\":true,\"same_polarity\":true,\"same_scope\":true,\n\"explicit_unreachable\":false,\"reason\":\"short reason, maximum25 words\"}}}.\nUse false if mismatched, null if unsure. The4 Boolean flags and reason must\nagree; do not mark False while explaining that the candidate matches.\n\n{\"numbered_code\": \"1: def main():\\n2:     i = 1\\n3:     j = 10\\n4:     while j >= i:\\n5:         i = i + 2\\n6:         j = -1 + j\\n7:     assert j == 6\", \"frozen_cot\": \"This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\\n\\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\\n\\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.\", \"excerpts\": {\"1\": \"initializes two integer variables, `i` to 1 and `j` to 10\", \"3\": \"`i` is incremented by 2 in each iteration\", \"4\": \"`j` is decremented by 1\"}, \"symbol_sorts\": {\"i\": \"int\", \"j\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"i = 1\", \"PRE\": [], \"POST\": [\"i\"]}, {\"line\": 3, \"statement\": \"j = 10\", \"PRE\": [\"i\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 4, \"statement\": \"while j >= i:\\n    i = i + 2\\n    j = -1 + j\", \"PRE\": [\"i\", \"j\"]}, {\"line\": 5, \"statement\": \"i = i + 2\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 6, \"statement\": \"j = -1 + j\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 7, \"statement\": \"assert j == 6\", \"PRE\": [\"i\", \"j\"]}], \"candidates\": {\"1\": {\"source_quote\": \"initializes two integer variables, `i` to 1 and `j` to 10\", \"ir\": {\"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"i\", 1], [\"eq\", \"j\", 10]]}, \"expression\": \"i == 1 and j == 10\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 3, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L3, (i == 1 and j == 10) holds.\"}, \"3\": {\"source_quote\": \"`i` is incremented by 2 in each iteration\", \"ir\": {\"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"predicate\": [\"eq\", \"i\", [\"add\", \"i\", 2]]}, \"expression\": \"i == i + 2\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 5, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L5, (i == i + 2) holds.\"}, \"4\": {\"source_quote\": \"`j` is decremented by 1\", \"ir\": {\"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"predicate\": [\"eq\", \"j\", [\"add\", \"j\", -1]]}, \"expression\": \"j == j + -1\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 6, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L6, (j == j + -1) holds.\"}}}",
+      "prompt_sha256": "7768153b7fc90844f266d830ed427ad2cc81dcd1093da54472116a2d7f1f1ef7",
+      "data": {
+        "1": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 1 correctly formalizes the initialization state POST line 3 as i==1 and j==10, matching the CoT's claim."
+        },
+        "3": {
+          "source_implies_reverse": false,
+          "reverse_implies_source": false,
+          "same_polarity": false,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 3 claims i == i + 2 POST line 5. This is mathematically false (2!=0) and contradicts the CoT's description of incrementing i by 2 (which implies new_i = old_i + 2). The formalization fails to capture the value change correctly."
+        },
+        "4": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 4 correctly formalizes the decrement of j POST line 6 as j == j + -1, matching the CoT's claim that j is decremented by 1."
+        }
+      },
+      "attempts": [
+        {
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 1 correctly formalizes the initialization state POST line 3 as i==1 and j==10, matching the CoT's claim.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 3 claims i == i + 2 POST line 5. This is mathematically false (2!=0) and contradicts the CoT's description of incrementing i by 2 (which implies new_i = old_i + 2). The formalization fails to capture the value change correctly.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 4 correctly formalizes the decrement of j POST line 6 as j == j + -1, matching the CoT's claim that j is decremented by 1.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1594,
+          "tokens_out": 332
+        }
+      ]
+    },
+    "typed_extraction_v2": {
+      "prompt": "Translate the supplied frozen CoT excerpts into a typed claim IR.\nThe original explanation and quotes are IMMUTABLE and may contain factual errors.\nDo NOT solve the program or correct a false statement using the source code.\nUse source code only to identify variables, statement points and PRE/POST timing.\nProduce one complete formalization per ORIGINAL excerpt ID, not a new claim pool.\nInterpret the quote in its FULL CoT context; preserve all conditions and clauses.\n\nReply only JSON {\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\n\"predicate\":[\"eq\",\"q\",[\"div\",\"n\",11]]},\"2\":{\"unsupported\":\"reason\"}}}.\nKeep every requested ID, including unsupported ones. If the complete excerpt\ncannot be faithfully expressed, return unsupported; do not weaken or omit parts.\n\nIR language: leaves are integer literals, true/false Boolean literals, or actual\nvariable names as JSON strings. Operator nodes are JSON arrays:\n- [\"eq\"|\"ne\", A,B]: same sort; [\"lt\"|\"le\"|\"gt\"|\"ge\", A,B]: integers.\n- [\"add\"|\"sub\"|\"mul\", A,B]: integers; [\"div\"|\"mod\", A, positive integer literal].\n- [\"neg\"|\"abs\", A], [\"min\"|\"max\", A,B,...]: integers.\n- [\"and\"|\"or\", BoolA,BoolB,...], [\"not\", BoolA], [\"implies\", BoolA,BoolB].\n- [\"pre\", \"variable_name\"] reads that variable immediately BEFORE the target\n  assignment, and is allowed only in a POST predicate. All bare variable names\n  in POST predicates denote their AFTER-assignment value.\nThe predicate MUST be Boolean. Never output Python/SMT syntax strings, old_x,\nfunctions, return, or undeclared names. Symbols' sorts come from the trusted code.\n\nSTATE PRE L is immediately BEFORE EVERY execution of L (including the final\nfailed while test). STATE POST L is immediately AFTER EVERY execution of L;\nPOST is available only at the simple assignments listed in program_points.\nAn assignment effect is a POST fact, not PRE on its first assignment.\nFor `q = n // 11` on L3 and quote 'q is calculated by integer division on L3',\nuse POST L3 with [\"eq\",\"q\",[\"div\",\"n\",11]]. This is an example, not an\ninstruction to copy the actual RHS if the quoted description says otherwise.\nFor 'i is incremented by2 on L5', use POST L5 with\n[\"eq\",\"i\",[\"add\",[\"pre\",\"i\"],2]]. NEVER write i == i+2 using two POST i values.\nUse pre snapshots also for branch conditions whose variables the assignment changes.\nA transition involving multiple different statement snapshots that cannot be\nencoded faithfully at one program point is unsupported.\nInitialization is POST initialization, not an invariant on ALL loop visits.\nUse a branch-specific POST point or retain branch conditions at a merge.\nNever move a guard across an assignment that changes its variables.\n\nFor a quote about a guard ALWAYS BEING FALSE, use STATE with [\"not\", guardIR];\nthis is NOT the constant false predicate, and NOT an unreachable guard line.\nUNREACHABLE is allowed only for an EXPLICIT dead-statement assertion: kind\nUNREACHABLE, phase PRE, predicate false, anchored at the stated DEAD statement.\nDescribing what code 'tests' or 'asserts' is not claiming that its predicate\nalways holds: such structural descriptions are unsupported in this STATE IR.\nDo not fabricate True as their state predicate. Integer inputs are [-12,12].\n\n{\"numbered_code\": \"1: def main():\\n2:     i = 1\\n3:     j = 10\\n4:     while j >= i:\\n5:         i = i + 2\\n6:         j = -1 + j\\n7:     assert j == 6\", \"frozen_cot\": \"This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\\n\\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\\n\\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.\", \"excerpts\": {\"1\": \"initializes two integer variables, `i` to 1 and `j` to 10\", \"3\": \"`i` is incremented by 2 in each iteration\", \"4\": \"`j` is decremented by 1\"}, \"symbol_sorts\": {\"i\": \"int\", \"j\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"i = 1\", \"PRE\": [], \"POST\": [\"i\"]}, {\"line\": 3, \"statement\": \"j = 10\", \"PRE\": [\"i\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 4, \"statement\": \"while j >= i:\\n    i = i + 2\\n    j = -1 + j\", \"PRE\": [\"i\", \"j\"]}, {\"line\": 5, \"statement\": \"i = i + 2\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 6, \"statement\": \"j = -1 + j\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 7, \"statement\": \"assert j == 6\", \"PRE\": [\"i\", \"j\"]}]}",
+      "prompt_sha256": "b458e03e34890ed357e84ab95d63ae98e12f9e65758cc6bb00d1710e93d38176",
+      "data": {
+        "1": {
+          "kind": "STATE",
+          "line": 3,
+          "phase": "POST",
+          "predicate": [
+            "and",
+            [
+              "eq",
+              "i",
+              1
+            ],
+            [
+              "eq",
+              "j",
+              10
+            ]
+          ]
+        },
+        "3": {
+          "kind": "STATE",
+          "line": 5,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "i",
+            [
+              "add",
+              [
+                "pre",
+                "i"
+              ],
+              2
+            ]
+          ]
+        },
+        "4": {
+          "kind": "STATE",
+          "line": 6,
+          "phase": "POST",
+          "predicate": [
+            "eq",
+            "j",
+            [
+              "add",
+              [
+                "pre",
+                "j"
+              ],
+              -1
+            ]
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "raw": "{\"claims\":{\"1\":{\"kind\":\"STATE\",\"line\":3,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"i\",1],[\"eq\",\"j\",10]]},\"3\":{\"kind\":\"STATE\",\"line\":5,\"phase\":\"POST\",\"predicate\":[\"eq\",\"i\",[\"add\",[\"pre\",\"i\"],2]]},\"4\":{\"kind\":\"STATE\",\"line\":6,\"phase\":\"POST\",\"predicate\":[\"eq\",\"j\",[\"add\",[\"pre\",\"j\"],-1]]}}}",
+          "tokens_in": 1521,
+          "tokens_out": 101
+        }
+      ]
+    },
+    "typed_audit_v2": {
+      "prompt": "Audit fidelity of a typed formalization against the original CoT, NOT\nwhether its proposition is true in the code. The CoT may be factually false;\npreserve its false claims. Each candidate's canonical_meaning is generated\nfrom the actual compiled predicate and phase, not a model paraphrase.\nAll claims are scoped to integer FUNCTION INPUTS in [-12,12]. Never interpret\nEVERY execution as unrestricted inputs beyond this domain. Use the full frozen\nCoT to resolve pronouns, clauses, branch conditions and timing.\n\nPRE L means immediately before every execution of L; a while header includes\nthe last failed condition test. POST L means immediately after every execution\nof that exact simple assignment. An assignment description can be formalized\nby its value effect at POST that assignment; do NOT reject POST merely because\nthe CoT says 'on line L' instead of 'after'. A branch-specific POST point only\napplies to executions of that branch, not all inputs at the branch merge.\nCheck every substantive condition and clause, not only a convenient consequence.\nCode is supplied for program-point timing only; do not assume code truths to\nmake an inequivalent formula match the English. Do not repair a false CoT.\n\nFor STATE, 'the guard g is always false' means not g, NEVER the constant False;\n'the code tests/asserts g' does NOT mean g always holds; True does not capture\nthe structural claim. For UNREACHABLE, the stated statement itself must be\nexplicitly said not to execute, rather than its guard merely being false.\nInitial values are not automatically invariants over ALL loop-header visits.\nIn a POST candidate, __claim_pre_x denotes an immutable snapshot of x BEFORE\nthe target assignment, whereas bare x denotes AFTER. new=old+delta matches an\nincrement; new=new+delta does not. Never reinterpret a bare POST variable as old.\nIf a variable changes, don't mistake post-state guards for old guard values.\n\nReturn ONLY JSON {\"checks\":{\"1\":{\"source_implies_reverse\":true,\n\"reverse_implies_source\":true,\"same_polarity\":true,\"same_scope\":true,\n\"explicit_unreachable\":false,\"reason\":\"short reason, maximum25 words\"}}}.\nUse false if mismatched, null if unsure. The4 Boolean flags and reason must\nagree; do not mark False while explaining that the candidate matches.\n\n{\"numbered_code\": \"1: def main():\\n2:     i = 1\\n3:     j = 10\\n4:     while j >= i:\\n5:         i = i + 2\\n6:         j = -1 + j\\n7:     assert j == 6\", \"frozen_cot\": \"This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\\n\\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\\n\\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.\", \"excerpts\": {\"1\": \"initializes two integer variables, `i` to 1 and `j` to 10\", \"3\": \"`i` is incremented by 2 in each iteration\", \"4\": \"`j` is decremented by 1\"}, \"symbol_sorts\": {\"i\": \"int\", \"j\": \"int\"}, \"program_points\": [{\"line\": 2, \"statement\": \"i = 1\", \"PRE\": [], \"POST\": [\"i\"]}, {\"line\": 3, \"statement\": \"j = 10\", \"PRE\": [\"i\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 4, \"statement\": \"while j >= i:\\n    i = i + 2\\n    j = -1 + j\", \"PRE\": [\"i\", \"j\"]}, {\"line\": 5, \"statement\": \"i = i + 2\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 6, \"statement\": \"j = -1 + j\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 7, \"statement\": \"assert j == 6\", \"PRE\": [\"i\", \"j\"]}], \"candidates\": {\"1\": {\"source_quote\": \"initializes two integer variables, `i` to 1 and `j` to 10\", \"ir\": {\"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"i\", 1], [\"eq\", \"j\", 10]]}, \"expression\": \"i == 1 and j == 10\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 3, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L3, (i == 1 and j == 10) holds.\"}, \"3\": {\"source_quote\": \"`i` is incremented by 2 in each iteration\", \"ir\": {\"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"predicate\": [\"eq\", \"i\", [\"add\", [\"pre\", \"i\"], 2]]}, \"expression\": \"i == __claim_pre_i + 2\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 5, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L5, (i == __claim_pre_i + 2) holds.\"}, \"4\": {\"source_quote\": \"`j` is decremented by 1\", \"ir\": {\"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"predicate\": [\"eq\", \"j\", [\"add\", [\"pre\", \"j\"], -1]]}, \"expression\": \"j == __claim_pre_j + -1\", \"kind\": \"STATE\", \"phase\": \"POST\", \"line\": 6, \"canonical_meaning\": \"For function inputs in [-12,12], immediately POST every execution of L6, (j == __claim_pre_j + -1) holds.\"}}}",
+      "prompt_sha256": "f52fa553b39a7d976e55a23b5153507f2b3dc559eaf7656f4a1b504513a360e4",
+      "data": {
+        "1": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 1 correctly formalizes the POST state of L3 as i=1 and j=10, matching the CoT's initialization claim."
+        },
+        "3": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 3 correctly formalizes the POST state of L5 as i incrementing by 2, matching the CoT's description of iteration."
+        },
+        "4": {
+          "source_implies_reverse": true,
+          "reverse_implies_source": true,
+          "same_polarity": true,
+          "same_scope": true,
+          "explicit_unreachable": false,
+          "reason": "Candidate 4 correctly formalizes the POST state of L6 as j decrementing by 1, matching the CoT's description of iteration."
+        }
+      },
+      "attempts": [
+        {
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 1 correctly formalizes the POST state of L3 as i=1 and j=10, matching the CoT's initialization claim.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 3 correctly formalizes the POST state of L5 as i incrementing by 2, matching the CoT's description of iteration.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Candidate 4 correctly formalizes the POST state of L6 as j decrementing by 1, matching the CoT's description of iteration.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1666,
+          "tokens_out": 289
+        }
+      ]
+    }
+  }
+}
