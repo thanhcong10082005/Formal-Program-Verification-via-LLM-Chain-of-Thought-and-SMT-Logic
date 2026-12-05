@@ -27,6 +27,7 @@ def reference_labels(source, sentences, reference, domain, *, input_limit=None):
     exec(compile(source, "<dataset program>", "exec"), namespace)
     function = namespace[ast.parse(source).body[0].name]
     targets, results = {}, {}
+    checks_every_visit = set()
     for step, sentence in sentences.items():
         spec = reference[step]
         anchor = PREFIX.fullmatch(sentence.strip())
@@ -47,6 +48,8 @@ def reference_labels(source, sentences, reference, domain, *, input_limit=None):
         if note:
             results[step]["note"] = note
         if line is not None and spec is not None:
+            if visit == "all":
+                checks_every_visit.add(step)
             targets.setdefault(line, []).append(
                 (step, visit, compile(spec, "<reviewed reference>", "eval"))
             )
@@ -124,9 +127,11 @@ def reference_labels(source, sentences, reference, domain, *, input_limit=None):
             incomplete += 1
         finally:
             sys.settrace(previous)
-    for record in results.values():
+    for step, record in results.items():
         if "witness" in record:
-            record["label"] = "FALSE"
+            record.update(label="FALSE", reason="COUNTEREXAMPLE")
+        elif not incomplete and step in checks_every_visit and not record["visits"]:
+            record.update(label="FALSE", reason="UNREACHABLE")
         elif not incomplete and record["visits"] and not record["evaluation_errors"]:
             record["label"] = "TRUE"
         else:
