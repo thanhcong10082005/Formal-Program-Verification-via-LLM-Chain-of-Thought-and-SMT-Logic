@@ -1,0 +1,23 @@
+{
+  "PROPOSED": {
+    "expected": 250,
+    "logged": 250,
+    "correct": 250,
+    "accuracy_pct": 100.0,
+    "coverage_pct": 100.0,
+    "verified_precision_pct": 100.0,
+    "verified_recall_pct": 100.0,
+    "verified_f1_pct": 100.0,
+    "statuses": {
+      "COUNTEREXAMPLE": 110,
+      "UNREACHABLE": 30,
+      "VERIFIED": 110
+    },
+    "false_verified": 0,
+    "false_counterexample": 0,
+    "replayed_counterexamples": 110,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "sum_program_seconds": 35.64
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "PROPOSED_LLM": {
+    "expected": 12,
+    "logged": 12,
+    "correct": 12,
+    "accuracy_pct": 100.0,
+    "coverage_pct": 100.0,
+    "verified_precision_pct": 100.0,
+    "verified_recall_pct": 100.0,
+    "verified_f1_pct": 100.0,
+    "statuses": {
+      "COUNTEREXAMPLE": 4,
+      "UNREACHABLE": 4,
+      "VERIFIED": 4
+    },
+    "false_verified": 0,
+    "false_counterexample": 0,
+    "replayed_counterexamples": 4,
+    "tokens_in": 21339,
+    "tokens_out": 7360,
+    "sum_program_seconds": 316.86
+  }
+}

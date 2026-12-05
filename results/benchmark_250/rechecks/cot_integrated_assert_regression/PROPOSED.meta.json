@@ -1,0 +1,10 @@
+{
+  "method": "PROPOSED",
+  "provider": "offline",
+  "model": "offline",
+  "dataset": "/home/dun/Documents/Projects/Formal-Program-Verification-via-LLM-Chain-of-Thought-and-SMT-Logic/dataset_250",
+  "n_target": 250,
+  "n_completed": 250,
+  "elapsed_wall_s": 10.044,
+  "updated_at": "2026-12-04T13:11:18.768262+00:00"
+}

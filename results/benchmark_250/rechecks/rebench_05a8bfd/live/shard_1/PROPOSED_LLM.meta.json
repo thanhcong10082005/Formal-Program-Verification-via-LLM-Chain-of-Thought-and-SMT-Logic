@@ -1,0 +1,10 @@
+{
+  "method": "PROPOSED_LLM",
+  "provider": "openai",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "dataset": "/home/dun/Documents/Projects/Formal-Program-Verification-via-LLM-Chain-of-Thought-and-SMT-Logic/dataset_250",
+  "n_target": 4,
+  "n_completed": 4,
+  "elapsed_wall_s": 75.421,
+  "updated_at": "2026-12-04T10:17:47.048272+00:00"
+}

@@ -1,0 +1,251 @@
+method,program_id,claim_id,expected,verdict,replayed,reason
+PROPOSED,arithmetic/p0001.py,bench_v1::arithmetic/p0001.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0002.py,bench_v1::arithmetic/p0002.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0003.py,bench_v1::arithmetic/p0003.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0004.py,bench_v1::arithmetic/p0004.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0005.py,bench_v1::arithmetic/p0005.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0006.py,bench_v1::arithmetic/p0006.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0007.py,bench_v1::arithmetic/p0007.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0008.py,bench_v1::arithmetic/p0008.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0009.py,bench_v1::arithmetic/p0009.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0010.py,bench_v1::arithmetic/p0010.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0011.py,bench_v1::arithmetic/p0011.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0012.py,bench_v1::arithmetic/p0012.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0013.py,bench_v1::arithmetic/p0013.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0014.py,bench_v1::arithmetic/p0014.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0015.py,bench_v1::arithmetic/p0015.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,arithmetic/p0016.py,bench_v1::arithmetic/p0016.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0017.py,bench_v1::arithmetic/p0017.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0018.py,bench_v1::arithmetic/p0018.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0019.py,bench_v1::arithmetic/p0019.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0020.py,bench_v1::arithmetic/p0020.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0021.py,bench_v1::arithmetic/p0021.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0022.py,bench_v1::arithmetic/p0022.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0023.py,bench_v1::arithmetic/p0023.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0024.py,bench_v1::arithmetic/p0024.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0025.py,bench_v1::arithmetic/p0025.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0026.py,bench_v1::arithmetic/p0026.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0027.py,bench_v1::arithmetic/p0027.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0028.py,bench_v1::arithmetic/p0028.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0029.py,bench_v1::arithmetic/p0029.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,arithmetic/p0030.py,bench_v1::arithmetic/p0030.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0001.py,bench_v1::conditionals/p0001.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0002.py,bench_v1::conditionals/p0002.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0003.py,bench_v1::conditionals/p0003.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0004.py,bench_v1::conditionals/p0004.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0005.py,bench_v1::conditionals/p0005.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0006.py,bench_v1::conditionals/p0006.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0007.py,bench_v1::conditionals/p0007.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0008.py,bench_v1::conditionals/p0008.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0009.py,bench_v1::conditionals/p0009.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0010.py,bench_v1::conditionals/p0010.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0011.py,bench_v1::conditionals/p0011.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0012.py,bench_v1::conditionals/p0012.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0013.py,bench_v1::conditionals/p0013.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0014.py,bench_v1::conditionals/p0014.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0015.py,bench_v1::conditionals/p0015.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0016.py,bench_v1::conditionals/p0016.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0017.py,bench_v1::conditionals/p0017.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0018.py,bench_v1::conditionals/p0018.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0019.py,bench_v1::conditionals/p0019.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0020.py,bench_v1::conditionals/p0020.py::assert_0,VERIFIED,VERIFIED,False,claim holds on every complete path to its exact target node
+PROPOSED,conditionals/p0021.py,bench_v1::conditionals/p0021.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0022.py,bench_v1::conditionals/p0022.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0023.py,bench_v1::conditionals/p0023.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0024.py,bench_v1::conditionals/p0024.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0025.py,bench_v1::conditionals/p0025.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0026.py,bench_v1::conditionals/p0026.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0027.py,bench_v1::conditionals/p0027.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0028.py,bench_v1::conditionals/p0028.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0029.py,bench_v1::conditionals/p0029.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0030.py,bench_v1::conditionals/p0030.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0031.py,bench_v1::conditionals/p0031.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0032.py,bench_v1::conditionals/p0032.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0033.py,bench_v1::conditionals/p0033.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0034.py,bench_v1::conditionals/p0034.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0035.py,bench_v1::conditionals/p0035.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0036.py,bench_v1::conditionals/p0036.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0037.py,bench_v1::conditionals/p0037.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0038.py,bench_v1::conditionals/p0038.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0039.py,bench_v1::conditionals/p0039.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,conditionals/p0040.py,bench_v1::conditionals/p0040.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0001.py,bench_v1::loops/p0001.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_k 0)' (k=1)"
+PROPOSED,loops/p0002.py,bench_v1::loops/p0002.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_i 0)' (k=1)"
+PROPOSED,loops/p0003.py,bench_v1::loops/p0003.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_i 0)' (k=1)"
+PROPOSED,loops/p0004.py,bench_v1::loops/p0004.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_i 0)' (k=1)"
+PROPOSED,loops/p0005.py,bench_v1::loops/p0005.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_j 0)' (k=1)"
+PROPOSED,loops/p0006.py,bench_v1::loops/p0006.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_k 0)' (k=1)"
+PROPOSED,loops/p0007.py,bench_v1::loops/p0007.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_i 0)' (k=1)"
+PROPOSED,loops/p0008.py,bench_v1::loops/p0008.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_l 0)' (k=1)"
+PROPOSED,loops/p0009.py,bench_v1::loops/p0009.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0010.py,bench_v1::loops/p0010.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant 'r > i + j' (k=1)"
+PROPOSED,loops/p0011.py,bench_v1::loops/p0011.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_b 0)' (k=1)"
+PROPOSED,loops/p0012.py,bench_v1::loops/p0012.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= step_1 0)' (k=1)"
+PROPOSED,loops/p0013.py,bench_v1::loops/p0013.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 1)' (k=1)"
+PROPOSED,loops/p0014.py,bench_v1::loops/p0014.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= y 1)' (k=1)"
+PROPOSED,loops/p0015.py,bench_v1::loops/p0015.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= j 0)' (k=1)"
+PROPOSED,loops/p0016.py,bench_v1::loops/p0016.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= x 10)' (k=1)"
+PROPOSED,loops/p0017.py,bench_v1::loops/p0017.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= x 100)' (k=1)"
+PROPOSED,loops/p0018.py,bench_v1::loops/p0018.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0019.py,bench_v1::loops/p0019.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0020.py,bench_v1::loops/p0020.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0021.py,bench_v1::loops/p0021.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= step_1 0)' (k=1)"
+PROPOSED,loops/p0022.py,bench_v1::loops/p0022.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= step_1 0)' (k=1)"
+PROPOSED,loops/p0023.py,bench_v1::loops/p0023.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0024.py,bench_v1::loops/p0024.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0025.py,bench_v1::loops/p0025.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_z 0)' (k=1)"
+PROPOSED,loops/p0026.py,bench_v1::loops/p0026.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= _initial_x _initial_y)' (k=1)"
+PROPOSED,loops/p0027.py,bench_v1::loops/p0027.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(= w x)' (k=1)"
+PROPOSED,loops/p0028.py,bench_v1::loops/p0028.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0029.py,bench_v1::loops/p0029.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= i 1)' (k=1)"
+PROPOSED,loops/p0030.py,bench_v1::loops/p0030.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0031.py,bench_v1::loops/p0031.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0032.py,bench_v1::loops/p0032.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= x y)' (k=1)"
+PROPOSED,loops/p0033.py,bench_v1::loops/p0033.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= _initial_nd_1 _initial_LARGE_INT)' (k=1)"
+PROPOSED,loops/p0034.py,bench_v1::loops/p0034.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0035.py,bench_v1::loops/p0035.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0036.py,bench_v1::loops/p0036.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_n 0)' (k=1)"
+PROPOSED,loops/p0037.py,bench_v1::loops/p0037.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= c 0)' (k=1)"
+PROPOSED,loops/p0038.py,bench_v1::loops/p0038.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= c 0)' (k=1)"
+PROPOSED,loops/p0039.py,bench_v1::loops/p0039.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0040.py,bench_v1::loops/p0040.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= i 0)' (k=1)"
+PROPOSED,loops/p0041.py,bench_v1::loops/p0041.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= i 1)' (k=1)"
+PROPOSED,loops/p0042.py,bench_v1::loops/p0042.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0043.py,bench_v1::loops/p0043.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 1)' (k=1)"
+PROPOSED,loops/p0044.py,bench_v1::loops/p0044.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_n 0)' (k=1)"
+PROPOSED,loops/p0045.py,bench_v1::loops/p0045.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_n 0)' (k=1)"
+PROPOSED,loops/p0046.py,bench_v1::loops/p0046.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= sn 0)' (k=1)"
+PROPOSED,loops/p0047.py,bench_v1::loops/p0047.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= sn 0)' (k=1)"
+PROPOSED,loops/p0048.py,bench_v1::loops/p0048.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= sn 0)' (k=1)"
+PROPOSED,loops/p0049.py,bench_v1::loops/p0049.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= sn 0)' (k=1)"
+PROPOSED,loops/p0050.py,bench_v1::loops/p0050.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0051.py,bench_v1::loops/p0051.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0052.py,bench_v1::loops/p0052.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0053.py,bench_v1::loops/p0053.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 1)' (k=1)"
+PROPOSED,loops/p0054.py,bench_v1::loops/p0054.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(= d1 d3)' (k=1)"
+PROPOSED,loops/p0055.py,bench_v1::loops/p0055.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(= d1 d3)' (k=1)"
+PROPOSED,loops/p0056.py,bench_v1::loops/p0056.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= i 0)' (k=1)"
+PROPOSED,loops/p0057.py,bench_v1::loops/p0057.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 1)' (k=1)"
+PROPOSED,loops/p0058.py,bench_v1::loops/p0058.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 1)' (k=1)"
+PROPOSED,loops/p0059.py,bench_v1::loops/p0059.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 1)' (k=1)"
+PROPOSED,loops/p0060.py,bench_v1::loops/p0060.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 1)' (k=1)"
+PROPOSED,loops/p0061.py,bench_v1::loops/p0061.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_y 0)' (k=1)"
+PROPOSED,loops/p0062.py,bench_v1::loops/p0062.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0063.py,bench_v1::loops/p0063.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0064.py,bench_v1::loops/p0064.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= sn 0)' (k=1)"
+PROPOSED,loops/p0065.py,bench_v1::loops/p0065.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= x n)' (k=1)"
+PROPOSED,loops/p0066.py,bench_v1::loops/p0066.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_x 0)' (k=1)"
+PROPOSED,loops/p0067.py,bench_v1::loops/p0067.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_n 0)' (k=1)"
+PROPOSED,loops/p0068.py,bench_v1::loops/p0068.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= j 0)' (k=1)"
+PROPOSED,loops/p0069.py,bench_v1::loops/p0069.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_n 0)' (k=1)"
+PROPOSED,loops/p0070.py,bench_v1::loops/p0070.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0071.py,bench_v1::loops/p0071.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= c 0)' (k=1)"
+PROPOSED,loops/p0072.py,bench_v1::loops/p0072.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= i 1)' (k=1)"
+PROPOSED,loops/p0073.py,bench_v1::loops/p0073.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0074.py,bench_v1::loops/p0074.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED,loops/p0075.py,bench_v1::loops/p0075.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(<= _initial_x _initial_y)' (k=1)"
+PROPOSED,loops/p0076.py,bench_v1::loops/p0076.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0077.py,bench_v1::loops/p0077.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0078.py,bench_v1::loops/p0078.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0079.py,bench_v1::loops/p0079.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0080.py,bench_v1::loops/p0080.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0081.py,bench_v1::loops/p0081.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0082.py,bench_v1::loops/p0082.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0083.py,bench_v1::loops/p0083.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0084.py,bench_v1::loops/p0084.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0085.py,bench_v1::loops/p0085.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0086.py,bench_v1::loops/p0086.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0087.py,bench_v1::loops/p0087.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0088.py,bench_v1::loops/p0088.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0089.py,bench_v1::loops/p0089.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0090.py,bench_v1::loops/p0090.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0091.py,bench_v1::loops/p0091.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0092.py,bench_v1::loops/p0092.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0093.py,bench_v1::loops/p0093.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0094.py,bench_v1::loops/p0094.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0095.py,bench_v1::loops/p0095.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0096.py,bench_v1::loops/p0096.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0097.py,bench_v1::loops/p0097.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0098.py,bench_v1::loops/p0098.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0099.py,bench_v1::loops/p0099.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0100.py,bench_v1::loops/p0100.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0101.py,bench_v1::loops/p0101.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0102.py,bench_v1::loops/p0102.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0103.py,bench_v1::loops/p0103.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0104.py,bench_v1::loops/p0104.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0105.py,bench_v1::loops/p0105.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0106.py,bench_v1::loops/p0106.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0107.py,bench_v1::loops/p0107.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0108.py,bench_v1::loops/p0108.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0109.py,bench_v1::loops/p0109.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0110.py,bench_v1::loops/p0110.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0111.py,bench_v1::loops/p0111.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0112.py,bench_v1::loops/p0112.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0113.py,bench_v1::loops/p0113.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0114.py,bench_v1::loops/p0114.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0115.py,bench_v1::loops/p0115.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0116.py,bench_v1::loops/p0116.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0117.py,bench_v1::loops/p0117.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0118.py,bench_v1::loops/p0118.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0119.py,bench_v1::loops/p0119.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0120.py,bench_v1::loops/p0120.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0121.py,bench_v1::loops/p0121.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0122.py,bench_v1::loops/p0122.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0123.py,bench_v1::loops/p0123.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0124.py,bench_v1::loops/p0124.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0125.py,bench_v1::loops/p0125.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0126.py,bench_v1::loops/p0126.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0127.py,bench_v1::loops/p0127.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0128.py,bench_v1::loops/p0128.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0129.py,bench_v1::loops/p0129.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0130.py,bench_v1::loops/p0130.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0131.py,bench_v1::loops/p0131.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0132.py,bench_v1::loops/p0132.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0133.py,bench_v1::loops/p0133.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0134.py,bench_v1::loops/p0134.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0135.py,bench_v1::loops/p0135.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0136.py,bench_v1::loops/p0136.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0137.py,bench_v1::loops/p0137.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0138.py,bench_v1::loops/p0138.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0139.py,bench_v1::loops/p0139.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0140.py,bench_v1::loops/p0140.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0141.py,bench_v1::loops/p0141.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0142.py,bench_v1::loops/p0142.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0143.py,bench_v1::loops/p0143.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0144.py,bench_v1::loops/p0144.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0145.py,bench_v1::loops/p0145.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0146.py,bench_v1::loops/p0146.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0147.py,bench_v1::loops/p0147.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0148.py,bench_v1::loops/p0148.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0149.py,bench_v1::loops/p0149.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,loops/p0150.py,bench_v1::loops/p0150.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED,unreachable/p0001.py,bench_v1::unreachable/p0001.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0002.py,bench_v1::unreachable/p0002.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0003.py,bench_v1::unreachable/p0003.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0004.py,bench_v1::unreachable/p0004.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0005.py,bench_v1::unreachable/p0005.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0006.py,bench_v1::unreachable/p0006.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0007.py,bench_v1::unreachable/p0007.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0008.py,bench_v1::unreachable/p0008.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0009.py,bench_v1::unreachable/p0009.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0010.py,bench_v1::unreachable/p0010.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0011.py,bench_v1::unreachable/p0011.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0012.py,bench_v1::unreachable/p0012.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0013.py,bench_v1::unreachable/p0013.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0014.py,bench_v1::unreachable/p0014.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0015.py,bench_v1::unreachable/p0015.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0016.py,bench_v1::unreachable/p0016.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0017.py,bench_v1::unreachable/p0017.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0018.py,bench_v1::unreachable/p0018.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0019.py,bench_v1::unreachable/p0019.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0020.py,bench_v1::unreachable/p0020.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0021.py,bench_v1::unreachable/p0021.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0022.py,bench_v1::unreachable/p0022.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0023.py,bench_v1::unreachable/p0023.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0024.py,bench_v1::unreachable/p0024.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0025.py,bench_v1::unreachable/p0025.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0026.py,bench_v1::unreachable/p0026.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0027.py,bench_v1::unreachable/p0027.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0028.py,bench_v1::unreachable/p0028.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0029.py,bench_v1::unreachable/p0029.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED,unreachable/p0030.py,bench_v1::unreachable/p0030.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable

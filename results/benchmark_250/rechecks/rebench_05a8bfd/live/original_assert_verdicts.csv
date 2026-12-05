@@ -1,0 +1,13 @@
+method,program_id,claim_id,expected,verdict,replayed,reason
+PROPOSED_LLM,loops/p0015.py,bench_v1::loops/p0015.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= j 0)' (k=1)"
+PROPOSED_LLM,loops/p0004.py,bench_v1::loops/p0004.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= _initial_i 0)' (k=1)"
+PROPOSED_LLM,loops/p0062.py,bench_v1::loops/p0062.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant '(>= x 0)' (k=1)"
+PROPOSED_LLM,loops/p0001.py,bench_v1::loops/p0001.py::assert_0,VERIFIED,VERIFIED,False,"claim holds on every path to its target node, with the loop summarised by the Z3-verified inductive invariant 'i + k = _initial_i + _initial_k' (k=1)"
+PROPOSED_LLM,loops/p0107.py,bench_v1::loops/p0107.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED_LLM,loops/p0104.py,bench_v1::loops/p0104.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED_LLM,conditionals/p0023.py,bench_v1::conditionals/p0023.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED_LLM,loops/p0137.py,bench_v1::loops/p0137.py::assert_0,COUNTEREXAMPLE,COUNTEREXAMPLE,True,Z3 found a violating model at the claim's target path; replay confirmed the target violation
+PROPOSED_LLM,unreachable/p0004.py,bench_v1::unreachable/p0004.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED_LLM,unreachable/p0022.py,bench_v1::unreachable/p0022.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED_LLM,unreachable/p0024.py,bench_v1::unreachable/p0024.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
+PROPOSED_LLM,unreachable/p0029.py,bench_v1::unreachable/p0029.py::assert_0,UNREACHABLE,UNREACHABLE,False,all bounded paths to the exact claim node are unreachable
