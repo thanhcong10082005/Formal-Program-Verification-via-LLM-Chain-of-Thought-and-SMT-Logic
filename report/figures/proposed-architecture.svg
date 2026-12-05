@@ -1,154 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2230" viewBox="0 0 1900 2230">
-<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#39424e" stroke-width="1.4"/></marker></defs>
-<rect width="1900" height="2230" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1420" viewBox="0 0 1900 1420">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#39424e" stroke-width="1.6"/></marker></defs>
+<rect width="1900" height="1420" fill="white"/>
 <g font-family="Times New Roman, Times, serif" fill="#171717">
-<text x="950" y="38.0" text-anchor="middle" dominant-baseline="middle" font-size="36" font-weight="bold" fill="#171717">PROPOSED VERIFICATION PIPELINE</text>
-<rect x="80.0" y="77.5" width="500" height="105" rx="10" fill="#f0f5fc" stroke="#405e85" stroke-width="2.5" stroke-dasharray=""/>
-<text x="330" y="113.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Mã nguồn Python</text>
-<text x="330" y="146.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Kèm tiền điều kiện nếu có</text>
-<rect x="750.0" y="77.5" width="580" height="105" rx="10" fill="#f0f5fc" stroke="#405e85" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1040" y="113.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">CoT + biểu thức logic ứng viên</text>
-<text x="1040" y="146.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Câu mô tả · vị trí dòng · biểu thức</text>
-<rect x="50" y="225" width="560" height="675" rx="13" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="10 7"/>
-<text x="330.0" y="255.0" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="bold" fill="#40546f">A. MÔ HÌNH HÓA CHƯƠNG TRÌNH</text>
-<rect x="690" y="225" width="1130" height="675" rx="13" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="10 7"/>
-<text x="1255.0" y="255.0" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="bold" fill="#40546f">B. KIỂM TRA BẢN DỊCH</text>
-<rect x="690" y="950" width="1130" height="380" rx="13" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="10 7"/>
-<text x="1255.0" y="980.0" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="bold" fill="#40546f"></text>
-<text x="1450" y="980.0" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="bold" fill="#40546f">C. NEO VÀO CODE (AST ANCHOR GATE)</text>
-<rect x="50" y="1380" width="1770" height="660" rx="13" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="10 7"/>
-<text x="935.0" y="1410.0" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="bold" fill="#40546f">D. KIỂM CHỨNG &amp; CHỨNG CỨ</text>
-<rect x="90.0" y="280.0" width="480" height="110" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="330" y="318.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Safe Subset Filter</text>
-<text x="330" y="351.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Parse AST · lọc cú pháp hỗ trợ</text>
-<rect x="90.0" y="450.0" width="480" height="110" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="330" y="488.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">AST Canonicalization</text>
-<text x="330" y="521.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">NodeId: hàm · dòng · cột · loại nút</text>
-<rect x="90.0" y="620.0" width="480" height="150" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="330" y="662.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Trusted Symbolic Executor</text>
-<text x="330" y="695.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Trạng thái SSA · điều kiện đường đi</text>
-<text x="330" y="728.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Quan hệ chuyển trạng thái Rπ</text>
-<text x="330" y="842.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">AST + các trạng thái trước câu lệnh</text>
-<rect x="770.0" y="280.0" width="540" height="110" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1040" y="318.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">Parse biểu thức thành AST</text>
-<text x="1040" y="351.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">Kiểm tra cú pháp và phép toán hỗ trợ</text>
-<rect x="1370.0" y="280.0" width="400" height="110" rx="10" fill="#fff9e8" stroke="#bd8429" stroke-width="2.5" stroke-dasharray="9 6"/>
-<text x="1570" y="318.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">LLM sửa cú pháp</text>
-<text x="1570" y="351.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Tối đa một lượt</text>
-<rect x="770.0" y="452.5" width="540" height="105" rx="10" fill="#fff9e8" stroke="#bd8429" stroke-width="2.5" stroke-dasharray="9 6"/>
-<text x="1040" y="488.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">LLM dịch ngược biểu thức</text>
-<text x="1040" y="521.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Biểu thức → câu mô tả</text>
-<polygon points="1040,595.0 1305.0,690 1040,785.0 775.0,690" fill="#f4eafa" stroke="#83519c" stroke-width="2.6"/>
-<text x="1040" y="657.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="bold" fill="#171717">Đối chiếu nghĩa đạt?</text>
-<text x="1040" y="690.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="bold" fill="#171717">Kéo theo hai chiều</text>
-<text x="1040" y="723.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="bold" fill="#171717">Phủ định · điều kiện · phạm vi</text>
-<rect x="1370.0" y="592.5" width="400" height="115" rx="10" fill="#fff9e8" stroke="#bd8429" stroke-width="2.5" stroke-dasharray="9 6"/>
-<text x="1570" y="633.5" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Dịch độc lập từ câu CoT</text>
-<text x="1570" y="666.5" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Không xem biểu thức cũ</text>
-<rect x="1370.0" y="762.5" width="400" height="105" rx="10" fill="#fff9e8" stroke="#bd8429" stroke-width="2.5" stroke-dasharray="9 6"/>
-<text x="1570" y="798.5" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Dịch ngược &amp; đối chiếu lại</text>
-<text x="1570" y="831.5" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Kiểm tra ứng viên thay thế</text>
-<text x="1020" y="831.5" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="normal" fill="#171717">Mẫu phủ định guard nhận diện được:</text>
-<text x="1020" y="864.5" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="normal" fill="#171717">kiểm tra thêm tương đương bằng Z3</text>
-<rect x="757.5" y="995.0" width="565" height="100" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1040" y="1028.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">1. Chọn đúng một câu lệnh AST</text>
-<text x="1040" y="1061.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">Dòng phải định danh duy nhất một nút</text>
-<rect x="757.5" y="1132.5" width="565" height="105" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1040" y="1168.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">2. Kiểm tra biến tại vị trí neo</text>
-<text x="1040" y="1201.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">Tham số / biến chắc chắn đã khởi tạo</text>
-<rect x="1370.0" y="1102.5" width="400" height="135" rx="10" fill="#f0f5fc" stroke="#405e85" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1570" y="1137.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Claim đã neo:</text>
-<text x="1570" y="1170.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">NodeId + biểu thức C(s)</text>
-<text x="1570" y="1203.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Trạng thái ngay trước câu lệnh</text>
-<rect x="90.0" y="1440.0" width="480" height="140" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="330" y="1477.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Hỗ trợ vòng lặp khi cần</text>
-<text x="330" y="1510.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Bất biến · quy nạp</text>
-<text x="330" y="1543.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="normal" fill="#171717">Spacer / CHC</text>
-<rect x="90.0" y="1692.5" width="480" height="135" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="330" y="1727.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Tổng hợp các đường đi</text>
-<text x="330" y="1760.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Chỉ xác nhận đúng khi đủ bao phủ</text>
-<text x="330" y="1793.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">hoặc có chứng minh vòng lặp</text>
-<polygon points="1040,1430.0 1305.0,1505 1040,1580.0 775.0,1505" fill="#f4eafa" stroke="#83519c" stroke-width="2.6"/>
-<text x="1040" y="1488.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="bold" fill="#171717">Query 1: Rπ AND A</text>
-<text x="1040" y="1521.5" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="bold" fill="#171717">Đường đi có thể đạt tới?</text>
-<rect x="1370.0" y="1455.0" width="400" height="100" rx="10" fill="#f0f5fc" stroke="#405e85" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1570" y="1488.5" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">UNSAT: bỏ qua đường π</text>
-<text x="1570" y="1521.5" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Tiếp tục các đường còn lại</text>
-<polygon points="1040,1627.5 1305.0,1710 1040,1792.5 775.0,1710" fill="#f4eafa" stroke="#83519c" stroke-width="2.6"/>
-<text x="1040" y="1677.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="bold" fill="#171717">Query 2: tìm vi phạm</text>
-<text x="1040" y="1710.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="bold" fill="#171717">Rπ AND A AND NOT C</text>
-<text x="1040" y="1743.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="bold" fill="#171717">Có nghiệm?</text>
-<rect x="1370.0" y="1645.0" width="400" height="130" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1570" y="1677.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">SAT → phản ví dụ ứng viên</text>
-<text x="1570" y="1710.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">CPython Replay</text>
-<text x="1570" y="1743.0" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="normal" fill="#171717">Xác nhận đầu vào và lần vi phạm</text>
-<rect x="770.0" y="1875.0" width="540" height="100" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1040" y="1908.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">Tổng hợp kết quả từng claim</text>
-<text x="1040" y="1941.5" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="normal" fill="#171717">Khả đạt · bao phủ · chứng cứ</text>
-<rect x="1370.0" y="1867.5" width="400" height="115" rx="10" fill="#f5f2fa" stroke="#80628e" stroke-width="2.5" stroke-dasharray=""/>
-<text x="1570" y="1892.0" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="normal" fill="#171717">UNKNOWN</text>
-<text x="1570" y="1925.0" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="normal" fill="#171717">Lỗi / thiếu bằng chứng / timeout</text>
-<text x="1570" y="1958.0" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="normal" fill="#171717">Replay không xác nhận</text>
-<rect x="370.0" y="2067.5" width="1160" height="105" rx="10" fill="#edf8ef" stroke="#378044" stroke-width="2.5" stroke-dasharray=""/>
-<text x="950" y="2103.5" text-anchor="middle" dominant-baseline="middle" font-size="29" font-weight="normal" fill="#171717">Kết quả theo câu: TRUE / FALSE / UNKNOWN</text>
-<text x="950" y="2136.5" text-anchor="middle" dominant-baseline="middle" font-size="29" font-weight="normal" fill="#171717">Câu nguồn · biểu thức đã dùng · vị trí neo · chứng minh / phản ví dụ</text>
-<polyline points="330,182.5 330,280" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="330,390 330,450" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="330,560 330,620" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="570,505 640,505 640,1045 757.5,1045" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="634" y="930.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">AST + NodeId</text>
-<polyline points="330,770 330,808" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="610,842 655,842 655,1505 775,1505" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="708" y="1450.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Rπ + A</text>
-<polyline points="330,866 330,1440" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="1040,182.5 1040,280" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="1310,335 1370,335" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1340" y="310.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Lỗi</text>
-<polyline points="1570,390 1570,425 1280,425 1280,452.5" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1460" y="406.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Parse lại đạt</text>
-<polyline points="1040,390 1040,452.5" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1090" y="421.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Đạt</text>
-<polyline points="1040,557.5 1040,595" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="1305,690 1330,690 1330,650 1370,650" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1337" y="602.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Chưa đạt</text>
-<polyline points="1570,707.5 1570,762.5" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="1040,785 1040,802" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="1040,885 1040,995" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1145" y="927.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Đạt đối chiếu</text>
-<polyline points="1570,867.5 1570,927 1130,927 1130,995" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1460" y="908.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Đạt</text>
-<polyline points="1770,335 1865,335 1865,1925 1770,1925" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
-<text x="1803" y="430.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="normal" fill="#171717">Lỗi</text>
-<polyline points="1770,815 1865,815" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
-<text x="1798" y="786.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Chưa đạt</text>
-<polyline points="1040,1095 1040,1132.5" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="1322.5,1045 1865,1045" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
-<text x="1575" y="1017.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Vị trí không hợp lệ</text>
-<polyline points="1322.5,1185 1370,1185" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1348" y="1150.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Đạt</text>
-<polyline points="1040,1237.5 1040,1305 1865,1305" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
-<text x="1570" y="1282.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Biến / biểu thức không hỗ trợ</text>
-<polyline points="1570,1237.5 1570,1350 1040,1350 1040,1430" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1260" y="1350.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Claim đã neo</text>
-<polyline points="1040,1580 1040,1627.5" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1102" y="1607.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">SAT</text>
-<polyline points="1305,1505 1370,1505" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1345" y="1475.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">UNSAT</text>
-<polyline points="1570,1555 1570,1605 1795,1605 1795,1988 1260,1988 1260,1975" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="570,1510 725,1510 725,1680 775,1680" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="520" y="1625.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Chứng minh vòng lặp</text>
-<polyline points="1305,1710 1370,1710" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1340" y="1680.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">SAT</text>
-<polyline points="1040,1792.5 1040,1875" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1225" y="1833.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">UNSAT trên các đường đạt</text>
-<polyline points="570,1760 680,1760 680,1925 770,1925" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="632" y="1875.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Đủ bao phủ?</text>
-<polyline points="1570,1775 1570,1812 1290,1812 1290,1875" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="1565" y="1800.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Replay xác nhận</text>
-<polyline points="1770,1710 1865,1710" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
-<polyline points="1305,1505 1335,1505 1335,1396 1865,1396" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
-<text x="1595" y="1415.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="normal" fill="#171717">Timeout / chưa quyết định</text>
-<polyline points="1040,1975 1040,2067.5" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<polyline points="1570,1982.5 1570,2120 1530,2120" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
-<text x="950" y="2205.0" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="normal" fill="#171717">Khung đỏ: xử lý bằng chương trình / công cụ hình thức. Khung cam nét đứt: bước dùng LLM. A: tiền điều kiện; C: claim.</text>
+<text x="950" y="32.0" text-anchor="middle" dominant-baseline="middle" font-size="32" font-weight="bold" fill="#171717">PROPOSED VERIFICATION PIPELINE</text>
+<rect x="70.0" y="71.0" width="500" height="74" rx="10" fill="#f0f5fc" stroke="#405e85" stroke-width="2.3" stroke-dasharray=""/>
+<text x="320" y="94.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="bold" fill="#171717">Mã nguồn Python</text>
+<text x="320" y="122.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="normal" fill="#171717">Kèm tiền điều kiện A (nếu có)</text>
+<rect x="825.0" y="71.0" width="760" height="74" rx="10" fill="#f0f5fc" stroke="#405e85" stroke-width="2.3" stroke-dasharray=""/>
+<text x="1205" y="94.0" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="bold" fill="#171717">Câu CoT + biểu thức logic ứng viên</text>
+<text x="1205" y="122.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="normal" fill="#171717">Câu mô tả trạng thái · vị trí dòng L · biểu thức C</text>
+<rect x="50" y="180" width="540" height="360" rx="12" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="9 6"/>
+<text x="320.0" y="205.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#40546f">A. MÔ HÌNH HÓA CHƯƠNG TRÌNH</text>
+<rect x="640" y="180" width="1130" height="360" rx="12" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="9 6"/>
+<text x="1205.0" y="205.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#40546f">B. ĐỐI CHIẾU NGHĨA BẢN DỊCH</text>
+<rect x="50" y="605" width="1720" height="140" rx="12" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="9 6"/>
+<text x="1415" y="630.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#40546f">C. CỔNG NEO AST (AST ANCHOR GATE)</text>
+<rect x="50" y="815" width="1720" height="430" rx="12" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="9 6"/>
+<text x="310" y="840.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#40546f">D. KIỂM CHỨNG HÌNH THỨC &amp; CHỨNG CỨ</text>
+<rect x="80.0" y="229.0" width="480" height="92" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
+<text x="320" y="261.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">1. Safe Subset &amp; AST Canonicalization</text>
+<text x="320" y="289.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Lọc cú pháp · NodeId (hàm · dòng · cột · loại)</text>
+<rect x="80.0" y="392.0" width="480" height="106" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
+<text x="320" y="417.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">2. Trusted Symbolic Executor</text>
+<text x="320" y="445.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Trạng thái SSA · điều kiện đường đi</text>
+<text x="320" y="473.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Quan hệ chuyển trạng thái Rπ</text>
+<rect x="675.0" y="229.0" width="490" height="92" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
+<text x="920" y="261.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">Lọc câu &amp; kiểm tra cú pháp biểu thức</text>
+<text x="920" y="289.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Phạm vi trạng thái · cú pháp hỗ trợ</text>
+<rect x="1295.0" y="229.0" width="430" height="92" rx="10" fill="#fff9e8" stroke="#bd8429" stroke-width="2.3" stroke-dasharray="9 6"/>
+<text x="1510" y="261.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">LLM sửa cú pháp (≤ 1 lượt)</text>
+<text x="1510" y="289.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Giữ nguyên nghĩa câu nguồn</text>
+<rect x="675.0" y="389.0" width="490" height="112" rx="16" fill="#f4eafa" stroke="#83519c" stroke-width="2.8" stroke-dasharray=""/>
+<text x="920" y="417.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">Đối chiếu nghĩa đạt?</text>
+<text x="920" y="445.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Dịch ngược · kéo theo 2 chiều</text>
+<text x="920" y="473.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Mẫu phủ định guard: AST + Z3</text>
+<rect x="1295.0" y="389.0" width="430" height="112" rx="10" fill="#fff9e8" stroke="#bd8429" stroke-width="2.3" stroke-dasharray="9 6"/>
+<text x="1510" y="417.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">Dịch độc lập từ câu CoT</text>
+<text x="1510" y="445.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Dịch ngược &amp; đối chiếu lại</text>
+<text x="1510" y="473.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">(không xem biểu thức cũ)</text>
+<rect x="90.0" y="656.0" width="860" height="72" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
+<text x="520" y="692.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="normal" fill="#171717">1. Định danh duy nhất 1 nút AST tại dòng L   ·   2. Kiểm tra biến chắc chắn đã khởi tạo trước L</text>
+<rect x="1130.0" y="656.0" width="570" height="72" rx="10" fill="#f0f5fc" stroke="#405e85" stroke-width="2.3" stroke-dasharray=""/>
+<text x="1415" y="692.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">Claim đã neo: NodeId + biểu thức C(s)</text>
+<rect x="75.0" y="884.0" width="340" height="112" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
+<text x="245" y="912.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="bold" fill="#171717">Hỗ trợ vòng lặp (khi cần)</text>
+<text x="245" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Bất biến quy nạp · Spacer / CHC</text>
+<text x="245" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Kiểm tra độ bao phủ đường đi</text>
+<rect x="500.0" y="884.0" width="350" height="112" rx="16" fill="#f4eafa" stroke="#83519c" stroke-width="2.8" stroke-dasharray=""/>
+<text x="675" y="912.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="bold" fill="#171717">Query 1: Khả đạt?</text>
+<text x="675" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Rπ ∧ A có nghiệm (SAT)?</text>
+<text x="675" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Tách nhánh chết (vacuous truth)</text>
+<rect x="945.0" y="884.0" width="360" height="112" rx="16" fill="#f4eafa" stroke="#83519c" stroke-width="2.8" stroke-dasharray=""/>
+<text x="1125" y="912.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="bold" fill="#171717">Query 2: Tìm vi phạm?</text>
+<text x="1125" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Rπ ∧ A ∧ ¬C có nghiệm (SAT)?</text>
+<text x="1125" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Tìm mô hình phản ví dụ</text>
+<rect x="1395.0" y="884.0" width="340" height="112" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
+<text x="1565" y="912.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="bold" fill="#171717">CPython Replay</text>
+<text x="1565" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Chạy lại đầu vào từ Z3</text>
+<text x="1565" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Xác nhận vi phạm tại vị trí neo</text>
+<rect x="390.0" y="1124.0" width="870" height="92" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
+<text x="825" y="1156.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="bold" fill="#171717">Tổng hợp kết quả từng claim</text>
+<text x="825" y="1184.0" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="normal" fill="#171717">Đủ bao phủ / bất biến → VERIFIED  ·  Replay đúng → CE  ·  Mọi đường UNSAT → UNREACHABLE</text>
+<rect x="1395.0" y="1124.0" width="340" height="92" rx="10" fill="#f5f2fa" stroke="#80628e" stroke-width="2.3" stroke-dasharray=""/>
+<text x="1565" y="1142.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="bold" fill="#171717">UNKNOWN</text>
+<text x="1565" y="1170.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">Lỗi / trượt đối chiếu / timeout /</text>
+<text x="1565" y="1198.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#171717">replay chưa xác nhận</text>
+<rect x="390.0" y="1283.0" width="1120" height="74" rx="10" fill="#edf8ef" stroke="#378044" stroke-width="2.3" stroke-dasharray=""/>
+<text x="950" y="1306.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="bold" fill="#171717">Phán quyết theo câu:   TRUE  /  FALSE  /  UNKNOWN</text>
+<text x="950" y="1334.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="normal" fill="#171717">Câu nguồn · biểu thức đã kiểm chứng · vị trí neo · chứng minh / phản ví dụ</text>
+<polyline points="320,145 320,229" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="920,145 920,229" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="320,321 320,392" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="320,498 320,656" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="331.0" y="557.5" width="228" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="445" y="572.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">AST + NodeId + Scope</text>
+<polyline points="80,445 22,445 22,782 675,782 675,884" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="310.5" y="767.5" width="79" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="350" y="782.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Rπ + A</text>
+<polyline points="1165,275 1295,275" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1206.0" y="240.5" width="48" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1230" y="255.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Lỗi</text>
+<polyline points="1510,321 1510,358 1055,358 1055,389" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1239.5" y="343.5" width="111" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1295" y="358.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Parse đạt</text>
+<polyline points="920,321 920,389" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="928.0" y="340.5" width="48" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="952" y="355.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Đạt</text>
+<polyline points="1165,445 1295,445" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1179.5" y="410.5" width="101" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1230" y="425.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Chưa đạt</text>
+<polyline points="1510,501 1510,572 920,572" fill="none" stroke="#39424e" stroke-width="2"/>
+<rect x="1127.0" y="557.5" width="186" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1220" y="572.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Bản thay thế đạt</text>
+<polyline points="920,501 920,572" fill="none" stroke="#39424e" stroke-width="2"/>
+<polyline points="920,572 580,572 580,656" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="678.0" y="557.5" width="154" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="755" y="572.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Đạt đối chiếu</text>
+<polyline points="1725,275 1845,275 1845,1170 1735,1170" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="1761.0" y="240.5" width="48" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1785" y="255.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Lỗi</text>
+<polyline points="1725,445 1845,445" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="1734.5" y="410.5" width="101" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1785" y="425.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Chưa đạt</text>
+<polyline points="950,692 1130,692" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1016.0" y="657.5" width="48" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1040" y="672.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Đạt</text>
+<polyline points="950,712 1010,712 1010,782 1845,782" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="1294.5" y="767.5" width="441" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1515" y="782.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Vị trí / biến không hợp lệ (UNSUPPORTED)</text>
+<polyline points="1415,728 1415,762 735,762 735,884" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1058.5" y="747.5" width="143" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1130" y="762.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Claim đã neo</text>
+<polyline points="415,940 500,940" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="410.0" y="906.0" width="96" height="28" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="458" y="920.0" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="normal" fill="#1f2937">Vòng lặp</text>
+<polyline points="850,940 945,940" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="874.0" y="905.5" width="48" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="898" y="920.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">SAT</text>
+<polyline points="1305,940 1395,940" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1326.0" y="905.5" width="48" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1350" y="920.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">SAT</text>
+<polyline points="245,996 245,1170 390,1170" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="184.0" y="1067.5" width="122" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="245" y="1082.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Đủ bao phủ</text>
+<polyline points="675,996 675,1124" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="587.5" y="1045.5" width="175" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="675" y="1060.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Mọi đường UNSAT</text>
+<polyline points="1125,996 1125,1124" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1090.5" y="1045.5" width="69" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1125" y="1060.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">UNSAT</text>
+<polyline points="1485,996 1485,1060 1220,1060 1220,1124" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1267.5" y="1045.5" width="175" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1355" y="1060.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Replay xác nhận</text>
+<polyline points="1595,996 1595,1124" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="1553.0" y="1045.5" width="154" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1630" y="1060.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Chưa xác nhận</text>
+<polyline points="1125,884 1125,862 1845,862" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="1740.0" y="830.5" width="90" height="29" rx="4" fill="white" fill-opacity="0.92" stroke="none"/>
+<text x="1785" y="845.0" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="normal" fill="#1f2937">Timeout</text>
+<polyline points="825,1216 825,1283" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="1565,1216 1565,1320 1510,1320" fill="none" stroke="#39424e" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<text x="950" y="1392.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#475569">Khung đỏ: xử lý xác định / công cụ hình thức.   Khung cam nét đứt: bước dùng LLM.   Khung tím: điểm quyết định.   A: tiền điều kiện; C: claim.</text>
 </g></svg>
