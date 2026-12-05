@@ -27,6 +27,7 @@ from ..shared.anchors import assign_ids
 from ..shared.replay import replay_counterexample
 from ..shared.schemas import (
     AnchorInfo,
+    ClaimKind,
     ClaimResult,
     CounterexampleInfo,
     ProgramResult,
@@ -230,7 +231,7 @@ def run_pipeline(
                 reachabilities=reachability.get(claim.claim_id, []),
                 source=source,
                 do_replay=do_replay,
-                feedback_loop=feedback_loop,
+                feedback_loop=feedback_loop if claim.kind == ClaimKind.STATE else None,
                 invariant_generator=invariant_generator,
                 cot_trace=cot_trace,
                 precondition=precondition,
@@ -238,6 +239,11 @@ def run_pipeline(
                 enable_loop_target_invariants=enable_invariants and enable_loop_target_invariants,
             )
         )
+
+    # Preserve claim semantics across all solver routes, including loop proofs.
+    for claim, result in zip(claims, claim_results, strict=True):
+        result.kind = claim.kind
+        result.derive_alignment()
 
     # Record rejected claims so the Hallucination Rate reflects them.
     for claim in rejected_claims:
@@ -251,6 +257,7 @@ def run_pipeline(
                 claim_id=claim.claim_id,
                 claim_text=claim.expr_source,
                 status=status,
+                kind=claim.kind,
                 anchor=AnchorInfo(
                     node_ids=[],
                     source_lines=[claim.source_line],
@@ -331,6 +338,7 @@ def _coerce_claim_inputs(raw_claims: Iterable) -> list:
                 SuggestedClaim(
                     line=claim.get("line", 0),
                     expression=claim.get("expression", ""),
+                    kind=claim.get("kind", ClaimKind.STATE),
                 )
             )
         else:

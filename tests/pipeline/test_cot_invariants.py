@@ -138,7 +138,7 @@ def test_cot_pilot_keeps_control_flow_sentence_out_of_state_verification(tmp_pat
     import run_cot_pilot
 
     checkpoint = tmp_path / "loops_p0016.py.json"
-    checkpoint.write_text(json.dumps({"joint": {"data": {"1": {
+    checkpoint.write_text(json.dumps({"joint_reachability_v1": {"data": {"1": {
         "text": "Before every execution of line 5, if x is non-negative, the program has already returned.",
         "expression": "x >= 0",
     }}}}))

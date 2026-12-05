@@ -23,7 +23,9 @@ try:
 except ImportError:  # Gemini is optional for offline benchmark methods.
     genai = None
     types = None
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
+
+from ..shared.schemas import ClaimKind
 
 REQUEST_TIMEOUT_MS = 120_000
 MAX_ATTEMPTS = 2
@@ -41,6 +43,13 @@ class SuggestedClaim(BaseModel):
     expression: str = Field(
         description="The Python boolean expression for the claim, e.g. 'x >= 0'."
     )
+    kind: ClaimKind = ClaimKind.STATE
+
+    @model_validator(mode="after")
+    def normalize_unreachable(self) -> SuggestedClaim:
+        if self.kind == ClaimKind.UNREACHABLE:
+            self.expression = "False"
+        return self
 
 
 class LLMVerificationPlan(BaseModel):
@@ -91,7 +100,10 @@ line L.
 at loop entry and before each condition test.
    - Claims at an `assert` or `return` line L represent properties that hold \
 immediately before that `assert` or `return` executes.
-4. Output valid JSON matching the requested schema.
+4. For an explicit claim that line L can never execute, use kind="UNREACHABLE",
+   expression="False", and anchor it at L itself. For a fact about variable
+   values use kind="STATE". Do not infer an unreachable claim from a guard claim.
+5. Output valid JSON matching the requested schema.
 """
 
 

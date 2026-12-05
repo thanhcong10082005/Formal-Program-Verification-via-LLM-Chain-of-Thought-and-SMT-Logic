@@ -14,6 +14,7 @@ import z3
 from astverifier.baselines.llm import OpenAICompatibleClient, RateLimitedClient
 from astverifier.core.pipeline import run_pipeline
 from astverifier.shared.concrete_probes import LOOP_BUDGET, Probe, Runner
+from astverifier.shared.schemas import ClaimKind
 from astverifier.shared.subset import validate_expression
 from astverifier.shared.symexec import SymExecError, eval_expr
 
@@ -39,6 +40,38 @@ OUTSIDE_STATE_SCOPE = re.compile(
     r"\b(?:already returned|(?:never|will not) reach(?:es)?|(?:is|has) not yet (?:been )?assigned)\b",
     re.IGNORECASE,
 )
+UNREACHABLE_SENTENCE = re.compile(
+    r"(?:line (\d+) (?:is unreachable|is never reached|can never be reached|"
+    r"will never be reached)|(?:execution|the program) (?:never reaches|"
+    r"will not reach) line (\d+))\.?",
+    re.IGNORECASE,
+)
+UNREACHABLE_PROPERTY = re.compile(
+    r"(?:this line|line (\d+)) (?:is unreachable|is never reached|"
+    r"can never be reached|will never be reached)\.?",
+    re.IGNORECASE,
+)
+REACHABILITY_GUIDANCE = (
+    ' You may also state an unconditional unreachable fact exactly as "Line L is '
+    'unreachable.", referring to the dead line itself. For paired output, use '
+    'expression "False". '
+    "Do not convert a guard property into a claim about reachability. "
+)
+
+
+def unreachable_line(sentence):
+    """Recognize only explicit, whole-sentence claims about a dead line."""
+    match = UNREACHABLE_SENTENCE.fullmatch(sentence.strip())
+    if match:
+        return int(match[1] or match[2])
+    match = EXPLICIT_PRE_STATE.fullmatch(sentence.strip())
+    if match:
+        prop = UNREACHABLE_PROPERTY.fullmatch(match[2])
+        if prop and (prop[1] is None or int(prop[1]) == int(match[1])):
+            return int(match[1])
+    return None
+
+
 NEVER_TRUE_GUARD = re.compile(
     r"\b(?:condition|guard)\b(?:\s+(?:that|which))?\s+"
     r"(?:(?:can|will)\s+never\s+be\s+true|is\s+always\s+false)\b",
@@ -219,6 +252,10 @@ def gather(
         generation_stage = "value_sentences"
     elif natural_cot:
         generation_stage = "guided_sentences" if guided_cot else "natural_sentences"
+    # Never reuse state-only generation or translation caches for this protocol.
+    reachability_stages = {name + "_reachability_v1" for name in generation_stages}
+    generation_stages |= reachability_stages
+    generation_stage += "_reachability_v1"
     if (generation_stages - {generation_stage}) & stages.keys():
         raise ValueError("Use a new output directory for a different generation prompt")
     source = ((ROOT / "dataset_250") / program).read_text()
@@ -282,7 +319,7 @@ def gather(
             )
         frozen = stage(
             generation_stage,
-            prompt + numbered,
+            prompt + REACHABILITY_GUIDANCE + numbered,
             "sentences",
             ("1", "2", "3"),
         )
@@ -291,15 +328,23 @@ def gather(
         ):
             raise ValueError("Expected three nonempty source sentences")
         anchored = {}
+        unreachable = {
+            key: line for key, sentence in frozen.items()
+            if (line := unreachable_line(sentence)) is not None
+        }
+        for key, line in unreachable.items():
+            anchored[key] = (line, frozen[key])
         if fixed_anchors:
             for key, sentence in frozen.items():
+                if key in unreachable:
+                    continue
                 match = EXPLICIT_PRE_STATE.fullmatch(sentence.strip())
                 if match:
                     anchored[key] = (int(match[1]), match[2])
         anchored_inputs = {
             key: {"line": line, "description": description}
             for key, (line, description) in anchored.items()
-            if line in lines
+            if line in lines and key not in unreachable
         }
         fixed_expressions = stage(
             "anchor_expressions",
@@ -364,7 +409,9 @@ def gather(
         }
         for key, (line, description) in anchored.items():
             initial[key].update(
-                line=line, expression=fixed_expressions.get(key), property=description
+                line=line,
+                expression="False" if key in unreachable else fixed_expressions.get(key),
+                property=description,
             )
     else:
         step_ids = ("1", "2", "3") if joint_cot else ("1", "2")
@@ -393,14 +440,15 @@ def gather(
             "line L and a single Boolean fact about the current values of named variables "
             "already assigned before L. State a comparison or a comparison under one explicit "
             "condition, using actual variable names. Express only one fact per sentence. "
-            'Start each sentence exactly with "Before every execution of line L, " and replace '
+            'For a state fact, start the sentence exactly with "Before every execution of line L, " and replace '
             "L with the actual line number. For a loop header, include the final guard test. "
-            "Avoid pronouns, input bounds, types, copying asserts, reachability, returning, "
+            "Avoid pronouns, input bounds, types, copying asserts, returning, "
             "previous iterations and values assigned by line L itself. "
             "Write the sentence first, then a Python expression with exactly the same meaning. "
             "If a proposed fact needs unavailable state or unsupported syntax, choose a "
             "different useful fact before writing the sentence. "
             + joint_guidance
+            + REACHABILITY_GUIDANCE
             + 'Example {"items":{"1":{"text":"Before every execution of line 5, x is positive.",'
             '"expression":"x > 0"},"2":{"text":"Before every execution of line 8, if n '
             'is negative then y equals zero.","expression":"(not (n < 0)) or y == 0"}}}. '
@@ -413,7 +461,10 @@ def gather(
                 lambda item: (
                     isinstance(item, dict)
                     and isinstance(item.get("text"), str)
-                    and PREFIX.fullmatch(item["text"].strip()) is not None
+                    and (
+                        PREFIX.fullmatch(item["text"].strip()) is not None
+                        or unreachable_line(item["text"]) is not None
+                    )
                     and isinstance(item.get("expression"), str)
                 )
             )
@@ -433,12 +484,22 @@ def gather(
         if "property" in item:
             row["anchor_source"] = "explicit"
         rows[key] = row
+        dead_line = unreachable_line(source_text)
+        row["kind"] = ClaimKind.UNREACHABLE.value if dead_line is not None else ClaimKind.STATE.value
         line = item.get("line") if natural_cot else (int(match[1]) if match else None)
+        if dead_line is not None:
+            line = dead_line
         if type(line) is not int or line not in lines:
             row["unsupported_reason"] = "No supported statement anchor."
             continue
-        property_text = item.get("property", source_text) if natural_cot else match[2]
+        property_text = item.get("property", source_text) if natural_cot or dead_line is not None else match[2]
         row.update(line=line, property=property_text)
+        if dead_line is not None:
+            row.update(
+                expression="False", nli_pass=True,
+                translation_method="explicit_unreachable",
+            )
+            continue
         if OUTSIDE_STATE_SCOPE.search(property_text):
             row["unsupported_reason"] = (
                 "The statement describes control flow or assignment history."
@@ -468,7 +529,10 @@ def gather(
         if parse(expr)[1] is None:
             rows[key]["expression"] = expr
             rows[key]["repaired"] = True
-    inputs = {k: r["expression"] for k, r in rows.items() if "expression" in r}
+    inputs = {
+        k: r["expression"] for k, r in rows.items()
+        if "expression" in r and r["kind"] == ClaimKind.STATE
+    }
     back = stage(
         "reverse",
         "Describe each Python Boolean expression as a precise English "
@@ -576,6 +640,8 @@ def confirmed_status(item):
     status = item.status.value
     if status == "VERIFIED":
         return status
+    if status == "UNREACHABLE":
+        return status
     if (
         status == "COUNTEREXAMPLE"
         and item.counterexample
@@ -586,13 +652,14 @@ def confirmed_status(item):
 
 
 def verify_claim(
-    source, program, bounds, line, expression, *, loop_target_invariants=True
+    source, program, bounds, line, expression, *, loop_target_invariants=True,
+    kind=ClaimKind.STATE,
 ):
     result = run_pipeline(
         source,
         program_id=program,
         precondition=bounds or "True",
-        suggested_claims=[{"line": line, "expression": expression}],
+        suggested_claims=[{"line": line, "expression": expression, "kind": kind}],
         use_llm=False,
         enable_feedback=False,
         enable_loop_target_invariants=loop_target_invariants,
@@ -633,12 +700,25 @@ def score(data, *, loop_target_invariants=False):
     bounds = " and ".join(f"(-12 <= {a.arg} and {a.arg} <= 12)" for a in fn.args.args)
     strict = data.get("strict_alignment", False)
     for key, row in data["rows"].items():
+        row["aligned"] = None
         row["text_nli_only"] = row["text_with_fallback"] = row["text_with_fix"] = (
             "UNDECIDED"
         )
         if "expression" not in row:
             continue
         expression = row["expression"]
+        if row.get("kind") == ClaimKind.UNREACHABLE:
+            item = verify_claim(
+                source, program, bounds, row["line"], "False",
+                kind=ClaimKind.UNREACHABLE,
+                loop_target_invariants=loop_target_invariants,
+            )
+            if item is not None:
+                row["predicate"] = item.model_dump(mode="json")
+            status = confirmed_status(item)
+            row["text_nli_only"] = row["text_with_fallback"] = row["text_with_fix"] = status
+            row["aligned"] = item.aligned if item is not None and status != "UNDECIDED" else None
+            continue
         expected = row.get("expected_guard_negation")
         if expected is not None:
             row["guard_alignment"] = compare(expression, expected)
@@ -704,6 +784,10 @@ def score(data, *, loop_target_invariants=False):
             if witness is not None:
                 row["concrete_witness"] = witness
                 row["text_with_fix"] = "COUNTEREXAMPLE"
+        final_status = row["text_with_fix"]
+        row["aligned"] = (
+            final_status == "VERIFIED" if final_status != "UNDECIDED" else None
+        )
     return data
 
 

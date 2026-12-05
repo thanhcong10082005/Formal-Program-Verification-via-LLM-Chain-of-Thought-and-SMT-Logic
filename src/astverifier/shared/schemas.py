@@ -9,7 +9,14 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
+
+
+class ClaimKind(StrEnum):
+    """Meaning of the claim; a bare False expression remains a state claim."""
+
+    STATE = "STATE"
+    UNREACHABLE = "UNREACHABLE"
 
 
 class StatusEnum(StrEnum):
@@ -31,6 +38,19 @@ class AnchorInfo(BaseModel):
     node_ids: list[str]
     source_lines: list[int]
     has_grounding: bool
+
+
+def claim_alignment(kind: ClaimKind, status: StatusEnum) -> bool | None:
+    """Binary alignment, with no label for inconclusive solver outcomes."""
+    if status not in (
+        StatusEnum.VERIFIED,
+        StatusEnum.COUNTEREXAMPLE,
+        StatusEnum.UNREACHABLE,
+    ):
+        return None
+    if kind == ClaimKind.STATE:
+        return status == StatusEnum.VERIFIED
+    return status == StatusEnum.UNREACHABLE
 
 
 class CounterexampleInfo(BaseModel):
@@ -62,11 +82,18 @@ class ClaimResult(BaseModel):
     claim_id: str
     claim_text: str
     status: StatusEnum
+    kind: ClaimKind = ClaimKind.STATE
+    aligned: bool | None = None
     anchor: AnchorInfo
     counterexample: CounterexampleInfo | None = None
     z3_stats: dict[str, float] = {}
     reason: str = ""
     explanation: str = ""
+
+    @model_validator(mode="after")
+    def derive_alignment(self) -> ClaimResult:
+        self.aligned = claim_alignment(self.kind, self.status)
+        return self
 
 
 class ProgramResult(BaseModel):
@@ -124,6 +151,8 @@ def make_empty_program_result(
 __all__ = [
     "AnchorInfo",
     "ClaimResult",
+    "ClaimKind",
+    "claim_alignment",
     "CounterexampleInfo",
     "ProgramResult",
     "StatusEnum",

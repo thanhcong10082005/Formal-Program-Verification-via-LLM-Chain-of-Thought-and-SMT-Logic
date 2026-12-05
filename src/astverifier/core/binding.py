@@ -16,6 +16,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from ..shared.anchors import NodeId, lookup_containing
+from ..shared.schemas import ClaimKind
 from ..shared.subset import ALLOWED_BUILTINS, validate_expression
 
 STATUS_ANCHORED = "ANCHORED"
@@ -46,6 +47,7 @@ class Claim:
     status: str
     anchor_node: ast.AST | None = None
     explanation: str = ""
+    kind: ClaimKind = ClaimKind.STATE
 
 
 def extract_asserts(
@@ -108,6 +110,9 @@ def bind_llm_claims(
     for index, suggestion in enumerate(suggested_claims):
         line = getattr(suggestion, "line", 0)
         expr_str = getattr(suggestion, "expression", "")
+        kind = ClaimKind(getattr(suggestion, "kind", ClaimKind.STATE))
+        if kind == ClaimKind.UNREACHABLE:
+            expr_str = "False"
         claim_id = f"llm_claim_{index + 1}_L{line}"
 
         expr_node = None
@@ -147,6 +152,7 @@ def bind_llm_claims(
                 anchor=anchor,
                 status=status,
                 anchor_node=anchor_node,
+                kind=kind,
             )
         )
     return out
