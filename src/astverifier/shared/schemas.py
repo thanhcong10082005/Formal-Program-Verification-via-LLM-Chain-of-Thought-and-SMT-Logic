@@ -97,6 +97,7 @@ class ProgramResult(BaseModel):
     Empty for the AST-anchored protocol.
     """
 
+    # Legacy result keys for parse or modeling failures.
     rejected_by_subset: bool = False
     subset_rejection_reason: str | None = None
 

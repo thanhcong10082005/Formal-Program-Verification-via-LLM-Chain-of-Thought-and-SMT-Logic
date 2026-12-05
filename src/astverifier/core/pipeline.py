@@ -2,7 +2,7 @@
 
 The pipeline connects the trusted side of the framework:
 
-    subset -> anchors -> executor -> binding -> obligations -> replay
+    AST -> executor -> binding -> obligations -> replay
 
 into a single call :func:`run_pipeline`.
 
@@ -33,7 +33,6 @@ from ..shared.schemas import (
     StatusEnum,
     make_empty_program_result,
 )
-from ..shared.subset import check_and_normalize
 from .binding import Claim, bind_llm_claims, extract_asserts
 from .executor import Reachability, TrustedSymbolicExecutor
 from .invariants import InvariantVerification
@@ -140,15 +139,15 @@ def run_pipeline(
             if found_pre and found_pre.lower() != "none":
                 precondition = found_pre
 
-    # --- 1. Subset gate ----------------------------------------------------
-    sub = check_and_normalize(source)
-    if not sub.accepted:
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as exc:
         return _rejected_result(
             program_id=program_id,
             source_path=source_path,
             source=source,
             baseline=baseline,
-            reason=sub.rejected_reason,
+            reason=f"SyntaxError: {exc.msg}",
             tokens_in=tokens_in,
             tokens_out=tokens_out,
             cot_trace=cot_trace,
@@ -156,7 +155,24 @@ def run_pipeline(
             precondition=precondition,
         )
 
-    # --- 2. Claim extraction & Chain-of-Thought ----------------------------
+    ids = assign_ids(tree)
+    executor = TrustedSymbolicExecutor(tree, ids)
+    try:
+        transitions = executor.build_all_transitions()
+    except Exception as exc:
+        return _rejected_result(
+            program_id=program_id,
+            source_path=source_path,
+            source=source,
+            baseline=baseline,
+            reason=f"symbolic execution setup failed: {exc}",
+            tokens_in=tokens_in,
+            tokens_out=tokens_out,
+            cot_trace=cot_trace,
+            elapsed=time.perf_counter() - start,
+            precondition=precondition,
+        )
+
     llm_suggestions: list = []
     llm_error: Claim | None = None
 
@@ -179,28 +195,9 @@ def run_pipeline(
     if llm_error_message is not None:
         llm_error = _llm_error_claim(llm_error_message)
 
-    # --- 3. Node identifiers and the trusted symbolic executor -------------
-    ids = assign_ids(sub.tree)
-    executor = TrustedSymbolicExecutor(sub.tree, ids)
-    try:
-        transitions = executor.build_all_transitions()
-    except Exception as exc:
-        return _rejected_result(
-            program_id=program_id,
-            source_path=source_path,
-            source=source,
-            baseline=baseline,
-            reason=f"symbolic execution setup failed: {exc}",
-            tokens_in=tokens_in,
-            tokens_out=tokens_out,
-            cot_trace=cot_trace,
-            elapsed=time.perf_counter() - start,
-            precondition=precondition,
-        )
-
-    # --- 4. Anchor binding -------------------------------------------------
-    static_claims = extract_asserts(sub.tree, ids)
-    llm_claims = bind_llm_claims(sub.tree, ids, llm_suggestions)
+    # Anchor binding
+    static_claims = extract_asserts(tree, ids)
+    llm_claims = bind_llm_claims(tree, ids, llm_suggestions)
     if llm_error is not None:
         llm_claims.append(llm_error)
 
@@ -212,7 +209,7 @@ def run_pipeline(
         if claim.status in ("UNSUPPORTED", "TRANSLATION_ERROR")
     ]
 
-    # --- 5. Optional invariant generator and feedback loop -----------------
+    # Optional invariant generator and feedback loop
     feedback_loop = _resolve_feedback_loop(
         feedback_loop, enable_feedback, gemini_api_key
     )
@@ -260,7 +257,7 @@ def run_pipeline(
             )
         )
 
-    # --- 6. Roll up to a ProgramResult ------------------------------------
+    # Roll up to a ProgramResult
     return _roll_up(
         claims=claim_results,
         program_id=program_id,

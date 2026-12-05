@@ -16,7 +16,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from ..shared.anchors import NodeId, lookup_containing
-from ..shared.subset import ALLOWED_BUILTINS, validate_expression
+from ..shared.expressions import ALLOWED_BUILTINS, validate_expression
 
 STATUS_ANCHORED = "ANCHORED"
 STATUS_UNSUPPORTED = "UNSUPPORTED"

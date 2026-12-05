@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 import z3
 
 from ..shared.anchors import NodeId
+from ..shared.expressions import constant_integer, validate_expression
 
 # --- Symbolic state ----------------------------------------------------------
 
@@ -72,11 +73,24 @@ class TrustedBranchError(Exception):
         self.line = line
 
 
+def _require_constant_divisor(expr: ast.expr) -> None:
+    if not constant_integer(expr):
+        raise TrustedBranchError("division requires a nonzero constant divisor", expr.lineno)
+
+
+def _is_string_literal_statement(stmt: ast.stmt) -> bool:
+    return (
+        isinstance(stmt, ast.Expr)
+        and isinstance(stmt.value, ast.Constant)
+        and isinstance(stmt.value.value, str)
+    )
+
+
 # --- Trusted Symbolic Executor -----------------------------------------------
 
 
 class TrustedSymbolicExecutor:
-    """Build transitions from an AST that has passed `subset.check_and_normalize`."""
+    """Translate Python statements, raising when their semantics are unsupported."""
 
     def __init__(self, tree: ast.Module, ids: Mapping[ast.AST, NodeId]) -> None:
         self.tree = tree
@@ -88,12 +102,15 @@ class TrustedSymbolicExecutor:
     # --- Public entry points --------------------------------------------------
 
     def build_all_transitions(self) -> dict[NodeId, Transition]:
-        # Process each top-level function
         for stmt in self.tree.body:
             if isinstance(stmt, ast.FunctionDef):
                 initial = SymState()
                 self._declare_params(initial, stmt)
                 self._build_block_transitions(stmt.body, initial, current_func=stmt.name)
+            elif not _is_string_literal_statement(stmt):
+                raise TrustedBranchError(
+                    f"module-level {type(stmt).__name__} is not modeled", stmt.lineno
+                )
         return self.transitions
 
     def enumerate_paths(
@@ -306,7 +323,7 @@ class TrustedSymbolicExecutor:
 
             if isinstance(stmt, (ast.For, ast.While)):
                 cond = self._node_guard(nid)
-                if not z3.is_false(z3.simplify(cond)):
+                if stmt.orelse or not z3.is_false(z3.simplify(cond)):
                     self.path_coverage_complete = False
                 results = []
                 for p, g in prior_paths:
@@ -359,7 +376,7 @@ class TrustedSymbolicExecutor:
                 elif isinstance(stmt, (ast.For, ast.While)):
                     cond = self._node_guard(nid)
                     loop_is_dead = z3.is_false(z3.simplify(cond))
-                    if not loop_is_dead:
+                    if stmt.orelse or not loop_is_dead:
                         self.path_coverage_complete = False
                     # A zero-iteration path skips the loop node entirely.
                     expanded.append((p, g + [z3.Not(cond)]))
@@ -398,13 +415,25 @@ class TrustedSymbolicExecutor:
     # --- Helpers --------------------------------------------------------------
 
     def _declare_params(self, state: SymState, func: ast.FunctionDef) -> None:
-        for arg in (
-            list(func.args.posonlyargs)
-            + list(func.args.args)
-            + list(func.args.kwonlyargs)
+        args = func.args
+        params = args.posonlyargs + args.args + args.kwonlyargs
+        if (
+            func.decorator_list
+            or args.vararg is not None
+            or args.kwarg is not None
+            or args.defaults
+            or any(value is not None for value in args.kw_defaults)
+            or getattr(func, "type_params", ())
         ):
-            name = getattr(arg, "arg", None) or getattr(arg, "name", None)
-            state.set(name, z3.Int(name))
+            raise TrustedBranchError("function signature is not modeled", func.lineno)
+        for annotation in [func.returns, *(arg.annotation for arg in params)]:
+            if annotation is not None and not (
+                isinstance(annotation, ast.Name) and annotation.id in {"int", "bool"}
+                or isinstance(annotation, ast.Constant) and annotation.value is None
+            ):
+                raise TrustedBranchError("function annotation is not modeled", func.lineno)
+        for arg in params:
+            state.set(arg.arg, z3.Int(arg.arg))
 
     def _build_block_transitions(
         self, stmts: list[ast.stmt], state: SymState, current_func: str
@@ -422,7 +451,8 @@ class TrustedSymbolicExecutor:
         node = stmt
 
         if isinstance(stmt, ast.Assign):
-            # Single-target
+            if len(stmt.targets) != 1:
+                raise TrustedBranchError("multiple assignment targets are not modeled", stmt.lineno)
             target = stmt.targets[0]
             if not isinstance(target, ast.Name):
                 raise TrustedBranchError(
@@ -449,10 +479,9 @@ class TrustedSymbolicExecutor:
                 new = old - rhs
             elif isinstance(op, ast.Mult):
                 new = old * rhs
-            elif isinstance(op, ast.FloorDiv):
-                new = old / rhs
-            elif isinstance(op, ast.Mod):
-                new = old % rhs
+            elif isinstance(op, (ast.FloorDiv, ast.Mod)):
+                _require_constant_divisor(stmt.value)
+                new = old / rhs if isinstance(op, ast.FloorDiv) else old % rhs
             else:
                 raise TrustedBranchError(
                     f"augmented operator {type(op).__name__} not allowed", node.lineno
@@ -510,6 +539,7 @@ class TrustedSymbolicExecutor:
             # Set loop_var to anything outside the range after the loop
             post.set(loop_var, z3.Int(f"_loopvar_out_{stmt.lineno}"))
             guard = z3.And(start_v < stop_v, step_v > 0)
+            self._build_block_transitions(stmt.orelse, post.copy(), current_func)
         elif isinstance(stmt, ast.While):
             cond_expr = self._as_bool(self._eval_expr(stmt.test, pre))
             body_pre = pre.copy()
@@ -528,10 +558,17 @@ class TrustedSymbolicExecutor:
                 elif body_v is not None:
                     post.set(k, body_v)
             guard = cond_expr
+            self._build_block_transitions(stmt.orelse, post.copy(), current_func)
         elif isinstance(stmt, ast.Assert):
-            # The assert is consumed by obligations/binding. We don't change the state here.
-            pass
-        elif isinstance(stmt, (ast.Return, ast.Break, ast.Continue, ast.Pass)):
+            self._check_terminal_expression(stmt.test)
+            if stmt.msg is not None and not (
+                isinstance(stmt.msg, ast.Constant) and isinstance(stmt.msg.value, str)
+            ):
+                self._check_terminal_expression(stmt.msg)
+        elif isinstance(stmt, ast.Return):
+            if stmt.value is not None:
+                self._check_terminal_expression(stmt.value)
+        elif isinstance(stmt, (ast.Break, ast.Continue, ast.Pass)) or _is_string_literal_statement(stmt):
             pass
         else:
             raise TrustedBranchError(
@@ -545,6 +582,12 @@ class TrustedSymbolicExecutor:
                 guard = guard != 0
             self.transitions[nid] = Transition(pre=pre, post=post, guard=guard, node=node)
         return post
+
+    @staticmethod
+    def _check_terminal_expression(expr: ast.expr) -> None:
+        reason = validate_expression(expr)
+        if reason is not None:
+            raise TrustedBranchError(reason, expr.lineno)
 
     # --- Iteration helper (for `for i in range(...)`) -------------------------
 
@@ -632,10 +675,9 @@ class TrustedSymbolicExecutor:
                 return left - right
             if isinstance(op, ast.Mult):
                 return left * right
-            if isinstance(op, ast.FloorDiv):
-                return left / right
-            if isinstance(op, ast.Mod):
-                return left % right
+            if isinstance(op, (ast.FloorDiv, ast.Mod)):
+                _require_constant_divisor(expr.right)
+                return left / right if isinstance(op, ast.FloorDiv) else left % right
             raise TrustedBranchError(
                 f"binary operator {type(op).__name__} not allowed", expr.lineno
             )
@@ -685,6 +727,8 @@ class TrustedSymbolicExecutor:
                     "only bare-name calls allowed", expr.lineno
                 )
             name = expr.func.id
+            if expr.keywords or name in state.bindings:
+                raise TrustedBranchError(f"call to {name!r} is not modeled", expr.lineno)
             args = [self._eval_expr(a, state) for a in expr.args]
             if name == "abs":
                 if len(args) != 1:
@@ -698,11 +742,6 @@ class TrustedSymbolicExecutor:
                 if len(args) != 2:
                     raise TrustedBranchError("max requires 2 args", expr.lineno)
                 return z3.If(args[0] >= args[1], args[0], args[1])
-            if name == "len":
-                # Symbolic: just return an Int with the arg's name if known,
-                # or 0 for empty range. We accept this only when called inside
-                # a trusted pre-state. We coerce to IntVal(0) if unknown.
-                return z3.IntVal(0)
             raise TrustedBranchError(
                 f"function {name!r} not supported", expr.lineno
             )
