@@ -23,7 +23,7 @@ Một quy trình đường ống tuyến tính thường gặp là:
 \begin{center}
 \texttt{Mã nguồn (Code) $\rightarrow$ LLM sinh CoT $\rightarrow$ LLM sinh công thức SMT $\rightarrow$ Z3 Solver}
 \end{center}
-Một đại diện của hướng dùng LLM sinh công thức cho solver là SatLM \cite{ye2023satlm}. Trong mô hình này, LLM đóng vai trò dịch giả: nó đọc mã nguồn, dịch ràng buộc của bài toán thành công thức SMT-LIB2, sau đó chuyển cho solver kiểm tra tính thỏa mãn $\text{Constraints} \land \neg \text{Spec}$.
+Một đại diện của hướng dùng LLM sinh công thức cho solver là SatLM \cite{ye2023satlm}, trong đó LLM sinh đặc tả khai báo cho bài toán suy luận rồi giao cho bộ chứng minh tự động giải. Khi vận dụng ý tưởng này cho mã nguồn, LLM đóng vai trò dịch mã nguồn và ràng buộc sang công thức SMT-LIB2 để solver kiểm tra tính thỏa mãn $\text{Constraints} \land \neg \text{Spec}$.
 
 Cách làm này đơn giản, nhưng \textbf{Z3 chỉ kiểm tra công thức do LLM tạo ra, không bảo đảm công thức đó mô hình hóa đúng mã nguồn gốc}. Nếu LLM hiểu sai phép gán, bỏ sót một nhánh \texttt{if-else}, hoặc biểu diễn sai điều kiện dừng của vòng lặp trong công thức SMT, thì kết luận của Z3 không còn nói gì về chương trình thực tế. Để chấm lý luận của LLM, quan hệ trạng thái của chương trình phải được dựng độc lập với chính LLM đó.
 

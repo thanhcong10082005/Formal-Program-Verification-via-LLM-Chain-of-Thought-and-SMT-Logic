@@ -41,41 +41,33 @@ Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Trước khi đến
 
 Để bảo đảm tính khả chứng và ngăn ngừa lỗi sụp đổ không mong muốn do các tính năng ngôn ngữ chưa được mô hình hóa, hệ thống triển khai bộ lọc \texttt{SafeSubsetFilter} đóng vai trò là cửa ngõ đầu vào.
 
-\subsection{Đặc tả Whitelist Ngữ pháp QF-LIA}
-Một chương trình Python được chấp nhận vào pipeline kiểm chứng nếu và chỉ nếu toàn bộ các cấu trúc cú pháp của nó nằm hoàn toàn trong danh mục cho phép (whitelist):
+\subsection{Các cấu trúc Python được bộ lọc chấp nhận}
+Bộ lọc duyệt AST và áp dụng các điều kiện theo từng loại nút; kết quả chấp nhận cho biết mã đã qua bước lọc cú pháp, sau đó trình thực thi ký hiệu tiếp tục kiểm tra khả năng mô hình hóa từng cấu trúc:
 \begin{enumerate}
-    \item \textbf{Câu lệnh (\texttt{ast.stmt}):} \texttt{FunctionDef}, \texttt{Assign}, \texttt{AugAssign} (\texttt{+=}, \texttt{-=}), \texttt{If}, \texttt{While}, \texttt{For} (chỉ cho phép dạng duyệt dải số nguyên \texttt{range(stop)} hoặc \texttt{range(start, stop)}), \texttt{Pass}, \texttt{Return}, và \texttt{Assert}.
-    \item \textbf{Biểu thức (\texttt{ast.expr}):} \texttt{Constant} (chỉ số nguyên $\mathbb{Z}$), \texttt{Name} (tên biến), \texttt{UnaryOp} (\texttt{UAdd}, \texttt{USub}, \texttt{Not}), \texttt{BinOp} (\texttt{Add}, \texttt{Sub}, \texttt{Mult} -- với điều kiện ít nhất một toán hạng là hằng số nguyên tĩnh), \texttt{BoolOp} (\texttt{And}, \texttt{Or}), và \texttt{Compare} (\texttt{Eq}, \texttt{NotEq}, \texttt{Lt}, \texttt{LtE}, \texttt{Gt}, \texttt{GtE}).
+    \item \textbf{Câu lệnh (\texttt{ast.stmt}):} \texttt{FunctionDef} (có thể kèm chú thích kiểu \texttt{int}, \texttt{bool} hoặc \texttt{None}), \texttt{Assign}, \texttt{AugAssign} (\texttt{+=}, \texttt{-=}, cũng như nhân/chia sàn/lấy dư với hằng phù hợp), \texttt{If}, \texttt{While}, \texttt{For} trên \texttt{range} (gồm cả dạng \texttt{range(start, stop, step)}), \texttt{Break}, \texttt{Continue}, \texttt{Pass}, \texttt{Return}, và \texttt{Assert}.
+    \item \textbf{Biểu thức (\texttt{ast.expr}):} \texttt{Constant} (số nguyên $\mathbb{Z}$, Boolean và \texttt{None}), \texttt{Name}, \texttt{UnaryOp} (\texttt{UAdd}, \texttt{USub}, \texttt{Not}), \texttt{BinOp} (\texttt{Add}, \texttt{Sub}, \texttt{Mult} với ít nhất một toán hạng nguyên hằng, \texttt{FloorDiv} \texttt{//} và \texttt{Mod} \texttt{\%} với số chia nguyên hằng khác $0$), \texttt{IfExp}, \texttt{BoolOp} (\texttt{And}, \texttt{Or}), \texttt{Compare} (\texttt{Eq}, \texttt{NotEq}, \texttt{Lt}, \texttt{LtE}, \texttt{Gt}, \texttt{GtE}), cùng các lời gọi hàm tích hợp trong \texttt{ALLOWED\_BUILTINS}.
 \end{enumerate}
 
-Bất kỳ chương trình nào chứa các cấu trúc ngoài whitelist như: số thực (\texttt{float}), chuỗi ký tự (\texttt{str}), danh sách (\texttt{list}), gọi hàm ngoại vi, xử lý ngoại lệ (\texttt{try-except}), hoặc phép nhân hai biến ký hiệu ($x \cdot y$) sẽ bị từ chối ngay lập tức tại cổng lọc và gán trạng thái \texttt{REJECTED\_BY\_SUBSET}, hoàn toàn không được đưa vào solver.
+Khi gặp cú pháp ngoài phạm vi (như số thực \texttt{float}, chuỗi ký tự \texttt{str}, danh sách \texttt{list}, gọi hàm ngoài danh mục, \texttt{try-except}, hoặc phép nhân hai biến ký hiệu $x \cdot y$), bộ lọc trả lý do từ chối và không đưa vào solver. Mục \ref{sec:smt_and_z3} phân biệt các biểu thức số học được mã hóa với cú pháp \texttt{QF\_LIA} chuẩn.
 
-\subsection{Thuật toán Chuẩn hóa Mã nguồn}
-Thuật toán kiểm tra và chuẩn hóa được mô tả chi tiết trong Thuật toán \ref{alg:subset_filter}.
+\subsection{Thuật toán lọc mã nguồn và trích xuất khẳng định}
+Hàm \texttt{check\_and\_normalize} trả lại AST do \texttt{ast.parse} tạo khi chương trình qua bộ lọc; nút \texttt{AugAssign} được giữ nguyên trong AST và xử lý ở bước thực thi ký hiệu (Thuật toán \ref{alg:subset_filter}).
 
 \begin{algorithm}[H]
 \SetAlgoLined
 \KwIn{Mã nguồn chương trình Python $S_{\text{code}}$}
-\KwOut{Đối tượng kết quả $R_{\text{subset}} = \langle \text{is\_valid}, \text{normalized\_ast}, \text{reason} \rangle$}
+\KwOut{Kết quả lọc, AST, danh sách khẳng định và thông tin chẩn đoán}
 \BlankLine
-\eIf{$\text{ast.parse}(S_{\text{code}})$ thành công}{
-    $T \leftarrow \text{ast.parse}(S_{\text{code}})$\;
-}{
-    \Return $\langle \text{False}, \text{None}, \text{``Cú pháp không hợp lệ''} \rangle$\;
+Phân tích $S_{\text{code}}$ bằng \texttt{ast.parse} để thu được $T$\;
+\If{phân tích cú pháp thất bại}{
+    \Return kết quả từ chối kèm lỗi cú pháp\;
 }
-\ForEach{\text{node} $\in \text{ast.walk}(T)$}{
-    \If{$\text{type}(\text{node}) \notin \text{WHITELIST\_NODES}$}{
-        \Return $\langle \text{False}, \text{None}, \text{f``Nút không được hỗ trợ: } \{\text{type}(\text{node})\} \text{''} \rangle$\;
-    }
-    \If{$\text{isinstance}(\text{node}, \text{ast.BinOp})$ \textbf{and} $\text{isinstance}(\text{node.op}, \text{ast.Mult})$}{
-        \If{\textbf{not} $(\text{isinstance}(\text{node.left}, \text{ast.Constant}) \lor \text{isinstance}(\text{node.right}, \text{ast.Constant}))$}{
-            \Return $\langle \text{False}, \text{None}, \text{``Phép nhân phi tuyến (hai biến ký hiệu)''} \rangle$\;
-        }
-    }
+Duyệt $T$ bằng \texttt{SubsetVisitor}, kiểm tra nút theo phạm vi cho phép và thu thập các câu lệnh \texttt{assert}\;
+\If{gặp cấu trúc ngoài tập con (ví dụ phép nhân hai biến, chia cho $0$, kiểu không hỗ trợ)}{
+    \Return kết quả từ chối kèm $T$ và lý do đầu tiên\;
 }
-$T_{\text{norm}} \leftarrow \text{NormalizeAugAssign}(T)$ \tcp*{Biến đổi x += 1 thành x = x + 1}
-\Return $\langle \text{True}, T_{\text{norm}}, \text{``Hợp lệ''} \rangle$\;
-\caption{Thuật toán Lọc và Chuẩn hóa Tập con An toàn (Safe Subset Filter)}
+\Return kết quả chấp nhận kèm $T$ và danh sách khẳng định\;
+\caption{Thuật toán lọc tập con an toàn và trích xuất khẳng định (\texttt{SafeSubsetFilter})}
 \label{alg:subset_filter}
 \end{algorithm}
 
@@ -83,18 +75,16 @@ $T_{\text{norm}} \leftarrow \text{NormalizeAugAssign}(T)$ \tcp*{Biến đổi x 
 \label{sec:ast_canonicalization}
 
 \subsection{Cấp phát Định danh Nút Ổn định (\texttt{assign\_ids})}
-Mỗi nút trong cây AST đã chuẩn hóa được gán một thuộc tính duy nhất \texttt{node\_id}. Thuật toán duyệt cây theo thứ tự trước (pre-order traversal). Với một nút cú pháp $v$ bắt đầu tại dòng $L$, định danh chính tắc được thiết lập theo quy tắc:
+Mỗi nút cấp câu lệnh trong cây AST được gán một định danh chính tắc duy nhất \texttt{NodeId} thông qua phép duyệt cây theo thứ tự trước (pre-order traversal). Với một nút câu lệnh $v$ thuộc hàm $\text{func}$ tại dòng $L$, độ lệch cột $C$, định danh chính tắc có dạng:
 \begin{equation}
-\text{node\_id}(v) = \begin{cases}
-\text{type}(v) \text{@L} \cdot L & \text{nếu } v \text{ là nút duy nhất cùng kiểu trên dòng } L \\
-\text{type}(v) \text{@L} \cdot L \text{\_} k & \text{nếu } v \text{ là nút thứ } k \ (k \ge 1) \text{ cùng kiểu trên dòng } L
-\end{cases}
+\text{NodeId}(v) = \text{func}\text{@}\text{Kind}(v)\text{:L}L\text{:C}C\#d
 \end{equation}
+trong đó $d \in \mathbb{N}$ là chỉ số phân biệt (\texttt{discriminator}), khởi tạo từ $0$ và tăng dần nếu có nhiều nút trùng bộ $(\text{func}, \text{Kind}, L, C)$.
 
 Định danh này bảo đảm tính đơn ánh: hai câu lệnh khác nhau trong cùng một chương trình luôn sở hữu hai \texttt{NodeId} phân biệt, cho phép truy vết chính xác nguồn gốc của mọi nghĩa vụ kiểm chứng.
 
 \subsection{Bảng Ký hiệu và Phạm vi Từ vựng (Lexical Scope Analysis)}
-Hệ thống xây dựng một Bảng Phạm vi Ký hiệu (Lexical Scope Table) $\mathcal{T}_{\text{scope}}: \text{NodeId} \rightarrow 2^{\mathcal{V}}$. Với mỗi nút câu lệnh $v$, $\mathcal{T}_{\text{scope}}(v)$ lưu trữ tập hợp tất cả các tên biến đã được khai báo hoặc gán giá trị trên ít nhất một đường thực thi dẫn tới $v$. Nếu một biến $y$ xuất hiện trong một biểu thức tại $v$ mà $y \notin \mathcal{T}_{\text{scope}}(v)$, hệ thống xác định đây là một biến chưa khởi tạo hoặc một biến ảo giác do mô hình tự nghĩ ra.
+Hệ thống xây dựng Bảng Phạm vi Ký hiệu (Lexical Scope Table) $\mathcal{T}_{\text{scope}}: \text{NodeId} \rightarrow 2^{\mathcal{V}}$ ghi nhận tập các tên biến đã được xác định là khởi tạo ngay trước nút $v$. Sau khối \texttt{if/else}, bộ phân tích lấy \textbf{phép giao} của hai tập biến ở hai nhánh (\texttt{then\_names \& else\_names}); phép gán chỉ xuất hiện bên trong thân vòng lặp không làm biến khả dụng sau vòng lặp vì thân vòng lặp có thể chạy 0 lần. Nếu một biến $y$ xuất hiện trong biểu thức tại $v$ mà $y \notin \mathcal{T}_{\text{scope}}(v)$, biểu thức bị từ chối với nhãn \texttt{UNSUPPORTED}.
 
 \subsection{Vị trí quan sát trạng thái}
 
@@ -249,10 +239,10 @@ Hệ thống chỉ dùng bản tóm lược khi đoạn từ cửa thoát đến
 \textbf{Đích ở đầu hoặc thân vòng lặp.}
 Benchmark bật \texttt{enable\_loop\_target\_invariants}. Backend có đường kiểm chứng riêng cho câu lệnh đích thuộc vòng lặp. Nó xét trạng thái đầu vòng, quan hệ chuyển qua mỗi lượt và các guard trên đường đến đích. Với đích là guard của vòng lặp, cần xét cả lần kiểm tra điều kiện cuối cùng. Backend dùng quy nạp hoặc Z3/Spacer khi mã hóa phù hợp. Nếu chưa chứng minh được và chưa có phản ví dụ chạy lại được, phán quyết có thể giữ ở trạng thái chưa kết luận.
 
-\section{Giai đoạn 8: Replay Phản ví dụ trong Sandbox CPython \& Vòng Phản hồi Hồi cứu}
+\section{Giai đoạn 8: Replay Phản ví dụ trên CPython và Tổng hợp Verdict}
 \label{sec:replay_and_retrospective_feedback}
 
-Khi Z3 phát ra phán quyết \texttt{COUNTEREXAMPLE}, hệ thống không lập tức dừng lại mà kích hoạt tầng kiểm tra chéo thực nghiệm và chu trình tự sửa sai đóng kín.
+Khi Z3 phát ra phán quyết \texttt{COUNTEREXAMPLE}, hệ thống kích hoạt tầng kiểm tra chéo thực nghiệm trên trình thông dịch CPython trước khi chốt kết quả cho câu nguồn.
 
 \subsection{Cơ chế Replay trong Sandbox CPython}
 Thuật toán trích xuất các giá trị gán của biến đầu vào từ mô hình Z3 $\mathcal{M}$:

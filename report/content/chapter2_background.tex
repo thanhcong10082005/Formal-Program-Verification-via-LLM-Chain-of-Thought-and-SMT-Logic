@@ -102,9 +102,9 @@ wp(x := e, Q) &\equiv Q[e / x] \\
 wp(C_1 ; C_2, Q) &\equiv wp(C_1, wp(C_2, Q)) \\
 wp(\text{if } B \text{ then } C_1 \text{ else } C_2, Q) &\equiv (B \implies wp(C_1, Q)) \land (\neg B \implies wp(C_2, Q))
 \end{align}
-Để chứng minh một bộ ba Hoare $\{P\} \; C \; \{Q\}$ là đúng đắn, ta chỉ cần chứng minh mệnh đề logic sau là một định lý:
+Tính đúng đắn toàn phần được xác lập bằng $P \implies wp(C, Q)$. Đối với tính đúng đắn từng phần $\{P\} \; C \; \{Q\}$, ta dùng tiền điều kiện yếu nhất theo nghĩa tự do (\textit{weakest liberal precondition}, $wlp$), tức điều kiện áp dụng cho mọi lần thực thi kết thúc:
 \begin{equation}
-P \implies wp(C, Q)
+P \implies wlp(C, Q)
 \end{equation}
 
 \section{Biểu diễn Chương trình và Cây Cú pháp Trừu tượng (AST)}
@@ -123,14 +123,14 @@ Mỗi nút AST được trình phân tích cú pháp gắn kèm siêu dữ liệ
 Để phục vụ việc neo (anchoring) các khẳng định toán học của mô hình trí tuệ nhân tạo vào đúng thành phần cú pháp mà không bị nhầm lẫn giữa các cấu trúc giống nhau, hệ thống đề xuất một chuẩn định danh nút chính tắc, gọi là \texttt{NodeId}.
 
 \begin{definition}[Canonical NodeId]
-Cho nút cây cú pháp trừu tượng $v \in \text{AST}$. Định danh chính tắc $\text{NodeId}(v)$ là một chuỗi ký tự được xác định đơn ánh thông qua bộ ba thuộc tính: Loại nút cú pháp ($\text{Kind}$), Tọa độ dòng bắt đầu ($L$), và Thứ tự xuất hiện tương đối của nút trong cùng dòng ($k$):
+Cho nút câu lệnh $v \in \text{AST}$. Định danh chính tắc $\text{NodeId}(v)$ là một chuỗi ký tự xác định đơn ánh từ bộ năm thuộc tính: tên hàm bao ngoài ($\text{func}$, hoặc \texttt{<module>} ở cấp mô-đun), loại nút cú pháp ($\text{Kind}$), dòng bắt đầu ($\text{lineno}$), độ lệch cột bắt đầu tính theo byte UTF-8 ($\text{col\_offset}$), và chỉ số phân biệt ($\text{discriminator}$, mặc định $0$):
 \begin{equation}
-\text{NodeId}(v) = \text{Kind}(v) \text{@L} \cdot \text{lineno}(v) \ [\_k]
+\text{NodeId}(v) = \text{func}(v)\text{@}\text{Kind}(v)\text{:L}\text{lineno}(v)\text{:C}\text{col\_offset}(v)\#\text{discriminator}(v)
 \end{equation}
-Ví dụ: Một câu lệnh gán tại dòng 4 của mã nguồn có định danh là \texttt{Assign@L4}; một nút biểu thức so sánh tại dòng 10 có định danh là \texttt{Compare@L10}.
+Ví dụ: Một câu lệnh gán tại dòng 4, cột 4 trong hàm \texttt{main} có định danh là \texttt{main@Assign:L4:C4\#0}; một câu lệnh \texttt{assert} tại dòng 5, cột 4 trong hàm \texttt{main} có định danh là \texttt{main@Assert:L5:C4\#0}.
 \end{definition}
 
-Tính ổn định của \texttt{NodeId} bảo đảm rằng ngay cả khi mã nguồn được định dạng lại khoảng trắng hoặc được dịch chuyển môi trường, các tham chiếu logic vẫn giữ nguyên giá trị ánh xạ đơn ánh.
+Tính tất định của \texttt{NodeId} bảo đảm rằng mọi lượt phân tích trên cùng bản mã nguồn luôn tạo ra đúng một khóa tham chiếu duy nhất cho từng câu lệnh, phục vụ đối chiếu nhất quán giữa chuỗi lý luận, biểu thức kiểm chứng và AST.
 
 \subsection{Dạng Gán Tĩnh Duy nhất (Static Single Assignment -- SSA)}
 Trong các chương trình mệnh lệnh, một biến $x$ có thể bị ghi đè giá trị nhiều lần qua các câu lệnh gán liên tiếp (destructive updates). Điều này tạo ra sự mâu thuẫn lớn với logic toán học cổ điển, nơi mà một biến mang tính bất biến trong cùng một ngữ cảnh.
@@ -273,12 +273,12 @@ Kiến trúc chuẩn của các bộ giải SMT hiện đại dựa trên mô h�
 \end{itemize}
 
 \subsection{Lý thuyết QF-LIA (Quantifier-Free Linear Integer Arithmetic)}
-Tập con toán học mà đề tài tập trung giải quyết là \textbf{QF-LIA} (Quantifier-Free Linear Integer Arithmetic -- Số học nguyên tuyến tính không chứa lượng từ). Ngữ pháp của các công thức trong QF-LIA được định nghĩa hình thức như sau:
+Tập con toán học cốt lõi mà đề tài tập trung giải quyết là \textbf{QF-LIA} (Quantifier-Free Linear Integer Arithmetic -- Số học nguyên tuyến tính không chứa lượng từ; tên logic chuẩn trong SMT-LIB là \texttt{QF\_LIA}). Ngữ pháp của các công thức tuyến tính chính được định nghĩa hình thức như sau:
 \begin{align}
 \text{Term} \ t &::= c \mid x \mid c \cdot x \mid t_1 + t_2 \mid t_1 - t_2 \\
 \text{Formula} \ \phi &::= t_1 = t_2 \mid t_1 \le t_2 \mid t_1 < t_2 \mid \neg \phi \mid \phi_1 \land \phi_2 \mid \phi_1 \lor \phi_2
 \end{align}
-Trong đó $c \in \mathbb{Z}$ là các hằng số nguyên, và $x \in \mathcal{V}$ là các biến nhận giá trị nguyên.
+Trong đó $c \in \mathbb{Z}$ là các hằng số nguyên, và $x \in \mathcal{V}$ là các biến nhận giá trị nguyên. Ngoài ra, bộ mã hóa còn dùng trực tiếp các ký hiệu \texttt{div} và \texttt{mod} của lý thuyết \texttt{Ints} cho phép chia sàn và lấy dư với số chia nguyên hằng khác $0$ (hai ký hiệu này nằm ngoài cú pháp chuẩn \texttt{QF\_LIA}, nhưng với hằng $c > 0$ có thể quy về ràng buộc tuyến tính $x = c q + r \land 0 \le r < c$).
 
 Đặc tính lý thuyết quan trọng của QF-LIA:
 \begin{itemize}

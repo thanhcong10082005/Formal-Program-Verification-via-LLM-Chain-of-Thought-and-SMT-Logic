@@ -6,10 +6,12 @@
 Phụ lục này cung cấp toàn văn đặc tả ngữ pháp hình thức theo dạng Chuẩn Backus-Naur Mở rộng (Extended Backus-Naur Form -- EBNF) của tập con ngôn ngữ Python QF-LIA được hỗ trợ bởi hệ thống, cùng bảng ánh xạ ngữ nghĩa hình thức tương ứng sang lý thuyết SMT.
 
 \section{Ngữ pháp EBNF}
-\begin{lstlisting}[language=Python, caption={Đặc tả EBNF của Safe Subset QF-LIA}]
+\begin{lstlisting}[language=Python, caption={Văn phạm EBNF rút gọn của Safe Subset}]
 program      ::= function_def | stmt_list
-function_def ::= "def" NAME "(" [param_list] ")" ":" NEWLINE INDENT stmt_list DEDENT
-param_list   ::= NAME ("," NAME)*
+function_def ::= "def" NAME "(" [param_list] ")" ["->" type] ":" suite
+param_list   ::= param ("," param)*
+param        ::= NAME [":" type]
+type         ::= "int" | "bool" | "None"
 
 stmt_list    ::= stmt+
 stmt         ::= simple_stmt | compound_stmt
@@ -28,22 +30,23 @@ while_stmt   ::= "while" bexpr ":" suite
 for_stmt     ::= "for" NAME "in" "range" "(" range_args ")" ":" suite
 suite        ::= NEWLINE INDENT stmt_list DEDENT
 
-range_args   ::= expr | expr "," expr ["," INT_LITERAL]
+range_args   ::= expr | expr "," expr ["," ["-"] INT_LITERAL]
 
 expr         ::= term (("+" | "-") term)*
-term         ::= factor (("*" | "//" | "%") INT_LITERAL)*
+term         ::= factor (("*" | "//" | "%") factor)*
 factor       ::= ["+" | "-"] atom
 atom         ::= INT_LITERAL | NAME | "(" expr ")"
 
 bexpr        ::= bterm ("or" bterm)*
 bterm        ::= bfactor ("and" bfactor)*
-bfactor      ::= ["not"] bfactor | comp_expr | "(" bexpr ")"
+bfactor      ::= "not" bfactor | comp_expr | "(" bexpr ")" | "True" | "False"
 comp_expr    ::= expr comp_op expr
 comp_op      ::= "==" | "!=" | "<" | "<=" | ">" | ">="
 
-INT_LITERAL  ::= ["0" | [1-9][0-9]*]
+INT_LITERAL  ::= "0" | [1-9][0-9]*
 NAME         ::= [a-zA-Z_][a-zA-Z0-9_]*
 \end{lstlisting}
+Trong quy tắc \texttt{term}, phép nhân yêu cầu ít nhất một toán hạng là hằng số nguyên, còn phép chia sàn (\texttt{//}) và lấy dư (\texttt{\%}) yêu cầu số chia là hằng số nguyên khác $0$.
 
 \section{Bảng Ánh xạ Ngữ nghĩa sang Lý thuyết SMT (QF-LIA)}
 Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương từ các cấu trúc cú pháp của Safe Subset sang các toán tử của logic SMT-LIB2 trong Z3.
@@ -149,7 +152,7 @@ def loop_sum(n: int) -> int:
     \item \textbf{Phán quyết Cuối cùng:} \texttt{VERIFIED}.
 \end{itemize}
 
-\section{Ca Nghiên cứu 2: Phát hiện Phản ví dụ và Tự Sửa sai Thành công}
+\section{Ca Nghiên cứu 2: Phát hiện Phản ví dụ và Minh họa Tinh chỉnh Khẳng định}
 \begin{lstlisting}[language=Python, caption={Mã nguồn bài toán bước nhảy step\_two\_buggy}]
 def step_two(n: int) -> int:
     # Precondition: n >= 0
@@ -192,7 +195,7 @@ def dead_code_demo(a: int):
     \item \textbf{Kiểm tra tính hợp lệ:} Truy vấn $(a > 10 \land a < 5) \land \neg (1 == 0)$ vô nghiệm do điều kiện đường đi mâu thuẫn.
     \item \textbf{Proposed Pipeline:} Giao thức Hai Truy vấn thực thi Truy vấn 1 (Reachability):
     \begin{equation*}
-    \Phi_{\text{reach}} \equiv \exists a. \ (a > 10 \land a < 5) \implies \texttt{UNSAT}
+    \Phi_{\text{reach}} \equiv \exists a.\,(a > 10 \land a < 5)
     \end{equation*}
-    Truy vấn khả đạt cho phép gắn nhãn \texttt{UNREACHABLE} cho khẳng định tại vị trí này.
+    Truy vấn trả về \texttt{UNSAT}, nên khẳng định tại vị trí này được gắn nhãn \texttt{UNREACHABLE}.
 \end{itemize}
