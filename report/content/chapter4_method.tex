@@ -15,42 +15,16 @@ Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Trước khi đến
 \label{fig:system_architecture}
 \end{figure}
 
-\section{Giai đoạn 1: Lọc Tập con An toàn (Safe Subset Filtering)}
+\section{Phạm vi Cú pháp được Mô hình hóa và Kiểm tra Biểu thức}
 \label{sec:safe_subset}
 
-Để bảo đảm tính khả chứng và ngăn ngừa lỗi sụp đổ không mong muốn do các tính năng ngôn ngữ chưa được mô hình hóa, hệ thống triển khai bộ lọc \texttt{SafeSubsetFilter} đóng vai trò là cửa ngõ đầu vào.
-
-\subsection{Các cấu trúc Python được bộ lọc chấp nhận}
-Bộ lọc duyệt AST và áp dụng các điều kiện theo từng loại nút; kết quả chấp nhận cho biết mã đã qua bước lọc cú pháp, sau đó trình thực thi ký hiệu tiếp tục kiểm tra khả năng mô hình hóa từng cấu trúc:
+Hệ thống không áp dụng một bộ lọc từ chối toàn chương trình ở đầu vào, mà phân tích trực tiếp mã nguồn bằng \texttt{ast.parse} và xử lý giới hạn ngôn ngữ tại đúng tầng tương ứng:
 \begin{enumerate}
-    \item \textbf{Câu lệnh (\texttt{ast.stmt}):} \texttt{FunctionDef} (có thể kèm chú thích kiểu \texttt{int}, \texttt{bool} hoặc \texttt{None}), \texttt{Assign}, \texttt{AugAssign} (\texttt{+=}, \texttt{-=}, cũng như nhân/chia sàn/lấy dư với hằng phù hợp), \texttt{If}, \texttt{While}, \texttt{For} trên \texttt{range} (gồm cả dạng \texttt{range(start, stop, step)}), \texttt{Break}, \texttt{Continue}, \texttt{Pass}, \texttt{Return}, và \texttt{Assert}.
-    \item \textbf{Biểu thức (\texttt{ast.expr}):} \texttt{Constant} (số nguyên $\mathbb{Z}$, Boolean và \texttt{None}), \texttt{Name}, \texttt{UnaryOp} (\texttt{UAdd}, \texttt{USub}, \texttt{Not}), \texttt{BinOp} (\texttt{Add}, \texttt{Sub}, \texttt{Mult} với ít nhất một toán hạng nguyên hằng, \texttt{FloorDiv} \texttt{//} và \texttt{Mod} \texttt{\%} với số chia nguyên hằng khác $0$), \texttt{IfExp}, \texttt{BoolOp} (\texttt{And}, \texttt{Or}), \texttt{Compare} (\texttt{Eq}, \texttt{NotEq}, \texttt{Lt}, \texttt{LtE}, \texttt{Gt}, \texttt{GtE}), cùng các lời gọi hàm tích hợp trong \texttt{ALLOWED\_BUILTINS}.
+    \item \textbf{Phạm vi câu lệnh được trình thực thi ký hiệu mô hình hóa:} \texttt{FunctionDef} (có thể kèm chú thích kiểu \texttt{int}, \texttt{bool} hoặc \texttt{None}), \texttt{Assign}, \texttt{AugAssign} (\texttt{+=}, \texttt{-=}, cũng như nhân/chia sàn/lấy dư với hằng phù hợp), \texttt{If}, \texttt{While}, \texttt{For} trên \texttt{range} (gồm cả dạng \texttt{range(start, stop, step)}), \texttt{Break}, \texttt{Continue}, \texttt{Pass}, \texttt{Return} và \texttt{Assert}. Khi gặp cấu trúc chưa hỗ trợ trên một đường thực thi, bộ thực thi ký hiệu ghi nhận độ bao phủ chưa đầy đủ (dẫn tới \texttt{UNKNOWN\_TIMEOUT} nếu không có phản ví dụ xác nhận được) thay vì loại bỏ toàn bộ chương trình từ đầu.
+    \item \textbf{Kiểm tra biểu thức khẳng định (\texttt{shared/expressions.py}):} Hàm \texttt{validate\_expression} kiểm tra các biểu thức dùng trong claim ở bước đối chiếu nghĩa và Cổng neo AST. Các cấu trúc được chấp nhận gồm hằng số nguyên $\mathbb{Z}$, Boolean và \texttt{None}, tên biến, toán tử một ngôi (\texttt{-}, \texttt{not}), phép cộng, trừ, nhân với ít nhất một toán hạng nguyên hằng, chia sàn (\texttt{//}) và lấy dư (\texttt{\%}) với số chia nguyên hằng khác $0$, biểu thức điều kiện (\texttt{IfExp}), toán tử logic (\texttt{and}, \texttt{or}), phép so sánh và các lời gọi hàm tích hợp trong \texttt{ALLOWED\_BUILTINS} (\texttt{abs}, \texttt{min}, \texttt{max}, \texttt{range}, \texttt{len}). Biểu thức ngoài phạm vi (như số thực, chuỗi, danh sách hoặc phép nhân hai biến ký hiệu $x \cdot y$) bị từ chối với nhãn \texttt{UNSUPPORTED}. Mục \ref{sec:smt_and_z3} phân biệt các biểu thức số học được mã hóa với cú pháp \texttt{QF\_LIA} chuẩn.
 \end{enumerate}
 
-Khi gặp cú pháp ngoài phạm vi (như số thực \texttt{float}, chuỗi ký tự \texttt{str}, danh sách \texttt{list}, gọi hàm ngoài danh mục, \texttt{try-except}, hoặc phép nhân hai biến ký hiệu $x \cdot y$), bộ lọc trả lý do từ chối và không đưa vào solver. Mục \ref{sec:smt_and_z3} phân biệt các biểu thức số học được mã hóa với cú pháp \texttt{QF\_LIA} chuẩn.
-
-\subsection{Thuật toán lọc mã nguồn và trích xuất khẳng định}
-Hàm \texttt{check\_and\_normalize} trả lại AST do \texttt{ast.parse} tạo khi chương trình qua bộ lọc; nút \texttt{AugAssign} được giữ nguyên trong AST và xử lý ở bước thực thi ký hiệu (Thuật toán \ref{alg:subset_filter}).
-
-\begin{algorithm}[H]
-\SetAlgoLined
-\KwIn{Mã nguồn chương trình Python $S_{\text{code}}$}
-\KwOut{Kết quả lọc, AST, danh sách khẳng định và thông tin chẩn đoán}
-\BlankLine
-Phân tích $S_{\text{code}}$ bằng \texttt{ast.parse} để thu được $T$\;
-\If{phân tích cú pháp thất bại}{
-    \Return kết quả từ chối kèm lỗi cú pháp\;
-}
-Duyệt $T$ bằng \texttt{SubsetVisitor}, kiểm tra nút theo phạm vi cho phép và thu thập các câu lệnh \texttt{assert}\;
-\If{gặp cấu trúc ngoài tập con (ví dụ phép nhân hai biến, chia cho $0$, kiểu không hỗ trợ)}{
-    \Return kết quả từ chối kèm $T$ và lý do đầu tiên\;
-}
-\Return kết quả chấp nhận kèm $T$ và danh sách khẳng định\;
-\caption{Thuật toán lọc tập con an toàn và trích xuất khẳng định (\texttt{SafeSubsetFilter})}
-\label{alg:subset_filter}
-\end{algorithm}
-
-\section{Giai đoạn 2: Định danh AST Canonical và Phân tích Phạm vi Biến}
+\section{Giai đoạn 1: Định danh AST Canonical và Phân tích Phạm vi Biến}
 \label{sec:ast_canonicalization}
 
 \subsection{Cấp phát Định danh Nút Ổn định (\texttt{assign\_ids})}
@@ -69,7 +43,7 @@ Hệ thống xây dựng Bảng Phạm vi Ký hiệu (Lexical Scope Table) $\mat
 
 Vị trí neo xác định câu lệnh mà trước đó biểu thức được đánh giá, kể cả khi cùng một dòng được ghé nhiều lần trong vòng lặp. Bộ kiểm chứng có thể xử lý \texttt{assert} trong mã nguồn. Benchmark hiện tại tính điểm trên câu mô tả cố định và biểu thức mà câu đó đề cập.
 
-\section{Giai đoạn 3: Thực thi Ký hiệu Đáng tin cậy (Trusted Symbolic Execution)}
+\section{Giai đoạn 2: Thực thi Ký hiệu Đáng tin cậy (Trusted Symbolic Execution)}
 \label{sec:trusted_symbolic_execution}
 
 Mô-đun \texttt{TrustedSymbolicExecutor} là trái tim toán học của TCB, chịu trách nhiệm chuyển hóa mã nguồn thành hệ phương trình ràng buộc ngữ nghĩa hoàn chỉnh.
@@ -113,7 +87,7 @@ PC_{\pi} = \bigwedge_{e = (u, w) \in \pi} \text{BranchGuard}(e)
 \end{equation}
 Quan hệ $R_\pi(s_0,s)$ kết hợp $PC_\pi$ với các phương trình liên hệ trạng thái đầu vào $s_0$ và trạng thái ký hiệu $s$ tại nút đích.
 
-\section{Giai đoạn 4: Sinh câu và đối chiếu nghĩa}
+\section{Giai đoạn 3: Sinh câu và đối chiếu nghĩa}
 \label{sec:llm_structured_cot}
 
 MiniCPM nhận mã nguồn đánh số dòng và miền đầu vào rồi sinh ba cặp câu tiếng Anh và biểu thức Python ứng viên trong cùng lượt. Câu mô tả trạng thái ngay trước mọi lần thực thi dòng đã nêu. Ví dụ sau là một cặp thuộc tập benchmark:
@@ -129,12 +103,12 @@ Hệ thống giữ nguyên câu nguồn. Một lượt sửa cú pháp có thể
 
 Nếu ứng viên chưa đạt, hệ thống yêu cầu dịch lại từ câu nguồn mà không cung cấp biểu thức cũ hay trạng thái thực thi, rồi áp dụng lại các phép kiểm tương ứng cho bản dịch thay thế. Nếu vẫn thiếu căn cứ đối chiếu hoặc câu nằm ngoài phạm vi mô tả trạng thái, kết quả ở cấp câu là \texttt{UNKNOWN}. Đối chiếu hai chiều do LLM thực hiện là phép kiểm thực nghiệm về nghĩa.
 
-\section{Giai đoạn 5: Cổng neo AST (Anchor Gate)}
+\section{Giai đoạn 4: Cổng neo AST (Anchor Gate)}
 \label{sec:anchor_gate}
 
 Hàm \texttt{bind\_llm\_claims} ánh xạ số dòng trong mỗi đề xuất đến một câu lệnh AST. Claim được neo khi dòng đó định danh duy nhất một nút hợp lệ, biểu thức thuộc tập con hỗ trợ và mọi tên biến được phép sử dụng ở vị trí đó. Claim có biểu thức không phân tích cú pháp được nhận nhãn \texttt{TRANSLATION\_ERROR}. Trường hợp vị trí không xác định duy nhất, biểu thức ngoài tập con hoặc có biến ngoài phạm vi nhận nhãn \texttt{UNSUPPORTED}.
 
-\section{Giai đoạn 6: Giao thức Hai Truy vấn Z3 (Two-Query Z3 Protocol)}
+\section{Giai đoạn 5: Giao thức Hai Truy vấn Z3 (Two-Query Z3 Protocol)}
 \label{sec:two_query_protocol}
 
 Với mỗi claim đã được neo, hệ thống xét các đường đi tới nút đích. Gọi $R_\pi(s_0,s)$ là quan hệ từ trạng thái đầu vào $s_0$ đến trạng thái $s$ ngay trước câu lệnh đích trên đường $\pi$. Ký hiệu $A_\pi$ là ràng buộc tiền điều kiện mà bộ sinh nghĩa vụ đưa vào cả hai truy vấn. Hiện tại, mã đánh giá biểu thức tiền điều kiện trong môi trường ký hiệu tại đích. Để diễn giải nó là tiền điều kiện trên đầu vào, cần bảo đảm các tên được tham chiếu tại đích vẫn biểu diễn giá trị đầu vào tương ứng.
@@ -181,7 +155,7 @@ Khi kết quả là \texttt{SAT}, hệ thống lấy mô hình để xây dựng
 \subsection{Tổng hợp theo claim}
 Nếu mọi đường được xét đều vô nghiệm ở truy vấn khả đạt, hệ thống kết luận \texttt{UNREACHABLE} khi đã bao phủ đầy đủ các đường tới nút đích. Nếu ít nhất một đường có nghiệm và truy vấn thứ hai vô nghiệm trên mọi đường có nghiệm, hệ thống có thể kết luận \texttt{VERIFIED} khi độ bao phủ đầy đủ hoặc khi có bản tóm lược vòng lặp đủ để bảo đảm độ bao phủ. Khi chỉ có một tiền tố duỗi vòng lặp hữu hạn và chưa đủ bằng chứng, hệ thống trả về \texttt{UNKNOWN\_TIMEOUT}.
 
-\section{Giai đoạn 7: Tổng hợp và Kiểm chứng Bất biến Vòng lặp Quy nạp}
+\section{Giai đoạn 6: Tổng hợp và Kiểm chứng Bất biến Vòng lặp Quy nạp}
 \label{sec:loop_invariant_synthesis_method}
 
 Đối với các chương trình chứa vòng lặp không thể xác định cận lặp tĩnh, việc duỗi vòng lặp sẽ dẫn đến kết quả \texttt{UNKNOWN\_TIMEOUT}. Để đạt được kết luận \texttt{VERIFIED} đầy đủ, mô-đun \texttt{LoopInvariantGenerator} kích hoạt quy trình sinh và kiểm chứng bất biến:
@@ -218,7 +192,7 @@ Hệ thống chỉ dùng bản tóm lược khi đoạn từ cửa thoát đến
 \textbf{Đích ở đầu hoặc thân vòng lặp.}
 Benchmark bật \texttt{enable\_loop\_target\_invariants}. Backend có đường kiểm chứng riêng cho câu lệnh đích thuộc vòng lặp. Nó xét trạng thái đầu vòng, quan hệ chuyển qua mỗi lượt và các guard trên đường đến đích. Với đích là guard của vòng lặp, cần xét cả lần kiểm tra điều kiện cuối cùng. Backend dùng quy nạp hoặc Z3/Spacer khi mã hóa phù hợp. Nếu chưa chứng minh được và chưa có phản ví dụ chạy lại được, phán quyết có thể giữ ở trạng thái chưa kết luận.
 
-\section{Giai đoạn 8: Replay Phản ví dụ trên CPython và Tổng hợp Verdict}
+\section{Giai đoạn 7: Replay Phản ví dụ trên CPython và Tổng hợp Verdict}
 \label{sec:replay_and_retrospective_feedback}
 
 Khi Z3 phát ra phán quyết \texttt{COUNTEREXAMPLE}, hệ thống kích hoạt tầng kiểm tra chéo thực nghiệm trên trình thông dịch CPython trước khi chốt kết quả cho câu nguồn.
@@ -243,7 +217,7 @@ Lượt benchmark tắt vòng phản hồi sửa claim sau phản ví dụ của
 \label{sec:tcb_soundness}
 
 \begin{definition}[Trusted Computing Base -- TCB]
-Cơ sở tính toán tin cậy của hệ thống kiểm chứng bao gồm: (1) Trình phân tích cú pháp Python chuẩn (\texttt{ast}); (2) Bộ lọc Safe Subset; (3) Bộ thực thi ký hiệu SSA; (4) Cổng neo Anchor Gate; (5) Trình giải Z3 SMT; và (6) Trình thông dịch CPython.
+Cơ sở tính toán tin cậy của hệ thống kiểm chứng bao gồm: (1) Trình phân tích cú pháp Python chuẩn (\texttt{ast}); (2) Bộ thực thi ký hiệu SSA; (3) Cổng neo Anchor Gate cùng bộ kiểm tra biểu thức (\texttt{shared/expressions.py}); (4) Trình giải Z3 SMT; và (5) Trình thông dịch CPython.
 \end{definition}
 
 \begin{theorem}[Tính đúng đắn tương đối của nghĩa vụ kiểm chứng]

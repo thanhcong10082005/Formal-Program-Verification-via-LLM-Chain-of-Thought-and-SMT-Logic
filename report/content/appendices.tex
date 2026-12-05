@@ -1,12 +1,12 @@
 \appendix
 
-\chapter{Đặc tả Văn phạm Chi tiết của Tập con An toàn (Safe Subset)}
+\chapter{Đặc tả Văn phạm Tập con Python được Mô hình hóa}
 \label{app:safe_subset_grammar}
 
-Phụ lục này cung cấp toàn văn đặc tả ngữ pháp hình thức theo dạng Chuẩn Backus-Naur Mở rộng (Extended Backus-Naur Form -- EBNF) của tập con ngôn ngữ Python QF-LIA được hỗ trợ bởi hệ thống, cùng bảng ánh xạ ngữ nghĩa hình thức tương ứng sang lý thuyết SMT.
+Phụ lục này cung cấp đặc tả ngữ pháp rút gọn theo dạng Chuẩn Backus-Naur Mở rộng (Extended Backus-Naur Form -- EBNF) của tập con Python được trình thực thi ký hiệu và bộ kiểm tra biểu thức hỗ trợ, cùng bảng ánh xạ ngữ nghĩa tương ứng sang lý thuyết SMT.
 
 \section{Ngữ pháp EBNF}
-\begin{lstlisting}[language=Python, caption={Văn phạm EBNF rút gọn của Safe Subset}]
+\begin{lstlisting}[language=Python, caption={Văn phạm EBNF rút gọn của tập con Python được mô hình hóa}]
 program      ::= function_def | stmt_list
 function_def ::= "def" NAME "(" [param_list] ")" ["->" type] ":" suite
 param_list   ::= param ("," param)*
@@ -48,8 +48,8 @@ NAME         ::= [a-zA-Z_][a-zA-Z0-9_]*
 \end{lstlisting}
 Trong quy tắc \texttt{term}, phép nhân yêu cầu ít nhất một toán hạng là hằng số nguyên, còn phép chia sàn (\texttt{//}) và lấy dư (\texttt{\%}) yêu cầu số chia là hằng số nguyên khác $0$.
 
-\section{Bảng Ánh xạ Ngữ nghĩa sang Lý thuyết SMT (QF-LIA)}
-Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương từ các cấu trúc cú pháp của Safe Subset sang các toán tử của logic SMT-LIB2 trong Z3.
+\section{Bảng Ánh xạ Ngữ nghĩa sang Lý thuyết SMT}
+Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương từ các cấu trúc cú pháp Python được hỗ trợ sang các toán tử của logic SMT-LIB2 trong Z3.
 
 \begin{table}[H]
 \centering
@@ -77,7 +77,7 @@ Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương
 \texttt{if B ...} & \texttt{(ite [[B]] path\_then path\_else)} & Hội tụ luồng điều khiển SSA \\
 \hline
 \end{tabular}
-\caption{Bảng ánh xạ ngữ nghĩa giữa Python Safe Subset và SMT-LIB2}
+\caption{Bảng ánh xạ ngữ nghĩa giữa tập con Python được mô hình hóa và SMT-LIB2}
 \label{tab:semantic_mapping_smt}
 \end{table}
 

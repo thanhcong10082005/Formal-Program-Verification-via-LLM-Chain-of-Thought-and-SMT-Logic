@@ -18,8 +18,8 @@
 <rect x="50" y="815" width="1720" height="430" rx="12" fill="none" stroke="#a9b5c5" stroke-width="1.7" stroke-dasharray="9 6"/>
 <text x="310" y="840.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#40546f">D. KIỂM CHỨNG HÌNH THỨC &amp; CHỨNG CỨ</text>
 <rect x="80.0" y="229.0" width="480" height="92" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
-<text x="320" y="261.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">1. Safe Subset &amp; AST Canonicalization</text>
-<text x="320" y="289.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Lọc cú pháp · NodeId (hàm · dòng · cột · loại)</text>
+<text x="320" y="261.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">1. Parse AST &amp; Canonicalization</text>
+<text x="320" y="289.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Phân tích AST · NodeId (hàm · dòng · cột · loại)</text>
 <rect x="80.0" y="392.0" width="480" height="106" rx="10" fill="#fff2f2" stroke="#a92c2c" stroke-width="2.3" stroke-dasharray=""/>
 <text x="320" y="417.0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="#171717">2. Trusted Symbolic Executor</text>
 <text x="320" y="445.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="normal" fill="#171717">Trạng thái SSA · điều kiện đường đi</text>

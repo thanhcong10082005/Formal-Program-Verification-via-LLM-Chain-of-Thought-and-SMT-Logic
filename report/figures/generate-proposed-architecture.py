@@ -98,7 +98,7 @@ group(50, 605, 1720, 140, "C. CỔNG NEO AST (AST ANCHOR GATE)", title_x=1415)
 group(50, 815, 1720, 430, "D. KIỂM CHỨNG HÌNH THỨC & CHỨNG CỨ", title_x=310)
 
 # Block A
-box(320, 275, 480, 92, ["1. Safe Subset & AST Canonicalization", "Lọc cú pháp · NodeId (hàm · dòng · cột · loại)"], "trusted", 22)
+box(320, 275, 480, 92, ["1. Parse AST & Canonicalization", "Phân tích AST · NodeId (hàm · dòng · cột · loại)"], "trusted", 22)
 box(320, 445, 480, 106, ["2. Trusted Symbolic Executor", "Trạng thái SSA · điều kiện đường đi", "Quan hệ chuyển trạng thái Rπ"], "trusted", 22)
 
 # Block B
