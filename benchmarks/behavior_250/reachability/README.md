@@ -20,7 +20,36 @@ phản ánh cả quy ước prompt và thay đổi kích thước batch.
 106 `UNKNOWN`. Có đúng 17 câu đổi từ `UNKNOWN` sang `FALSE`, tất cả có lý do
 `UNREACHABLE`. Mã băm 750 câu và vị từ tham chiếu khớp benchmark gốc.
 
-## Chạy lại
+## Kết quả
+
+Tất cả phương pháp có 750 dự đoán. Điểm chính của thí nghiệm này tính trên
+644 câu có nhãn xác định. Cột 627 giữ cùng tập câu cho hai lượt chạy.
+
+| Phương pháp | Đúng cũ / 627 | Đúng mới / 627 | Đúng / 644 | Sai / 644 | Chưa kết luận / 644 | Bác bỏ / 17 câu không khả đạt |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Proposed | 577 | 577 | 594 | 6 | 44 | 17 |
+| LLM judge trực tiếp | 465 | 462 | 469 | 172 | 3 | 7 |
+| LLM judge kèm trace | 487 | 479 | 482 | 145 | 17 | 3 |
+| ETF | 308 | 417 | 422 | 186 | 36 | 5 |
+| ReFEree | 426 | 444 | 448 | 175 | 21 | 4 |
+| G-Eval | 441 | 396 | 397 | 169 | 78 | 1 |
+
+Xem [đối chiếu hai lượt](comparison.json), [điểm chi tiết](scores.json) và
+[dự đoán](predictions/). Có thể chấm lại từ dữ liệu đã lưu mà không gọi API.
+
+```bash
+bench=benchmarks/behavior_250
+exp="$bench/reachability"
+mkdir -p results
+python tools/score_cot_behavior.py "$exp/predictions/judges.json" \
+  "$bench/reference/expressions.json" results/reachability_scores.json \
+  --precomputed-labels "$exp/reference_labels.json" \
+  --etf "$exp/predictions/etf.json" --referee "$exp/predictions/referee.json" \
+  --geval "$exp/predictions/geval.json"
+cmp results/reachability_scores.json "$exp/scores.json"
+```
+
+## Chạy mới
 
 Chạy từ thư mục gốc, với package đã cài và cấu hình TokenLab đặt trong môi
 trường hoặc `.env`. ETF dùng bản checkout upstream có revision được ghim trong

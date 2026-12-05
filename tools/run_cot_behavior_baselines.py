@@ -126,12 +126,21 @@ def judge_batch(client, cases, with_trace, out):
         reply["error"] = "Invalid sentence IDs"
     save(path, reply)
     if "error" in reply:
-        if len(cases) == 1:
+        if len(cases) > 1:
+            middle = len(cases) // 2
+            return judge_batch(client, cases[:middle], with_trace, out) | judge_batch(
+                client, cases[middle:], with_trace, out
+            )
+        case = cases[0]
+        if len(case["sentences"]) == 1:
             raise ValueError(f"{method}: missing judgments for {list(payload)}")
-        middle = len(cases) // 2
-        return judge_batch(client, cases[:middle], with_trace, out) | judge_batch(
-            client, cases[middle:], with_trace, out
-        )
+        verdicts = {}
+        for step, sentence in case["sentences"].items():
+            case_id = f"{case['id']}_{step}"
+            single = {**case, "id": case_id, "sentences": {step: sentence}}
+            verdicts.update(judge_batch(client, [single], with_trace, out)[case_id])
+        reply = {"data": {case["id"]: verdicts}}
+        save(path, reply)
     print(method, list(payload), flush=True)
     return reply["data"]
 

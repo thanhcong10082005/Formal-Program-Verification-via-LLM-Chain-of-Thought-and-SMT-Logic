@@ -23,7 +23,14 @@ from run_cot_pilot import (
 )
 
 ETF_REVISION = "e1fba184f38d0b751e5d1bdf770a663d361923d9"
-ETF_LABELS = {"C": "CORRECT", "I": "INCORRECT", "?": "IRRELEVANT"}
+ETF_LABELS = {
+    "C": "CORRECT",
+    "I": "INCORRECT",
+    "?": "IRRELEVANT",
+    "CORRECT": "CORRECT",
+    "INCORRECT": "INCORRECT",
+    "IRRELEVANT": "IRRELEVANT",
+}
 
 
 def upstream_prompt(checkout):
@@ -158,26 +165,52 @@ def assess_batch(client, programs, template, output):
                 retry.append(program)
                 continue
             labels_by_pair = {pair: ETF_LABELS[label] for pair, label in labels.items()}
-        for step, row in rows.items():
-            labels = {e: labels_by_pair[f"{step}/{e}"] for e in row["entities"]}
-            row["entity_labels"] = labels
-            if "INCORRECT" in labels.values():
-                row["etf"] = "FALSE"
-            elif labels and all(v == "CORRECT" for v in labels.values()):
-                row["etf"] = "TRUE"
-        result = {"program": program, "rows": rows}
-        save(path, result)
-        results[program] = result
+        results[program] = save_program(path, program, rows, labels_by_pair)
     if retry:
         if len(programs) == 1:
-            raise ValueError(f"{programs[0][0]}: invalid ETF entity judgments")
-        remaining = [item for item in programs if item[0] in retry]
-        middle = (len(remaining) + 1) // 2
-        print(f"ETF retrying {len(retry)} incomplete programs", flush=True)
-        for group in (remaining[:middle], remaining[middle:]):
-            if group:
-                results.update(assess_batch(client, group, template, output))
+            program = retry[0]
+            path, rows = pending[program]
+            case = payload[program]
+            labels_by_pair = {}
+            for pair, check in case["pairs"].items():
+                single = ask(
+                    client,
+                    instruction
+                    + "\n"
+                    + REACHABILITY_RULE
+                    + " Use INCORRECT for an unreachable line or a contradicting visit, "
+                    "CORRECT for a supported description of the entity, or IRRELEVANT "
+                    "when irrelevant or uncertain. Put that label under the exact pair ID.\n"
+                    + json.dumps({"code": case["code"], "pairs": {pair: check}}),
+                    "verification",
+                    [pair],
+                    validate=lambda label: isinstance(label, str) and label in ETF_LABELS,
+                )
+                if single.get("error"):
+                    raise ValueError(f"{program}: invalid ETF judgment for {pair}")
+                labels_by_pair[pair] = ETF_LABELS[single["data"][pair]]
+            results[program] = save_program(path, program, rows, labels_by_pair)
+        else:
+            remaining = [item for item in programs if item[0] in retry]
+            middle = (len(remaining) + 1) // 2
+            print(f"ETF retrying {len(retry)} incomplete programs", flush=True)
+            for group in (remaining[:middle], remaining[middle:]):
+                if group:
+                    results.update(assess_batch(client, group, template, output))
     return results
+
+
+def save_program(path, program, rows, labels_by_pair):
+    for step, row in rows.items():
+        labels = {entity: labels_by_pair[f"{step}/{entity}"] for entity in row["entities"]}
+        row["entity_labels"] = labels
+        if "INCORRECT" in labels.values():
+            row["etf"] = "FALSE"
+        elif labels and all(label == "CORRECT" for label in labels.values()):
+            row["etf"] = "TRUE"
+    result = {"program": program, "rows": rows}
+    save(path, result)
+    return result
 
 
 def main():
