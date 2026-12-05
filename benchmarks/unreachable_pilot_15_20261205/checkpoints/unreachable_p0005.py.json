@@ -1,0 +1,45 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 3, k equals _initial_k.",
+        "expression": "k == _initial_k"
+      },
+      "2": {
+        "text": "Before every execution of line 4, even_v equals 2 times k.",
+        "expression": "even_v == 2 * k"
+      },
+      "3": {
+        "text": "Line 5 is unreachable.",
+        "expression": "False"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 3, k equals _initial_k.\",\n      \"expression\": \"k == _initial_k\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 4, even_v equals 2 times k.\",\n      \"expression\": \"even_v == 2 * k\"\n    },\n    \"3\": {\n      \"text\": \"Line 5 is unreachable.\",\n      \"expression\": \"False\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "k is equal to _initial_k",
+      "2": "even_v is equal to 2 times k"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"k is equal to _initial_k\",\n    \"2\": \"even_v is equal to 2 times k\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source and reverse statements are semantically identical, asserting that the variable k holds the value of _initial_k."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source and reverse statements are semantically identical, asserting that even_v is the product of 2 and k."
+      }
+    },
+    "raw": "{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source and reverse statements are semantically identical, asserting that the variable k holds the value of _initial_k.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source and reverse statements are semantically identical, asserting that even_v is the product of 2 and k.\"\n    }\n  }\n}"
+  }
+}

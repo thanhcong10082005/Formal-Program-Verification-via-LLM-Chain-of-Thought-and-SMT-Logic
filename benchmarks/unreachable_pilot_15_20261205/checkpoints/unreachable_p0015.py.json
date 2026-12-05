@@ -1,0 +1,45 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 4, x is less than or equal to 3.",
+        "expression": "x <= 3"
+      },
+      "2": {
+        "text": "Before every execution of line 4, y is less than or equal to 5.",
+        "expression": "y <= 5"
+      },
+      "3": {
+        "text": "Line 5 is unreachable.",
+        "expression": "False"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 4, x is less than or equal to 3.\",\n      \"expression\": \"x <= 3\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 4, y is less than or equal to 5.\",\n      \"expression\": \"y <= 5\"\n    },\n    \"3\": {\n      \"text\": \"Line 5 is unreachable.\",\n      \"expression\": \"False\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "x is less than or equal to 3",
+      "2": "y is less than or equal to 5"
+    },
+    "raw": "{\n    \"sentences\": {\n        \"1\": \"x is less than or equal to 3\",\n        \"2\": \"y is less than or equal to 5\"\n    }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source and reverse statements are identical in meaning and wording."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source and reverse statements are identical in meaning and wording."
+      }
+    },
+    "raw": "{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source and reverse statements are identical in meaning and wording.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source and reverse statements are identical in meaning and wording.\"\n    }\n  }\n}"
+  }
+}

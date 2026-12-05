@@ -1,0 +1,2005 @@
+{
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "input_domain": [
+    -12,
+    12
+  ],
+  "generation_mode": "joint_values",
+  "generation_stage": "joint_values_v3",
+  "guided_cot": false,
+  "value_cot": false,
+  "fixed_anchors": false,
+  "loop_target_invariants": true,
+  "alignment_mode": "strict",
+  "programs": {
+    "unreachable/p0001.py": {
+      "program": "unreachable/p0001.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 3, a is not greater than 10 or a is not less than 5.",
+          "initial_expression": "(not (a > 10)) or (not (a < 5))",
+          "kind": "STATE",
+          "line": 3,
+          "property": "a is not greater than 10 or a is not less than 5.",
+          "expression": "(not (a > 10)) or (not (a < 5))",
+          "back_translation": "not (a is greater than 10) or not (a is less than 5)",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source 'a is not greater than 10 or a is not less than 5' is logically equivalent to the reverse 'not (a is greater than 10) or not (a is less than 5)'. Both express the disjunction of the negations."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "(not (a > 10)) or (not (a < 5))",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.7220407500863075,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Line 4 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 4,
+          "property": "Line 4 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Before every execution of line 3, if a is greater than 10 then a is not less than 5.",
+          "initial_expression": "(not (a > 10)) or (not (a < 5))",
+          "kind": "STATE",
+          "line": 3,
+          "property": "if a is greater than 10 then a is not less than 5.",
+          "expression": "(not (a > 10)) or (not (a < 5))",
+          "back_translation": "not (a is greater than 10) or not (a is less than 5)",
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "reason": "The source is a conditional 'if P then Q' (equivalent to 'not P or Q'). The reverse is 'not P or not Q'. These are not equivalent. For example, if a=3, source is true (3>10 is false, so implication holds; 3<5 is true, so 'not less than 5' is false, but implication False->False is True). Wait, let's re-evaluate. Source: (a>10) -> (a>=5). Reverse: (a<=10) or (a>=5). If a=3: Source: 3>10 is False, so implication is True. Reverse: 3<=10 is True, so disjunction is True. If a=12: Source: 12>10 is True, 12<5 is False, so 'not less than 5' is True. Implication True->True is True. Reverse: 12<=10 is False, 12>=5 is True. Disjunction True. If a=7: Source: 7>10 False -> True. Reverse: 7<=10 True. Let's look for a distinction. Source: ~(a>10) OR (a>=5). Reverse: ~(a>10) OR ~(a<5) which is ~(a>10) OR (a>=5). They are actually equivalent? No. 'a is not less than 5' means a >= 5. 'not (a is less than 5)' means a >= 5. So reverse is ~(a>10) OR (a>=5). Source is (a>10) -> (a>=5) which is ~(a>10) OR (a>=5). They are equivalent. Wait, the prompt says 'a is not less than 5' in source, and 'not (a is less than 5)' in reverse. These are the same. So 3 should be equivalent? Let's re-read carefully. Source: 'if a is greater than 10 then a is not less than 5'. Reverse: 'not (a is greater than 10) or not (a is less than 5)'. 'not (a is less than 5)' is 'a >= 5'. 'a is not less than 5' is 'a >= 5'. So Source = ~P OR Q. Reverse = ~P OR ~R where R is 'a < 5'. But Q is 'not R'. So Reverse = ~P OR Q. They are equivalent. Why did I think otherwise? Ah, 'not (a is less than 5)' is the negation of 'a < 5'. 'a is not less than 5' is also the negation of 'a < 5'. So they are the same. Thus 3 is also equivalent. Let me double check 'same_polarity'. In 'if P then Q', Q is in positive polarity relative to the implication structure? No, polarity usually refers to negation. Here, no extra negations are introduced or removed that change the truth value. So 3 is also equivalent. Wait, is there a subtle scope issue? 'a is not less than 5' vs 'not (a is less than 5)'. These are semantically identical. So both 1 and 3 preserve meaning."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_nli_only": "UNDECIDED",
+          "text_with_fallback": "UNDECIDED",
+          "text_with_fix": "UNDECIDED",
+          "blind_expression": "(a > 10) => (a >= 5)",
+          "fallback": {
+            "status": "INVALID_OR_MISSING"
+          }
+        }
+      },
+      "blind": {
+        "3": "(a > 10) => (a >= 5)"
+      },
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0003.py": {
+      "program": "unreachable/p0003.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 5, if a is less than b then b is not less than c or c is not less than or equal to a.",
+          "initial_expression": "(not (a < b)) or (not (b < c)) or (not (c <= a))",
+          "kind": "STATE",
+          "line": 5,
+          "property": "if a is less than b then b is not less than c or c is not less than or equal to a.",
+          "expression": "(not (a < b)) or (not (b < c)) or (not (c <= a))",
+          "back_translation": "(not (a < b)) or (not (b < c)) or (not (c <= a))",
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "reason": "The source is an implication: (a < b) -> ((b < c) is false) OR ((c <= a) is false). This is logically equivalent to (a < b) -> (b >= c OR c > a). The reverse is a disjunction: (a >= b) OR (b >= c) OR (c > a). These are not equivalent. For example, if a=1, b=2, c=1: Source: (1<2) is true, so we check (2<1) false OR (1<=1) true -> True. Reverse: (1>=2) false OR (2<1) false OR (1<=1) true -> True. But if a=1, b=2, c=3: Source: (1<2) true, check (2<3) true OR (3<=1) false -> (true OR false) is true, so implication holds? Wait. Source: P -> (Q or R). If P is true, Q or R must be true. Here Q=(b<c), R=(not c<=a). Source: if a<b then (b>=c or c>a). Reverse: a>=b or b>=c or c>a. Let a=1, b=2, c=3. Source: 1<2 is true. Consequent: 2<3 (true) or 3<=1 (false). True or False = True. So Source is True. Reverse: 1>=2 (F) or 2>=3 (F) or 3>1 (T). True. Let a=3, b=2, c=1. Source: 3<2 is false, so implication is True. Reverse: 3>=2 (T) or ... -> True. Let a=1, b=3, c=2. Source: 1<3 true. Consequent: 3<2 (F) or 2<=1 (F). F or F = F. So Source is False. Reverse: 1>=3 (F) or 3>=2 (T) or 2>1 (T). True. So Source=False, Reverse=True. Thus source does not imply reverse. Conversely, let a=2, b=1, c=3. Source: 2<1 false -> True. Reverse: 2>=1 (T) -> True. Let a=1, b=2, c=1. Source: 1<2 true. Consequent: 2<1 (F) or 1<=1 (T) -> T. Source True. Reverse: 1>=2 (F) or 2<1 (F) or 1<=1 (T) -> T. Consider a=2, b=3, c=1. Source: 2<3 true. Consequent: 3<1 (F) or 1<=2 (T) -> T. Source True. Reverse: 2>=3 (F) or 3<1 (F) or 1<=2 (T) -> T. We found a case where Source=F and Reverse=T (a=1,b=3,c=2). So source_implies_reverse is False. Is there a case where Source=T and Reverse=F? Reverse is F only if a<b AND b<c AND c>a. This implies a<b<c<a, which is impossible. So Reverse is always True? No. Reverse is (not a<b) or (not b<c) or (not c<=a). This is equivalent to a>=b OR b>=c OR c>a. If a=1, b=2, c=3. a<b (T), b<c (T), c<=a (F). So not c<=a is T. Reverse is T. If a=3, b=2, c=1. a<b (F). Reverse is T. It seems Reverse is a tautology? No. a=1, b=2, c=1.5. a<b (T). b<c (2<1.5 F). c<=a (1.5<=1 F). So not b<c is T. Reverse T. Actually, the reverse formula is (a >= b) OR (b >= c) OR (c > a). By trichotomy/total order properties, is this always true? If a<b and b<c and c<=a, we have a contradiction. So the negation of the reverse is (a<b) AND (b<c) AND (c>a). This is a cycle, impossible in standard ordering. So Reverse is a tautology (always true). The Source is not a tautology (e.g., a=1, b=3, c=2 makes it false). Since Reverse is always true, Source implies Reverse is True (False implies True is True, True implies True is True). But Reverse implies Source is False (True implies False is False). Wait, my previous analysis of Source=F, Reverse=T means Reverse does not imply Source. Source implies Reverse? If Source is False, Reverse is True. If Source is True, Reverse is True. So Source implies Reverse is True. Reverse implies Source is False. Same polarity? Source can be false, Reverse is always true. So different polarity. Same scope? No, one is contingent, one is tautological."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_nli_only": "UNDECIDED",
+          "text_with_fallback": "UNDECIDED",
+          "text_with_fix": "UNDECIDED",
+          "blind_expression": "(a < b) => ((not (b < c)) or (not (c <= a)))",
+          "fallback": {
+            "status": "INVALID_OR_MISSING"
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 5, a is not greater than b.",
+          "initial_expression": "a <= b",
+          "kind": "STATE",
+          "line": 5,
+          "property": "a is not greater than b.",
+          "expression": "a <= b",
+          "back_translation": "a <= b",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "In standard real or integer arithmetic, 'a is not greater than b' is logically equivalent to 'a <= b'. They preserve the same meaning, polarity, and scope."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "COUNTEREXAMPLE",
+          "text_with_fallback": "COUNTEREXAMPLE",
+          "text_with_fix": "COUNTEREXAMPLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "a <= b",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@If:L5:C4#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_3683165775163414877_b": -1,
+                "_state_3683165775163414877_a": 0,
+                "_state_3683165775163414877_c": 0,
+                "_state_3683165775163414877__initial_c": 0,
+                "_initial_a": 0,
+                "_initial_b": -1,
+                "_initial_c": 0,
+                "_state_3683165775163414877__initial_a": 0,
+                "_state_3683165775163414877__initial_b": -1
+              },
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 0,
+              "replay_failing_state": {
+                "_initial_a": 0,
+                "_initial_b": -1,
+                "_initial_c": 0,
+                "a": 0,
+                "b": -1,
+                "c": 0
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 1.2777908705174923,
+              "valid_ms": 1.2718746438622475
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Line 6 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 6,
+          "property": "Line 6 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {
+        "1": "(a < b) => ((not (b < c)) or (not (c <= a)))"
+      },
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0007.py": {
+      "program": "unreachable/p0007.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 3, n is in the range [-12, 12].",
+          "initial_expression": "-12 <= n <= 12",
+          "kind": "STATE",
+          "line": 3,
+          "property": "n is in the range [-12, 12].",
+          "expression": "-12 <= n <= 12",
+          "back_translation": "-12 is less than or equal to n and n is less than or equal to 12",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source statement 'n is in the range [-12, 12]' is mathematically equivalent to the reverse statement '-12 <= n and n <= 12'. Both assert the same bounds on n without any change in polarity or scope."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "-12 <= n <= 12",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.306499984115362,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 4, r equals n modulo 5.",
+          "initial_expression": "r == n % 5",
+          "kind": "STATE",
+          "line": 4,
+          "property": "r equals n modulo 5.",
+          "expression": "r == n % 5",
+          "back_translation": "r is equal to n modulo 5",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source 'r equals n modulo 5' and the reverse 'r is equal to n modulo 5' are semantically identical. The phrasing difference ('equals' vs 'is equal to') does not alter the meaning, polarity, or scope."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "r == n % 5",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.5610408261418343,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Line 5 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "property": "Line 5 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0005.py": {
+      "program": "unreachable/p0005.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 3, k equals _initial_k.",
+          "initial_expression": "k == _initial_k",
+          "kind": "STATE",
+          "line": 3,
+          "property": "k equals _initial_k.",
+          "expression": "k == _initial_k",
+          "back_translation": "k is equal to _initial_k",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are semantically identical, asserting that the variable k holds the value of _initial_k."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "k == _initial_k",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.6677905805408955,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 4, even_v equals 2 times k.",
+          "initial_expression": "even_v == 2 * k",
+          "kind": "STATE",
+          "line": 4,
+          "property": "even_v equals 2 times k.",
+          "expression": "even_v == 2 * k",
+          "back_translation": "even_v is equal to 2 times k",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are semantically identical, asserting that even_v is the product of 2 and k."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "even_v == 2 * k",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.3832496479153633,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Line 5 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "property": "Line 5 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0012.py": {
+      "program": "unreachable/p0012.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 4, x is less than zero.",
+          "initial_expression": "x < 0",
+          "kind": "STATE",
+          "line": 4,
+          "property": "x is less than zero.",
+          "expression": "x < 0",
+          "back_translation": "x is less than 0",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The phrases 'less than zero' and 'less than 0' are semantically identical in standard arithmetic contexts. No meaning is lost or added."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "x < 0",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.3640839606523514,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 6, x is greater than 100.",
+          "initial_expression": "x > 100",
+          "kind": "STATE",
+          "line": 6,
+          "property": "x is greater than 100.",
+          "expression": "x > 100",
+          "back_translation": "x is greater than 100",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The phrases 'greater than 100' and 'greater than 100' are identical. No meaning is lost or added."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "x > 100",
+            "status": "UNREACHABLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Before every execution of line 9, c is not less than zero and c is not greater than 100.",
+          "initial_expression": "(not (c < 0)) and (not (c > 100))",
+          "kind": "STATE",
+          "line": 9,
+          "property": "c is not less than zero and c is not greater than 100.",
+          "expression": "(not (c < 0)) and (not (c > 100))",
+          "back_translation": "not (c is less than 0) and not (c is greater than 100)",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source 'c is not less than zero and c is not greater than 100' is logically equivalent to the reverse 'not (c is less than 0) and not (c is greater than 100)'. The negation scopes over the same predicates, and 'zero' is equivalent to '0'. No meaning is lost or added."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "(not (c < 0)) and (not (c > 100))",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.7171666733920574,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0009.py": {
+      "program": "unreachable/p0009.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 4, x is negative.",
+          "initial_expression": "x < 0",
+          "kind": "STATE",
+          "line": 4,
+          "property": "x is negative.",
+          "expression": "x < 0",
+          "back_translation": "x is less than 0",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The terms 'negative' and 'less than 0' are mathematically equivalent for real numbers. There is no loss or addition of meaning."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "x < 0",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.4058328233659267,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 7, ax is non-negative.",
+          "initial_expression": "ax >= 0",
+          "kind": "STATE",
+          "line": 7,
+          "property": "ax is non-negative.",
+          "expression": "ax >= 0",
+          "back_translation": "ax is greater than or equal to 0",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The terms 'non-negative' and 'greater than or equal to 0' are mathematically equivalent. There is no loss or addition of meaning."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "ax >= 0",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L7:C4#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.6753749698400497,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Line 8 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 8,
+          "property": "Line 8 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L8:C8#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0015.py": {
+      "program": "unreachable/p0015.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 4, x is less than or equal to 3.",
+          "initial_expression": "x <= 3",
+          "kind": "STATE",
+          "line": 4,
+          "property": "x is less than or equal to 3.",
+          "expression": "x <= 3",
+          "back_translation": "x is less than or equal to 3",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are identical in meaning and wording."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "COUNTEREXAMPLE",
+          "text_with_fallback": "COUNTEREXAMPLE",
+          "text_with_fix": "COUNTEREXAMPLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "x <= 3",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_9160754531739508085_x": 4,
+                "_state_9160754531739508085_y": 0,
+                "_state_9160754531739508085__initial_x": 4,
+                "_initial_y": 0,
+                "_initial_x": 4,
+                "_state_9160754531739508085__initial_y": 0
+              },
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 0,
+              "replay_failing_state": {
+                "_initial_x": 4,
+                "_initial_y": 0,
+                "x": 4,
+                "y": 0
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 1.1095418594777584,
+              "valid_ms": 1.0904166847467422
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 4, y is less than or equal to 5.",
+          "initial_expression": "y <= 5",
+          "kind": "STATE",
+          "line": 4,
+          "property": "y is less than or equal to 5.",
+          "expression": "y <= 5",
+          "back_translation": "y is less than or equal to 5",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are identical in meaning and wording."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "COUNTEREXAMPLE",
+          "text_with_fallback": "COUNTEREXAMPLE",
+          "text_with_fix": "COUNTEREXAMPLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "y <= 5",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_9160754531739508085_x": 0,
+                "_state_9160754531739508085_y": 6,
+                "_state_9160754531739508085__initial_x": 0,
+                "_initial_y": 6,
+                "_initial_x": 0,
+                "_state_9160754531739508085__initial_y": 6
+              },
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 0,
+              "replay_failing_state": {
+                "_initial_x": 0,
+                "_initial_y": 6,
+                "x": 0,
+                "y": 6
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 1.1198753491044044,
+              "valid_ms": 1.1077090166509151
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Line 5 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "property": "Line 5 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0018.py": {
+      "program": "unreachable/p0018.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 4, s1 equals a plus b.",
+          "initial_expression": "s1 == a + b",
+          "kind": "STATE",
+          "line": 4,
+          "property": "s1 equals a plus b.",
+          "expression": "s1 == a + b",
+          "back_translation": "s1 is equal to a plus b",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The reverse is a direct paraphrase of the source with identical meaning."
+          },
+          "nli_pass": true,
+          "aligned": null,
+          "text_nli_only": "UNDECIDED",
+          "text_with_fallback": "UNDECIDED",
+          "text_with_fix": "UNDECIDED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "s1 == a + b",
+            "status": "UNSUPPORTED",
+            "kind": "STATE",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "Claim rejected by Anchor Gate (UNSUPPORTED)",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 8, s2 equals u plus v.",
+          "initial_expression": "s2 == u + v",
+          "kind": "STATE",
+          "line": 8,
+          "property": "s2 equals u plus v.",
+          "expression": "s2 == u + v",
+          "back_translation": "s2 is equal to u plus v",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The reverse is a direct paraphrase of the source with identical meaning."
+          },
+          "nli_pass": true,
+          "aligned": null,
+          "text_nli_only": "UNDECIDED",
+          "text_with_fallback": "UNDECIDED",
+          "text_with_fix": "UNDECIDED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "s2 == u + v",
+            "status": "UNSUPPORTED",
+            "kind": "STATE",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "Claim rejected by Anchor Gate (UNSUPPORTED)",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Before every execution of line 9, if s1 is not equal to s2 then the condition s1 != s2 holds.",
+          "initial_expression": "(not (s1 != s2)) or (s1 != s2)",
+          "kind": "STATE",
+          "line": 9,
+          "property": "if s1 is not equal to s2 then the condition s1 != s2 holds.",
+          "expression": "(not (s1 != s2)) or (s1 != s2)",
+          "back_translation": "not (s1 is not equal to s2) or s1 is not equal to s2",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source states 'if P then P', which is logically equivalent to 'not P or P'. Both express a tautology with the same logical components and scope."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "(not (s1 != s2)) or (s1 != s2)",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.2027500197291374,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0023.py": {
+      "program": "unreachable/p0023.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 3, n is an integer in [-12, 12].",
+          "initial_expression": "-12 <= n <= 12",
+          "kind": "STATE",
+          "line": 3,
+          "property": "n is an integer in [-12, 12].",
+          "expression": "-12 <= n <= 12",
+          "back_translation": "-12 is less than or equal to n and n is less than or equal to 12",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source statement 'n is an integer in [-12, 12]' is mathematically equivalent to '-12 <= n <= 12' assuming n is an integer. The reverse statement explicitly writes out the inequality bounds. Both assert the same range and integer constraint."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "-12 <= n <= 12",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.014417201280594,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 7, ok equals 1.",
+          "initial_expression": "ok == 1",
+          "kind": "STATE",
+          "line": 7,
+          "property": "ok equals 1.",
+          "expression": "ok == 1",
+          "back_translation": "ok is equal to 1",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source 'ok equals 1' and the reverse 'ok is equal to 1' are semantically identical statements asserting the value of ok."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "ok == 1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L7:C4#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.9841670766472816,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Line 8 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 8,
+          "property": "Line 8 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L8:C8#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "arithmetic/p0026.py": {
+      "program": "arithmetic/p0026.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 3, n equals _initial_n.",
+          "initial_expression": "n == _initial_n",
+          "kind": "STATE",
+          "line": 3,
+          "property": "n equals _initial_n.",
+          "expression": "n == _initial_n",
+          "back_translation": "n is equal to _initial_n",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are semantically identical, asserting that n equals _initial_n."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L3",
+            "claim_text": "n == _initial_n",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L3:C4#0"
+              ],
+              "source_lines": [
+                3
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.9644582644104958,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 4, r equals n minus 11 times q.",
+          "initial_expression": "r == n - 11 * q",
+          "kind": "STATE",
+          "line": 4,
+          "property": "r equals n minus 11 times q.",
+          "expression": "r == n - 11 * q",
+          "back_translation": "r is equal to n minus 11 times q",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are semantically identical, asserting the arithmetic relationship r = n - 11 * q."
+          },
+          "nli_pass": true,
+          "aligned": null,
+          "text_nli_only": "UNDECIDED",
+          "text_with_fallback": "UNDECIDED",
+          "text_with_fix": "UNDECIDED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "r == n - 11 * q",
+            "status": "UNSUPPORTED",
+            "kind": "STATE",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "Claim rejected by Anchor Gate (UNSUPPORTED)",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Before every execution of line 5, r is less than or equal to 9.",
+          "initial_expression": "r <= 9",
+          "kind": "STATE",
+          "line": 5,
+          "property": "r is less than or equal to 9.",
+          "expression": "r <= 9",
+          "back_translation": "r is less than or equal to 9",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are semantically identical, asserting the inequality r <= 9."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "COUNTEREXAMPLE",
+          "text_with_fallback": "COUNTEREXAMPLE",
+          "text_with_fix": "COUNTEREXAMPLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "r <= 9",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C4#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_6211037212365330726_r": 10,
+                "_state_6211037212365330726_q": 0,
+                "_state_6211037212365330726__initial_n": 10,
+                "_state_6211037212365330726_n": 10,
+                "_initial_n": 10
+              },
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 0,
+              "replay_failing_state": {
+                "_initial_n": 10,
+                "n": 10,
+                "q": 0,
+                "r": 10
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 0.648832879960537,
+              "valid_ms": 0.6139590404927731
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "unreachable/p0030.py": {
+      "program": "unreachable/p0030.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 6, m equals a.",
+          "initial_expression": "m == a",
+          "kind": "STATE",
+          "line": 6,
+          "property": "m equals a.",
+          "expression": "m == a",
+          "back_translation": "m is equal to a",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source 'm equals a' and the reverse 'm is equal to a' are semantically identical statements of equality. No meaning is lost or added."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "m == a",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L6:C4#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.1717919260263443,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 8, if c is greater than m then m equals c after the assignment, but before line 8 m is less than or equal to c is not necessarily true, however before line 9 executes, m is the maximum of a, b, and c so c <= m holds.",
+          "initial_expression": "c <= m",
+          "kind": "STATE",
+          "line": 8,
+          "property": "if c is greater than m then m equals c after the assignment, but before line 8 m is less than or equal to c is not necessarily true, however before line 9 executes, m is the maximum of a, b, and c so c <= m holds.",
+          "expression": "c <= m",
+          "back_translation": "c is less than or equal to m",
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "reason": "The source is a complex conditional statement describing a specific execution flow and state changes (involving assignments, line numbers, and maximums). The reverse is a simple inequality 'c <= m'. The source implies the reverse only under specific conditions (before line 9), whereas the reverse is presented as a standalone fact. The source contains significant additional information (guards, timing, assignment logic) that is completely absent in the reverse, and the reverse lacks the contextual constraints of the source. They are not equivalent."
+          },
+          "nli_pass": false,
+          "alternate_back_translation": "c is greater than m",
+          "alternate_nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "reason": "The source is a complex conditional statement describing program state and logic (if c > m then m=c, plus assertions about lines 8 and 9). The reverse is merely the condition 'c is greater than m'. The source implies the reverse only in the antecedent of the implication, but the reverse does not imply the entire source description. They are not equivalent; the source contains much more information (consequences, other line constraints) than the reverse."
+          },
+          "alternate_nli_pass": false,
+          "aligned": null,
+          "text_nli_only": "UNDECIDED",
+          "text_with_fallback": "UNDECIDED",
+          "text_with_fix": "UNDECIDED",
+          "blind_expression": "c > m",
+          "fallback": {
+            "status": "DIFFERENT",
+            "state": {
+              "c": 0,
+              "m": 0
+            }
+          }
+        },
+        "3": {
+          "sentence": "Line 11 is unreachable.",
+          "initial_expression": "False",
+          "kind": "UNREACHABLE",
+          "line": 11,
+          "property": "Line 11 is unreachable.",
+          "expression": "False",
+          "nli_pass": true,
+          "translation_method": "explicit_unreachable",
+          "aligned": true,
+          "text_nli_only": "UNREACHABLE",
+          "text_with_fallback": "UNREACHABLE",
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L11",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L11:C8#0"
+              ],
+              "source_lines": [
+                11
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {
+        "2": "c > m"
+      },
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "conditionals/p0018.py": {
+      "program": "conditionals/p0018.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 6, m equals a.",
+          "initial_expression": "m == a",
+          "kind": "STATE",
+          "line": 6,
+          "property": "m equals a.",
+          "expression": "m == a",
+          "back_translation": "m is equal to a",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The statements are semantically identical; 'equals' and 'is equal to' are equivalent."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "m == a",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L6:C4#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.1558751575648785,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 7, if b is greater than m then m equals a.",
+          "initial_expression": "(not (b > m)) or m == a",
+          "kind": "STATE",
+          "line": 7,
+          "property": "if b is greater than m then m equals a.",
+          "expression": "(not (b > m)) or m == a",
+          "back_translation": "it is not the case that b is greater than m, or m is equal to a",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The reverse statement is the logical equivalent of the source implication (P -> Q is equivalent to ~P or Q)."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "(not (b > m)) or m == a",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L7:C8#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.1383327655494213,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Before every execution of line 9, if c is greater than m then m is either a or b.",
+          "initial_expression": "(not (c > m)) or (m == a or m == b)",
+          "kind": "STATE",
+          "line": 9,
+          "property": "if c is greater than m then m is either a or b.",
+          "expression": "(not (c > m)) or (m == a or m == b)",
+          "back_translation": "it is not the case that c is greater than m, or (m is equal to a or m is equal to b)",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The reverse statement is the logical equivalent of the source implication, correctly distributing the disjunction."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "(not (c > m)) or (m == a or m == b)",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L9:C8#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 2.376208081841469,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "loops/p0029.py": {
+      "program": "loops/p0029.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 4, j is greater than or equal to i.",
+          "initial_expression": "j >= i",
+          "kind": "STATE",
+          "line": 4,
+          "property": "j is greater than or equal to i.",
+          "expression": "j >= i",
+          "back_translation": "j is greater than or equal to i",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source and reverse statements are identical, preserving all meaning."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "COUNTEREXAMPLE",
+          "text_with_fallback": "COUNTEREXAMPLE",
+          "text_with_fix": "COUNTEREXAMPLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "j >= i",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@While:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {},
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 4,
+              "replay_failing_state": {
+                "i": 9,
+                "j": 6
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "loop_proof_ms": 10.835958179086447
+            },
+            "reason": "Spacer found a violating loop visit",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 5, i is odd.",
+          "initial_expression": "i % 2 == 1",
+          "kind": "STATE",
+          "line": 5,
+          "property": "i is odd.",
+          "expression": "i % 2 == 1",
+          "back_translation": "i modulo 2 equals 1",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "For integers, being odd is equivalent to modulo 2 equaling 1. The meanings are preserved."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "i % 2 == 1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "loop_proof_ms": 4.0684170089662075
+            },
+            "reason": "induction proved the claim before every visit to the loop target",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Before every execution of line 6, j is even.",
+          "initial_expression": "j % 2 == 0",
+          "kind": "STATE",
+          "line": 6,
+          "property": "j is even.",
+          "expression": "j % 2 == 0",
+          "back_translation": "j modulo 2 equals 0",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "For integers, being even is equivalent to modulo 2 equaling 0. The meanings are preserved."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "COUNTEREXAMPLE",
+          "text_with_fallback": "COUNTEREXAMPLE",
+          "text_with_fix": "COUNTEREXAMPLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "j % 2 == 0",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {},
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 3,
+              "replay_failing_state": {
+                "i": 9,
+                "j": 7
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "loop_proof_ms": 8.22987500578165
+            },
+            "reason": "Spacer found a violating loop visit",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    },
+    "loops/p0080.py": {
+      "program": "loops/p0080.py",
+      "rows": {
+        "1": {
+          "sentence": "Before every execution of line 9, i is non-negative.",
+          "initial_expression": "i >= 0",
+          "kind": "STATE",
+          "line": 9,
+          "property": "i is non-negative.",
+          "expression": "i >= 0",
+          "back_translation": "i is greater than or equal to 0",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The terms 'non-negative' and 'greater than or equal to 0' are mathematically equivalent definitions for integers/real numbers. No meaning is lost or added."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_nli_only": "VERIFIED",
+          "text_with_fallback": "VERIFIED",
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "i >= 0",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@While:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "loop_proof_ms": 5.478832870721817
+            },
+            "reason": "induction proved the claim before every visit to the loop target",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "Before every execution of line 11, if nd_1 equals zero then the loop condition i < n holds.",
+          "initial_expression": "(not (nd_1 == 0)) or (i < n)",
+          "kind": "STATE",
+          "line": 11,
+          "property": "if nd_1 equals zero then the loop condition i < n holds.",
+          "expression": "(not (nd_1 == 0)) or (i < n)",
+          "back_translation": "nd_1 is not equal to 0 or i is less than n",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The source is a material implication 'P implies Q' (where P is 'nd_1 equals zero' and Q is 'i < n'). The reverse is the logical equivalent 'not P or Q'. They preserve the full logical meaning."
+          },
+          "nli_pass": true,
+          "aligned": false,
+          "text_nli_only": "COUNTEREXAMPLE",
+          "text_with_fallback": "COUNTEREXAMPLE",
+          "text_with_fix": "COUNTEREXAMPLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L11",
+            "claim_text": "(not (nd_1 == 0)) or (i < n)",
+            "status": "COUNTEREXAMPLE",
+            "kind": "STATE",
+            "aligned": false,
+            "anchor": {
+              "node_ids": [
+                "main@If:L11:C8#0"
+              ],
+              "source_lines": [
+                11
+              ],
+              "has_grounding": true
+            },
+            "counterexample": {
+              "z3_model": {
+                "_state_8512923130659940725_y": 0,
+                "_state_8512923130659940725__initial_nd_1": 0,
+                "_state_8512923130659940725_i": 1,
+                "_initial_nd_1": 0,
+                "_state_8512923130659940725_nd_1": 0,
+                "_initial_n": 1,
+                "_state_8512923130659940725_x": 0,
+                "_state_8512923130659940725_n": 1,
+                "_state_8512923130659940725__initial_n": 1
+              },
+              "replay_verdict": true,
+              "replay_output": "None",
+              "replay_diff": null,
+              "replay_iteration_count": 0,
+              "replay_failing_state": {
+                "_initial_n": 1,
+                "_initial_nd_1": 0,
+                "n": 1,
+                "nd_1": 0,
+                "i": 1,
+                "x": 0,
+                "y": 0
+              },
+              "feedback_iterations": null,
+              "feedback_refined_claim_text": null,
+              "feedback_refined_claim_line": null,
+              "feedback_resolution": null
+            },
+            "z3_stats": {
+              "reach_ms": 1.354999840259552,
+              "valid_ms": 0.8082091808319092
+            },
+            "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "Before every execution of line 15, x is even.",
+          "initial_expression": "x % 2 == 0",
+          "kind": "STATE",
+          "line": 15,
+          "property": "x is even.",
+          "expression": "x % 2 == 0",
+          "back_translation": "x modulo 2 is equal to 0",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "reason": "The definition of an even integer is that it is divisible by 2, or equivalently, its modulo 2 is 0. The meanings are equivalent."
+          },
+          "nli_pass": true,
+          "aligned": null,
+          "text_nli_only": "UNDECIDED",
+          "text_with_fallback": "UNDECIDED",
+          "text_with_fix": "UNDECIDED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L15",
+            "claim_text": "x % 2 == 0",
+            "status": "UNSUPPORTED",
+            "kind": "STATE",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [
+                15
+              ],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "Claim rejected by Anchor Gate (UNSUPPORTED)",
+            "explanation": ""
+          }
+        }
+      },
+      "blind": {},
+      "strict_alignment": true,
+      "stage_errors": {}
+    }
+  },
+  "errors": {
+    "conditionals/p0011.py": "Failed model stages: {'strict_alternate_nli': 'Invalid JSON response schema'}"
+  }
+}

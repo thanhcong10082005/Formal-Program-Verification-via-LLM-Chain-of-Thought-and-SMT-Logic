@@ -1,0 +1,53 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 4, s1 equals a plus b.",
+        "expression": "s1 == a + b"
+      },
+      "2": {
+        "text": "Before every execution of line 8, s2 equals u plus v.",
+        "expression": "s2 == u + v"
+      },
+      "3": {
+        "text": "Before every execution of line 9, if s1 is not equal to s2 then the condition s1 != s2 holds.",
+        "expression": "(not (s1 != s2)) or (s1 != s2)"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 4, s1 equals a plus b.\",\n      \"expression\": \"s1 == a + b\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 8, s2 equals u plus v.\",\n      \"expression\": \"s2 == u + v\"\n    },\n    \"3\": {\n      \"text\": \"Before every execution of line 9, if s1 is not equal to s2 then the condition s1 != s2 holds.\",\n      \"expression\": \"(not (s1 != s2)) or (s1 != s2)\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "s1 is equal to a plus b",
+      "2": "s2 is equal to u plus v",
+      "3": "not (s1 is not equal to s2) or s1 is not equal to s2"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"s1 is equal to a plus b\",\n    \"2\": \"s2 is equal to u plus v\",\n    \"3\": \"not (s1 is not equal to s2) or s1 is not equal to s2\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The reverse is a direct paraphrase of the source with identical meaning."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The reverse is a direct paraphrase of the source with identical meaning."
+      },
+      "3": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source states 'if P then P', which is logically equivalent to 'not P or P'. Both express a tautology with the same logical components and scope."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The reverse is a direct paraphrase of the source with identical meaning.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The reverse is a direct paraphrase of the source with identical meaning.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source states 'if P then P', which is logically equivalent to 'not P or P'. Both express a tautology with the same logical components and scope.\"\n    }\n  }\n}\n```"
+  }
+}

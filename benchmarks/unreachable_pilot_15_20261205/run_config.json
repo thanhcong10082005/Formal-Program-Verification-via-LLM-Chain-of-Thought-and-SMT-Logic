@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-05",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30,
+  "joint_cot": true,
+  "loop_target_invariants": true,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "programs_selected": 15,
+  "sampling": "Purposive: 10 unreachable, 1 arithmetic, 2 conditionals, 2 loops; not a random accuracy estimate",
+  "generation_stage": "joint_values_v3_reachability_v1",
+  "implementation_commit": "1aa3e968",
+  "source_assertions_in_summary": false
+}

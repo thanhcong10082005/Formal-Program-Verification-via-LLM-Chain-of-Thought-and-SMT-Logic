@@ -1,0 +1,69 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 6, m equals a.",
+        "expression": "m == a"
+      },
+      "2": {
+        "text": "Before every execution of line 8, if c is greater than m then m equals c after the assignment, but before line 8 m is less than or equal to c is not necessarily true, however before line 9 executes, m is the maximum of a, b, and c so c <= m holds.",
+        "expression": "c <= m"
+      },
+      "3": {
+        "text": "Line 11 is unreachable.",
+        "expression": "False"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 6, m equals a.\",\n      \"expression\": \"m == a\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 8, if c is greater than m then m equals c after the assignment, but before line 8 m is less than or equal to c is not necessarily true, however before line 9 executes, m is the maximum of a, b, and c so c <= m holds.\",\n      \"expression\": \"c <= m\"\n    },\n    \"3\": {\n      \"text\": \"Line 11 is unreachable.\",\n      \"expression\": \"False\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "m is equal to a",
+      "2": "c is less than or equal to m"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"m is equal to a\",\n    \"2\": \"c is less than or equal to m\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source 'm equals a' and the reverse 'm is equal to a' are semantically identical statements of equality. No meaning is lost or added."
+      },
+      "2": {
+        "source_implies_reverse": false,
+        "reverse_implies_source": false,
+        "same_polarity": false,
+        "same_scope": false,
+        "reason": "The source is a complex conditional statement describing a specific execution flow and state changes (involving assignments, line numbers, and maximums). The reverse is a simple inequality 'c <= m'. The source implies the reverse only under specific conditions (before line 9), whereas the reverse is presented as a standalone fact. The source contains significant additional information (guards, timing, assignment logic) that is completely absent in the reverse, and the reverse lacks the contextual constraints of the source. They are not equivalent."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source 'm equals a' and the reverse 'm is equal to a' are semantically identical statements of equality. No meaning is lost or added.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"reason\": \"The source is a complex conditional statement describing a specific execution flow and state changes (involving assignments, line numbers, and maximums). The reverse is a simple inequality 'c <= m'. The source implies the reverse only under specific conditions (before line 9), whereas the reverse is presented as a standalone fact. The source contains significant additional information (guards, timing, assignment logic) that is completely absent in the reverse, and the reverse lacks the contextual constraints of the source. They are not equivalent.\"\n    }\n  }\n}\n```"
+  },
+  "strict_blind_translation": {
+    "data": {
+      "2": "c > m"
+    },
+    "raw": "{\"expressions\": {\"2\": \"c > m\"}}"
+  },
+  "strict_alternate_reverse": {
+    "data": {
+      "2": "c is greater than m"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"2\": \"c is greater than m\"\n  }\n}"
+  },
+  "strict_alternate_nli": {
+    "data": {
+      "2": {
+        "source_implies_reverse": false,
+        "reverse_implies_source": false,
+        "same_polarity": false,
+        "same_scope": false,
+        "reason": "The source is a complex conditional statement describing program state and logic (if c > m then m=c, plus assertions about lines 8 and 9). The reverse is merely the condition 'c is greater than m'. The source implies the reverse only in the antecedent of the implication, but the reverse does not imply the entire source description. They are not equivalent; the source contains much more information (consequences, other line constraints) than the reverse."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"2\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"reason\": \"The source is a complex conditional statement describing program state and logic (if c > m then m=c, plus assertions about lines 8 and 9). The reverse is merely the condition 'c is greater than m'. The source implies the reverse only in the antecedent of the implication, but the reverse does not imply the entire source description. They are not equivalent; the source contains much more information (consequences, other line constraints) than the reverse.\"\n    }\n  }\n}\n```"
+  }
+}

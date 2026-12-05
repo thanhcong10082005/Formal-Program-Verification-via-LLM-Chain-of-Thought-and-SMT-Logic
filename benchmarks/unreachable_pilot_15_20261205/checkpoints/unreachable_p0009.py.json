@@ -1,0 +1,45 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 4, x is negative.",
+        "expression": "x < 0"
+      },
+      "2": {
+        "text": "Before every execution of line 7, ax is non-negative.",
+        "expression": "ax >= 0"
+      },
+      "3": {
+        "text": "Line 8 is unreachable.",
+        "expression": "False"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 4, x is negative.\",\n      \"expression\": \"x < 0\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 7, ax is non-negative.\",\n      \"expression\": \"ax >= 0\"\n    },\n    \"3\": {\n      \"text\": \"Line 8 is unreachable.\",\n      \"expression\": \"False\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "x is less than 0",
+      "2": "ax is greater than or equal to 0"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"x is less than 0\",\n    \"2\": \"ax is greater than or equal to 0\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The terms 'negative' and 'less than 0' are mathematically equivalent for real numbers. There is no loss or addition of meaning."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The terms 'non-negative' and 'greater than or equal to 0' are mathematically equivalent. There is no loss or addition of meaning."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The terms 'negative' and 'less than 0' are mathematically equivalent for real numbers. There is no loss or addition of meaning.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The terms 'non-negative' and 'greater than or equal to 0' are mathematically equivalent. There is no loss or addition of meaning.\"\n    }\n  }\n}\n```"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 6, m equals a.",
+        "expression": "m == a"
+      },
+      "2": {
+        "text": "Before every execution of line 7, if b is greater than m then m equals a.",
+        "expression": "(not (b > m)) or m == a"
+      },
+      "3": {
+        "text": "Before every execution of line 9, if c is greater than m then m is either a or b.",
+        "expression": "(not (c > m)) or (m == a or m == b)"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 6, m equals a.\",\n      \"expression\": \"m == a\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 7, if b is greater than m then m equals a.\",\n      \"expression\": \"(not (b > m)) or m == a\"\n    },\n    \"3\": {\n      \"text\": \"Before every execution of line 9, if c is greater than m then m is either a or b.\",\n      \"expression\": \"(not (c > m)) or (m == a or m == b)\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "m is equal to a",
+      "2": "it is not the case that b is greater than m, or m is equal to a",
+      "3": "it is not the case that c is greater than m, or (m is equal to a or m is equal to b)"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"m is equal to a\",\n    \"2\": \"it is not the case that b is greater than m, or m is equal to a\",\n    \"3\": \"it is not the case that c is greater than m, or (m is equal to a or m is equal to b)\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The statements are semantically identical; 'equals' and 'is equal to' are equivalent."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The reverse statement is the logical equivalent of the source implication (P -> Q is equivalent to ~P or Q)."
+      },
+      "3": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The reverse statement is the logical equivalent of the source implication, correctly distributing the disjunction."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The statements are semantically identical; 'equals' and 'is equal to' are equivalent.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The reverse statement is the logical equivalent of the source implication (P -> Q is equivalent to ~P or Q).\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The reverse statement is the logical equivalent of the source implication, correctly distributing the disjunction.\"\n    }\n  }\n}\n```"
+  }
+}

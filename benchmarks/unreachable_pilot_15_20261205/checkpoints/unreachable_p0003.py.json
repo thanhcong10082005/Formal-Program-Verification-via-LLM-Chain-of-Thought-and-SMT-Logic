@@ -1,0 +1,51 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 5, if a is less than b then b is not less than c or c is not less than or equal to a.",
+        "expression": "(not (a < b)) or (not (b < c)) or (not (c <= a))"
+      },
+      "2": {
+        "text": "Before every execution of line 5, a is not greater than b.",
+        "expression": "a <= b"
+      },
+      "3": {
+        "text": "Line 6 is unreachable.",
+        "expression": "False"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 5, if a is less than b then b is not less than c or c is not less than or equal to a.\",\n      \"expression\": \"(not (a < b)) or (not (b < c)) or (not (c <= a))\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 5, a is not greater than b.\",\n      \"expression\": \"a <= b\"\n    },\n    \"3\": {\n      \"text\": \"Line 6 is unreachable.\",\n      \"expression\": \"False\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "(not (a < b)) or (not (b < c)) or (not (c <= a))",
+      "2": "a <= b"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"(not (a < b)) or (not (b < c)) or (not (c <= a))\",\n    \"2\": \"a <= b\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": false,
+        "reverse_implies_source": false,
+        "same_polarity": false,
+        "same_scope": false,
+        "reason": "The source is an implication: (a < b) -> ((b < c) is false) OR ((c <= a) is false). This is logically equivalent to (a < b) -> (b >= c OR c > a). The reverse is a disjunction: (a >= b) OR (b >= c) OR (c > a). These are not equivalent. For example, if a=1, b=2, c=1: Source: (1<2) is true, so we check (2<1) false OR (1<=1) true -> True. Reverse: (1>=2) false OR (2<1) false OR (1<=1) true -> True. But if a=1, b=2, c=3: Source: (1<2) true, check (2<3) true OR (3<=1) false -> (true OR false) is true, so implication holds? Wait. Source: P -> (Q or R). If P is true, Q or R must be true. Here Q=(b<c), R=(not c<=a). Source: if a<b then (b>=c or c>a). Reverse: a>=b or b>=c or c>a. Let a=1, b=2, c=3. Source: 1<2 is true. Consequent: 2<3 (true) or 3<=1 (false). True or False = True. So Source is True. Reverse: 1>=2 (F) or 2>=3 (F) or 3>1 (T). True. Let a=3, b=2, c=1. Source: 3<2 is false, so implication is True. Reverse: 3>=2 (T) or ... -> True. Let a=1, b=3, c=2. Source: 1<3 true. Consequent: 3<2 (F) or 2<=1 (F). F or F = F. So Source is False. Reverse: 1>=3 (F) or 3>=2 (T) or 2>1 (T). True. So Source=False, Reverse=True. Thus source does not imply reverse. Conversely, let a=2, b=1, c=3. Source: 2<1 false -> True. Reverse: 2>=1 (T) -> True. Let a=1, b=2, c=1. Source: 1<2 true. Consequent: 2<1 (F) or 1<=1 (T) -> T. Source True. Reverse: 1>=2 (F) or 2<1 (F) or 1<=1 (T) -> T. Consider a=2, b=3, c=1. Source: 2<3 true. Consequent: 3<1 (F) or 1<=2 (T) -> T. Source True. Reverse: 2>=3 (F) or 3<1 (F) or 1<=2 (T) -> T. We found a case where Source=F and Reverse=T (a=1,b=3,c=2). So source_implies_reverse is False. Is there a case where Source=T and Reverse=F? Reverse is F only if a<b AND b<c AND c>a. This implies a<b<c<a, which is impossible. So Reverse is always True? No. Reverse is (not a<b) or (not b<c) or (not c<=a). This is equivalent to a>=b OR b>=c OR c>a. If a=1, b=2, c=3. a<b (T), b<c (T), c<=a (F). So not c<=a is T. Reverse is T. If a=3, b=2, c=1. a<b (F). Reverse is T. It seems Reverse is a tautology? No. a=1, b=2, c=1.5. a<b (T). b<c (2<1.5 F). c<=a (1.5<=1 F). So not b<c is T. Reverse T. Actually, the reverse formula is (a >= b) OR (b >= c) OR (c > a). By trichotomy/total order properties, is this always true? If a<b and b<c and c<=a, we have a contradiction. So the negation of the reverse is (a<b) AND (b<c) AND (c>a). This is a cycle, impossible in standard ordering. So Reverse is a tautology (always true). The Source is not a tautology (e.g., a=1, b=3, c=2 makes it false). Since Reverse is always true, Source implies Reverse is True (False implies True is True, True implies True is True). But Reverse implies Source is False (True implies False is False). Wait, my previous analysis of Source=F, Reverse=T means Reverse does not imply Source. Source implies Reverse? If Source is False, Reverse is True. If Source is True, Reverse is True. So Source implies Reverse is True. Reverse implies Source is False. Same polarity? Source can be false, Reverse is always true. So different polarity. Same scope? No, one is contingent, one is tautological."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "In standard real or integer arithmetic, 'a is not greater than b' is logically equivalent to 'a <= b'. They preserve the same meaning, polarity, and scope."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"reason\": \"The source is an implication: (a < b) -> ((b < c) is false) OR ((c <= a) is false). This is logically equivalent to (a < b) -> (b >= c OR c > a). The reverse is a disjunction: (a >= b) OR (b >= c) OR (c > a). These are not equivalent. For example, if a=1, b=2, c=1: Source: (1<2) is true, so we check (2<1) false OR (1<=1) true -> True. Reverse: (1>=2) false OR (2<1) false OR (1<=1) true -> True. But if a=1, b=2, c=3: Source: (1<2) true, check (2<3) true OR (3<=1) false -> (true OR false) is true, so implication holds? Wait. Source: P -> (Q or R). If P is true, Q or R must be true. Here Q=(b<c), R=(not c<=a). Source: if a<b then (b>=c or c>a). Reverse: a>=b or b>=c or c>a. Let a=1, b=2, c=3. Source: 1<2 is true. Consequent: 2<3 (true) or 3<=1 (false). True or False = True. So Source is True. Reverse: 1>=2 (F) or 2>=3 (F) or 3>1 (T). True. Let a=3, b=2, c=1. Source: 3<2 is false, so implication is True. Reverse: 3>=2 (T) or ... -> True. Let a=1, b=3, c=2. Source: 1<3 true. Consequent: 3<2 (F) or 2<=1 (F). F or F = F. So Source is False. Reverse: 1>=3 (F) or 3>=2 (T) or 2>1 (T). True. So Source=False, Reverse=True. Thus source does not imply reverse. Conversely, let a=2, b=1, c=3. Source: 2<1 false -> True. Reverse: 2>=1 (T) -> True. Let a=1, b=2, c=1. Source: 1<2 true. Consequent: 2<1 (F) or 1<=1 (T) -> T. Source True. Reverse: 1>=2 (F) or 2<1 (F) or 1<=1 (T) -> T. Consider a=2, b=3, c=1. Source: 2<3 true. Consequent: 3<1 (F) or 1<=2 (T) -> T. Source True. Reverse: 2>=3 (F) or 3<1 (F) or 1<=2 (T) -> T. We found a case where Source=F and Reverse=T (a=1,b=3,c=2). So source_implies_reverse is False. Is there a case where Source=T and Reverse=F? Reverse is F only if a<b AND b<c AND c>a. This implies a<b<c<a, which is impossible. So Reverse is always True? No. Reverse is (not a<b) or (not b<c) or (not c<=a). This is equivalent to a>=b OR b>=c OR c>a. If a=1, b=2, c=3. a<b (T), b<c (T), c<=a (F). So not c<=a is T. Reverse is T. If a=3, b=2, c=1. a<b (F). Reverse is T. It seems Reverse is a tautology? No. a=1, b=2, c=1.5. a<b (T). b<c (2<1.5 F). c<=a (1.5<=1 F). So not b<c is T. Reverse T. Actually, the reverse formula is (a >= b) OR (b >= c) OR (c > a). By trichotomy/total order properties, is this always true? If a<b and b<c and c<=a, we have a contradiction. So the negation of the reverse is (a<b) AND (b<c) AND (c>a). This is a cycle, impossible in standard ordering. So Reverse is a tautology (always true). The Source is not a tautology (e.g., a=1, b=3, c=2 makes it false). Since Reverse is always true, Source implies Reverse is True (False implies True is True, True implies True is True). But Reverse implies Source is False (True implies False is False). Wait, my previous analysis of Source=F, Reverse=T means Reverse does not imply Source. Source implies Reverse? If Source is False, Reverse is True. If Source is True, Reverse is True. So Source implies Reverse is True. Reverse implies Source is False. Same polarity? Source can be false, Reverse is always true. So different polarity. Same scope? No, one is contingent, one is tautological.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"In standard real or integer arithmetic, 'a is not greater than b' is logically equivalent to 'a <= b'. They preserve the same meaning, polarity, and scope.\"\n    }\n  }\n}\n```"
+  },
+  "strict_blind_translation": {
+    "data": {
+      "1": "(a < b) => ((not (b < c)) or (not (c <= a)))"
+    },
+    "raw": "{\"expressions\": {\"1\": \"(a < b) => ((not (b < c)) or (not (c <= a)))\"}}"
+  }
+}

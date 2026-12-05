@@ -1,0 +1,51 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 3, a is not greater than 10 or a is not less than 5.",
+        "expression": "(not (a > 10)) or (not (a < 5))"
+      },
+      "2": {
+        "text": "Line 4 is unreachable.",
+        "expression": "False"
+      },
+      "3": {
+        "text": "Before every execution of line 3, if a is greater than 10 then a is not less than 5.",
+        "expression": "(not (a > 10)) or (not (a < 5))"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 3, a is not greater than 10 or a is not less than 5.\",\n      \"expression\": \"(not (a > 10)) or (not (a < 5))\"\n    },\n    \"2\": {\n      \"text\": \"Line 4 is unreachable.\",\n      \"expression\": \"False\"\n    },\n    \"3\": {\n      \"text\": \"Before every execution of line 3, if a is greater than 10 then a is not less than 5.\",\n      \"expression\": \"(not (a > 10)) or (not (a < 5))\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "not (a is greater than 10) or not (a is less than 5)",
+      "3": "not (a is greater than 10) or not (a is less than 5)"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"not (a is greater than 10) or not (a is less than 5)\",\n    \"3\": \"not (a is greater than 10) or not (a is less than 5)\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source 'a is not greater than 10 or a is not less than 5' is logically equivalent to the reverse 'not (a is greater than 10) or not (a is less than 5)'. Both express the disjunction of the negations."
+      },
+      "3": {
+        "source_implies_reverse": false,
+        "reverse_implies_source": false,
+        "same_polarity": false,
+        "same_scope": false,
+        "reason": "The source is a conditional 'if P then Q' (equivalent to 'not P or Q'). The reverse is 'not P or not Q'. These are not equivalent. For example, if a=3, source is true (3>10 is false, so implication holds; 3<5 is true, so 'not less than 5' is false, but implication False->False is True). Wait, let's re-evaluate. Source: (a>10) -> (a>=5). Reverse: (a<=10) or (a>=5). If a=3: Source: 3>10 is False, so implication is True. Reverse: 3<=10 is True, so disjunction is True. If a=12: Source: 12>10 is True, 12<5 is False, so 'not less than 5' is True. Implication True->True is True. Reverse: 12<=10 is False, 12>=5 is True. Disjunction True. If a=7: Source: 7>10 False -> True. Reverse: 7<=10 True. Let's look for a distinction. Source: ~(a>10) OR (a>=5). Reverse: ~(a>10) OR ~(a<5) which is ~(a>10) OR (a>=5). They are actually equivalent? No. 'a is not less than 5' means a >= 5. 'not (a is less than 5)' means a >= 5. So reverse is ~(a>10) OR (a>=5). Source is (a>10) -> (a>=5) which is ~(a>10) OR (a>=5). They are equivalent. Wait, the prompt says 'a is not less than 5' in source, and 'not (a is less than 5)' in reverse. These are the same. So 3 should be equivalent? Let's re-read carefully. Source: 'if a is greater than 10 then a is not less than 5'. Reverse: 'not (a is greater than 10) or not (a is less than 5)'. 'not (a is less than 5)' is 'a >= 5'. 'a is not less than 5' is 'a >= 5'. So Source = ~P OR Q. Reverse = ~P OR ~R where R is 'a < 5'. But Q is 'not R'. So Reverse = ~P OR Q. They are equivalent. Why did I think otherwise? Ah, 'not (a is less than 5)' is the negation of 'a < 5'. 'a is not less than 5' is also the negation of 'a < 5'. So they are the same. Thus 3 is also equivalent. Let me double check 'same_polarity'. In 'if P then Q', Q is in positive polarity relative to the implication structure? No, polarity usually refers to negation. Here, no extra negations are introduced or removed that change the truth value. So 3 is also equivalent. Wait, is there a subtle scope issue? 'a is not less than 5' vs 'not (a is less than 5)'. These are semantically identical. So both 1 and 3 preserve meaning."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source 'a is not greater than 10 or a is not less than 5' is logically equivalent to the reverse 'not (a is greater than 10) or not (a is less than 5)'. Both express the disjunction of the negations.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"reason\": \"The source is a conditional 'if P then Q' (equivalent to 'not P or Q'). The reverse is 'not P or not Q'. These are not equivalent. For example, if a=3, source is true (3>10 is false, so implication holds; 3<5 is true, so 'not less than 5' is false, but implication False->False is True). Wait, let's re-evaluate. Source: (a>10) -> (a>=5). Reverse: (a<=10) or (a>=5). If a=3: Source: 3>10 is False, so implication is True. Reverse: 3<=10 is True, so disjunction is True. If a=12: Source: 12>10 is True, 12<5 is False, so 'not less than 5' is True. Implication True->True is True. Reverse: 12<=10 is False, 12>=5 is True. Disjunction True. If a=7: Source: 7>10 False -> True. Reverse: 7<=10 True. Let's look for a distinction. Source: ~(a>10) OR (a>=5). Reverse: ~(a>10) OR ~(a<5) which is ~(a>10) OR (a>=5). They are actually equivalent? No. 'a is not less than 5' means a >= 5. 'not (a is less than 5)' means a >= 5. So reverse is ~(a>10) OR (a>=5). Source is (a>10) -> (a>=5) which is ~(a>10) OR (a>=5). They are equivalent. Wait, the prompt says 'a is not less than 5' in source, and 'not (a is less than 5)' in reverse. These are the same. So 3 should be equivalent? Let's re-read carefully. Source: 'if a is greater than 10 then a is not less than 5'. Reverse: 'not (a is greater than 10) or not (a is less than 5)'. 'not (a is less than 5)' is 'a >= 5'. 'a is not less than 5' is 'a >= 5'. So Source = ~P OR Q. Reverse = ~P OR ~R where R is 'a < 5'. But Q is 'not R'. So Reverse = ~P OR Q. They are equivalent. Why did I think otherwise? Ah, 'not (a is less than 5)' is the negation of 'a < 5'. 'a is not less than 5' is also the negation of 'a < 5'. So they are the same. Thus 3 is also equivalent. Let me double check 'same_polarity'. In 'if P then Q', Q is in positive polarity relative to the implication structure? No, polarity usually refers to negation. Here, no extra negations are introduced or removed that change the truth value. So 3 is also equivalent. Wait, is there a subtle scope issue? 'a is not less than 5' vs 'not (a is less than 5)'. These are semantically identical. So both 1 and 3 preserve meaning.\"\n    }\n  }\n}\n```"
+  },
+  "strict_blind_translation": {
+    "data": {
+      "3": "(a > 10) => (a >= 5)"
+    },
+    "raw": "{\"expressions\": {\"3\": \"(a > 10) => (a >= 5)\"}}"
+  }
+}

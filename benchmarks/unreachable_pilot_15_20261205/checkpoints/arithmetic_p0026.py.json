@@ -1,0 +1,53 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 3, n equals _initial_n.",
+        "expression": "n == _initial_n"
+      },
+      "2": {
+        "text": "Before every execution of line 4, r equals n minus 11 times q.",
+        "expression": "r == n - 11 * q"
+      },
+      "3": {
+        "text": "Before every execution of line 5, r is less than or equal to 9.",
+        "expression": "r <= 9"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 3, n equals _initial_n.\",\n      \"expression\": \"n == _initial_n\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 4, r equals n minus 11 times q.\",\n      \"expression\": \"r == n - 11 * q\"\n    },\n    \"3\": {\n      \"text\": \"Before every execution of line 5, r is less than or equal to 9.\",\n      \"expression\": \"r <= 9\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "n is equal to _initial_n",
+      "2": "r is equal to n minus 11 times q",
+      "3": "r is less than or equal to 9"
+    },
+    "raw": "{\n  \"sentences\": {\n    \"1\": \"n is equal to _initial_n\",\n    \"2\": \"r is equal to n minus 11 times q\",\n    \"3\": \"r is less than or equal to 9\"\n  }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source and reverse statements are semantically identical, asserting that n equals _initial_n."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source and reverse statements are semantically identical, asserting the arithmetic relationship r = n - 11 * q."
+      },
+      "3": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source and reverse statements are semantically identical, asserting the inequality r <= 9."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source and reverse statements are semantically identical, asserting that n equals _initial_n.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source and reverse statements are semantically identical, asserting the arithmetic relationship r = n - 11 * q.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source and reverse statements are semantically identical, asserting the inequality r <= 9.\"\n    }\n  }\n}\n```"
+  }
+}

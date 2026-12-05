@@ -1,0 +1,53 @@
+{
+  "joint_values_v3_reachability_v1": {
+    "data": {
+      "1": {
+        "text": "Before every execution of line 9, i is non-negative.",
+        "expression": "i >= 0"
+      },
+      "2": {
+        "text": "Before every execution of line 11, if nd_1 equals zero then the loop condition i < n holds.",
+        "expression": "(not (nd_1 == 0)) or (i < n)"
+      },
+      "3": {
+        "text": "Before every execution of line 15, x is even.",
+        "expression": "x % 2 == 0"
+      }
+    },
+    "raw": "```json\n{\n  \"items\": {\n    \"1\": {\n      \"text\": \"Before every execution of line 9, i is non-negative.\",\n      \"expression\": \"i >= 0\"\n    },\n    \"2\": {\n      \"text\": \"Before every execution of line 11, if nd_1 equals zero then the loop condition i < n holds.\",\n      \"expression\": \"(not (nd_1 == 0)) or (i < n)\"\n    },\n    \"3\": {\n      \"text\": \"Before every execution of line 15, x is even.\",\n      \"expression\": \"x % 2 == 0\"\n    }\n  }\n}\n```"
+  },
+  "reverse": {
+    "data": {
+      "1": "i is greater than or equal to 0",
+      "2": "nd_1 is not equal to 0 or i is less than n",
+      "3": "x modulo 2 is equal to 0"
+    },
+    "raw": "{\n    \"sentences\": {\n        \"1\": \"i is greater than or equal to 0\",\n        \"2\": \"nd_1 is not equal to 0 or i is less than n\",\n        \"3\": \"x modulo 2 is equal to 0\"\n    }\n}"
+  },
+  "strict_nli": {
+    "data": {
+      "1": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The terms 'non-negative' and 'greater than or equal to 0' are mathematically equivalent definitions for integers/real numbers. No meaning is lost or added."
+      },
+      "2": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The source is a material implication 'P implies Q' (where P is 'nd_1 equals zero' and Q is 'i < n'). The reverse is the logical equivalent 'not P or Q'. They preserve the full logical meaning."
+      },
+      "3": {
+        "source_implies_reverse": true,
+        "reverse_implies_source": true,
+        "same_polarity": true,
+        "same_scope": true,
+        "reason": "The definition of an even integer is that it is divisible by 2, or equivalently, its modulo 2 is 0. The meanings are equivalent."
+      }
+    },
+    "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The terms 'non-negative' and 'greater than or equal to 0' are mathematically equivalent definitions for integers/real numbers. No meaning is lost or added.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The source is a material implication 'P implies Q' (where P is 'nd_1 equals zero' and Q is 'i < n'). The reverse is the logical equivalent 'not P or Q'. They preserve the full logical meaning.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"reason\": \"The definition of an even integer is that it is divisible by 2, or equivalently, its modulo 2 is 0. The meanings are equivalent.\"\n    }\n  }\n}\n```"
+  }
+}
