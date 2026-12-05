@@ -155,6 +155,9 @@ def main():
         "--geval", type=Path, help="G-Eval judgments on the same frozen cohort"
     )
     parser.add_argument(
+        "--satlm", type=Path, help="SatLM judgments on the same frozen cohort"
+    )
+    parser.add_argument(
         "--precomputed-labels",
         type=Path,
         help="Independent CPython labels for the exact frozen cohort",
@@ -198,6 +201,7 @@ def main():
         ("etf", args.etf),
         ("referee", args.referee),
         ("geval", args.geval),
+        ("satlm", args.satlm),
     ):
         if path is None:
             continue

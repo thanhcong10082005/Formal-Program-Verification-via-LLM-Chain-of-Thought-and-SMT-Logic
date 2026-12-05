@@ -1,0 +1,984 @@
+{
+  "reference_labels": {
+    "TRUE": 22,
+    "FALSE": 14
+  },
+  "methods": {
+    "direct_judge": {
+      "correct": 24,
+      "correct_TRUE": 18,
+      "wrong": 12,
+      "wrong_FALSE": 4,
+      "correct_FALSE": 6,
+      "wrong_TRUE": 8
+    },
+    "trace_judge": {
+      "correct": 22,
+      "correct_TRUE": 17,
+      "wrong": 7,
+      "wrong_FALSE": 2,
+      "correct_FALSE": 5,
+      "abstained": 7,
+      "wrong_TRUE": 5
+    },
+    "proposed": {
+      "correct": 35,
+      "correct_TRUE": 21,
+      "correct_FALSE": 14,
+      "abstained": 1
+    },
+    "etf": {
+      "correct": 19,
+      "correct_TRUE": 15,
+      "wrong": 17,
+      "wrong_FALSE": 7,
+      "correct_FALSE": 4,
+      "wrong_TRUE": 10
+    },
+    "referee": {
+      "correct": 25,
+      "correct_TRUE": 21,
+      "correct_FALSE": 4,
+      "abstained": 1,
+      "wrong": 10,
+      "wrong_TRUE": 9,
+      "wrong_FALSE": 1
+    },
+    "geval": {
+      "correct": 20,
+      "correct_TRUE": 17,
+      "wrong": 13,
+      "wrong_FALSE": 4,
+      "correct_FALSE": 3,
+      "wrong_TRUE": 9,
+      "abstained": 3
+    },
+    "satlm": {
+      "correct": 27,
+      "correct_TRUE": 17,
+      "correct_FALSE": 10,
+      "abstained": 3,
+      "wrong": 6,
+      "wrong_TRUE": 4,
+      "wrong_FALSE": 2
+    }
+  },
+  "reference": {
+    "arithmetic/p0015.py": {
+      "1": {
+        "line": 3,
+        "predicate": "n == _initial_n",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 4,
+        "predicate": "d == n % 10",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 5,
+        "predicate": "not n >= 0 or 0 <= d <= 9",
+        "visits": 13,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      }
+    },
+    "arithmetic/p0016.py": {
+      "1": {
+        "line": 4,
+        "predicate": "a == _initial_a",
+        "visits": 625,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 4,
+        "predicate": "b == _initial_b",
+        "visits": 625,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 5,
+        "predicate": "2 * avg == a + b",
+        "visits": 625,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "witness": {
+          "inputs": [
+            0,
+            -11
+          ],
+          "line": 5,
+          "state": {
+            "_initial_a": 0,
+            "_initial_b": -11,
+            "a": 0,
+            "b": -11,
+            "avg": -6
+          }
+        },
+        "label": "FALSE",
+        "reason": "COUNTEREXAMPLE",
+        "incomplete_inputs": 0
+      }
+    },
+    "arithmetic/p0026.py": {
+      "1": {
+        "line": 3,
+        "predicate": "n == _initial_n",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 4,
+        "predicate": "q == n // 11",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 5,
+        "predicate": "r == n % 11",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      }
+    },
+    "conditionals/p0009.py": {
+      "1": {
+        "line": 5,
+        "predicate": "not (a <= b and b <= c) or (a <= b and b <= c or (c <= b and b <= a))",
+        "visits": 15625,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 7,
+        "predicate": "(a <= b <= c) or (c <= b <= a)",
+        "visits": 9800,
+        "evaluation_errors": 0,
+        "note": "Manually normalized from the frozen sentence and original code.",
+        "witness": {
+          "inputs": [
+            0,
+            -12,
+            0
+          ],
+          "line": 7,
+          "state": {
+            "_initial_a": 0,
+            "_initial_b": -12,
+            "_initial_c": 0,
+            "a": 0,
+            "b": -12,
+            "c": 0
+          }
+        },
+        "label": "FALSE",
+        "reason": "COUNTEREXAMPLE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 11,
+        "predicate": "med == a or med == b or med == c",
+        "visits": 15625,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      }
+    },
+    "conditionals/p0023.py": {
+      "1": {
+        "line": 4,
+        "predicate": "x < 18",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 6,
+        "predicate": "a == 2 * x",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 8,
+        "predicate": "x >= 18",
+        "visits": 0,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "FALSE",
+        "reason": "UNREACHABLE",
+        "incomplete_inputs": 0
+      }
+    },
+    "loops/p0001.py": {
+      "1": {
+        "line": 5,
+        "predicate": "0 <= _initial_k <= 1",
+        "visits": 15625,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "witness": {
+          "inputs": [
+            -12,
+            0,
+            0
+          ],
+          "line": 5,
+          "state": {
+            "_initial_k": -12,
+            "_initial_i": 0,
+            "_initial_bound_1": 0,
+            "k": -12,
+            "i": 0,
+            "bound_1": 0
+          }
+        },
+        "label": "FALSE",
+        "reason": "COUNTEREXAMPLE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 8,
+        "predicate": "step_1 >= 0",
+        "visits": 206,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 10,
+        "predicate": "i >= _initial_i",
+        "visits": 156,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      }
+    },
+    "loops/p0009.py": {
+      "1": {
+        "line": 5,
+        "predicate": "step_1 <= bound_1",
+        "visits": 103,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "witness": {
+          "inputs": [
+            -12
+          ],
+          "line": 5,
+          "state": {
+            "_initial_bound_1": -12,
+            "bound_1": -12,
+            "x": 0,
+            "step_1": 0
+          }
+        },
+        "label": "FALSE",
+        "reason": "COUNTEREXAMPLE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 7,
+        "predicate": "x % 4 == 0",
+        "visits": 78,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 8,
+        "predicate": "not step_1 < bound_1 or x == 4 * step_1",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      }
+    },
+    "loops/p0025.py": {
+      "1": {
+        "line": 14,
+        "predicate": "not tmp != 0 or x < 100",
+        "visits": 0,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "FALSE",
+        "reason": "UNREACHABLE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 14,
+        "predicate": "not z > 100 or x < 100",
+        "visits": 0,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "FALSE",
+        "reason": "UNREACHABLE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 18,
+        "predicate": "tmp != 0",
+        "visits": 0,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "FALSE",
+        "reason": "UNREACHABLE",
+        "incomplete_inputs": 0
+      }
+    },
+    "loops/p0029.py": {
+      "1": {
+        "line": 4,
+        "predicate": "i <= j",
+        "visits": 5,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "witness": {
+          "inputs": [],
+          "line": 4,
+          "state": {
+            "i": 9,
+            "j": 6
+          }
+        },
+        "label": "FALSE",
+        "reason": "COUNTEREXAMPLE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 5,
+        "predicate": "i % 2 == 1",
+        "visits": 4,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 6,
+        "predicate": "j % 2 == 0",
+        "visits": 4,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "witness": {
+          "inputs": [],
+          "line": 6,
+          "state": {
+            "i": 5,
+            "j": 9
+          }
+        },
+        "label": "FALSE",
+        "reason": "COUNTEREXAMPLE",
+        "incomplete_inputs": 0
+      }
+    },
+    "unreachable/p0012.py": {
+      "1": {
+        "line": 4,
+        "predicate": "x < 0",
+        "visits": 12,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 6,
+        "predicate": "x > 100",
+        "visits": 0,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "FALSE",
+        "reason": "UNREACHABLE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 9,
+        "predicate": "c >= 0 or c <= 100",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      }
+    },
+    "unreachable/p0020.py": {
+      "1": {
+        "line": 3,
+        "predicate": "not 3 * x > 3 or 3 * x >= 6",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 3,
+        "predicate": "x != 1",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "witness": {
+          "inputs": [
+            1
+          ],
+          "line": 3,
+          "state": {
+            "_initial_x": 1,
+            "x": 1
+          }
+        },
+        "label": "FALSE",
+        "reason": "COUNTEREXAMPLE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 4,
+        "predicate": "x == 0",
+        "visits": 0,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "FALSE",
+        "reason": "UNREACHABLE",
+        "incomplete_inputs": 0
+      }
+    },
+    "unreachable/p0023.py": {
+      "1": {
+        "line": 3,
+        "predicate": "type(n) is int and -12 <= n <= 12",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "2": {
+        "line": 7,
+        "predicate": "ok == 1",
+        "visits": 25,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "TRUE",
+        "incomplete_inputs": 0
+      },
+      "3": {
+        "line": 8,
+        "predicate": "not ok == 0",
+        "visits": 0,
+        "evaluation_errors": 0,
+        "note": "Independently normalized from the frozen sentence.",
+        "label": "FALSE",
+        "reason": "UNREACHABLE",
+        "incomplete_inputs": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "program": "arithmetic/p0015.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n equals _initial_n.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0015.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, d equals n modulo 10.",
+      "proposed": "TRUE",
+      "direct_judge": "FALSE",
+      "trace_judge": "FALSE",
+      "etf": "FALSE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0015.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, if n is non-negative then d is between 0 and 9 inclusive.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "FALSE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0016.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, a equals _initial_a.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "FALSE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0016.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, b equals _initial_b.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "FALSE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0016.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, 2 * avg equals a + b.",
+      "proposed": "FALSE",
+      "direct_judge": "FALSE",
+      "trace_judge": "FALSE",
+      "etf": "FALSE",
+      "referee": "FALSE",
+      "geval": "FALSE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n equals _initial_n.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, q equals n divided by 11 using integer division.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "FALSE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "UNKNOWN",
+      "reference": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, r equals n modulo 11.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "FALSE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "UNKNOWN",
+      "reference": "TRUE"
+    },
+    {
+      "program": "conditionals/p0009.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if a is less than or equal to b and b is less than or equal to c, then the condition is true.",
+      "proposed": "UNKNOWN",
+      "direct_judge": "FALSE",
+      "trace_judge": "UNKNOWN",
+      "etf": "FALSE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "conditionals/p0009.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, b is the median value among a, b, and c.",
+      "proposed": "FALSE",
+      "direct_judge": "FALSE",
+      "trace_judge": "UNKNOWN",
+      "etf": "FALSE",
+      "referee": "UNKNOWN",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "conditionals/p0009.py",
+      "step": "3",
+      "sentence": "Before every execution of line 11, med is equal to a or med is equal to b or med is equal to c.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "UNKNOWN",
+      "reference": "TRUE"
+    },
+    {
+      "program": "conditionals/p0023.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, x is less than 18.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "conditionals/p0023.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, a equals 2 times x.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "conditionals/p0023.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, x is greater than or equal to 18.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "loops/p0001.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, _initial_k is between 0 and 1 inclusive.",
+      "proposed": "FALSE",
+      "direct_judge": "FALSE",
+      "trace_judge": "FALSE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "UNKNOWN",
+      "satlm": "TRUE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "loops/p0001.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, step_1 is non-negative.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "UNKNOWN",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "loops/p0001.py",
+      "step": "3",
+      "sentence": "Before every execution of line 10, i is at least _initial_i.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "UNKNOWN",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "loops/p0009.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, step_1 is less than or equal to bound_1.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "UNKNOWN",
+      "satlm": "TRUE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "loops/p0009.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, x is divisible by 4.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "loops/p0009.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, if step_1 is less than bound_1 then x equals 4 times step_1.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "FALSE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "1",
+      "sentence": "Before every execution of line 14, if tmp is not zero then x is less than 100.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "UNKNOWN",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "2",
+      "sentence": "Before every execution of line 14, if z is greater than 100 then x is less than 100.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "UNKNOWN",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "3",
+      "sentence": "Before every execution of line 18, tmp is not equal to zero.",
+      "proposed": "FALSE",
+      "direct_judge": "FALSE",
+      "trace_judge": "UNKNOWN",
+      "etf": "FALSE",
+      "referee": "FALSE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, i is less than or equal to j.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, i is odd.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "3",
+      "sentence": "Before every execution of line 6, j is even.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "FALSE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, x is less than zero.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "FALSE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, x is greater than 100.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "FALSE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "3",
+      "sentence": "Before every execution of line 9, c is not less than zero or c is not greater than 100.",
+      "proposed": "TRUE",
+      "direct_judge": "FALSE",
+      "trace_judge": "TRUE",
+      "etf": "FALSE",
+      "referee": "TRUE",
+      "geval": "UNKNOWN",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "unreachable/p0020.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, if 3 * x is greater than 3 then 3 * x is not less than 6.",
+      "proposed": "TRUE",
+      "direct_judge": "FALSE",
+      "trace_judge": "FALSE",
+      "etf": "TRUE",
+      "referee": "FALSE",
+      "geval": "FALSE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "unreachable/p0020.py",
+      "step": "2",
+      "sentence": "Before every execution of line 3, x is not equal to 1.",
+      "proposed": "FALSE",
+      "direct_judge": "FALSE",
+      "trace_judge": "FALSE",
+      "etf": "TRUE",
+      "referee": "FALSE",
+      "geval": "FALSE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "unreachable/p0020.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, x equals 0.",
+      "proposed": "FALSE",
+      "direct_judge": "FALSE",
+      "trace_judge": "FALSE",
+      "etf": "FALSE",
+      "referee": "FALSE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n is an integer in [-12, 12].",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, ok equals 1.",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "TRUE",
+      "reference": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, the condition ok == 0 is false.",
+      "proposed": "FALSE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "satlm": "FALSE",
+      "reference": "FALSE"
+    }
+  ]
+}
