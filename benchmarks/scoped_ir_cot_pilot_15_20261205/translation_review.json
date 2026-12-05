@@ -1,0 +1,156 @@
+{
+  "scope": "Post-hoc diagnostic review; does not change predictions, CoT, or reference labels. Output-affecting mistranslations are confirmed among decided reference disagreements. Incomplete TRUE bundles are listed separately; this is not a certified exhaustive fidelity error rate.",
+  "previous_output_affecting_translation_errors": 3,
+  "new_output_affecting_translation_errors": 1,
+  "known_old_errors": [
+    {
+      "program": "arithmetic/p0026.py",
+      "id": "4",
+      "old_label": "FALSE",
+      "new_label": "TRUE",
+      "diagnosis": "CODE_ASSERT correctly describes the assertion content; does not assert safety."
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "id": "8",
+      "old_label": "FALSE",
+      "new_label": "TRUE",
+      "diagnosis": "CODE_TEST fixes the original guard-is-always-true mistranslation; explicit reach-event coverage is not newly established by this structural query."
+    },
+    {
+      "program": "loops/p0080.py",
+      "id": "5",
+      "old_label": "FALSE",
+      "new_label": "UNKNOWN",
+      "diagnosis": "Now UNKNOWN: whole-if transition omitted nd_1 !=0 entry assumption; rejected before solver rather than reporting CoT FALSE."
+    }
+  ],
+  "new_error": {
+    "program": "unreachable/p0023.py",
+    "id": "3",
+    "issue": "Negative-n antecedent became n == pre(n), normalized at PRE to n == n; IR also omits ok=1 assignment effect. Auditor incorrectly treats this tautology as n<0. Structural SMT correctly refutes unconditional entry into else; original CoT reference is TRUE."
+  },
+  "identified_incomplete_true_bundles": [
+    {
+      "program": "unreachable/p0009.py",
+      "id": "4",
+      "quote": "At this point, `ax` holds the non-negative absolute value of the input.",
+      "ir": {
+        "obligations": [
+          {
+            "kind": "STATE",
+            "evidence": "At this point, `ax` holds the non-negative absolute value of the input.",
+            "line": 6,
+            "phase": "POST",
+            "predicate": [
+              "ge",
+              "ax",
+              0
+            ],
+            "assumption": null,
+            "end_line": null,
+            "controller_line": null,
+            "controller_kind": null,
+            "branch": null,
+            "effect": null,
+            "statement_kind": null
+          }
+        ]
+      },
+      "reason": "POST L6 ax>=0 checks only else arm and omits ax=abs(input), while quote covers the merged result over both arms."
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "id": "2",
+      "quote": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+      "ir": {
+        "obligations": [
+          {
+            "kind": "TRANSITION",
+            "evidence": "t` becomes `a",
+            "line": 5,
+            "phase": "POST",
+            "predicate": [
+              "eq",
+              "t",
+              [
+                "pre",
+                "a"
+              ]
+            ],
+            "assumption": null,
+            "end_line": 5,
+            "controller_line": null,
+            "controller_kind": null,
+            "branch": null,
+            "effect": null,
+            "statement_kind": null
+          }
+        ]
+      },
+      "reason": "Only t=a at L5 retained; u=b and v=t across L6-L7 are omitted."
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "id": "3",
+      "quote": "causing the code to execute line 4 where `c` is set to 0",
+      "ir": {
+        "obligations": [
+          {
+            "kind": "CONTROL",
+            "evidence": "causing the code to execute line 4 where `c` is set to 0",
+            "line": 4,
+            "phase": "PRE",
+            "predicate": [
+              "lt",
+              "x",
+              0
+            ],
+            "assumption": null,
+            "end_line": null,
+            "controller_line": 3,
+            "controller_kind": "IF",
+            "branch": "body",
+            "effect": "ENTER",
+            "statement_kind": null
+          }
+        ]
+      },
+      "reason": "CONTROL proves conditional entry to L4, but omits the explicitly quoted assignment c=0."
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "id": "5",
+      "quote": "checks `x > 100` on line 5, which is also false for all values in this range",
+      "ir": {
+        "obligations": [
+          {
+            "kind": "CODE_TEST",
+            "evidence": "checks `x > 100` on line 5",
+            "line": 5,
+            "phase": "PRE",
+            "predicate": [
+              "lt",
+              100,
+              "x"
+            ],
+            "assumption": null,
+            "end_line": null,
+            "controller_line": null,
+            "controller_kind": null,
+            "branch": null,
+            "effect": null,
+            "statement_kind": null
+          }
+        ]
+      },
+      "reason": "CODE_TEST compares x>100 only; the explicitly quoted false outcome under the range is omitted."
+    }
+  ],
+  "identified_incomplete_true_count_lower_bound": 4,
+  "baseline_incomplete_true_example": {
+    "program": "unreachable/p0030.py",
+    "id": "1",
+    "issue": "Previous POST L4 c==_initial_c omits assignments a and b; new transition2-4 retains all three."
+  }
+}

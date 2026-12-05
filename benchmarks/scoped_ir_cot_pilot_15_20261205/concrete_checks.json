@@ -1,0 +1,573 @@
+{
+  "inputs_checked": 48951,
+  "incomplete_inputs": 0,
+  "disagreements": {},
+  "programs": {
+    "loops/p0029.py": {
+      "inputs_checked": 1,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 1,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "1:1": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 1,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "3:0": {
+          "quote_id": "3",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 4,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 4,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "arithmetic/p0026.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [
+        "4:0"
+      ],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:0": {
+          "quote_id": "2",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "3:0": {
+          "quote_id": "3",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "5:0": {
+          "quote_id": "5",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0001.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [
+        "1:0"
+      ],
+      "claims": {
+        "2:0": {
+          "quote_id": "2",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "3:0": {
+          "quote_id": "3",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0003.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:0": {
+          "quote_id": "2",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0005.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:0": {
+          "quote_id": "2",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "3:0": {
+          "quote_id": "3",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0007.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:0": {
+          "quote_id": "2",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "3:0": {
+          "quote_id": "3",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0009.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:0": {
+          "quote_id": "2",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 12,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "3:0": {
+          "quote_id": "3",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 13,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 13,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "5:0": {
+          "quote_id": "5",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "conditionals/p0018.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "structural_obligations": [
+        "2:0",
+        "5:0",
+        "7:0",
+        "8:0"
+      ],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0015.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "4:0": {
+          "quote_id": "4",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0018.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:0": {
+          "quote_id": "2",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "3:0": {
+          "quote_id": "3",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "5:0": {
+          "quote_id": "5",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0023.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [
+        "2:0",
+        "3:0"
+      ],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:1": {
+          "quote_id": "2",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 13,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "6:0": {
+          "quote_id": "6",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0030.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "structural_obligations": [],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "2:0": {
+          "quote_id": "2",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 15625,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "5:0": {
+          "quote_id": "5",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "loops/p0080.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "structural_obligations": [
+        "1:0",
+        "7:0"
+      ],
+      "claims": {
+        "2:0": {
+          "quote_id": "2",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 325,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 1950,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "unreachable/p0012.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [
+        "3:0",
+        "5:0",
+        "8:0"
+      ],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "4:0": {
+          "quote_id": "4",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": true
+        },
+        "6:0": {
+          "quote_id": "6",
+          "kind": "TRANSITION",
+          "label": "TRUE",
+          "visits": 13,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        },
+        "10:0": {
+          "quote_id": "10",
+          "kind": "UNREACHABLE",
+          "label": "TRUE",
+          "visits": 0,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    },
+    "conditionals/p0011.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "structural_obligations": [
+        "4:0",
+        "4:1"
+      ],
+      "claims": {
+        "1:0": {
+          "quote_id": "1",
+          "kind": "STATE",
+          "label": "TRUE",
+          "visits": 25,
+          "violation_witness": null,
+          "evaluation_errors": 0,
+          "assumption_witness": null
+        }
+      },
+      "disagreements": []
+    }
+  },
+  "scope": "Actual region entry snapshots and exit predicates, all bounded inputs. Validates SMT formulas/timing, not English fidelity. Structural checks separate; UNKNOWN never promoted."
+}

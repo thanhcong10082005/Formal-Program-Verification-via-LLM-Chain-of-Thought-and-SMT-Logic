@@ -134,9 +134,11 @@ def compile_claim(text: str):
 class Probe:
     """One claim observed at one program point."""
 
-    def __init__(self, key: str, node_id: str, text: str, mode: str = "pre", capture_pre: bool = False):
+    def __init__(self, key: str, node_id: str, text: str, mode: str = "pre",
+                 capture_pre: bool = False, snapshot_node_id: str | None = None):
         self.key, self.node_id, self.text, self.mode = key, node_id, text, mode
         self.capture_pre = capture_pre
+        self.snapshot_node_id = snapshot_node_id
         try:
             self.fn, self.unsupported = compile_claim(text), None
         except UnsupportedClaimError as exc:
@@ -160,6 +162,10 @@ def instrument(source: str, probes: list[Probe]):
     wanted: dict[str, list[Probe]] = defaultdict(list)
     for probe in probes:
         wanted[probe.node_id].append(probe)
+    snapshots: dict[str, list[Probe]] = defaultdict(list)
+    for probe in probes:
+        if probe.capture_pre and probe.snapshot_node_id:
+            snapshots[probe.snapshot_node_id].append(probe)
     placed: set[str] = set()
 
     def hook(probe: Probe) -> ast.Call:
@@ -182,9 +188,13 @@ def instrument(source: str, probes: list[Probe]):
                     op=ast.And(), values=[*[hook(p) for p in pre], stmt.test])
             else:
                 out.extend(ast.Expr(hook(p)) for p in pre)
+            snapshot_probes = (
+                [p for p in post if p.capture_pre and not p.snapshot_node_id]
+                + snapshots.get(ids.get(stmt, ""), [])
+            )
             out.extend(
                 ast.Expr(_call("__audit_snapshot__", ast.Constant(p.key), _call("locals")))
-                for p in post if p.capture_pre
+                for p in snapshot_probes
             )
             out.append(stmt)
             out.extend(ast.Expr(hook(p)) for p in post)

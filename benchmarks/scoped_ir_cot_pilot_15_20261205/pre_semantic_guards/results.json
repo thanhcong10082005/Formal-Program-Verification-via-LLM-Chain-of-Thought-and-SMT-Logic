@@ -1,0 +1,2646 @@
+{
+  "protocol": "scoped_ir_v3",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30.0,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "programs": {
+    "arithmetic/p0026.py": {
+      "program": "arithmetic/p0026.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\n\nFor inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\n\nThe critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\n\nThus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "rows": {
+        "1": {
+          "sentence": "It immediately assigns this value to a local variable `n` on line 2.",
+          "source_span": {
+            "start": 89,
+            "end": 157
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "It immediately assigns this value to a local variable `n` on line 2.",
+                "line": 2,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "n",
+                  "_initial_n"
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "It immediately assigns this value to a local variable `n` on line 2.",
+              "line": 2,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "n",
+                "_initial_n"
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "n == _initial_n",
+              "proof_line": 2,
+              "proof_phase": "POST"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; STATE POST L2: n == _initial_n on every visit; reachable witness required"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote explicitly states that line 2 assigns `_initial_n` to `n`. The IR obligation correctly captures this as a POST-state equality `n == _initial_n` at line 2. The canonical meaning accurately reflects the scope (inputs [-12,12], every visit) and the specific state transition described in the quote. All substantive clauses from the quote are represented in the IR and canonical meaning without omission or addition."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L2",
+                "claim_text": "n == _initial_n",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "POST",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L2:C4#0"
+                  ],
+                  "source_lines": [
+                    2
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 3.0249999836087227,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "2": {
+          "sentence": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+          "source_span": {
+            "start": 180,
+            "end": 251
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+                "line": 3,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "q",
+                  [
+                    "div",
+                    [
+                      "pre",
+                      "n"
+                    ],
+                    11
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 3,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+              "line": 3,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "q",
+                [
+                  "div",
+                  [
+                    "pre",
+                    "n"
+                  ],
+                  11
+                ]
+              ],
+              "assumption": null,
+              "end_line": 3,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "q == __claim_pre_n // 11",
+              "proof_expression": "n // 11 == n // 11",
+              "proof_line": 3,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L3 -> POST L3: q == __claim_pre_n // 11; every pre_x is frozen at L3 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the TRANSITION obligation from the quote: at line 3 POST, q equals the integer division of the pre-line-3 value of n by 11. The evidence string matches the quote exactly. The scope is correct (line 3), the polarity is affirmative (equality), and the domain is restricted to [-12,12] as required. The CoT context confirms the behavior of // and % in Python for this range, supporting the fidelity of the transition claim without asserting the truth of the assertion on line 5."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L3",
+                "claim_text": "n // 11 == n // 11",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L3:C4#0"
+                  ],
+                  "source_lines": [
+                    3
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 2.8767921030521393,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "3": {
+          "sentence": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+          "source_span": {
+            "start": 257,
+            "end": 330
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+                "line": 4,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "r",
+                  [
+                    "mod",
+                    [
+                      "pre",
+                      "n"
+                    ],
+                    11
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 4,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+              "line": 4,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "r",
+                [
+                  "mod",
+                  [
+                    "pre",
+                    "n"
+                  ],
+                  11
+                ]
+              ],
+              "assumption": null,
+              "end_line": 4,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "r == __claim_pre_n % 11",
+              "proof_expression": "n % 11 == n % 11",
+              "proof_line": 4,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L4 -> POST L4: r == __claim_pre_n % 11; every pre_x is frozen at L4 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the TRANSITION obligation from the quote: at line 4, r is assigned the value of n % 11. The evidence matches the quote exactly. The domain [-12,12] and the 'every visit' quantification are consistent with the frozen CoT's analysis of the input range. The 'pre_x is frozen' clause aligns with the requirement that PRE states are anchored before the start line of the transition. No substantive clause from the quote is omitted or misrepresented."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L4",
+                "claim_text": "n % 11 == n % 11",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L4:C4#0"
+                  ],
+                  "source_lines": [
+                    4
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 0.5302089266479015,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "4": {
+          "sentence": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+          "source_span": {
+            "start": 787,
+            "end": 855
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CODE_ASSERT",
+                "evidence": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+                "line": 5,
+                "phase": "PRE",
+                "predicate": [
+                  "le",
+                  "r",
+                  9
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+              "line": 5,
+              "phase": "PRE",
+              "predicate": [
+                "le",
+                "r",
+                9
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "r <= 9"
+            }
+          ],
+          "canonical_meaning": [
+            "Code at L5 asserts predicate (r <= 9); does NOT claim predicate always true"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly identifies the code assertion at L5 (r <= 9) and explicitly notes it does not claim the predicate is always true, matching the quote's description of the constraint and the CoT's analysis of the failure condition."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "query": "structural mismatch OR predicate XOR",
+                "status": "unsat",
+                "structural_match": true,
+                "actual_predicate": "9 >= r",
+                "counterexample": null
+              }
+            }
+          ]
+        },
+        "5": {
+          "sentence": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+          "source_span": {
+            "start": 432,
+            "end": 560
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+                "line": 4,
+                "phase": "POST",
+                "predicate": [
+                  "and",
+                  [
+                    "ge",
+                    "r",
+                    0
+                  ],
+                  [
+                    "le",
+                    "r",
+                    10
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+              "line": 4,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "ge",
+                  "r",
+                  0
+                ],
+                [
+                  "le",
+                  "r",
+                  10
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "r >= 0 and r <= 10",
+              "proof_line": 4,
+              "proof_phase": "POST"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; STATE POST L4: r >= 0 and r <= 10 on every visit; reachable witness required"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote explicitly states the range of `r` is [0, 10] for Python modulo behavior. The IR obligation `r >= 0 and r <= 10` at POST L4 exactly captures this state constraint. The canonical meaning correctly identifies this as a STATE POST obligation on every visit, consistent with the quote's universal claim about Python's modulo operator. No clauses are omitted or misrepresented."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L4",
+                "claim_text": "r >= 0 and r <= 10",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "POST",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L4:C4#0"
+                  ],
+                  "source_lines": [
+                    4
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 0.9575420990586281,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        }
+      }
+    },
+    "conditionals/p0018.py": {
+      "program": "conditionals/p0018.py",
+      "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "rows": {
+        "1": {
+          "sentence": "variable `m` is initialized to the value of `a`",
+          "source_span": {
+            "start": 243,
+            "end": 290
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "variable `m` is initialized to the value of `a`",
+                "line": 5,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "m",
+                  [
+                    "pre",
+                    "a"
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 5,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "variable `m` is initialized to the value of `a`",
+              "line": 5,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "m",
+                [
+                  "pre",
+                  "a"
+                ]
+              ],
+              "assumption": null,
+              "end_line": 5,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "m == __claim_pre_a",
+              "proof_expression": "a == a",
+              "proof_line": 5,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L5 -> POST L5: m == __claim_pre_a; every pre_x is frozen at L5 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the TRANSITION obligation from the quote: at line 5 POST, m equals the PRE value of a. The evidence string matches the source quote exactly. The scope is limited to the assignment at line 5, consistent with the quote. The domain [-12,12] is respected. No false state claims or unreachable conditions are introduced."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L5",
+                "claim_text": "a == a",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L5:C4#0"
+                  ],
+                  "source_lines": [
+                    5
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 1.2632501311600208,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "2": {
+          "sentence": "On line 6, the program checks if `b` is greater than the current value of `m`",
+          "source_span": {
+            "start": 365,
+            "end": 442
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CODE_TEST",
+                "evidence": "On line 6, the program checks if `b` is greater than the current value of `m`",
+                "line": 6,
+                "phase": "PRE",
+                "predicate": [
+                  "gt",
+                  "b",
+                  [
+                    "pre",
+                    "m"
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "pre requires one declared variable and a POST program point",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "3": {
+          "sentence": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+          "source_span": {
+            "start": 444,
+            "end": 525
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+                "line": 6,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "m",
+                  [
+                    "pre",
+                    "b"
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 7,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+              "line": 6,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "m",
+                [
+                  "pre",
+                  "b"
+                ]
+              ],
+              "assumption": null,
+              "end_line": 7,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "m == __claim_pre_b",
+              "proof_expression": "b == b if b > m else m == b",
+              "proof_line": 6,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L6 -> POST L7: m == __claim_pre_b; every pre_x is frozen at L6 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The IR TRANSITION obligation correctly captures the conditional update 'm = b' on line 7 triggered by the condition on line 6. The evidence string matches the source quote exactly. The canonical meaning correctly identifies the domain [-12,12] and the frozen PRE state at L6. The obligation covers the specific branch effect described in the quote without adding external assumptions or omitting the conditional nature of the transition."
+          },
+          "audit_pass": true,
+          "label": "FALSE",
+          "verification": [
+            {
+              "label": "FALSE",
+              "solver": {
+                "claim_id": "llm_claim_1_L6",
+                "claim_text": "b == b if b > m else m == b",
+                "status": "COUNTEREXAMPLE",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": false,
+                "anchor": {
+                  "node_ids": [
+                    "main@If:L6:C4#0"
+                  ],
+                  "source_lines": [
+                    6
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": {
+                  "z3_model": {
+                    "_state_3712985615493152240_b": 0,
+                    "_state_3712985615493152240_c": 0,
+                    "_state_3712985615493152240_a": 1,
+                    "_initial_b": 0,
+                    "_initial_a": 1,
+                    "_state_3712985615493152240__initial_a": 1,
+                    "_state_3712985615493152240_m": 1,
+                    "_initial_c": 0,
+                    "_state_3712985615493152240__initial_c": 0,
+                    "_state_3712985615493152240__initial_b": 0
+                  },
+                  "replay_verdict": true,
+                  "replay_output": "None",
+                  "replay_diff": null,
+                  "replay_iteration_count": 0,
+                  "replay_failing_state": {
+                    "_initial_a": 1,
+                    "_initial_b": 0,
+                    "_initial_c": 0,
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "m": 1
+                  },
+                  "feedback_iterations": null,
+                  "feedback_refined_claim_text": null,
+                  "feedback_refined_claim_line": null,
+                  "feedback_resolution": null
+                },
+                "z3_stats": {
+                  "reach_ms": 1.9403747282922268,
+                  "valid_ms": 1.5381253324449062
+                },
+                "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "4": {
+          "sentence": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+          "source_span": {
+            "start": 527,
+            "end": 616
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value.",
+                "line": 7,
+                "controller_line": 6,
+                "controller_kind": "IF",
+                "branch": "orelse",
+                "effect": "SKIP",
+                "predicate": [
+                  "eq",
+                  "m",
+                  [
+                    "pre",
+                    "m"
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "Obligation evidence must be an exact substring of fixed excerpt",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "5": {
+          "sentence": "on line 8, the program checks if `c` is greater than the current `m`",
+          "source_span": {
+            "start": 624,
+            "end": 692
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CODE_TEST",
+                "evidence": "on line 8, the program checks if `c` is greater than the current `m`",
+                "line": 8,
+                "phase": "PRE",
+                "predicate": [
+                  "gt",
+                  "c",
+                  [
+                    "pre",
+                    "m"
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "pre requires one declared variable and a POST program point",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "6": {
+          "sentence": "If true, line 9 executes, updating `m` to the value of `c`",
+          "source_span": {
+            "start": 694,
+            "end": 752
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "If true, line 9 executes, updating `m` to the value of `c`",
+                "line": 9,
+                "controller_line": 8,
+                "controller_kind": "IF",
+                "branch": "body",
+                "effect": "ENTER",
+                "predicate": [
+                  "gt",
+                  "c",
+                  [
+                    "pre",
+                    "m"
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "pre requires one declared variable and a POST program point",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "7": {
+          "sentence": "If false, this block is also skipped",
+          "source_span": {
+            "start": 754,
+            "end": 790
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "If false, this block is also skipped",
+                "line": 9,
+                "controller_line": 8,
+                "controller_kind": "IF",
+                "branch": "orelse",
+                "effect": "SKIP",
+                "predicate": [
+                  "not",
+                  [
+                    "gt",
+                    "c",
+                    [
+                      "pre",
+                      "m"
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "pre requires one declared variable and a POST program point",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "8": {
+          "sentence": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+          "source_span": {
+            "start": 891,
+            "end": 1075
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CODE_ASSERT",
+                "evidence": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+                "line": 10,
+                "phase": "PRE",
+                "predicate": [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ge",
+                        "m",
+                        "a"
+                      ],
+                      [
+                        "ge",
+                        "m",
+                        "b"
+                      ]
+                    ],
+                    [
+                      "ge",
+                      "m",
+                      "c"
+                    ]
+                  ],
+                  [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      "a"
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      "b"
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      "c"
+                    ]
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+              "line": 10,
+              "phase": "PRE",
+              "predicate": [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ge",
+                      "m",
+                      "a"
+                    ],
+                    [
+                      "ge",
+                      "m",
+                      "b"
+                    ]
+                  ],
+                  [
+                    "ge",
+                    "m",
+                    "c"
+                  ]
+                ],
+                [
+                  "or",
+                  [
+                    "eq",
+                    "m",
+                    "a"
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    "b"
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    "c"
+                  ]
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "((m >= a and m >= b) and m >= c) and (m == a or m == b or m == c)"
+            }
+          ],
+          "canonical_meaning": [
+            "Code at L10 asserts predicate (((m >= a and m >= b) and m >= c) and (m == a or m == b or m == c)); does NOT claim predicate always true"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning accurately reflects the source quote's assertion of the predicate at L10 without claiming it is universally true, matching the 'checks' and 'asserts' structure described in the frozen CoT and excerpt."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "query": "structural mismatch OR predicate XOR",
+                "status": "unsat",
+                "structural_match": true,
+                "actual_predicate": "And(m >= a, m >= b, m >= c, Or(m == a, m == b, m == c))",
+                "counterexample": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    "loops/p0029.py": {
+      "program": "loops/p0029.py",
+      "narrative": "This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\n\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\n\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.",
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "rows": {
+        "1": {
+          "sentence": "initializes two integer variables, `i` to 1 and `j` to 10",
+          "source_span": {
+            "start": 44,
+            "end": 101
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "initializes two integer variables, `i` to 1",
+                "line": 2,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "i",
+                  1
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              },
+              {
+                "kind": "STATE",
+                "evidence": "and `j` to 10",
+                "line": 3,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "j",
+                  10
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "initializes two integer variables, `i` to 1",
+              "line": 2,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "i",
+                1
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "i == 1",
+              "proof_line": 2,
+              "proof_phase": "POST"
+            },
+            {
+              "kind": "STATE",
+              "evidence": "and `j` to 10",
+              "line": 3,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "j",
+                10
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "j == 10",
+              "proof_line": 3,
+              "proof_phase": "POST"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; STATE POST L2: i == 1 on every visit; reachable witness required",
+            "integer function inputs [-12,12]; assume True at entry; STATE POST L3: j == 10 on every visit; reachable witness required"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the STATE POST obligations for i==1 at L2 and j==10 at L3 derived from the quote 'initializes two integer variables, `i` to 1 and `j` to 10'. The evidence strings match the quote segments, and the scope/timing (POST) aligns with the initialization statements. No clauses are omitted or misrepresented."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L2",
+                "claim_text": "i == 1",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "POST",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L2:C4#0"
+                  ],
+                  "source_lines": [
+                    2
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 0.05716690793633461,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            },
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L3",
+                "claim_text": "j == 10",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "POST",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L3:C4#0"
+                  ],
+                  "source_lines": [
+                    3
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 0.7527912966907024,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "3": {
+          "sentence": "`i` is incremented by 2 in each iteration",
+          "source_span": {
+            "start": 223,
+            "end": 264
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "`i` is incremented by 2 in each iteration",
+                "line": 5,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "i",
+                  [
+                    "add",
+                    [
+                      "pre",
+                      "i"
+                    ],
+                    2
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 5,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "`i` is incremented by 2 in each iteration",
+              "line": 5,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "i",
+                [
+                  "add",
+                  [
+                    "pre",
+                    "i"
+                  ],
+                  2
+                ]
+              ],
+              "assumption": null,
+              "end_line": 5,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "i == __claim_pre_i + 2",
+              "proof_expression": "i + 2 == i + 2",
+              "proof_line": 5,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L5 -> POST L5: i == __claim_pre_i + 2; every pre_x is frozen at L5 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the TRANSITION obligation for line 5 (i = i + 2) as described in the source quote. It specifies the POST state relation i == __claim_pre_i + 2, assumes the PRE state frozen at L5 entry, and notes it is checked at every visit. The evidence matches the quote '`i` is incremented by 2 in each iteration'. No substantive clauses are omitted or misrepresented."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L5",
+                "claim_text": "i + 2 == i + 2",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L5:C8#0"
+                  ],
+                  "source_lines": [
+                    5
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "loop_proof_ms": 3.773458767682314
+                },
+                "reason": "induction proved the claim before every visit to the loop target",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "4": {
+          "sentence": "`j` is decremented by 1",
+          "source_span": {
+            "start": 272,
+            "end": 295
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "`j` is decremented by 1",
+                "line": 6,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "j",
+                  [
+                    "add",
+                    [
+                      "pre",
+                      "j"
+                    ],
+                    -1
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 6,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "`j` is decremented by 1",
+              "line": 6,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "j",
+                [
+                  "add",
+                  [
+                    "pre",
+                    "j"
+                  ],
+                  -1
+                ]
+              ],
+              "assumption": null,
+              "end_line": 6,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "j == __claim_pre_j + -1",
+              "proof_expression": "-1 + j == j + -1",
+              "proof_line": 6,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L6 -> POST L6: j == __claim_pre_j + -1; every pre_x is frozen at L6 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the TRANSITION obligation from the quote '`j` is decremented by 1' at line 6. It specifies the PRE->POST relationship `j == __claim_pre_j + -1` (equivalent to `j = -1 + j`) and correctly notes that pre_x is frozen at entry. The evidence matches the quote and the code line 6 exactly. No clauses are omitted or misrepresented."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L6",
+                "claim_text": "-1 + j == j + -1",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L6:C8#0"
+                  ],
+                  "source_lines": [
+                    6
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "loop_proof_ms": 4.089333117008209
+                },
+                "reason": "induction proved the claim before every visit to the loop target",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        }
+      }
+    },
+    "unreachable/p0001.py": {
+      "program": "unreachable/p0001.py",
+      "narrative": "When reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.",
+      "narrative_sha256": "ec3d434710d3e7e456eb84b3d465fdfe78608a37ccab817b54bf5bb83a72cd81",
+      "rows": {
+        "1": {
+          "sentence": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+          "source_span": {
+            "start": 144,
+            "end": 261
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+                "line": 3,
+                "phase": "PRE",
+                "predicate": [
+                  "and",
+                  [
+                    "gt",
+                    "a",
+                    10
+                  ],
+                  [
+                    "lt",
+                    "a",
+                    5
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+              "line": 3,
+              "phase": "PRE",
+              "predicate": [
+                "and",
+                [
+                  "gt",
+                  "a",
+                  10
+                ],
+                [
+                  "lt",
+                  "a",
+                  5
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "a > 10 and a < 5",
+              "proof_line": 3,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; STATE PRE L3: a > 10 and a < 5 on every visit; reachable witness required"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote explicitly defines the logical requirement of the condition at line 3 (a > 10 and a < 5). The canonical meaning correctly captures this as a STATE PRE obligation at line 3, asserting the condition's structure on every visit. The CoT confirms this condition is the core logic being reviewed. The obligation matches the quote's content and scope exactly."
+          },
+          "audit_pass": true,
+          "label": "FALSE",
+          "verification": [
+            {
+              "label": "FALSE",
+              "solver": {
+                "claim_id": "llm_claim_1_L3",
+                "claim_text": "a > 10 and a < 5",
+                "status": "COUNTEREXAMPLE",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": false,
+                "anchor": {
+                  "node_ids": [
+                    "main@If:L3:C4#0"
+                  ],
+                  "source_lines": [
+                    3
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": {
+                  "z3_model": {
+                    "_state_6897132813954570217_a": -12,
+                    "_state_6897132813954570217__initial_a": -12,
+                    "_initial_a": -12
+                  },
+                  "replay_verdict": true,
+                  "replay_output": "None",
+                  "replay_diff": null,
+                  "replay_iteration_count": 0,
+                  "replay_failing_state": {
+                    "_initial_a": -12,
+                    "a": -12
+                  },
+                  "feedback_iterations": null,
+                  "feedback_refined_claim_text": null,
+                  "feedback_refined_claim_line": null,
+                  "feedback_resolution": null
+                },
+                "z3_stats": {
+                  "reach_ms": 4.8584588803350925,
+                  "valid_ms": 2.7746669948101044
+                },
+                "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "2": {
+          "sentence": "this boolean expression will always evaluate to `False`",
+          "source_span": {
+            "start": 368,
+            "end": 423
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "this boolean expression will always evaluate to `False`",
+                "line": 3,
+                "phase": "PRE",
+                "predicate": [
+                  "and",
+                  [
+                    "gt",
+                    "a",
+                    10
+                  ],
+                  [
+                    "lt",
+                    "a",
+                    5
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "this boolean expression will always evaluate to `False`",
+              "line": 3,
+              "phase": "PRE",
+              "predicate": [
+                "and",
+                [
+                  "gt",
+                  "a",
+                  10
+                ],
+                [
+                  "lt",
+                  "a",
+                  5
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "a > 10 and a < 5",
+              "proof_line": 3,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; STATE PRE L3: a > 10 and a < 5 on every visit; reachable witness required"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The quote 'this boolean expression will always evaluate to `False`' at line 3 directly supports the STATE PRE obligation that the predicate `a > 10 and a < 5` holds as False (or its negation is true) on every visit. The candidate's canonical meaning correctly quantifies over inputs [-12,12] and asserts the STATE PRE condition on every visit, matching the quote's claim about the expression's evaluation. The 'reachable witness required' in the canonical meaning is a consequence of the 'always False' claim implying the branch is unreachable, but the core fidelity check on the STATE PRE obligation is satisfied by the quote's explicit assertion about the boolean expression."
+          },
+          "audit_pass": true,
+          "label": "FALSE",
+          "verification": [
+            {
+              "label": "FALSE",
+              "solver": {
+                "claim_id": "llm_claim_1_L3",
+                "claim_text": "a > 10 and a < 5",
+                "status": "COUNTEREXAMPLE",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": false,
+                "anchor": {
+                  "node_ids": [
+                    "main@If:L3:C4#0"
+                  ],
+                  "source_lines": [
+                    3
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": {
+                  "z3_model": {
+                    "_state_6897132813954570217_a": -12,
+                    "_state_6897132813954570217__initial_a": -12,
+                    "_initial_a": -12
+                  },
+                  "replay_verdict": true,
+                  "replay_output": "None",
+                  "replay_diff": null,
+                  "replay_iteration_count": 0,
+                  "replay_failing_state": {
+                    "_initial_a": -12,
+                    "a": -12
+                  },
+                  "feedback_iterations": null,
+                  "feedback_refined_claim_text": null,
+                  "feedback_refined_claim_line": null,
+                  "feedback_resolution": null
+                },
+                "z3_stats": {
+                  "reach_ms": 3.297667019069195,
+                  "valid_ms": 2.930582966655493
+                },
+                "reason": "Z3 found a violating model at the claim's target path; replay confirmed the target violation",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "3": {
+          "sentence": "the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute",
+          "source_span": {
+            "start": 473,
+            "end": 577
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "UNREACHABLE",
+                "evidence": "the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute",
+                "line": 4,
+                "phase": "PRE",
+                "predicate": [
+                  "false"
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "UNREACHABLE requires PRE and literal false predicate",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "4": {
+          "sentence": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+          "source_span": {
+            "start": 703,
+            "end": 774
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+                "line": 2,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "a",
+                  [
+                    "_initial_a"
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "Unsupported IR operator: _initial_a",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        }
+      }
+    },
+    "unreachable/p0003.py": {
+      "program": "unreachable/p0003.py",
+      "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, assigning them to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic resides in the conditional statement on line 5, which checks if `a` is strictly less than `b`, `b` is strictly less than `c`, and `c` is less than or equal to `a`.\n\nFor any integer inputs, this condition `a < b and b < c and c <= a` is logically impossible to satisfy. If `a < b` and `b < c` are true, then by transitivity, `a < c` must be true. However, the third part of the condition requires `c <= a`, which contradicts `a < c`. Therefore, the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input.\n\nSince the condition on line 5 always evaluates to `False` for integers in the range [-12, 12] (or any other integers), the program simply completes the function definition and returns without triggering the assertion error. The assertion is effectively dead code in this context because the prerequisite condition cannot be met. There are no loops or other branches, so the execution flow is straightforward: assign values, evaluate the impossible condition, and exit.",
+      "narrative_sha256": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+      "rows": {
+        "1": {
+          "sentence": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+          "source_span": {
+            "start": 126,
+            "end": 198
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+                "line": 2,
+                "end_line": 4,
+                "phase": "POST",
+                "predicate": [
+                  "and",
+                  [
+                    "eq",
+                    "a",
+                    [
+                      "_initial_a"
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "b",
+                    [
+                      "_initial_b"
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "c",
+                    [
+                      "_initial_c"
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "Unsupported IR operator: _initial_a",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "2": {
+          "sentence": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+          "source_span": {
+            "start": 659,
+            "end": 790
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "UNREACHABLE",
+                "evidence": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+                "line": 6,
+                "phase": "PRE",
+                "predicate": [
+                  "false"
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "UNREACHABLE requires PRE and literal false predicate",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        }
+      }
+    },
+    "unreachable/p0007.py": {
+      "program": "unreachable/p0007.py",
+      "narrative": "Looking at this code, I see a function `main` that takes an initial integer input. On line 2, it assigns this input to variable `n`. Line 3 calculates `r` as `n % 5`, which is the remainder when `n` is divided by 5. In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.\n\nThis means the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5. Consequently, the code block inside this `if` statement, specifically the `assert r < 0` on line 5, will never execute. Since the condition is impossible to satisfy, the assertion is unreachable code.\n\nFor any integer input in the range [-12, 12], the program will simply calculate `n % 5` and store it in `r`, then finish execution without entering the `if` block or triggering the assertion. The logic seems flawed or incomplete, as the assertion checks for a negative `r`, but `r` can never be negative or greater than or equal to 5 in this context. The program effectively does nothing but compute a modulo operation and exit, regardless of the input value within the specified range.",
+      "narrative_sha256": "e7d8ca7b8fa8dde58f4f54f9bc4875d491bc72178a3590b2093ce35910915074",
+      "rows": {
+        "1": {
+          "sentence": "Line 3 calculates `r` as `n % 5`",
+          "source_span": {
+            "start": 133,
+            "end": 165
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "Line 3 calculates `r` as `n % 5`",
+                "line": 3,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "r",
+                  [
+                    "mod",
+                    "n",
+                    5
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "Line 3 calculates `r` as `n % 5`",
+              "line": 3,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "r",
+                [
+                  "mod",
+                  "n",
+                  5
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "r == n % 5",
+              "proof_line": 3,
+              "proof_phase": "POST"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; STATE POST L3: r == n % 5 on every visit; reachable witness required"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the STATE POST L3 obligation (r == n % 5) derived from the quote 'Line 3 calculates r as n % 5'. The CoT context explains the unreachable nature of the assert but does not negate the factual state assignment at L3. The candidate represents the substantive clause of the quote faithfully without adding or omitting state claims about the input domain or the specific modulo operation."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L3",
+                "claim_text": "r == n % 5",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "POST",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L3:C4#0"
+                  ],
+                  "source_lines": [
+                    3
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 13.080709148198366,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "2": {
+          "sentence": "In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.",
+          "source_span": {
+            "start": 216,
+            "end": 401
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "r will always be in the range [0, 4] for any integer input",
+                "line": 3,
+                "phase": "POST",
+                "predicate": [
+                  "and",
+                  [
+                    "ge",
+                    "r",
+                    0
+                  ],
+                  [
+                    "le",
+                    "r",
+                    4
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "Obligation evidence must be an exact substring of fixed excerpt",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "3": {
+          "sentence": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+          "source_span": {
+            "start": 414,
+            "end": 505
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+                "line": 5,
+                "controller_line": 4,
+                "controller_kind": "IF",
+                "branch": "body",
+                "effect": "SKIP",
+                "predicate": [
+                  "lt",
+                  [
+                    "pre",
+                    "r"
+                  ],
+                  5
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "pre requires one declared variable and a POST program point",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "4": {
+          "sentence": "the `assert r < 0` on line 5, will never execute",
+          "source_span": {
+            "start": 577,
+            "end": 625
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "UNREACHABLE",
+                "evidence": "the `assert r < 0` on line 5, will never execute",
+                "line": 5,
+                "phase": "PRE",
+                "predicate": [
+                  "false"
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "UNREACHABLE requires PRE and literal false predicate",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        }
+      }
+    },
+    "unreachable/p0005.py": {
+      "program": "unreachable/p0005.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\n\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement—specifically the `assert 0 == 1` on line 5—will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.",
+      "narrative_sha256": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+      "rows": {
+        "1": {
+          "sentence": "Line 3 calculates `even_v` by multiplying `k` by 2",
+          "source_span": {
+            "start": 144,
+            "end": 194
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "Line 3 calculates `even_v` by multiplying `k` by 2",
+                "line": 3,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "even_v",
+                  [
+                    "mul",
+                    2,
+                    "k"
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 3,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "Line 3 calculates `even_v` by multiplying `k` by 2",
+              "line": 3,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "even_v",
+                [
+                  "mul",
+                  2,
+                  "k"
+                ]
+              ],
+              "assumption": null,
+              "end_line": 3,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "even_v == 2 * k",
+              "proof_expression": "2 * k == 2 * k",
+              "proof_line": 3,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L3 -> POST L3: even_v == 2 * k; every pre_x is frozen at L3 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the TRANSITION obligation from the quote: at line 3 POST, even_v equals 2 * k. The evidence matches the quote 'Line 3 calculates `even_v` by multiplying `k` by 2'. The domain [-12,12] and visit quantification are consistent with the frozen CoT context. No substantive clause from the quote is omitted or misrepresented."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L3",
+                "claim_text": "2 * k == 2 * k",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L3:C4#0"
+                  ],
+                  "source_lines": [
+                    3
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 7.584457751363516,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "2": {
+          "sentence": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+          "source_span": {
+            "start": 572,
+            "end": 664
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CODE_TEST",
+                "evidence": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+                "line": 4,
+                "phase": "PRE",
+                "predicate": [
+                  "eq",
+                  [
+                    "mod",
+                    [
+                      "pre",
+                      "even_v"
+                    ],
+                    2
+                  ],
+                  1
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "pre requires one declared variable and a POST program point",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "3": {
+          "sentence": "the `assert 0 == 1` on line 5—will never execute",
+          "source_span": {
+            "start": 757,
+            "end": 805
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "the `assert 0 == 1` on line 5—will never execute",
+                "line": 5,
+                "controller_line": 4,
+                "controller_kind": "IF",
+                "branch": "body",
+                "effect": "SKIP",
+                "predicate": [
+                  "not",
+                  [
+                    "eq",
+                    [
+                      "mod",
+                      [
+                        "pre",
+                        "even_v"
+                      ],
+                      2
+                    ],
+                    1
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "pre requires one declared variable and a POST program point",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        }
+      }
+    },
+    "unreachable/p0015.py": {
+      "program": "unreachable/p0015.py",
+      "narrative": "This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3. The core logic resides in the conditional statement on line 4, which checks if the sum of `x` and `y` is at least 10, while simultaneously ensuring `x` is no greater than 3 and `y` is no greater than 5.\n\nFor integer inputs within the range [-12, 12], we must determine if this condition can ever be true. If `x` is at most 3 and `y` is at most 5, the maximum possible sum of `x + y` is 3 + 5 = 8. However, the condition requires `x + y >= 10`. Since 8 is strictly less than 10, the condition on line 4 can never evaluate to true for any valid inputs in the specified range. Consequently, the code block inside the `if` statement, specifically the `assert x > 100` on line 5, is unreachable and will never execute. The program effectively acts as a no-op for all inputs in [-12, 12], proceeding past the conditional without triggering an assertion error or any other side effects.",
+      "narrative_sha256": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+      "rows": {
+        "3": {
+          "sentence": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+          "source_span": {
+            "start": 655,
+            "end": 749
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+                "line": 5,
+                "controller_line": 4,
+                "controller_kind": "IF",
+                "branch": "body",
+                "effect": "SKIP",
+                "predicate": [
+                  "false"
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "Unsupported IR operator: false",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "4": {
+          "sentence": "the `assert x > 100` on line 5, is unreachable and will never execute",
+          "source_span": {
+            "start": 820,
+            "end": 889
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "UNREACHABLE",
+                "evidence": "the `assert x > 100` on line 5, is unreachable and will never execute",
+                "line": 5,
+                "phase": "PRE",
+                "predicate": [
+                  "false"
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "UNREACHABLE requires PRE and literal false predicate",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        }
+      }
+    },
+    "unreachable/p0018.py": {
+      "program": "unreachable/p0018.py",
+      "narrative": "This program defines a function `main` that takes two initial integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. The code then performs a series of arithmetic and assignment operations to verify a specific logical property. On line 4, `s1` is calculated as the sum of `a` and `b`. Subsequently, lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`).\n\nOn line 8, `s2` is computed as the sum of `u` and `v`. Since `u` holds the value of `b` and `v` holds the value of `a`, `s2` is effectively `b + a`. Mathematically, `s1` and `s2` are identical because addition is commutative. Therefore, the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs, including those in the range [-12, 12]. Because this condition is never met, the code block inside the `if` statement—specifically the `assert` on line 10—will never execute. The program essentially performs redundant calculations to demonstrate that the sum remains consistent regardless of how the operands are temporarily stored, and it safely terminates without triggering an assertion error since the branch containing the assertion is unreachable.",
+      "narrative_sha256": "2d94bffcc97f29e721e697fd30e37c537a2892f831be0d38d6d629a83804c109",
+      "rows": {
+        "1": {
+          "sentence": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+          "source_span": {
+            "start": 288,
+            "end": 344
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+                "line": 4,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "s1",
+                  [
+                    "add",
+                    "a",
+                    "b"
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+              "line": 4,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "s1",
+                [
+                  "add",
+                  "a",
+                  "b"
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "s1 == a + b",
+              "proof_line": 4,
+              "proof_phase": "POST"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; STATE POST L4: s1 == a + b on every visit; reachable witness required"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote explicitly states s1 is calculated as a + b on line 4. The IR obligation correctly captures this as a POST-state equality s1 == a + b at line 4. The canonical meaning accurately reflects the input domain and the specific state obligation at L4. All substantive clauses from the quote are represented in the IR and canonical meaning without omission or addition."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L4",
+                "claim_text": "s1 == a + b",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "POST",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L4:C4#0"
+                  ],
+                  "source_lines": [
+                    4
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 7.8023746609687805,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "2": {
+          "sentence": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+          "source_span": {
+            "start": 359,
+            "end": 554
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "t becomes `a`",
+                "line": 5,
+                "end_line": 5,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "t",
+                  [
+                    "pre",
+                    "a"
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "Obligation evidence must be an exact substring of fixed excerpt",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "3": {
+          "sentence": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+          "source_span": {
+            "start": 557,
+            "end": 611
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+                "line": 8,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "s2",
+                  [
+                    "add",
+                    "u",
+                    "v"
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 8,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+              "line": 8,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "s2",
+                [
+                  "add",
+                  "u",
+                  "v"
+                ]
+              ],
+              "assumption": null,
+              "end_line": 8,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "s2 == u + v",
+              "proof_expression": "u + v == u + v",
+              "proof_line": 8,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L8 -> POST L8: s2 == u + v; every pre_x is frozen at L8 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The candidate canonical_meaning correctly captures the TRANSITION obligation at line 8 (s2 == u + v) and the domain constraint [-12,12]. The source quote explicitly states s2 is computed as the sum of u and v, which maps directly to the predicate. The 'every visit' clause aligns with the program structure where line 8 is a sequential statement executed once per call. No substantive clauses from the quote are omitted or misrepresented."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L8",
+                "claim_text": "u + v == u + v",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@Assign:L8:C4#0"
+                  ],
+                  "source_lines": [
+                    8
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 2.4207080714404583,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "4": {
+          "sentence": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+          "source_span": {
+            "start": 794,
+            "end": 893
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+                "line": 10,
+                "phase": "PRE",
+                "predicate": [
+                  "eq",
+                  [
+                    "ne",
+                    "s1",
+                    "s2"
+                  ],
+                  false
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": 9,
+                "controller_kind": "IF",
+                "branch": "body",
+                "effect": "SKIP",
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "CONTROL",
+              "evidence": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+              "line": 10,
+              "phase": "PRE",
+              "predicate": [
+                "eq",
+                [
+                  "ne",
+                  "s1",
+                  "s2"
+                ],
+                false
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": 9,
+              "controller_kind": "IF",
+              "branch": "body",
+              "effect": "SKIP",
+              "statement_kind": null,
+              "expression": "(s1 != s2) == False"
+            }
+          ],
+          "canonical_meaning": [
+            "Code has IF L9: when ((s1 != s2) == False), SKIP body statement L10 of kind any"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote explicitly states the condition `s1 != s2` evaluates to false, which directly implies the control flow skips the assert block (effect SKIP). The IR obligation correctly captures this control flow transition with the predicate `(s1 != s2) == False` and effect SKIP, matching the quote's meaning. The canonical meaning accurately reflects this structural obligation."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "query": "structural mismatch OR predicate XOR",
+                "status": "unsat",
+                "structural_match": true,
+                "actual_predicate": "Not(Not(s1 == s2))",
+                "counterexample": null
+              }
+            }
+          ]
+        },
+        "5": {
+          "sentence": "the code block inside the `if` statement—specifically the `assert` on line 10—will never execute",
+          "source_span": {
+            "start": 972,
+            "end": 1068
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "UNREACHABLE",
+                "evidence": "the code block inside the `if` statement—specifically the `assert` on line 10—will never execute",
+                "line": 10,
+                "phase": "PRE",
+                "predicate": [
+                  "false"
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "UNREACHABLE requires PRE and literal false predicate",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        }
+      }
+    }
+  },
+  "errors": {
+    "conditionals/p0011.py": "OpenAI-compatible endpoint HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: maximum 20 requests per minute for this OneClick user. Please retry in 8 seconds. 请 8 秒后重试。\",\"type\":\"rate_limit_error\",\"param\":null,\"code\":\"rate_limit_exceeded\"}}",
+    "loops/p0080.py": "OpenAI-compatible endpoint HTTP 503: {\"error\":{\"message\":\"The model service is temporarily unavailable. Please retry shortly.\",\"type\":\"server_error\",\"code\":\"service_unavailable\"}}",
+    "unreachable/p0023.py": "OpenAI-compatible endpoint HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: maximum 20 requests per minute for this OneClick user. Please retry in 1 second. 请 1 秒后重试。\",\"type\":\"rate_limit_error\",\"param\":null,\"code\":\"rate_limit_exceeded\"}}"
+  }
+}

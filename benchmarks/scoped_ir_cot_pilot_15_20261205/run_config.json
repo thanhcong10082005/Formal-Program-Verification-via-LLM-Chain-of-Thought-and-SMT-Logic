@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-05",
+  "protocol": "scoped_ir_v4",
+  "implementation_base_commit": "71121a8b",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "requested_ceiling_rpm": 30,
+  "final_effective_rpm": 18,
+  "rate_note": "Server returned quota20 rpm for this OneClick account; final limiter18. Earlier cached requests paced at30, with429/503 history preserved.",
+  "workers": 4,
+  "temperature": 0,
+  "seed": 42,
+  "final_max_tokens": 2500,
+  "final_timeout_seconds": 60,
+  "final_http_retries": 2,
+  "initial_max_tokens": 7000,
+  "response_format": {
+    "type": "json_object"
+  },
+  "input_domain": [
+    -12,
+    12
+  ],
+  "new_cot_generation_calls": 0,
+  "reference_labels_sent_to_model": false,
+  "unknown_prediction_mapping": "FALSE",
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "reference_sha256": "a9d1f0d1b6d88fb6368af5e31853b69fbc4a439b2f95c6e32cd1170fc664248b",
+  "frozen_cot_hashes": {
+    "arithmetic/p0026.py": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+    "conditionals/p0011.py": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+    "conditionals/p0018.py": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+    "loops/p0029.py": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+    "loops/p0080.py": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+    "unreachable/p0001.py": "ec3d434710d3e7e456eb84b3d465fdfe78608a37ccab817b54bf5bb83a72cd81",
+    "unreachable/p0003.py": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+    "unreachable/p0005.py": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+    "unreachable/p0007.py": "e7d8ca7b8fa8dde58f4f54f9bc4875d491bc72178a3590b2093ce35910915074",
+    "unreachable/p0009.py": "3d741947e7f3384f572655a83012132704063c1386c1d94c2dc9ef8b06bc2809",
+    "unreachable/p0012.py": "a4e3ef1d88a7043388aa7164b0912993a278bff92a5a35024a645038d584a086",
+    "unreachable/p0015.py": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+    "unreachable/p0018.py": "2d94bffcc97f29e721e697fd30e37c537a2892f831be0d38d6d629a83804c109",
+    "unreachable/p0023.py": "7b2a9f35e4bf2fa4f825c4e17b8ca2d563859bcd59479ebdbfcc2a64e7c7cf37",
+    "unreachable/p0030.py": "9a64ad026c23d7822d7ee6fd96faa2e1c0bb71819b15ab881ef85bd1fd6b6392"
+  },
+  "implementation_file_sha256": {
+    "src/astverifier/core/scoped_ir.py": "bef122009d23e3424244c9585d50a22c710efe717d2eb14859c969560b08a926",
+    "src/astverifier/core/executor.py": "a39a27b52ddfac68257a6bc8653b0a10bafafd2e13b8769f8ad220d333aa012a",
+    "src/astverifier/shared/concrete_probes.py": "b428892ee02b75690753f361a4f084a271db47a25a234a20984d21bc1d76e9a3",
+    "tools/run_scoped_ir_pilot.py": "a440cf5f7137f3137ea83149f0decbe60abf10f3aaad91efee642039bd43ae4b",
+    "tools/compare_scoped_ir_pilot.py": "601b346f84836882409710446510b75b4a435b5d7bf0017425678281fcffc020",
+    "tools/validate_scoped_ir_predictions.py": "be2aec4f86bd853adb12471a03e2626db0f6105b92a7a75899bedbcab9942618",
+    "tests/pipeline/test_scoped_ir.py": "7340feb731b81225944ddfeaaa056a0c235bac09928cad2aa63481186f0da49d",
+    "tests/pipeline/test_scoped_ir_runner.py": "be66d61dd84ba603413d6a541b01c7fbdd54014ac1095f1d959058d35f83d3c0"
+  },
+  "scope": "STATE, UNREACHABLE, CODE_TEST, CODE_ASSERT, CONTROL over immediate IF arms, total loop-free TRANSITION regions; optional entry assumptions with nonvacuous witnesses. Existing SMT/Spacer for program facts; SMT equivalence for structural predicates and AST-derived control relations.",
+  "repair_policy": "At most one compiler/intent repair and one fidelity repair per quote per prompt version; no program solver verdict, counterexample or reference used for repair. Cached prompts/results retained. Protocol evolved from serialization diagnostics and semantic/schema review on this pilot; no held-out generalization claim.",
+  "history": [
+    "initial_serialization_failure",
+    "quoted_prompt_serialization_failure",
+    "json_mode_batch_failure",
+    "pre_semantic_guards",
+    "pre_clause_coverage"
+  ],
+  "final_program_errors": {}
+}

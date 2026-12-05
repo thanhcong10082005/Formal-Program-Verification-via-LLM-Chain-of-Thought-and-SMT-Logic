@@ -1,0 +1,803 @@
+{
+  "protocol": "scoped_ir_v3",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30.0,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "programs": {
+    "conditionals/p0011.py": {
+      "program": "conditionals/p0011.py",
+      "narrative": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\n\nFollowing this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \"positive\" months or days defined in the first condition.",
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "rows": {
+        "1": {
+          "sentence": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+          "source_span": {
+            "start": 0,
+            "end": 135
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+                "line": 2,
+                "end_line": 2,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "m",
+                  [
+                    "_initial_m"
+                  ]
+                ]
+              }
+            ]
+          },
+          "unsupported_reason": "Unsupported IR operator: _initial_m",
+          "audit": null,
+          "audit_pass": false,
+          "label": "UNKNOWN"
+        },
+        "2": {
+          "sentence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "source_span": {
+            "start": 255,
+            "end": 376
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CONTROL",
+                "evidence": "If `m` matches any of these, the variable `res` is set to 1",
+                "line": 4,
+                "phase": "PRE",
+                "predicate": [
+                  "or",
+                  [
+                    "eq",
+                    "m",
+                    1
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    3
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    5
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    7
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    8
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    10
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    12
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": 3,
+                "controller_kind": "IF",
+                "branch": "body",
+                "effect": "ENTER",
+                "statement_kind": null
+              },
+              {
+                "kind": "CONTROL",
+                "evidence": "otherwise, in the `else` block at line 6, `res` is set to 0",
+                "line": 6,
+                "phase": "PRE",
+                "predicate": [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      1
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      3
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      5
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      7
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      8
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      10
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      12
+                    ]
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": 3,
+                "controller_kind": "IF",
+                "branch": "orelse",
+                "effect": "ENTER",
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "CONTROL",
+              "evidence": "If `m` matches any of these, the variable `res` is set to 1",
+              "line": 4,
+              "phase": "PRE",
+              "predicate": [
+                "or",
+                [
+                  "eq",
+                  "m",
+                  1
+                ],
+                [
+                  "eq",
+                  "m",
+                  3
+                ],
+                [
+                  "eq",
+                  "m",
+                  5
+                ],
+                [
+                  "eq",
+                  "m",
+                  7
+                ],
+                [
+                  "eq",
+                  "m",
+                  8
+                ],
+                [
+                  "eq",
+                  "m",
+                  10
+                ],
+                [
+                  "eq",
+                  "m",
+                  12
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": 3,
+              "controller_kind": "IF",
+              "branch": "body",
+              "effect": "ENTER",
+              "statement_kind": null,
+              "expression": "m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)"
+            },
+            {
+              "kind": "CONTROL",
+              "evidence": "otherwise, in the `else` block at line 6, `res` is set to 0",
+              "line": 6,
+              "phase": "PRE",
+              "predicate": [
+                "not",
+                [
+                  "or",
+                  [
+                    "eq",
+                    "m",
+                    1
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    3
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    5
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    7
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    8
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    10
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    12
+                  ]
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": 3,
+              "controller_kind": "IF",
+              "branch": "orelse",
+              "effect": "ENTER",
+              "statement_kind": null,
+              "expression": "not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12))"
+            }
+          ],
+          "canonical_meaning": [
+            "Code has IF L3: when (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)), ENTER body statement L4 of kind any",
+            "Code has IF L3: when (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12))), ENTER orelse statement L6 of kind any"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate captures the IF control flow at L3 with correct body/orelse branches and predicates matching the quote's 'matches'/'otherwise' logic."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "query": "structural mismatch OR predicate XOR",
+                "status": "unsat",
+                "structural_match": true,
+                "actual_predicate": "Or(1 == m, 3 == m, 5 == m, 7 == m, 8 == m, 10 == m, 12 == m)",
+                "counterexample": null
+              }
+            },
+            {
+              "label": "TRUE",
+              "solver": {
+                "query": "structural mismatch OR predicate XOR",
+                "status": "unsat",
+                "structural_match": true,
+                "actual_predicate": "Not(Or(1 == m,\n       3 == m,\n       5 == m,\n       7 == m,\n       8 == m,\n       10 == m,\n       12 == m))",
+                "counterexample": null
+              }
+            }
+          ]
+        },
+        "3": {
+          "sentence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "source_span": {
+            "start": 255,
+            "end": 376
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "TRANSITION",
+                "evidence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+                "line": 3,
+                "phase": "POST",
+                "predicate": [
+                  "or",
+                  [
+                    "and",
+                    [
+                      "or",
+                      [
+                        "eq",
+                        "m",
+                        1
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        3
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        5
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        7
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        8
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        10
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        12
+                      ]
+                    ],
+                    [
+                      "eq",
+                      "res",
+                      1
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "not",
+                      [
+                        "or",
+                        [
+                          "eq",
+                          "m",
+                          1
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          3
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          5
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          7
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          8
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          10
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          12
+                        ]
+                      ]
+                    ],
+                    [
+                      "eq",
+                      "res",
+                      0
+                    ]
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 6,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "TRANSITION",
+              "evidence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+              "line": 3,
+              "phase": "POST",
+              "predicate": [
+                "or",
+                [
+                  "and",
+                  [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      1
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      3
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      5
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      7
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      8
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      10
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      12
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "res",
+                    1
+                  ]
+                ],
+                [
+                  "and",
+                  [
+                    "not",
+                    [
+                      "or",
+                      [
+                        "eq",
+                        "m",
+                        1
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        3
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        5
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        7
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        8
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        10
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        12
+                      ]
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "res",
+                    0
+                  ]
+                ]
+              ],
+              "assumption": null,
+              "end_line": 6,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "(m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and res == 1 or (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and res == 0)",
+              "proof_expression": "(m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 1 == 1 or (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 1 == 0) if m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12) else (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 0 == 1 or (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 0 == 0)",
+              "proof_line": 3,
+              "proof_phase": "PRE"
+            }
+          ],
+          "canonical_meaning": [
+            "integer function inputs [-12,12]; assume True at entry; PRE L3 -> POST L6: (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and res == 1 or (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and res == 0); every pre_x is frozen at L3 entry; checked at every visit"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate correctly models the TRANSITION from L3 to L6, capturing the post-state relationship between m and res for both branches as described in the quote."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "claim_id": "llm_claim_1_L3",
+                "claim_text": "(m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 1 == 1 or (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 1 == 0) if m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12) else (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 0 == 1 or (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)) and 0 == 0)",
+                "status": "VERIFIED",
+                "kind": "STATE",
+                "phase": "PRE",
+                "aligned": true,
+                "anchor": {
+                  "node_ids": [
+                    "main@If:L3:C4#0"
+                  ],
+                  "source_lines": [
+                    3
+                  ],
+                  "has_grounding": true
+                },
+                "counterexample": null,
+                "z3_stats": {
+                  "reach_ms": 2.285625319927931,
+                  "valid_ms": 0.0
+                },
+                "reason": "claim holds on every complete path to its exact target node",
+                "explanation": ""
+              },
+              "proofs": []
+            }
+          ]
+        },
+        "4": {
+          "sentence": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8.",
+          "source_span": {
+            "start": 498,
+            "end": 667
+          },
+          "ir": {
+            "obligations": [
+              {
+                "kind": "CODE_TEST",
+                "evidence": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive.",
+                "line": 7,
+                "phase": "PRE",
+                "predicate": [
+                  "and",
+                  [
+                    "ge",
+                    "m",
+                    1
+                  ],
+                  [
+                    "le",
+                    "m",
+                    12
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              },
+              {
+                "kind": "CODE_ASSERT",
+                "evidence": "If this condition holds true, the program executes the assertion at line 8.",
+                "line": 8,
+                "phase": "PRE",
+                "predicate": [
+                  "or",
+                  [
+                    "not",
+                    [
+                      "or",
+                      [
+                        "eq",
+                        "m",
+                        2
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        4
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        6
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        9
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        11
+                      ]
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "res",
+                    0
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null
+              }
+            ]
+          },
+          "obligations": [
+            {
+              "kind": "CODE_TEST",
+              "evidence": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive.",
+              "line": 7,
+              "phase": "PRE",
+              "predicate": [
+                "and",
+                [
+                  "ge",
+                  "m",
+                  1
+                ],
+                [
+                  "le",
+                  "m",
+                  12
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "m >= 1 and m <= 12"
+            },
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "If this condition holds true, the program executes the assertion at line 8.",
+              "line": 8,
+              "phase": "PRE",
+              "predicate": [
+                "or",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      2
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      4
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      6
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      9
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      11
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "res",
+                  0
+                ]
+              ],
+              "assumption": null,
+              "end_line": null,
+              "controller_line": null,
+              "controller_kind": null,
+              "branch": null,
+              "effect": null,
+              "statement_kind": null,
+              "expression": "not (m == 2 or m == 4 or m == 6 or (m == 9) or (m == 11)) or res == 0"
+            }
+          ],
+          "canonical_meaning": [
+            "Code at L7 tests predicate (m >= 1 and m <= 12); does NOT claim predicate always true",
+            "Code at L8 asserts predicate (not (m == 2 or m == 4 or m == 6 or (m == 9) or (m == 11)) or res == 0); does NOT claim predicate always true"
+          ],
+          "audit": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Candidate accurately reflects the CODE_TEST at L7 (range check) and CODE_ASSERT at L8 (logical constraint), preserving the distinction that the test does not assert the condition always holds."
+          },
+          "audit_pass": true,
+          "label": "TRUE",
+          "verification": [
+            {
+              "label": "TRUE",
+              "solver": {
+                "query": "structural mismatch OR predicate XOR",
+                "status": "unsat",
+                "structural_match": true,
+                "actual_predicate": "And(1 <= m, 12 >= m)",
+                "counterexample": null
+              }
+            },
+            {
+              "label": "TRUE",
+              "solver": {
+                "query": "structural mismatch OR predicate XOR",
+                "status": "unsat",
+                "structural_match": true,
+                "actual_predicate": "Or(Not(Or(2 == m, 4 == m, 6 == m, 9 == m, 11 == m)),\n   0 == res)",
+                "counterexample": null
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "errors": {
+    "arithmetic/p0026.py": "Invalid JSON at scoped_extraction_v3",
+    "loops/p0029.py": "Invalid JSON at scoped_extraction_v3",
+    "loops/p0080.py": "Invalid JSON at scoped_extraction_v3"
+  }
+}

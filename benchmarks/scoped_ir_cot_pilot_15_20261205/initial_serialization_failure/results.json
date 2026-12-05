@@ -1,0 +1,22 @@
+{
+  "protocol": "scoped_ir_v3",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30.0,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "programs": {},
+  "errors": {
+    "loops/p0029.py": "Invalid JSON at scoped_extraction_v3",
+    "arithmetic/p0026.py": "Invalid JSON at scoped_extraction_v3",
+    "conditionals/p0011.py": "Invalid JSON at scoped_extraction_v3",
+    "conditionals/p0018.py": "Invalid JSON at scoped_extraction_v3",
+    "loops/p0080.py": "Invalid JSON at scoped_extraction_v3",
+    "unreachable/p0003.py": "Invalid JSON at scoped_extraction_v3",
+    "unreachable/p0001.py": "Invalid JSON at scoped_extraction_v3",
+    "unreachable/p0005.py": "Invalid JSON at scoped_extraction_v3",
+    "unreachable/p0007.py": "Invalid JSON at scoped_extraction_v3"
+  }
+}

@@ -262,6 +262,8 @@ class TrustedSymbolicExecutor:
 
         for index, stmt in enumerate(stmts):
             nid = self.ids.get(stmt)
+            if not any(self.ids.get(n) == target for n in ast.walk(stmt)):
+                continue
             before = stmts[:index]
             prior_paths = self._enumerate_block_end(
                 before, prefix, guards, max_paths, depth
@@ -374,7 +376,10 @@ class TrustedSymbolicExecutor:
                     )
                 else:
                     if isinstance(stmt, (ast.Return, ast.Break, ast.Continue)):
-                        self.path_coverage_complete = False
+                        # Return precisely removes this fall-through path. Break
+                        # and continue still require loop-control summaries.
+                        if not isinstance(stmt, ast.Return):
+                            self.path_coverage_complete = False
                         # These statements do not fall through to the next
                         # statement in the current block.  A target after
                         # them must not inherit a fabricated path prefix.
