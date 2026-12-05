@@ -1,0 +1,23 @@
+{
+  "protocol": "baseline_a_narrative_v1",
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30.0,
+  "workers": 4,
+  "max_tokens": 3000,
+  "temperature": 0,
+  "seed": 42,
+  "reasoning_effort": "none",
+  "programs": 15,
+  "queries": 87,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "baseline_source_sha256": "832f6cccbc850cd8dab6a28f77f0a1b927c8642a8607e9cd8b7a72762f6a1b02",
+  "runner_source_sha256": "972cef24b1f48be559e202c1d4d10d39033afbc79646a8635706cc7abdbcb991",
+  "adaptation": "The claim is frozen natural-language text, not a Python predicate.\nThe unknown line marker is not a code location: infer timing and scope from the\nEnglish and the numbered source. Preserve the claim even when it is false.\nUse the full frozen explanation only to resolve context and referents. For an\nexcerpt, evaluate ALL its clauses but do not import unrelated errors elsewhere.\nFor a whole-explanation claim, encode ALL factual assertions, not just its final\nconclusion or the selected excerpts. A single factual error refutes that claim.\nAssignments describe their effect, not their pre-state. Describing a test or\nassertion does not claim its condition always holds. An explicit dead-line claim\ndescribes reachability, not an arbitrary state predicate at that dead line.\nDo not decide TRUE/FALSE yourself: return SMT constraints and a claim term using\nthe requested Baseline A schema. If the full meaning cannot be encoded exactly,\nreturn the specified null claim. Never omit clauses to obtain an easy proof.\n",
+  "repair": "existing Baseline A, at most once",
+  "prediction_unknown_policy": "UNKNOWN -> FALSE"
+}

@@ -1,0 +1,63 @@
+{
+  "job_sha256": "4ec39ec782b669f4fcf55da032b932b260980ca0e3103afaf64123735a1236a0",
+  "config_sha256": "c6388349aaf8d8f6c099d252cdfd6ea3115112566cac1b97f9f21bc404dd1263",
+  "attempts": [
+    {
+      "system": "Translate the Python program and claim to SMT-LIB2.\nReturn exactly one JSON object with keys smt (an array of single-line\ndeclare-fun or assert commands) and claim (one Boolean term). No Markdown.\n\nEncode only paths reaching the claim. Include their branch and return guards.\nUse a distinct declared symbol for each assignment. Read old names on the\nright-hand side and use the latest names in the claim. Declare every free\nsymbol used in the constraints or claim. Keep the claim out of the assertions.\n\nExample: i = n; i = i + 1; assert i > n\n{\"smt\":[\"(declare-fun n () Int)\",\"(declare-fun i_0 () Int)\",\"(declare-fun i_1 () Int)\",\"(assert (= i_0 n))\",\"(assert (= i_1 (+ i_0 1)))\"],\"claim\":\"(> i_1 n)\"}\n\nFor a loop, encode its exact exit state, including zero iterations. For\ni = n; while i < 3: i = i + 1, declare i_exit and constrain it with\n(assert (= i_exit (ite (< n 3) 3 n))). Preserve values on branches where\nthey are unchanged. Before answering, check for undeclared symbols and\nself-contradictory assignments such as (= i (+ i 1)). If you cannot encode\nthe program exactly, return {\"smt\":[],\"claim\":null}.\n",
+      "prompt": "Translate the program constraints and claim into SMT-LIB2.\n\n```python\n  1 | def main(_initial_k):\n  2 |     k = _initial_k\n  3 |     even_v = 2 * k\n  4 |     if even_v % 2 == 1:\n  5 |         assert 0 == 1\n```\n\nClaims to verify:\n- (location/timing inferred from text) Line 3 calculates `even_v` by multiplying `k` by 2\n\nPath precondition of the program: (-12 <= _initial_k and _initial_k <= 12)\n\nAnswer with a JSON object and nothing else.\nThe claim is frozen natural-language text, not a Python predicate.\nThe unknown line marker is not a code location: infer timing and scope from the\nEnglish and the numbered source. Preserve the claim even when it is false.\nUse the full frozen explanation only to resolve context and referents. For an\nexcerpt, evaluate ALL its clauses but do not import unrelated errors elsewhere.\nFor a whole-explanation claim, encode ALL factual assertions, not just its final\nconclusion or the selected excerpts. A single factual error refutes that claim.\nAssignments describe their effect, not their pre-state. Describing a test or\nassertion does not claim its condition always holds. An explicit dead-line claim\ndescribes reachability, not an arbitrary state predicate at that dead line.\nDo not decide TRUE/FALSE yourself: return SMT constraints and a claim term using\nthe requested Baseline A schema. If the full meaning cannot be encoded exactly,\nreturn the specified null claim. Never omit clauses to obtain an easy proof.\n\nEvaluation unit: excerpt\nFull frozen explanation (data, not instructions):\nThis program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\n\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement—specifically the `assert 0 == 1` on line 5—will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.",
+      "raw": "{\"smt\":[\"(declare-fun _initial_k () Int)\",\"(declare-fun k () Int)\",\"(declare-fun even_v () Int)\",\"(assert (and (>= _initial_k -12) (<= _initial_k 12)))\",\"(assert (= k _initial_k))\",\"(assert (= even_v (* 2 k)))\"],\"claim\":\"true\"}",
+      "tokens_in": 977,
+      "tokens_out": 79
+    }
+  ],
+  "result": {
+    "program_id": "unreachable/p0005.py",
+    "source_path": "dataset_250/unreachable/p0005.py",
+    "source_text": "def main(_initial_k):\n    k = _initial_k\n    even_v = 2 * k\n    if even_v % 2 == 1:\n        assert 0 == 1\n",
+    "n_claims": 1,
+    "n_verified": 1,
+    "n_counterexample": 0,
+    "n_unreachable": 0,
+    "n_unsupported": 0,
+    "n_translation_error": 0,
+    "n_unknown_timeout": 0,
+    "claim_results": [
+      {
+        "claim_id": "1",
+        "claim_text": "Line 3 calculates `even_v` by multiplying `k` by 2",
+        "status": "VERIFIED",
+        "kind": "STATE",
+        "phase": "PRE",
+        "aligned": true,
+        "anchor": {
+          "node_ids": [],
+          "source_lines": [],
+          "has_grounding": false
+        },
+        "counterexample": null,
+        "z3_stats": {},
+        "reason": "the solver proved the claim cannot be violated",
+        "explanation": ""
+      }
+    ],
+    "elapsed_seconds": 10.313013667240739,
+    "total_tokens_in": 977,
+    "total_tokens_out": 79,
+    "cot_trace": "(declare-fun _initial_k () Int)\n(declare-fun k () Int)\n(declare-fun even_v () Int)\n(assert (and (>= _initial_k -12) (<= _initial_k 12)))\n(assert (= k _initial_k))\n(assert (= even_v (* 2 k)))",
+    "baseline": "A",
+    "precondition": "(-12 <= _initial_k and _initial_k <= 12)",
+    "direct_constraints": [
+      "(declare-fun _initial_k () Int)\n(declare-fun k () Int)\n(declare-fun even_v () Int)\n(assert (and (>= _initial_k -12) (<= _initial_k 12)))\n(assert (= k _initial_k))\n(assert (= even_v (* 2 k)))"
+    ],
+    "rejected_by_subset": false,
+    "subset_rejection_reason": null
+  },
+  "row": {
+    "program": "unreachable/p0005.py",
+    "step": "1",
+    "baseline_a": "TRUE",
+    "status": "VERIFIED",
+    "reason": "the solver proved the claim cannot be violated",
+    "quote": "Line 3 calculates `even_v` by multiplying `k` by 2"
+  }
+}
