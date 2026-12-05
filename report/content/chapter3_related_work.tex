@@ -1,7 +1,7 @@
 \chapter{Các Nghiên cứu Liên quan}
 \label{ch:related_work}
 
-Kiểm chứng phần mềm tự động kết hợp giữa trí tuệ nhân tạo và các phương pháp hình thức là một trong những lĩnh vực nghiên cứu sôi động nhất của khoa học máy tính hiện đại. Chương này tiến hành khảo sát có hệ thống các công trình nghiên cứu tiêu biểu liên quan mật thiết đến đề tài, được chia thành bảy nhóm chủ đề chính: (i) Lý luận có cấu trúc và có thể kiểm chứng với LLM; (ii) Lý luận dựa trên vết thực thi (Execution-Grounded Reasoning); (iii) Tự động tổng hợp đặc tả chương trình và bất biến vòng lặp; (iv) Các hệ thống kiểm chứng lai ghép Neuro-Symbolic hiện đại; (v) Đánh giá lý luận ở mức từng bước; (vi) Khảo sát 14 trường phái phương pháp đối chứng (Baselines A--N); và (vii) Tổng hợp so sánh nhằm chỉ rõ khoảng trống nghiên cứu mà đề tài nhắm tới.
+Chương này khảo sát các phương pháp đánh giá mô tả mã nguồn và các bước lý luận về chương trình. Các nghiên cứu về vết thực thi, tổng hợp đặc tả và kiểm chứng hình thức cung cấp cơ sở cho pipeline của đề tài.
 
 \section{Lý luận có Cấu trúc và Có thể Kiểm chứng với LLM}
 \label{sec:structured_verifiable_reasoning}
@@ -32,14 +32,9 @@ Vết thực thi cung cấp trạng thái quan sát được cho các đầu và
 \section{Tự động Tổng hợp Đặc tả và Bất biến Vòng lặp}
 \label{sec:specification_and_invariant_synthesis}
 
-Việc thiếu vắng các đặc tả hình thức (formal specifications như tiền điều kiện, hậu điều kiện, và bất biến vòng lặp) là rào cản lớn nhất ngăn cản việc áp dụng kiểm chứng hình thức trên diện rộng trong công nghiệp phần mềm. Gần đây, LLM đã được khai thác mạnh mẽ để giải quyết nút thắt này:
+AutoSpec và SpecGen nghiên cứu cách sinh đặc tả chương trình bằng LLM \cite{wen2024autospec,ma2025specgen}. HoarePrompt dùng logic Hoare để hướng dẫn LLM diễn đạt các trạng thái và điều kiện của chương trình \cite{bouras2026hoareprompt}.
 
-\begin{itemize}
-    \item \textbf{AutoSpec:} Wen và cộng sự \cite{wen2024autospec} đề xuất hệ thống AutoSpec, kết hợp phân tích tĩnh với LLM để tự động suy luận đặc tả chương trình. Phân tích tĩnh cung cấp các lát cắt chương trình (program slices) và đồ thị luồng điều khiển giúp giới hạn không gian tìm kiếm, từ đó định hướng LLM sinh ra các điều kiện kiểm chứng chính xác hơn.
-    \item \textbf{SpecGen:} Ma và cộng sự \cite{ma2025specgen} phát triển công cụ SpecGen, sử dụng LLM để sinh các đặc tả hình thức cấp hàm và phương thức. SpecGen áp dụng kỹ thuật kiểm tra tính nhất quán để loại bỏ các đặc tả tầm thường (trivial specifications như $\text{True}$) hoặc các đặc tả tự mâu thuẫn.
-    \item \textbf{Tổng hợp Bất biến Vòng lặp:} Si và cộng sự \cite{si2020code2inv} tiên phong xây dựng khung làm việc Code2Inv dựa trên học tăng cường để sinh bất biến vòng lặp. Wang và cộng sự \cite{wang2026bali} đề xuất BALI (Branch-Aware Loop Invariant Inference), chỉ ra rằng việc phân tách các nhánh rẽ bên trong thân vòng lặp giúp LLM nhận biết được các điều kiện duy trì bất biến phức tạp hơn rất nhiều so với cách tiếp cận toàn cục.
-    \item \textbf{HoarePrompt:} Bouras và cộng sự \cite{bouras2026hoareprompt} giới thiệu HoarePrompt, một kỹ thuật nhắc nhở yêu cầu LLM phân tích cấu trúc chương trình theo các quy tắc của logic Hoare (tiền điều kiện, thân vòng lặp, hậu điều kiện) hoàn toàn bằng ngôn ngữ tự nhiên.
-\end{itemize}
+Code2Inv, BALI, Loopy và LaM4Inv nghiên cứu cách tìm bất biến vòng lặp hỗ trợ chứng minh \cite{si2020code2inv,wang2026bali,kamath2023loopy,wu2024lam4inv}. Trong đề tài, bất biến hỗ trợ bộ kiểm chứng suy luận về trạng thái ở đầu và thân vòng lặp, nơi việc duỗi vòng lặp với cận cố định có thể bỏ sót các lần ghé dòng đích.
 
 \section{Các Hệ thống Kiểm chứng Lai ghép Neuro-Symbolic}
 \label{sec:neuro_symbolic_verification_systems}
@@ -65,8 +60,8 @@ CRUXEval \cite{gu2024cruxeval} chấm dự đoán đầu vào hoặc đầu ra. 
     \item Wang và cộng sự \cite{wang2026equivproofs} đánh giá lý luận chương trình qua chứng minh tương đương: LLM viết chứng minh theo logic Hoare quan hệ dưới định dạng định sẵn, các khẳng định trung gian được kiểm tra tự động bằng bộ kiểm tra luật và cvc5, trên các cặp chương trình viết bằng hai ngôn ngữ mệnh lệnh nhỏ. Phụ lục B cũng mô tả việc chạy lại phản ví dụ của cvc5 bằng trình thông dịch tham chiếu với số nguyên không giới hạn.
     \item Sistla và cộng sự \cite{sistla2025verified} trích các vị từ từ lời giải thích của tác tử rồi kiểm tra điều kiện xác minh bằng Datalog; nhãn thu được áp cho cả câu trả lời.
     \item Hu và cộng sự \cite{hu2026correct} kiểm toán lý luận của LLM về lỗ hổng C/C++ qua một bản ghi lý luận có cấu trúc, dùng kiểm tra tất định dựa trên AST kết hợp LLM làm trọng tài, không dùng SMT. Công trình này nghiên cứu trực tiếp hiện tượng phán quyết đúng nhưng lý luận lỗi.
-    \item Li và cộng sự \cite{li2026beyond} đánh giá cả chuỗi lý luận trong tác vụ lập trình bằng chuyên gia và trọng tài LLM. Liu và cộng sự \cite{liu2026completion} đặt câu hỏi khi nào suy luận của LLM trên mã là đúng thông qua việc dựng chứng cứ thực thi được. VCoT-Bench \cite{xie2026vcotbench} đánh giá khả năng hoàn thành bước chứng minh Verus trên Rust. HoarePrompt \cite{bouras2026hoareprompt} sinh mô tả trạng thái kiểu Hoare bằng ngôn ngữ tự nhiên.
-    \item Ở hướng dùng LLM hỗ trợ chứng minh, Loopy \cite{kamath2023loopy} và LaM4Inv \cite{wu2024lam4inv} để LLM đề xuất bất biến rồi verifier lọc; LLMDFA \cite{wang2024llmdfa} và AutoBug \cite{li2025autobug} dùng LLM trong phân tích luồng dữ liệu và thực thi ký hiệu. Mục tiêu của chúng là phân tích chương trình, không phải đo độ đúng của lý luận.
+    \item Li và cộng sự \cite{li2026beyond} đánh giá cả chuỗi lý luận trong tác vụ lập trình bằng chuyên gia và trọng tài LLM. Liu và cộng sự \cite{liu2026completion} đặt câu hỏi khi nào suy luận của LLM trên mã là đúng thông qua việc dựng chứng cứ thực thi được. VCoT-Bench \cite{xie2026vcotbench} đánh giá khả năng hoàn thành bước chứng minh Verus trên Rust.
+    \item LLMDFA \cite{wang2024llmdfa} và AutoBug \cite{li2025autobug} dùng LLM để hỗ trợ phân tích luồng dữ liệu và thực thi ký hiệu.
 \end{itemize}
 
 \subsection{Gán nhãn bước bằng solver hoặc con người ngoài miền chương trình}
@@ -76,42 +71,43 @@ CRUXEval \cite{gu2024cruxeval} chấm dự đoán đầu vào hoặc đầu ra. 
 \section{Đối chứng cho chấm mô tả hành vi}
 \label{sec:baselines_taxonomy}
 
-\textbf{ETF} nhận mã nguồn và bản mô tả sinh bởi LLM, tìm thực thể bằng phân tích tĩnh, ánh xạ thực thể giữa mã và mô tả rồi kiểm tra phát biểu về từng thực thể \cite{maharaj2025etf}. Đây là đối chứng chính cùng mục tiêu phát hiện nội dung mô tả sai. Bản điều chỉnh dùng AST Python và khớp trực tiếp tên thực thể trong câu, giữ hướng dẫn kiểm tra của mã tác giả. Một thực thể bị đánh dấu sai thì câu bị bác bỏ. Câu không có thực thể ánh xạ hoặc không đủ kết quả được giữ ở trạng thái chưa kết luận.
+\textbf{ETF} nhận mã nguồn và bản mô tả sinh bởi LLM, tìm thực thể bằng phân tích tĩnh, ánh xạ thực thể giữa mã và mô tả rồi kiểm tra phát biểu về từng thực thể \cite{maharaj2025etf}. ETF là một đối chứng trực tiếp cho mục tiêu phát hiện nội dung mô tả sai. Bản điều chỉnh dùng AST Python và khớp trực tiếp tên thực thể trong câu, giữ hướng dẫn kiểm tra của mã tác giả. Một thực thể bị đánh dấu sai thì câu bị bác bỏ. Câu không có thực thể ánh xạ hoặc không đủ kết quả được giữ ở trạng thái chưa kết luận.
+
+\textbf{ReFEree} đánh giá tính nhất quán của từng đoạn tóm tắt mã qua các tiêu chí về tên, kiểu và chức năng \cite{bae2026referee}. Đề tài áp dụng các tiêu chí và bộ dựng prompt do tác giả phát hành cho từng câu mô tả trạng thái.
 
 \textbf{ExplainBench} đánh giá lời giải thích do tác tử sinh về hành vi kỳ vọng và hiệu ứng của bản vá. Hệ thống tạo câu hỏi từ bằng chứng thực thi, rồi dùng lời giải thích để trả lời các câu hỏi đó \cite{pan2026explainbench}. Phương pháp cùng hướng đo độ trung thực của mô tả. Đề tài hiện chưa chạy đối chứng hỏi đáp này vì tập câu của benchmark gắn với một chương trình và một dòng, còn bộ câu hỏi gốc dùng các cặp trước và sau bản vá.
 
 \textbf{CES} đánh giá tính đúng và mạch lạc của mô phỏng thực thi, trong đó các trạng thái và nhánh được dự đoán cho đầu vào cụ thể \cite{liu2025coherency}. Đây là tiền lệ cho việc dùng trạng thái thực thi để đánh giá từng bước. NExT dùng vết chạy để hỗ trợ mô hình suy luận về mã \cite{ni2024next}. Benchmark dùng MiniCPM đọc mã và MiniCPM đọc mã kèm vết chạy làm hai đối chứng bổ sung.
 
-\textbf{ReFEree} đánh giá tính nhất quán của từng đoạn tóm tắt mã qua các tiêu chí về tên, kiểu và chức năng \cite{bae2026referee}. Đề tài áp dụng các tiêu chí và bộ dựng prompt do tác giả phát hành cho từng câu mô tả trạng thái.
+\textbf{G-Eval} dùng LLM để đánh giá văn bản sinh theo tiêu chí và thang điểm định sẵn \cite{liu2023geval}. Bản đối chứng dùng rubric G-Eval từ bản phát hành ReFEree và quy đổi thang điểm thành ba verdict ở cấp câu.
 
-\textbf{G-Eval} dùng LLM chấm văn bản theo tiêu chí và thang điểm định sẵn \cite{liu2023geval}. Bản đối chứng dùng rubric G-Eval từ bản phát hành ReFEree và quy đổi thang điểm thành ba verdict ở cấp câu.
-
-Jdoctor \cite{blasi2018jdoctor}, nl2postcond \cite{endres2024nl2postcond} và \texttt{nl2spec} \cite{cosler2023nl2spec} là tiền lệ ở tầng dịch. CrossHair, công cụ mà AutoBug dùng để đối chiếu hợp đồng Python \cite{li2025autobug}, là lựa chọn đối chứng cho tầng kiểm chứng biểu thức.
+Jdoctor \cite{blasi2018jdoctor}, nl2postcond \cite{endres2024nl2postcond} và \texttt{nl2spec} \cite{cosler2023nl2spec} là tiền lệ ở tầng dịch. CrossHair, công cụ mà AutoBug dùng để đối chiếu hợp đồng Python \cite{li2025autobug}, là công cụ liên quan ở tầng kiểm chứng biểu thức.
 
 \section{Tổng hợp và Xác định Khoảng trống Nghiên cứu (Research Gaps)}
 \label{sec:research_gaps}
 
-Bảng \ref{tab:closest_works} đặt đề tài cạnh các công trình gần nhất theo cách chúng chấm một bước lý luận.
+Bảng \ref{tab:closest_works} so sánh đơn vị đánh giá và cơ chế chấm của các công trình gần nhất.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}llll@{}}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl@{}}
 \toprule
 \textbf{Công trình} & \textbf{Đối tượng được chấm} & \textbf{Cơ chế chấm} & \textbf{Miền} \\
 \midrule
-\cite{wang2026equivproofs} & \makecell[l]{Khẳng định trong\\chứng minh} & \makecell[l]{Bộ kiểm tra luật,\\cvc5} & \makecell[l]{Tương đương\\chương trình} \\
-\cite{sistla2025verified} & \makecell[l]{Vị từ trích từ\\lời giải thích} & Datalog & Mã nguồn \\
-\cite{hu2026correct} & \makecell[l]{Bản ghi lý luận\\có cấu trúc} & \makecell[l]{Kiểm tra AST,\\trọng tài LLM} & Lỗ hổng C/C++ \\
-\cite{liu2025coherency} & \makecell[l]{Bước mô phỏng\\thực thi} & \makecell[l]{So với thực thi,\\luật mạch lạc} & Python \\
-\makecell[l]{\cite{chen2025reval,roy2025codesense}\\\cite{wang2026stepcodereasoner,tang2026execverify}} & Trạng thái trung gian & So với thực thi & Mã nguồn \\
-\makecell[l]{\cite{kamoi2026fover,pei2025fover}\\\cite{pramanik2026nsfcot,feng2025vericot}} & Bước lý luận & Công cụ hình thức & Logic, toán, QA \\
+ETF \cite{maharaj2025etf} & Phát biểu gắn với thực thể trong bản tóm tắt & Ánh xạ thực thể từ mã rồi dùng LLM kiểm tra & Tóm tắt mã \\
+ReFEree \cite{bae2026referee} & Đoạn mô tả chức năng trong bản tóm tắt & Chấm tính nhất quán theo từng tiêu chí & Tóm tắt mã \\
+CES \cite{liu2025coherency} & Bước mô phỏng thực thi & Đối chiếu với thực thi, kiểm tra tính mạch lạc & Python \\
+\cite{wang2026equivproofs} & Khẳng định trong chứng minh & Bộ kiểm tra luật và cvc5 & Tương đương mã \\
+\cite{sistla2025verified} & Vị từ trích từ lời giải thích & Kiểm tra điều kiện bằng Datalog & Mã nguồn \\
 \midrule
-Đề tài & \makecell[l]{Câu mô tả trạng thái\\tại một dòng} & \makecell[l]{Neo AST, Z3,\\replay CPython} & Tập con Python \\
+Đề tài & Câu mô tả trạng thái trước một dòng & Đối chiếu nghĩa, neo AST, Z3 và replay CPython & Tập con Python \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \caption{Các hướng đánh giá mô tả và bước lý luận}
 \label{tab:closest_works}
 \end{table}
 
-Các công trình gần nhất cung cấp hai hướng đối chiếu. ETF và ReFEree kiểm tra câu hoặc đoạn mô tả dựa trên mã nguồn, còn các benchmark trạng thái trung gian dùng bằng chứng thực thi. Đề tài kết hợp một bước đối chiếu ngữ nghĩa với bộ kiểm chứng biểu thức có neo AST, nhằm đánh giá các câu mô tả trạng thái tại một dòng trên miền đầu vào công bố. Bằng chứng được lưu ở cấp câu. Bảng thực nghiệm trong Chương \ref{ch:evaluation} đo kết quả trên cùng tập câu và báo cáo riêng các lần chưa kết luận.
+ETF và ReFEree đặt trọng tâm vào tính nhất quán giữa bản tóm tắt và mã nguồn. CES đối chiếu trạng thái được dự đoán với thực thi trên đầu vào cụ thể. Câu hỏi đề tài khảo sát là liệu một mô tả do LLM sinh về trạng thái ngay trước mọi lần thực thi một dòng Python có đúng trên miền đầu vào đã công bố hay không.
+
+Đề tài đối chiếu câu nguồn với biểu thức ứng viên, neo biểu thức vào đúng vị trí trong AST và lưu phản ví dụ có thể chạy lại khi phát hiện vi phạm. Chương \ref{ch:evaluation} đánh giá các phương pháp trên cùng tập câu và báo cáo riêng độ bao phủ, độ đúng và số câu chưa kết luận.
