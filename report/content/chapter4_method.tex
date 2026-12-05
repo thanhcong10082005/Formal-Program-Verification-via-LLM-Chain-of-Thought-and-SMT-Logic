@@ -6,33 +6,12 @@ Chương này trình bày chi tiết và toàn diện về mặt toán học cũ
 \section{Tổng quan Kiến trúc Hệ thống}
 \label{sec:architecture_overview}
 
-Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Trước khi đến cổng này, biểu thức ứng viên phải qua đối chiếu với câu nguồn. Hình \ref{fig:system_architecture} trình bày luồng xử lý dùng trong benchmark.
+Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Trước khi đến cổng này, biểu thức ứng viên phải qua đối chiếu với câu nguồn. Hình \ref{fig:system_architecture} trình bày pipeline kiểm chứng đề xuất với mã nguồn Python và CoT kèm biểu thức ứng viên là hai đầu vào.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 \centering
-\begin{tikzpicture}[
-    stage/.style={draw, rounded corners, align=center, inner sep=5pt, text width=5.6cm, font=\small},
-    decision/.style={stage, fill=blue!8},
-    arrow/.style={-{Stealth}, thick},
-    node distance=0.38cm
-]
-\node[stage] (generate) {Mã nguồn đánh số dòng $\rightarrow$ MiniCPM\\ Câu nguồn và biểu thức ứng viên};
-\node[decision, below=of generate] (align) {Dịch ngược và đối chiếu nghĩa hai chiều};
-\node[stage, right=0.8cm of align, text width=3.25cm] (retry) {Dịch lại câu nguồn và đối chiếu bản thay thế};
-\node[stage, below=of align] (anchor) {Neo AST và xác định trạng thái trước dòng};
-\node[stage, below=of anchor] (verify) {Z3 kiểm tra khả đạt và tìm vi phạm\\ Chứng minh đích trong vòng lặp khi áp dụng được};
-\node[stage, below=of verify] (replay) {Chạy lại phản ví dụ trên CPython};
-\node[stage, below=of replay] (label) {Phán quyết cho câu nguồn\\ \texttt{TRUE / FALSE / UNKNOWN}};
-\draw[arrow] (generate) -- (align);
-\draw[arrow] (align) -- (anchor);
-\draw[arrow] (align) -- (retry);
-\draw[arrow] (retry.south) |- (anchor.east);
-\draw[arrow] (anchor) -- (verify);
-\draw[arrow] (verify) -- (replay);
-\draw[arrow] (replay) -- (label);
-\draw[arrow] (verify.west) -- ++(-0.45,0) |- (label.west);
-\end{tikzpicture}
-\caption{Luồng từ câu mô tả của MiniCPM đến verdict. Lượt dịch thay thế được dùng khi cần. Một câu thiếu bằng chứng ở bước đối chiếu, neo hoặc kiểm chứng nhận \texttt{UNKNOWN}.}
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{figures/proposed-architecture.pdf}
+\caption{Pipeline kiểm chứng đề xuất: mô hình hóa chương trình, đối chiếu nghĩa giữa câu CoT và biểu thức, neo claim vào một câu lệnh AST, kiểm chứng bằng hai truy vấn Z3 và xác nhận phản ví dụ trên CPython. Các nhánh sửa cú pháp, dịch thay thế và thiếu bằng chứng được thể hiện riêng.}
 \label{fig:system_architecture}
 \end{figure}
 
