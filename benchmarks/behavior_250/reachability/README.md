@@ -22,6 +22,8 @@ phản ánh cả quy ước prompt và thay đổi kích thước batch.
 
 ## Kết quả
 
+[SatLM điều chỉnh trên toàn bộ 750 câu](satlm_250/README.md).
+
 Tất cả phương pháp có 750 dự đoán. Điểm chính của thí nghiệm này tính trên
 644 câu có nhãn xác định. Cột 627 giữ cùng tập câu cho hai lượt chạy.
 

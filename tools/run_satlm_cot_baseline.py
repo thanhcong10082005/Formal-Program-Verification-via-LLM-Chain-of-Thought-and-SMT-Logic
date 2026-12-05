@@ -5,7 +5,7 @@ import ast
 import json
 import os
 import re
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from cot_reachability import REACHABILITY_RULE
@@ -125,7 +125,11 @@ def main():
     parser.add_argument("sentences", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--program-ids", type=Path, help="JSON list for a pilot subset")
+    parser.add_argument("--rpm", type=float, default=12, help="Requests per minute")
+    parser.add_argument("--workers", type=int, default=3, help="Concurrent requests")
     args = parser.parse_args()
+    if args.rpm <= 0 or args.workers < 1:
+        parser.error("--rpm and --workers must be positive")
     frozen = json.loads(args.sentences.read_text())
     dataset = ROOT / "dataset_250"
     known_ids = set(json.loads((dataset / "program_ids_250.json").read_text()))
@@ -151,18 +155,28 @@ def main():
             reasoning_effort="none",
             response_format={"type": "json_object"},
         ),
-        rpm=12,
+        rpm=args.rpm,
     )
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    results, failures = {}, {}
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         jobs = {
-            program: pool.submit(verify_program, client, program, sentences, args.output)
+            pool.submit(verify_program, client, program, sentences, args.output): program
             for program, sentences in sorted(programs.items())
         }
-        rows = []
-        for program, job in jobs.items():
-            results = job.result()
-            rows.extend(results)
-            print(program, [row["satlm"] for row in results], flush=True)
+        for job in as_completed(jobs):
+            program = jobs[job]
+            try:
+                results[program] = job.result()
+            except (RuntimeError, OSError) as error:
+                failures[program] = str(error)
+                print(f"{program}: {error}", flush=True)
+                continue
+            print(f"{len(results)}/{len(programs)} {program}", flush=True)
+    if failures:
+        save(args.output / "failures.json", failures)
+        raise SystemExit(f"{len(failures)} programs failed; resume using this output directory.")
+    (args.output / "failures.json").unlink(missing_ok=True)
+    rows = [row for program in sorted(results) for row in results[program]]
     save(
         args.output / "comparison.json",
         {

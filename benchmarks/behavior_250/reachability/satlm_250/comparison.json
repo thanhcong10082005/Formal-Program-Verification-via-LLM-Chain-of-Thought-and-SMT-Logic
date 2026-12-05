@@ -1,0 +1,135 @@
+{
+  "frozen_sentences": 750,
+  "scored_sentences": 644,
+  "methods": {
+    "proposed": {
+      "correct": 594,
+      "wrong": 6,
+      "abstained": 44
+    },
+    "satlm": {
+      "correct": 397,
+      "wrong": 184,
+      "abstained": 63
+    }
+  },
+  "by_reference": {
+    "reference_true": {
+      "proposed": {
+        "correct": 412,
+        "wrong": 6,
+        "abstained": 37
+      },
+      "satlm": {
+        "correct": 335,
+        "wrong": 76,
+        "abstained": 44
+      }
+    },
+    "reference_counterexample": {
+      "proposed": {
+        "correct": 165,
+        "wrong": 0,
+        "abstained": 7
+      },
+      "satlm": {
+        "correct": 50,
+        "wrong": 107,
+        "abstained": 15
+      }
+    },
+    "reference_unreachable": {
+      "proposed": {
+        "correct": 17,
+        "wrong": 0,
+        "abstained": 0
+      },
+      "satlm": {
+        "correct": 12,
+        "wrong": 1,
+        "abstained": 4
+      }
+    }
+  },
+  "by_program_group": {
+    "arithmetic": {
+      "proposed": {
+        "correct": 73,
+        "wrong": 0,
+        "abstained": 3
+      },
+      "satlm": {
+        "correct": 66,
+        "wrong": 0,
+        "abstained": 10
+      }
+    },
+    "conditionals": {
+      "proposed": {
+        "correct": 100,
+        "wrong": 0,
+        "abstained": 9
+      },
+      "satlm": {
+        "correct": 90,
+        "wrong": 10,
+        "abstained": 9
+      }
+    },
+    "loops": {
+      "proposed": {
+        "correct": 350,
+        "wrong": 6,
+        "abstained": 29
+      },
+      "satlm": {
+        "correct": 179,
+        "wrong": 165,
+        "abstained": 41
+      }
+    },
+    "unreachable": {
+      "proposed": {
+        "correct": 71,
+        "wrong": 0,
+        "abstained": 3
+      },
+      "satlm": {
+        "correct": 62,
+        "wrong": 9,
+        "abstained": 3
+      }
+    }
+  },
+  "paired_correctness": {
+    "both_correct": 370,
+    "only_proposed": 224,
+    "only_satlm": 27,
+    "neither_correct": 23
+  },
+  "satlm_solver_status_by_reference": {
+    "UNKNOWN": {
+      "TRANSLATION_ERROR": 26,
+      "VERIFIED": 48,
+      "COUNTEREXAMPLE": 21,
+      "UNREACHABLE": 11
+    },
+    "TRUE": {
+      "VERIFIED": 335,
+      "TRANSLATION_ERROR": 44,
+      "UNREACHABLE": 56,
+      "COUNTEREXAMPLE": 20
+    },
+    "COUNTEREXAMPLE": {
+      "COUNTEREXAMPLE": 34,
+      "TRANSLATION_ERROR": 15,
+      "UNREACHABLE": 16,
+      "VERIFIED": 107
+    },
+    "UNREACHABLE": {
+      "UNREACHABLE": 12,
+      "TRANSLATION_ERROR": 4,
+      "VERIFIED": 1
+    }
+  }
+}

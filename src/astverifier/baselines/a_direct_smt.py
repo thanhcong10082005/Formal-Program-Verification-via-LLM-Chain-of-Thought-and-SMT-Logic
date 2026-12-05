@@ -176,9 +176,12 @@ class SatLMDirectBaseline(BaseBaseline):
         import z3
 
         try:
-            solver = z3.Solver()
+            context = z3.Context()
+            solver = z3.Solver(ctx=context)
             solver.set("timeout", 20_000)
-            formulas = list(z3.parse_smt2_string(f"{smt_text}\n(assert (not {claim_term}))"))
+            formulas = list(
+                z3.parse_smt2_string(f"{smt_text}\n(assert (not {claim_term}))", ctx=context)
+            )
             solver.add(*formulas[:-1])
             consistency = solver.check()
             if consistency == z3.sat:
