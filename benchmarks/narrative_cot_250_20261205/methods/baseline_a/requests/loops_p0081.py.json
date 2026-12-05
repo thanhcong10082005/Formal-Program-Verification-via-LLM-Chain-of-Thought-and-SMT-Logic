@@ -1,0 +1,16 @@
+[
+  {
+    "prompt_sha256": "b7024ef1e6b0ae2bc029bd4ec7475fa5bc3de5a7e270e598f307598eb22db061",
+    "tokens_in": 1663,
+    "tokens_out": 168,
+    "finish_reason": "stop",
+    "elapsed_seconds": 13.826109874993563
+  },
+  {
+    "prompt_sha256": "12fc0778389e784705b717a77f7a1dc8a9464e8d46e74c0fc0f5211619386855",
+    "tokens_in": 1915,
+    "tokens_out": 239,
+    "finish_reason": "stop",
+    "elapsed_seconds": 13.179964459035546
+  }
+]

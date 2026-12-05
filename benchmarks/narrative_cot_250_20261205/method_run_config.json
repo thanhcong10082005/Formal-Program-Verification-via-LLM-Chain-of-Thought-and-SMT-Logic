@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "1b2cd49c8b6337b34dc9ff9e62f70a8252c444a2391e0c5c3febc0c59aed815e",
+  "cohort_sha256": "1e29c4c86585f18813f062526bba945324645a0810bb824086d9db174207fd24",
+  "reference_sha256": "def413ec85176e2b1b214e69581a7e1a6fd2b0b287c2f62d8e0d8e2cccaefe6e",
+  "runner_sha256": "cef966a69854572694d6ee0b6889f670c20ce39568f2e349ff7322960d1849ba",
+  "methods": [
+    "proposed_scoped_ir",
+    "baseline_a"
+  ],
+  "schedule": "seeded shuffled paired jobs, shared limiter and Z3 mutex",
+  "whole_cot_adaptation": "Existing scoped IR on one __cot__ excerpt equal to the entire CoT, without dropping text or introducing selected-only summaries. Existing Baseline A whole-CoT adaptation."
+}

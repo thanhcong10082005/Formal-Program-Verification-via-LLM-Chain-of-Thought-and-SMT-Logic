@@ -1,0 +1,9 @@
+{
+  "policy": "Completed output truncations and deterministic IR compiler exceptions -> UNKNOWN, without resampling. Original method_status and request journals retained. Other transport failures require ordinary resume.",
+  "retained": [
+    "baseline_a::loops/p0071.py",
+    "proposed_scoped_ir::conditionals/p0038.py",
+    "proposed_scoped_ir::loops/p0090.py"
+  ],
+  "script_sha256": "3ef56fbe7c440273e0d6fc09610194f252f9da6573b38690f0eb6404860ded88"
+}

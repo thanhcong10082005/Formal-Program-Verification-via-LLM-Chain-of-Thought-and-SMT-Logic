@@ -1,0 +1,15 @@
+{
+  "stages": {},
+  "upstream_errors": [
+    {
+      "stage": "scoped_extraction_v3",
+      "id": "__cot__",
+      "error": "OUTPUT_TRUNCATED"
+    },
+    {
+      "stage": "scope_repair_v3",
+      "id": "__cot__",
+      "error": "OUTPUT_TRUNCATED"
+    }
+  ]
+}

@@ -1,0 +1,2484 @@
+{
+  "method": "Exact Python AST shape modulo alpha-renaming, function annotations and source locations. Constants/operators/control flow preserved. Descriptive syntactic clones, not full semantic equivalence. Computed before final metrics; no label or prediction used.",
+  "programs": 250,
+  "families": 247,
+  "evaluation_programs_in_development_clone_families": [],
+  "groups": [
+    {
+      "canonical_ast_sha256": "c65e297173fcf1fa7930afded98cd0ab09fae3957d870aa3786077f75ba9fe4b",
+      "programs": [
+        "arithmetic/p0001.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0001.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c31988fb569311520b56561d80be80ff7c9fdc30e4e75b2b85b277997b6f1f42",
+      "programs": [
+        "arithmetic/p0002.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0002.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "492000e86d76090ed8b66fd048b0217bd322470e7db0b8d4cfe53ad7314c1f01",
+      "programs": [
+        "arithmetic/p0003.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0003.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0a382c57939d51bac25ff9ce111b29bcccd86b9d54427d82a5005fa38b7442a4",
+      "programs": [
+        "arithmetic/p0004.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0004.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d591f5bd5a8c16845efb66c164a10a2d026a185a180b09d4b3e870958743a98c",
+      "programs": [
+        "arithmetic/p0005.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0005.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8895e6df7d0b4ff8598493009a333aeb4308dd0520a66204bf22228559d32262",
+      "programs": [
+        "arithmetic/p0006.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0006.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "795621ffb3d7cd4d467a1701065b965bdea22f128d59da91a9e67a439010bacf",
+      "programs": [
+        "arithmetic/p0007.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0007.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "7c908c4ceee48dc2c572ff2b3ee9a0b2ce896debcf5a82ac863bbacfa1568cb5",
+      "programs": [
+        "arithmetic/p0008.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0008.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c7aa003f378409f34e24b62859569abe9b9422d21e175ceb80690757c63bd0c2",
+      "programs": [
+        "arithmetic/p0009.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0009.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ab6d72bd156fec1e7b5ff485f083558de6d2386a1bfcdc890e01f4d4d2d6359a",
+      "programs": [
+        "arithmetic/p0010.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0010.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d690433e7ef1b9f793b59e78bfd3a5e28df1ed4a8ec53b926374a006f4fafe87",
+      "programs": [
+        "arithmetic/p0011.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0011.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2835e56c5504767d0f7526ccdb8a1aa27896dbc4e7b71b1340cea1ddffb31e31",
+      "programs": [
+        "arithmetic/p0012.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0012.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0a5140c548fb13a0fca40c2b530364ea19579620d7d818941098470198cb47cd",
+      "programs": [
+        "arithmetic/p0013.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0013.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5dfc033fb83662312855d4702b9410260976ffa82016fc82d03ea492936be0c5",
+      "programs": [
+        "arithmetic/p0014.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0014.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "aba935ab493266931179e71328a98e7962b400bf986fa6fdbbca436c4f302d91",
+      "programs": [
+        "arithmetic/p0015.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0015.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c70b667ba0377f66635e1c1d5c27cc2a65153ac81e862fe18ea196f3af14799e",
+      "programs": [
+        "arithmetic/p0016.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0016.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "158a7379e8950d617bea27bc36507477918786077ba5b8541264e82675761a4b",
+      "programs": [
+        "arithmetic/p0017.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0017.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0c7fb0d51d3178130b6f56d27d283bfbfe1bdef217ba39bce1d23eaa17c065a8",
+      "programs": [
+        "arithmetic/p0018.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0018.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "6489104d150c62d6fcc604c17e4aad27a33ac07fd7757cc1229c9fe0a8cf3f10",
+      "programs": [
+        "arithmetic/p0019.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0019.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f32271f03cf26e670c0f3b91d7081e1fca2c9ef9845dd0a8d98e2d02be8a336c",
+      "programs": [
+        "arithmetic/p0020.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0020.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "552a5a6c7cbbc0f2e0465ef8384f2dfca0b6aceb3a00b73273ab35438dc146b7",
+      "programs": [
+        "arithmetic/p0021.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0021.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "50576c4469362c3343030f76ae8d587ba304489fc620ff667a4753ee124d566c",
+      "programs": [
+        "arithmetic/p0022.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0022.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5eaf53dadca8e8e77fa47492aea362d35bb1bc0d57c66bb7c33d0f8fc128fa18",
+      "programs": [
+        "arithmetic/p0023.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0023.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "73bad804da5823f87bae5873c7c4e2e0ac525833f7638b34ce783002990fc1bf",
+      "programs": [
+        "arithmetic/p0024.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0024.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0b3eb3585893843dc402c5535acccc0947abee6b4d71695d5d13eba490c2de6f",
+      "programs": [
+        "arithmetic/p0025.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0025.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "19443a6292fafc4feb0dd538355903699bbac4714d4fd60143679283fda2caf1",
+      "programs": [
+        "arithmetic/p0026.py"
+      ],
+      "development": [
+        "arithmetic/p0026.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "166d981eec74f288b2da2e068183a119fb15336c4e6f641ab8d1ec48b19ec4b5",
+      "programs": [
+        "arithmetic/p0027.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0027.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3824e86d08ea9a50176df0c625bcc3300c1c59e8b0c957450c6c7f0b59f0d2be",
+      "programs": [
+        "arithmetic/p0028.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0028.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "fde0bf8c8c2123d7a44d77c772fdea38d49a02b6ed63742e79b084b4266848b4",
+      "programs": [
+        "arithmetic/p0029.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0029.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e9fa1c22cc639df6ccdceecceb5d53092d9a7e139c85ddfe207bacdd9383f0a5",
+      "programs": [
+        "arithmetic/p0030.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "arithmetic/p0030.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "17c1ec807cf53a055e01345875626b98720efe646fa77b59cbf1d90ee0c128a8",
+      "programs": [
+        "conditionals/p0001.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0001.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "03ddfa5467103341ae07780dad1d4250f657e9c3a7d931907735f54407a9c8bc",
+      "programs": [
+        "conditionals/p0002.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0002.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "46a95be98f62beb098af88e676741a38d4f28118bc34b9791a775576c84cd02f",
+      "programs": [
+        "conditionals/p0003.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0003.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "dc772c89273201186091eb197cb681f835d1f3cc5b51026fc825958c633f1dce",
+      "programs": [
+        "conditionals/p0004.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0004.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "7e0397c2a2e55677bb52552f527daad24dc7531d75f4515011f73b1acb20e8b9",
+      "programs": [
+        "conditionals/p0005.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0005.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3e82e8eb07a463a6130cc705af9dfcc44348ca54eeb89528170a4c3e7ebd99a8",
+      "programs": [
+        "conditionals/p0006.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0006.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2037456b1d7e7ee716c485dc1359c97baf98a58910011d0f73b1a2db338eedda",
+      "programs": [
+        "conditionals/p0007.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0007.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "b1a298b274b7d244a758b5271f30e9b9d37571ef154cdbc648dee5e7925cf2f3",
+      "programs": [
+        "conditionals/p0008.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0008.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "09c74f48b55e291adbd65b5542cf5fd82623a42693824decfcaa90336adb253f",
+      "programs": [
+        "conditionals/p0009.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0009.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "627201e4d4f22bf3bb599abae83e9feb94db6db2dea114030884caa3020ad730",
+      "programs": [
+        "conditionals/p0010.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0010.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "43f5adad7d4118404eca31dc2651a634709b13ef2920b9f5efe35980e1f25565",
+      "programs": [
+        "conditionals/p0011.py"
+      ],
+      "development": [
+        "conditionals/p0011.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "85e70ad85549f58f3b7c34235522c278f3a5047a0d433b607bb897426e59b588",
+      "programs": [
+        "conditionals/p0012.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0012.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8a7ee03732df0fad2257adf8b4183b58efb1992e3aeae83fbb54ce62e786c8f7",
+      "programs": [
+        "conditionals/p0013.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0013.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d30eaddfc99cd759da303f30a0490aea52f47b9aa45bb3de65769caf633abeae",
+      "programs": [
+        "conditionals/p0014.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0014.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "96bffd22191d1062a247857d0d295085443eb5308f532ddba1bae5b08c159988",
+      "programs": [
+        "conditionals/p0015.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0015.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "347f269a1ce142489ab6439a231beaccdbd7a63ba2e7fa1cf6d570591e2b495b",
+      "programs": [
+        "conditionals/p0016.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0016.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "45b58f28b7acfea64a692e0ca7b8ce198095c7e6b98aafcb5fb1570a2149de21",
+      "programs": [
+        "conditionals/p0017.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0017.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3a90a4b3c0574ed911b95536ef67218f8a8afc7b8acb9ee8789ec7890a8bd684",
+      "programs": [
+        "conditionals/p0018.py"
+      ],
+      "development": [
+        "conditionals/p0018.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "de619dda2a541975d8d6679cc577b06271965b7218c415c0be69b0d3cff6e671",
+      "programs": [
+        "conditionals/p0019.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0019.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "77c17dfe2fbf7444527e15561b942f657f139acd097280c7ecc632136b9a31e4",
+      "programs": [
+        "conditionals/p0020.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0020.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ac6f0d50107455a10d1bcf4a74db9ceba66581cc3c1cac58ce4f8fa450bdb44c",
+      "programs": [
+        "conditionals/p0021.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0021.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e7978c4e7e522d1f60a767e8fa79c5f33436775d063ce290009d566cfe3dd017",
+      "programs": [
+        "conditionals/p0022.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0022.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "93098ea046795387a103bfc0a5e4010cb7ff45443daf85952f005b989d4c0848",
+      "programs": [
+        "conditionals/p0023.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0023.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "12f50bd0bd95911cd3f20770f5f724027e5e47b6fdacc64a29d156e30962f91a",
+      "programs": [
+        "conditionals/p0024.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0024.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "1a3725e7366296948b6c966272316d6bfcfe4184563638d9f3115f9b795856b4",
+      "programs": [
+        "conditionals/p0025.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0025.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "626c630c01073d919a40d61b226a3c5dbe4148f7f74c8cf497571e13c6873b45",
+      "programs": [
+        "conditionals/p0026.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0026.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "497f17a5a4ce47cb29d292c976e16658b6b100c1a61ae0d1971ef9baa4ca45a9",
+      "programs": [
+        "conditionals/p0027.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0027.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3efd4ccc9c260deb5052d9a042db722efe4a385af6e0d3255cbddc6fa2522458",
+      "programs": [
+        "conditionals/p0028.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0028.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5c8f212afc8a20145d98995f0d9c71592aa20c9fc022fa3bf38a73d92c232020",
+      "programs": [
+        "conditionals/p0029.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0029.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "73530230e579356f4734f0069320079ed9879084bf708ab085076c9745c7e5b5",
+      "programs": [
+        "conditionals/p0030.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0030.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0761b4a631ecc0e5f278ce6316978d0f998a91ad893d6b9ea277dd057a007b37",
+      "programs": [
+        "conditionals/p0031.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0031.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3f19aeaccf04ee77aef18726866ca00e035d03ba6ded9611278961ee004a6a88",
+      "programs": [
+        "conditionals/p0032.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0032.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "cb77d502cf774a66672249085255804908975eb05b5e88cdb445c5b56960ea45",
+      "programs": [
+        "conditionals/p0033.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0033.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0f90bc047fecc65ffdf4611345425313d3ceeee466600adc9915d274ee253707",
+      "programs": [
+        "conditionals/p0034.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0034.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "dc137e64e2b77a2816d27aa3d38b5837164917536b41bf8ad8b2ed684233bde5",
+      "programs": [
+        "conditionals/p0035.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0035.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d37f5703c77909cae7c8d3ba957a3569dfd156f7c5055d08071720b2bbeb5380",
+      "programs": [
+        "conditionals/p0036.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0036.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5adf156b7bb09c952d133d7f51f9f15de697f6f095c2f367cc27cb19e0c3f5eb",
+      "programs": [
+        "conditionals/p0037.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0037.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "1905024287d82841c56ddadffef0460086b30ba3d0fb1ac9f30fdb0c107b1c91",
+      "programs": [
+        "conditionals/p0038.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0038.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5662522da14add795640f4b48bef0973efb55aa03cfc92eec28da5bb68b60e0e",
+      "programs": [
+        "conditionals/p0039.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0039.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "cfe22591e77f01140af45af174c3cfe9411d0994000ebde9694b09e59d1e9d78",
+      "programs": [
+        "conditionals/p0040.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "conditionals/p0040.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "983e3480bfbe3c3afefa2a09e03d44a3cdfe17eb58ea2efa9bec7f74ef78b7ab",
+      "programs": [
+        "loops/p0001.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0001.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "b00108c445f291b834cbf219ca21bc809803c0c2bde6c18272ed85aa3a86ac2c",
+      "programs": [
+        "loops/p0002.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0002.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "eef6b66e7121b820d9c6b91889f0ed76f4f7743307f7e5707fa9fa0db3432d64",
+      "programs": [
+        "loops/p0003.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0003.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "03f8570847cbbf1e8a808ec5dd3a31a8b32811aa8aeccc1dae39f1205680f7d8",
+      "programs": [
+        "loops/p0004.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0004.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "61366361bf2ffc9de3df770c7eb5f733c189ac3b0d1eed80dd014b659a0ba7c1",
+      "programs": [
+        "loops/p0005.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0005.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0370cb0a43f2feada12a1c387efd7903394aa50ea37363b1039594c76aadf556",
+      "programs": [
+        "loops/p0006.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0006.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f5f2cad40fbaa7af5cac662b41d4ed946b5a12085322c9a2a6903e850d27c25c",
+      "programs": [
+        "loops/p0007.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0007.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "23b92ed15d9dd6816cb7351537002aa32b19916fc076ef98a7e9837db461edde",
+      "programs": [
+        "loops/p0008.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0008.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "110e0ced6e7d0be096e0d1643c3decd1848888577a8145bfb5bf3d882592402d",
+      "programs": [
+        "loops/p0009.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0009.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8035968c512c3998b46df42887f4d95f2eedc75dd488c6a4272a0a81758c7692",
+      "programs": [
+        "loops/p0010.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0010.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "7ae14e867188830695445b989042611f03da354913637f1f730c637bb3852c7e",
+      "programs": [
+        "loops/p0011.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0011.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "7b758035f383748f265c1a1bc186b6576bdc2b69689ac1a991f7211e3a61c0cc",
+      "programs": [
+        "loops/p0012.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0012.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2beb90445840a173534441ee1e73e78c8da10797f98b455f5556548ff29f8b25",
+      "programs": [
+        "loops/p0013.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0013.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "532ec93cc66644252413e1acc4e232d32e977e7823cb566c16d94b5c0fba0ad5",
+      "programs": [
+        "loops/p0014.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0014.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8eaa2f661521aa4d9649cd7937c97ad56a5cfdcb279ab18cd6947d358805194d",
+      "programs": [
+        "loops/p0015.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0015.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "9245427eb469299cbc46155c3137129dbcf99eb3bad44f161154f62af3f017a1",
+      "programs": [
+        "loops/p0016.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0016.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c8234f29a800e9c98defb2dc74a2aab2fd897e7b88f8b2a392c61103971612dd",
+      "programs": [
+        "loops/p0017.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0017.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "382b3517d195702f0fbc7bc88d1c28b828164d7c3dced7ae58c08b2d189c91cd",
+      "programs": [
+        "loops/p0018.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0018.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "991d472926ae06a3167ce6bf01c3c5059d828c033be3e9740c0b11f34280005f",
+      "programs": [
+        "loops/p0019.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0019.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f1008f1d883e4e8deac03a587c325b61c3cb35000ccd38ffbf31e81f97b58c84",
+      "programs": [
+        "loops/p0020.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0020.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0746cb4ee4155604bce175a8dc8d9b5c699e0bf0b6e66183800a5c2382801183",
+      "programs": [
+        "loops/p0021.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0021.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "03c6688aa56131d8cf24831e8fa307a53cec6a9011648beeea866dffd3ec33ed",
+      "programs": [
+        "loops/p0022.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0022.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "b8ed04ae6885308cc5c5579f648d0ccabfbb546d45ca49ff477a69aa4e1c6045",
+      "programs": [
+        "loops/p0023.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0023.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "bdb57de9758da5311f27c6286e316925a0e28028013d878a1f1384995c4f7586",
+      "programs": [
+        "loops/p0024.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0024.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "537302e02a004a43235f1f905ec7ea71c05f170f42594a5ab4c535826101ac94",
+      "programs": [
+        "loops/p0025.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0025.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "499aea554372ea85a22c7efdd280771ae221d175f866ee9b9cbad8fdba598ec2",
+      "programs": [
+        "loops/p0026.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0026.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "fbff1e3819ab7ae4970904973a5ac54e9e873844d748df2a3eb9d56db4649f3c",
+      "programs": [
+        "loops/p0027.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0027.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2b08156d195b8694923d36c2167db15696ca64ebf594f75e28691ec168dbb0ef",
+      "programs": [
+        "loops/p0028.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0028.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "4229d3fb59d2a55d00547eb40c28d7786b83dbcaa7e6606830af012626db5385",
+      "programs": [
+        "loops/p0029.py"
+      ],
+      "development": [
+        "loops/p0029.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "d86546b1dedd6bcbad3aa34064af3f985ed261adacb6e9e75bddd7d17b9ef2a8",
+      "programs": [
+        "loops/p0030.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0030.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d5541ae8493995a55daf25b479db0a53efc131bfa55563c3fb5e8f78a0b23408",
+      "programs": [
+        "loops/p0031.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0031.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0e6e86b96993f2313f9a150f5eb0f260edfae6c6558ed4dc13ea5632d14faf35",
+      "programs": [
+        "loops/p0032.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0032.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "91a1bf7758bd19257e554506034015d6c382254028047d9af85c7df268027462",
+      "programs": [
+        "loops/p0033.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0033.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ade809be61c662312bbc3d409fe01e4aa4eacbd7fcb35d01623713e441136612",
+      "programs": [
+        "loops/p0034.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0034.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "67b34ffa710dd349e2587ba6aed75433f29fb5d09af3003222b7a776fe879370",
+      "programs": [
+        "loops/p0035.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0035.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5037619508cd7005f1534ebc648ae7eeddf38c25d554bfe6d059828e32ba04a5",
+      "programs": [
+        "loops/p0036.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0036.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f664f6c4c2b9b198b38ab1be487eb5ed95a06d7e806494743e5be7b7f62336a9",
+      "programs": [
+        "loops/p0037.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0037.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "4f48088cd263f7461c4cb807e710d96961bf292afd64b56eedf3acb62727b546",
+      "programs": [
+        "loops/p0038.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0038.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "9ce8228b336344de8694ea8df0bc2ba3382cd22e1dd31a8a29bed5d3f6d702ed",
+      "programs": [
+        "loops/p0039.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0039.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c66597824738d91d7121186c99cee3f939cd5ec87bdaa073dd2216c5ad97463a",
+      "programs": [
+        "loops/p0040.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0040.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "15fa431d868642e68fc4a976b503037c6934c4b1da3717f158c32c5e211bd4e5",
+      "programs": [
+        "loops/p0041.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0041.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "092b36e835a1e4373930f8687506e469ab2d1e4d0068b7e2b7a4bab2cf12179c",
+      "programs": [
+        "loops/p0042.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0042.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2fc70ab8dd38a379f75bc4a5494f56a5dc3ad9c66105c32543fda8f67819d9d6",
+      "programs": [
+        "loops/p0043.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0043.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "a6fbe2ca443173b27183980633397babfcf50d002d559be3628d58c48716ef15",
+      "programs": [
+        "loops/p0044.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0044.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "9c3b122716267badbe52caaf4c00117e07058f562de58be562db7be39b6021c4",
+      "programs": [
+        "loops/p0045.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0045.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "53de268eccff39e79e0cba1ab7f0c988c3d8b76847d16da38eb2070d3605611a",
+      "programs": [
+        "loops/p0046.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0046.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "1afeaf2d44e9dc960d2269f0c09434aedc256c16405a745ee603c12fb5569c28",
+      "programs": [
+        "loops/p0047.py",
+        "loops/p0048.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0047.py",
+        "loops/p0048.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0b8cc886135cc333c947fc1c25f5c0550443b60f04af136e48a424422e58e627",
+      "programs": [
+        "loops/p0049.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0049.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f3cd3edf89ba05bdbf99e77140bdc74cbb62a9f060e85bdf40508987991b5bb3",
+      "programs": [
+        "loops/p0050.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0050.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5d9990b0dfeead941144fde93a251ddd3e9dd459b8555c538577ab7b9a4fa28e",
+      "programs": [
+        "loops/p0051.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0051.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e7bf43eaa2ce7cea8b7a09f95b2713f6e7f31c8b786156b06ab456c91a8e0e6b",
+      "programs": [
+        "loops/p0052.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0052.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f6d3e981860495fa1e83c692d05ceb58cbea92922ddb338a33c42d53f5bf1ab3",
+      "programs": [
+        "loops/p0053.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0053.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "b6fd20a363df7407e3a1764b7419258b97cd6f7b0826041ed6ef7cdda1a05dae",
+      "programs": [
+        "loops/p0054.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0054.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "809a24f8a2838193a043d66ff5f7e6f4a7899531b99bf74998ad16c0809db486",
+      "programs": [
+        "loops/p0055.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0055.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "922728f7e94bf4ddd291a318be63dccf266a99d65d97af590fc1567b7cba9069",
+      "programs": [
+        "loops/p0056.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0056.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3055683df618127f2743b4531457c1f38535fcb807c3a7d1d54a3a44064fd8b7",
+      "programs": [
+        "loops/p0057.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0057.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ec2d9f8a9a4194c9da32be9eab2b3d8730e5c52cd74a0c1a9005aa778abc50d7",
+      "programs": [
+        "loops/p0058.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0058.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ff4fd384f1ef521da4cdcdecac0fcc43d82722cfa06c586e2a8df5267bd2ed22",
+      "programs": [
+        "loops/p0059.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0059.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e575adc2b8f4a63849f25763d7ab2d9ed77aebecc380b36113736852844af0d6",
+      "programs": [
+        "loops/p0060.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0060.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "1fe85670f8e4586d9180de70ba404ef6b70e753104728967dda558fc117c95c6",
+      "programs": [
+        "loops/p0061.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0061.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "a44ec07feb97584426a94a40859bdc0de3a3508a00f51835fb9acb83c7f94977",
+      "programs": [
+        "loops/p0062.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0062.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "a6d1bda422b0eaab6765d28b76e0f449bc9573da09b7e3af74d0d4669dbd84d1",
+      "programs": [
+        "loops/p0063.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0063.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "1194701fa4db3380b146f930333f54dd67d989effe41c90e14e86ed00dddf083",
+      "programs": [
+        "loops/p0064.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0064.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "38ac547f428f6476cc763363998ce5dedebf0e822bec60eff662df69eb165f90",
+      "programs": [
+        "loops/p0065.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0065.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "6fcdf798be125249687d68dc35492b26444836dc0d9dd0b61cc4d0f380d403e5",
+      "programs": [
+        "loops/p0066.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0066.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "19dbd19af1e35431c6a17ff118f650f0564a5d80faa15934687f0c5b16834fdd",
+      "programs": [
+        "loops/p0067.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0067.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ad3ca4ad29bf78d86d07747b3c90626709b2a8ac2f8ef648fae5a1a084152321",
+      "programs": [
+        "loops/p0068.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0068.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "1907d1030a00ff815aaa0f1f524f02a3f13470662d6a2cad703d99c70077190a",
+      "programs": [
+        "loops/p0069.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0069.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "b5274f44ca4cd2983cef88befc500ac509f00a9c9e17e8c83738e71e265e4dae",
+      "programs": [
+        "loops/p0070.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0070.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "a1923d55172a193631d23a1cdfdfdbd6bed5e025c16c2779d9859ccd668906cc",
+      "programs": [
+        "loops/p0071.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0071.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "fe2a89e4e570aec66830a113e2cf9b172efff597e7af2a7a8c34257a410622db",
+      "programs": [
+        "loops/p0072.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0072.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e8e1d66cb955b8ca3af2c5c070b564d062e183b365281f18b0f6f4a4fe1ce4ec",
+      "programs": [
+        "loops/p0073.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0073.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5d869376691aff359937fd7d04b560542e582b31cfd858430e6d8c8a1e28f243",
+      "programs": [
+        "loops/p0074.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0074.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "b9248d61f25bb45b6836f60fed2572a0b680fe12119c69d84964ac5bdc7621de",
+      "programs": [
+        "loops/p0075.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0075.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "dc3f64d42c363922600abcf88399f8ca1e00c078cd721497c6e68d5027fe74f1",
+      "programs": [
+        "loops/p0076.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0076.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2de978e370ec1e938378434be42ffd6ac04653b88bb4da519bb24c2769fe4aa0",
+      "programs": [
+        "loops/p0077.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0077.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "6ceedaae24d633cadc31a1c255db847bfd7ed558443a5d1e3d7092cf27db6c71",
+      "programs": [
+        "loops/p0078.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0078.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e0d5f457575ddb076efb84930ebbbf0da6b9d193db808cf5b03b8f5fdfcb8bff",
+      "programs": [
+        "loops/p0079.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0079.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "59f4e9384cf591970846a931a0ae40ec688eb1f247c12bde8a1e7674e72ae16f",
+      "programs": [
+        "loops/p0080.py"
+      ],
+      "development": [
+        "loops/p0080.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "82af8e4499bd7a06601932890a0a1953c8f9e65cd533e81428fa03be8d99d211",
+      "programs": [
+        "loops/p0081.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0081.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "cfc17a1a4b359d750fca83d8521fc21c48ec0ec0a1b0f3b627baefa2528fae2b",
+      "programs": [
+        "loops/p0082.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0082.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f4ddd13384a08aabf73e47db2d9d90be8efef19c40fa13c9fa536e018020b0d7",
+      "programs": [
+        "loops/p0083.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0083.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "02c26b4c6e9ba6f2c6f4126c7172889d4f09c791994513680bb4fe7f88b1cc47",
+      "programs": [
+        "loops/p0084.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0084.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "70d9041d2724258d7abc14580b49892999333d578c596961f5a3f77a6def1296",
+      "programs": [
+        "loops/p0085.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0085.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "54d9e10e4100448f56fb7acbc4200ee9aee2f1149a674011dd00ca646b33b75f",
+      "programs": [
+        "loops/p0086.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0086.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "46921abf3806ac02f6c9f0246c8aef658defba25e483fa78ee30758a5cbe7657",
+      "programs": [
+        "loops/p0087.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0087.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "02a8d245384809b76cf215c7370bf91dd181b7f8bccdc2078d96d9e75238256d",
+      "programs": [
+        "loops/p0088.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0088.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "116b2f4555b7f2157a4081f86c550c9bfb031fdb575b12a573e75212dd7dcb39",
+      "programs": [
+        "loops/p0089.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0089.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "41302b8958b0108845a08f36c32325688c07cb10645f3088c7dcf1b9e5cdb14f",
+      "programs": [
+        "loops/p0090.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0090.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "62472e264772b8bebe95c801a3cb915b72bd96fd4d8a53d8d2cf660534aa8b6c",
+      "programs": [
+        "loops/p0091.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0091.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ec07a6eb79cc5bb06c93ed5fc812cd4f17347d439548a1a349244ea41de0b501",
+      "programs": [
+        "loops/p0092.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0092.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ebc601fbdb45af9f0475ed43558b1b5d6d1485883b06fc054a4404c8cfcddeec",
+      "programs": [
+        "loops/p0093.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0093.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8a03da31f8e4821e05c1ac152c9d1c0889ad753a816982aaf62b011196435c60",
+      "programs": [
+        "loops/p0094.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0094.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c421355fb71d6d2f0908d3001ebea68464c4de74d5adde369af859300cea1712",
+      "programs": [
+        "loops/p0095.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0095.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8cbdceab8b2a69424388bbf8bd814e13bf551c4872fdb96052d5824513159bd7",
+      "programs": [
+        "loops/p0096.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0096.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e1fe187044de59780a903586fd8129e24e35b99cb5ac1e230988ed6de1ca5058",
+      "programs": [
+        "loops/p0097.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0097.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "bcf268d0aebf225c655818ca2a96d25726c90d1d9a9574ec66994595dbb9a067",
+      "programs": [
+        "loops/p0098.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0098.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ce3f08509048caf1f3e26190f2d3c8fb46c6e3656682c3bf4f7e5a591083343b",
+      "programs": [
+        "loops/p0099.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0099.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "77d63e6deb04f0f19083ecd250c8839d9d052bcd388ff36aa2aad352f677b6f7",
+      "programs": [
+        "loops/p0100.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0100.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "825b0dc04088559938d3a76583374c07550144cf0db08cb08097fb883f02eac4",
+      "programs": [
+        "loops/p0101.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0101.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "88fb7d5ab1d7a9777f20400d55b9121fb945f9dbf0276ee98ab96254ca534032",
+      "programs": [
+        "loops/p0102.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0102.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "011415814896a59715093c43f33f59ab495260575b7021b7e39d488f6b32b688",
+      "programs": [
+        "loops/p0103.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0103.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "24e38c404914c059f8157033fecfec30ccbb10442722d02b27233b13034cf781",
+      "programs": [
+        "loops/p0104.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0104.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2e0ed289dcc99964d99e0a6c98cd6706644ce09a40559a8849437cc21aee5da2",
+      "programs": [
+        "loops/p0105.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0105.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3463185f9131b42e53d5b4c5d110d7d8277b126b7f792952e1a8922e220f7262",
+      "programs": [
+        "loops/p0106.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0106.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "6ae0b08e9cf3070e540f34dafd7dad498aed0093d37dda2de4c6ec7f0a99999d",
+      "programs": [
+        "loops/p0107.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0107.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "423eb5c40372dd0eb6ee2e7d37c0de6a3a12fe0ce4acd8199f7d57b34990722a",
+      "programs": [
+        "loops/p0108.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0108.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "890c5c3d15c9284588a7a81ea4a5f3078f8ea96acc9da2538cd3810725aac62c",
+      "programs": [
+        "loops/p0109.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0109.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c89a8b85356991864628b40570d7853044862c91703f42099338d9670fa7c1fc",
+      "programs": [
+        "loops/p0110.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0110.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5857a8e1ad4aa66a422b01c108ebc0cf00d026303138ec80277609ff7876db94",
+      "programs": [
+        "loops/p0111.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0111.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "5696a3701a1b33b6d4486aeb1d6eb278f8a9cd2c137d3ea87bd97b20be9657e4",
+      "programs": [
+        "loops/p0112.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0112.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "bfcd1213d0c4b0686120e31c73c9a6e99baa66149a320a53cc1f83de3ebf181f",
+      "programs": [
+        "loops/p0113.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0113.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e3dd8ba5e219de58cd0f0e59fc044961f34fdd5048056cc92ed4e83db18f73d7",
+      "programs": [
+        "loops/p0114.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0114.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8f1dbaddc374a85595e7074be6fcfb06375a495ccfd00c2cf52f5538ccb88ae9",
+      "programs": [
+        "loops/p0115.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0115.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "721a6f783e0176d9c90dbdc5424155752cdadd1a7f12a78091f17a13644ac6c8",
+      "programs": [
+        "loops/p0116.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0116.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c46d186d3efae407835eb75ef4d16124b04f536c2c960eb594979674dc623420",
+      "programs": [
+        "loops/p0117.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0117.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "54b734553c7c72a42571ac3fa735964ff2aac885664d0368b27d62a480f73857",
+      "programs": [
+        "loops/p0118.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0118.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "834ad686e812ffad655fed53dbb4a3c687227e66635fba94a27eab457099a70c",
+      "programs": [
+        "loops/p0119.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0119.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8873deedf445c81d368f3abaca53892322ed96ef1249103cb93aac42154fe2f9",
+      "programs": [
+        "loops/p0120.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0120.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "77fa38cd65a9440a2533080f1c2ec453bb4456171d664366f36c0b9d440c670c",
+      "programs": [
+        "loops/p0121.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0121.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "0b2832e45c8289427e9dc41fd5fc19965b4796c9cc1cc6d39855ce8a503135ed",
+      "programs": [
+        "loops/p0122.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0122.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c7e846790f760c4723a46a0763d959de0c16189a3888c28f1811aba4fd980ad2",
+      "programs": [
+        "loops/p0123.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0123.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2693a5fdc6c3aeac67ca30dcf1bffe221539c0b0a0cc8acd9a9fb80dcfad5ea4",
+      "programs": [
+        "loops/p0124.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0124.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8d5e9f71cd9d0d1e25e84563820998c985d9dd0fb8839f2aafdc2b1a4350d0c0",
+      "programs": [
+        "loops/p0125.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0125.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "185f534eaac530094d7e893070eb734e96bda81a14ecdffa4192eedb8576c30d",
+      "programs": [
+        "loops/p0126.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0126.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "af7e902959bd15c6e56f946372c917154e0dc98da7f479e84db12a9fb797c25c",
+      "programs": [
+        "loops/p0127.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0127.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3cf815c547f4632405a3950c8e046f4f47f6a9166494460015d5ac611d4e23e9",
+      "programs": [
+        "loops/p0128.py",
+        "loops/p0129.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0128.py",
+        "loops/p0129.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ba2a8936fd02e901d38c38dd9a264451527138ca6be15a5379d73b983507fae2",
+      "programs": [
+        "loops/p0130.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0130.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "91e24048451f991e04b2f80dc442f90ce65d524be050a3ce3c7ab22658ab70c5",
+      "programs": [
+        "loops/p0131.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0131.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "96af967022f7c43a6f3e30e28b80117a4bc8c6c5f2ac32409cc890e4f6696cfb",
+      "programs": [
+        "loops/p0132.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0132.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2d5d1775e9c655e48514a1d42d5108285298d5404ec17f14a93385878b8d4b89",
+      "programs": [
+        "loops/p0133.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0133.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e530afaa34af3599f8466f14be3aed1619298827639555b5dfbd53307c44f3cf",
+      "programs": [
+        "loops/p0134.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0134.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "2cc74443b0204297b9ee9ca960f3f3ca6e445d4dd676838b9bb309a01a3a41b5",
+      "programs": [
+        "loops/p0135.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0135.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8bb581e600c7fcf9b13e81422ac4827211cfb0bcd3aabad34ee6d1fd8d0d3696",
+      "programs": [
+        "loops/p0136.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0136.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "112c27f8e0810857fdaa88f8d531ceb5735c930ee009213ec52f5fbf409ff7d4",
+      "programs": [
+        "loops/p0137.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0137.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e3157e513d2e65ea37aef1776ca271ce8cf4d7b6eff23977d737ce4e1c11e010",
+      "programs": [
+        "loops/p0138.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0138.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "cfa762254fb9d5b8e37e0c0b84b23d0f30316188982747e14cf09b42bdbb075c",
+      "programs": [
+        "loops/p0139.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0139.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "da6215f3bfe623fe74c9e439955cba96a02d79a4d1bab607c96888a6e3f4835c",
+      "programs": [
+        "loops/p0140.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0140.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "31f692f755651ece57b5500dc2afba55e30b5cb82bd80ea354b7954614257b7f",
+      "programs": [
+        "loops/p0141.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0141.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "7c743d5760873866efa807b085dab1d6781158333fba6bcf77b6d2ec019769e1",
+      "programs": [
+        "loops/p0142.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0142.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d3f3f99ec6720b30cb8f80d251013eed155f42f2e514618721121003a7b38d1d",
+      "programs": [
+        "loops/p0143.py",
+        "loops/p0144.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0143.py",
+        "loops/p0144.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "a1de7430106477de1f739a19fb2fd1f3a0f819ce723244b6ecebe451ed0c2999",
+      "programs": [
+        "loops/p0145.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0145.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "fd9752f764bd756125d084be32526e03cff9b49921d900de94c798ee75998842",
+      "programs": [
+        "loops/p0146.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0146.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d0ffa3e83b5df5471cc4c468306b3f21ec1c35cd7b690961e5c46fdb7b7c4bf2",
+      "programs": [
+        "loops/p0147.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0147.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "d20cab1056fadc82b764ca6415a49a314dae92a1a79222cd59fb58145d0730dd",
+      "programs": [
+        "loops/p0148.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0148.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e3467681b7cfcf150fb201bbae60eccd308a0a2a34ebdf1267b2f661ee1407d5",
+      "programs": [
+        "loops/p0149.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0149.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "77ff509504fed45ca76b120a5a25d20eebe23819912d587ff17b5e4c51faff73",
+      "programs": [
+        "loops/p0150.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "loops/p0150.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "e7624d9bc91a6ba341a4ad9186707774198dbb8e96fce3170e916fc097503e31",
+      "programs": [
+        "unreachable/p0001.py"
+      ],
+      "development": [
+        "unreachable/p0001.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "383ae16aaf5de988e3aa2ed5840b932c46d099c71a420b5ab62ec30e07c34ba0",
+      "programs": [
+        "unreachable/p0002.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0002.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "4d0867d2dea98638be447311758cd9efe032e18ee9e94c5d364f249aa9d79b03",
+      "programs": [
+        "unreachable/p0003.py"
+      ],
+      "development": [
+        "unreachable/p0003.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "a145bdbebf42084bb6011dfd30d00c4d4d6b5e24e44a14591bb52e85b49dc1e0",
+      "programs": [
+        "unreachable/p0004.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0004.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8fceb53af5299cfb6e36a1eaead78c5adf09538e9356d24aff93587213c47361",
+      "programs": [
+        "unreachable/p0005.py"
+      ],
+      "development": [
+        "unreachable/p0005.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "5ac7767113348e968682018a6abe5773d128a28790e92e82f29eb37dabe1ff46",
+      "programs": [
+        "unreachable/p0006.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0006.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "33886ded3274e3126259ab49c9fc8daed3fa799fa6ad44a103ab130170c408c7",
+      "programs": [
+        "unreachable/p0007.py"
+      ],
+      "development": [
+        "unreachable/p0007.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "080af099dd24d9aa2aa24dd860903089ea56d46b7ef28adde36042ebedd17354",
+      "programs": [
+        "unreachable/p0008.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0008.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "f45a0f46e466173a12c62441b7ee474697eee2ffe8d87599d7f0c521b9e28760",
+      "programs": [
+        "unreachable/p0009.py"
+      ],
+      "development": [
+        "unreachable/p0009.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "47b1c452bd4704fc702c3ae03aec7f9d969907e274dbf6f62cc2a51378ff0104",
+      "programs": [
+        "unreachable/p0010.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0010.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c1b7dcd90eb4e5d71334542c9c963d3c1ab6ca74acfa0b07453aa3f1cbe3d45d",
+      "programs": [
+        "unreachable/p0011.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0011.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "ed864932fadecc1ab85cf8bce84557e6cb368abc62fc0ee9167b9f577f1fb58f",
+      "programs": [
+        "unreachable/p0012.py"
+      ],
+      "development": [
+        "unreachable/p0012.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "35fef9cce985972bb1ea8d7c19bda69d81a372f3238a34652c26fd1dce83442f",
+      "programs": [
+        "unreachable/p0013.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0013.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c9c26cda3e9c880fbe7386e177da811335b4521b4069af42c9a4eec2a583cdc0",
+      "programs": [
+        "unreachable/p0014.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0014.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c887f763b5a272c67d02cf64610e448e1d9867747f2913694df0573f4130e7d0",
+      "programs": [
+        "unreachable/p0015.py"
+      ],
+      "development": [
+        "unreachable/p0015.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "6838260e8e2122d1e86682f0da21f42f0d952ddcce01827146c87338251104ce",
+      "programs": [
+        "unreachable/p0016.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0016.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "80c20af9bf0e8377d42a62d8af4a6c2db937eea8640106ea7b963a063bbb6115",
+      "programs": [
+        "unreachable/p0017.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0017.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "c2eb847b1c064b6a58afb98b91fefd72965b288b18a7ec6b8deed68b295a1c0f",
+      "programs": [
+        "unreachable/p0018.py"
+      ],
+      "development": [
+        "unreachable/p0018.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "3dbdd543bec83d73af69a9ad4563b3d0c7ea9aad5e499cc7a1e9913f305ac3a2",
+      "programs": [
+        "unreachable/p0019.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0019.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "7b4757319cb1c1ab6cf9713a027a40a136d9e921ee027fa788a55dd97c40fa22",
+      "programs": [
+        "unreachable/p0020.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0020.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "48ef6dea31aa29c3dfa5d9969abf8af757f6678e14dec647da4de1d3d0200ee3",
+      "programs": [
+        "unreachable/p0021.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0021.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "b7be5a9ff0a94b27f8134b521b367b1df1539d4c5d720a085744728c4ea681c4",
+      "programs": [
+        "unreachable/p0022.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0022.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "26606ddd071edc6b803cd47181bde611736180440328bede3af6dd04d1f86b04",
+      "programs": [
+        "unreachable/p0023.py"
+      ],
+      "development": [
+        "unreachable/p0023.py"
+      ],
+      "evaluation": []
+    },
+    {
+      "canonical_ast_sha256": "1dbf65738532c0b7e765066461417ef14df29bac07adfaf68630f4a299252299",
+      "programs": [
+        "unreachable/p0024.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0024.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "160f1210604c549f2f03145fd1941fc53c26f0782b246149955496802d3772a5",
+      "programs": [
+        "unreachable/p0025.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0025.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "8a366f6099b500d9c3c40e5532a8b970946fbf5152c64f108bcc59b52894e7d5",
+      "programs": [
+        "unreachable/p0026.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0026.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "37e7a827e6517c4c1acd0f8575f8cf92ec00dde783d721c725922c9652f7e9a2",
+      "programs": [
+        "unreachable/p0027.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0027.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "7d8aedded7003f686753256ef0e55fc93e0a0fc31f1466351e42fd9f4f2be95a",
+      "programs": [
+        "unreachable/p0028.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0028.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "3e5f8655ab58c536555c48eacea814f72d503a047e438bc310711b5fd0ba91f9",
+      "programs": [
+        "unreachable/p0029.py"
+      ],
+      "development": [],
+      "evaluation": [
+        "unreachable/p0029.py"
+      ]
+    },
+    {
+      "canonical_ast_sha256": "107a77a6dd2fb0ef928389c68c9351f68e801ea7cbd14742d77c55c910e86534",
+      "programs": [
+        "unreachable/p0030.py"
+      ],
+      "development": [
+        "unreachable/p0030.py"
+      ],
+      "evaluation": []
+    }
+  ]
+}

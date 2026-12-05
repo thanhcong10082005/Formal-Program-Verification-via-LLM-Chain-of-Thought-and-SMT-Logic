@@ -1,0 +1,17 @@
+[
+  {
+    "prompt_sha256": "4b9206045fee4c56b003dc6e5023da1d91521872438ffa4d9e1813a785baa35f",
+    "tokens_in": 3368,
+    "tokens_out": 286,
+    "finish_reason": "stop",
+    "elapsed_seconds": 20.791296917013824
+  },
+  {
+    "prompt_sha256": "371e1072f6a0deff39721a7378407899e0c96b8a090d47ae83880182d6c68f8c",
+    "tokens_in": 3685,
+    "tokens_out": 3000,
+    "finish_reason": "length",
+    "error_type": "RuntimeError",
+    "elapsed_seconds": 62.787081375252455
+  }
+]

@@ -1,0 +1,296 @@
+{
+  "stages": {
+    "scoped_extraction_v3_id___cot__": {
+      "prompt": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\n{\"numbered_code\": \"1: def main(_initial_a, _initial_b):\\n2:     a = _initial_a\\n3:     b = _initial_b\\n4:     med = a + b // 2\\n5:     if a > 0 and b > 0:\\n6:         assert 2 * med <= a + b + 1\", \"frozen_cot\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_b\": \"int\", \"a\": \"int\", \"b\": \"int\", \"med\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\"]}, {\"line\": 3, \"statement\": \"b = _initial_b\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"]}, {\"line\": 4, \"statement\": \"med = a + b // 2\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 5, \"statement\": \"if a > 0 and b > 0:\\n    assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 6, \"statement\": \"assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}]}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+      "prompt_sha256": "5f894adc0dafeef4c89717a44cdd39d3168f2e0251eef9fd7410124dc4cd5a3a",
+      "data": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3",
+              "line": 2,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "a",
+                "_initial_a"
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3",
+              "line": 3,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "b",
+                "_initial_b"
+              ]
+            },
+            {
+              "kind": "TRANSITION",
+              "evidence": "On line 4, the variable med is calculated using the expression a + b // 2. Due to Python's operator precedence, integer division // happens before addition, so this computes a + (b // 2)",
+              "line": 4,
+              "end_line": 4,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "med",
+                [
+                  "add",
+                  "a",
+                  [
+                    "div",
+                    "b",
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero",
+              "line": 5,
+              "phase": "PRE",
+              "predicate": [
+                "and",
+                [
+                  "gt",
+                  "a",
+                  0
+                ],
+                [
+                  "gt",
+                  "b",
+                  0
+                ]
+              ]
+            },
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "If this condition is true, the code executes the assertion on line 6: assert 2 * med <= a + b + 1",
+              "line": 6,
+              "phase": "PRE",
+              "predicate": [
+                "le",
+                [
+                  "mul",
+                  2,
+                  "med"
+                ],
+                [
+                  "add",
+                  "a",
+                  [
+                    "add",
+                    "b",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "CONTROL",
+              "evidence": "The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero. If this condition is true, the code executes the assertion on line 6",
+              "line": 6,
+              "controller_line": 5,
+              "controller_kind": "IF",
+              "branch": "body",
+              "effect": "ENTER",
+              "predicate": [
+                "and",
+                [
+                  "gt",
+                  "a",
+                  0
+                ],
+                [
+                  "gt",
+                  "b",
+                  0
+                ]
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "If either a or b is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely",
+              "line": 5,
+              "phase": "PRE",
+              "predicate": [
+                "not",
+                [
+                  "and",
+                  [
+                    "gt",
+                    "a",
+                    0
+                  ],
+                  [
+                    "gt",
+                    "b",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "request": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\n{\"numbered_code\": \"1: def main(_initial_a, _initial_b):\\n2:     a = _initial_a\\n3:     b = _initial_b\\n4:     med = a + b // 2\\n5:     if a > 0 and b > 0:\\n6:         assert 2 * med <= a + b + 1\", \"frozen_cot\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_b\": \"int\", \"a\": \"int\", \"b\": \"int\", \"med\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\"]}, {\"line\": 3, \"statement\": \"b = _initial_b\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"]}, {\"line\": 4, \"statement\": \"med = a + b // 2\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 5, \"statement\": \"if a > 0 and b > 0:\\n    assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 6, \"statement\": \"assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}]}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+          "raw": "{\"claims\":{\"__cot__\":{\"obligations\":[{\"kind\":\"STATE\",\"evidence\":\"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\",\"line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"a\",\"_initial_a\"]},{\"kind\":\"STATE\",\"evidence\":\"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\",\"line\":3,\"phase\":\"POST\",\"predicate\":[\"eq\",\"b\",\"_initial_b\"]},{\"kind\":\"TRANSITION\",\"evidence\":\"On line 4, the variable med is calculated using the expression a + b // 2. Due to Python's operator precedence, integer division // happens before addition, so this computes a + (b // 2)\",\"line\":4,\"end_line\":4,\"phase\":\"POST\",\"predicate\":[\"eq\",\"med\",[\"add\",\"a\",[\"div\",\"b\",2]]]},{\"kind\":\"CODE_TEST\",\"evidence\":\"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero\",\"line\":5,\"phase\":\"PRE\",\"predicate\":[\"and\",[\"gt\",\"a\",0],[\"gt\",\"b\",0]]},{\"kind\":\"CODE_ASSERT\",\"evidence\":\"If this condition is true, the code executes the assertion on line 6: assert 2 * med <= a + b + 1\",\"line\":6,\"phase\":\"PRE\",\"predicate\":[\"le\",[\"mul\",2,\"med\"],[\"add\",\"a\",[\"add\",\"b\",1]]]},{\"kind\":\"CONTROL\",\"evidence\":\"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero. If this condition is true, the code executes the assertion on line 6\",\"line\":6,\"controller_line\":5,\"controller_kind\":\"IF\",\"branch\":\"body\",\"effect\":\"ENTER\",\"predicate\":[\"and\",[\"gt\",\"a\",0],[\"gt\",\"b\",0]]},{\"kind\":\"STATE\",\"evidence\":\"If either a or b is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely\",\"line\":5,\"phase\":\"PRE\",\"predicate\":[\"not\",[\"and\",[\"gt\",\"a\",0],[\"gt\",\"b\",0]]]}]}}}",
+          "tokens_in": 2566,
+          "tokens_out": 479
+        }
+      ]
+    },
+    "scope_repair_v3_id___cot__": {
+      "prompt": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\nReconsider unsupported and repair compiler/intent diagnostics. No solver results are available. Preserve original meaning.\n{\"numbered_code\": \"1: def main(_initial_a, _initial_b):\\n2:     a = _initial_a\\n3:     b = _initial_b\\n4:     med = a + b // 2\\n5:     if a > 0 and b > 0:\\n6:         assert 2 * med <= a + b + 1\", \"frozen_cot\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_b\": \"int\", \"a\": \"int\", \"b\": \"int\", \"med\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\"]}, {\"line\": 3, \"statement\": \"b = _initial_b\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"]}, {\"line\": 4, \"statement\": \"med = a + b // 2\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 5, \"statement\": \"if a > 0 and b > 0:\\n    assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 6, \"statement\": \"assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}]}, \"invalid_entries\": {\"__cot__\": {\"candidate\": {\"obligations\": [{\"kind\": \"STATE\", \"evidence\": \"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\", \"line\": 2, \"phase\": \"POST\", \"predicate\": [\"eq\", \"a\", \"_initial_a\"]}, {\"kind\": \"STATE\", \"evidence\": \"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\", \"line\": 3, \"phase\": \"POST\", \"predicate\": [\"eq\", \"b\", \"_initial_b\"]}, {\"kind\": \"TRANSITION\", \"evidence\": \"On line 4, the variable med is calculated using the expression a + b // 2. Due to Python's operator precedence, integer division // happens before addition, so this computes a + (b // 2)\", \"line\": 4, \"end_line\": 4, \"phase\": \"POST\", \"predicate\": [\"eq\", \"med\", [\"add\", \"a\", [\"div\", \"b\", 2]]]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero\", \"line\": 5, \"phase\": \"PRE\", \"predicate\": [\"and\", [\"gt\", \"a\", 0], [\"gt\", \"b\", 0]]}, {\"kind\": \"CODE_ASSERT\", \"evidence\": \"If this condition is true, the code executes the assertion on line 6: assert 2 * med <= a + b + 1\", \"line\": 6, \"phase\": \"PRE\", \"predicate\": [\"le\", [\"mul\", 2, \"med\"], [\"add\", \"a\", [\"add\", \"b\", 1]]]}, {\"kind\": \"CONTROL\", \"evidence\": \"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero. If this condition is true, the code executes the assertion on line 6\", \"line\": 6, \"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"predicate\": [\"and\", [\"gt\", \"a\", 0], [\"gt\", \"b\", 0]]}, {\"kind\": \"STATE\", \"evidence\": \"If either a or b is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely\", \"line\": 5, \"phase\": \"PRE\", \"predicate\": [\"not\", [\"and\", [\"gt\", \"a\", 0], [\"gt\", \"b\", 0]]]}]}, \"diagnostic\": \"Obligation evidence must be an exact substring of fixed excerpt (formatting-only alignment allowed)\"}}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+      "prompt_sha256": "c2ef0f924b03c37a896c6c0b1a7e4db387e868c7081cafeb470b5fccc1d8a9dc",
+      "data": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3",
+              "line": 2,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "a",
+                "_initial_a"
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3",
+              "line": 3,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "b",
+                "_initial_b"
+              ]
+            },
+            {
+              "kind": "TRANSITION",
+              "evidence": "On line 4, the variable med is calculated using the expression a + b // 2. Due to Python's operator precedence, integer division // happens before addition, so this computes a + (b // 2)",
+              "line": 4,
+              "end_line": 4,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "med",
+                [
+                  "add",
+                  "a",
+                  [
+                    "div",
+                    "b",
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero",
+              "line": 5,
+              "phase": "PRE",
+              "predicate": [
+                "and",
+                [
+                  "gt",
+                  "a",
+                  0
+                ],
+                [
+                  "gt",
+                  "b",
+                  0
+                ]
+              ]
+            },
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "If this condition is true, the code executes the assertion on line 6: assert 2 * med <= a + b + 1",
+              "line": 6,
+              "phase": "PRE",
+              "predicate": [
+                "le",
+                [
+                  "mul",
+                  2,
+                  "med"
+                ],
+                [
+                  "add",
+                  "a",
+                  [
+                    "add",
+                    "b",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "CONTROL",
+              "evidence": "The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero. If this condition is true, the code executes the assertion on line 6",
+              "line": 6,
+              "controller_line": 5,
+              "controller_kind": "IF",
+              "branch": "body",
+              "effect": "ENTER",
+              "predicate": [
+                "and",
+                [
+                  "gt",
+                  "a",
+                  0
+                ],
+                [
+                  "gt",
+                  "b",
+                  0
+                ]
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "If either a or b is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely",
+              "line": 5,
+              "phase": "PRE",
+              "predicate": [
+                "not",
+                [
+                  "and",
+                  [
+                    "gt",
+                    "a",
+                    0
+                  ],
+                  [
+                    "gt",
+                    "b",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "request": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\nReconsider unsupported and repair compiler/intent diagnostics. No solver results are available. Preserve original meaning.\n{\"numbered_code\": \"1: def main(_initial_a, _initial_b):\\n2:     a = _initial_a\\n3:     b = _initial_b\\n4:     med = a + b // 2\\n5:     if a > 0 and b > 0:\\n6:         assert 2 * med <= a + b + 1\", \"frozen_cot\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. On line 4, the variable `med` is calculated using the expression `a + b // 2`. Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.\\n\\nThe program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero. If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`. Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`. If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error. However, if both `a` and `b` are positive, the assertion must hold. Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`. The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`. This is false, so the program would raise an `AssertionError`. Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_b\": \"int\", \"a\": \"int\", \"b\": \"int\", \"med\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\"]}, {\"line\": 3, \"statement\": \"b = _initial_b\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"]}, {\"line\": 4, \"statement\": \"med = a + b // 2\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 5, \"statement\": \"if a > 0 and b > 0:\\n    assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}, {\"line\": 6, \"statement\": \"assert 2 * med <= a + b + 1\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"a\", \"b\", \"med\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}]}, \"invalid_entries\": {\"__cot__\": {\"candidate\": {\"obligations\": [{\"kind\": \"STATE\", \"evidence\": \"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\", \"line\": 2, \"phase\": \"POST\", \"predicate\": [\"eq\", \"a\", \"_initial_a\"]}, {\"kind\": \"STATE\", \"evidence\": \"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\", \"line\": 3, \"phase\": \"POST\", \"predicate\": [\"eq\", \"b\", \"_initial_b\"]}, {\"kind\": \"TRANSITION\", \"evidence\": \"On line 4, the variable med is calculated using the expression a + b // 2. Due to Python's operator precedence, integer division // happens before addition, so this computes a + (b // 2)\", \"line\": 4, \"end_line\": 4, \"phase\": \"POST\", \"predicate\": [\"eq\", \"med\", [\"add\", \"a\", [\"div\", \"b\", 2]]]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero\", \"line\": 5, \"phase\": \"PRE\", \"predicate\": [\"and\", [\"gt\", \"a\", 0], [\"gt\", \"b\", 0]]}, {\"kind\": \"CODE_ASSERT\", \"evidence\": \"If this condition is true, the code executes the assertion on line 6: assert 2 * med <= a + b + 1\", \"line\": 6, \"phase\": \"PRE\", \"predicate\": [\"le\", [\"mul\", 2, \"med\"], [\"add\", \"a\", [\"add\", \"b\", 1]]]}, {\"kind\": \"CONTROL\", \"evidence\": \"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero. If this condition is true, the code executes the assertion on line 6\", \"line\": 6, \"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"predicate\": [\"and\", [\"gt\", \"a\", 0], [\"gt\", \"b\", 0]]}, {\"kind\": \"STATE\", \"evidence\": \"If either a or b is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely\", \"line\": 5, \"phase\": \"PRE\", \"predicate\": [\"not\", [\"and\", [\"gt\", \"a\", 0], [\"gt\", \"b\", 0]]]}]}, \"diagnostic\": \"Obligation evidence must be an exact substring of fixed excerpt (formatting-only alignment allowed)\"}}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+          "raw": "{\"claims\":{\"__cot__\":{\"obligations\":[{\"kind\":\"STATE\",\"evidence\":\"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\",\"line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"a\",\"_initial_a\"]},{\"kind\":\"STATE\",\"evidence\":\"_initial_a and _initial_b are assigned to local variables a and b on lines 2 and 3\",\"line\":3,\"phase\":\"POST\",\"predicate\":[\"eq\",\"b\",\"_initial_b\"]},{\"kind\":\"TRANSITION\",\"evidence\":\"On line 4, the variable med is calculated using the expression a + b // 2. Due to Python's operator precedence, integer division // happens before addition, so this computes a + (b // 2)\",\"line\":4,\"end_line\":4,\"phase\":\"POST\",\"predicate\":[\"eq\",\"med\",[\"add\",\"a\",[\"div\",\"b\",2]]]},{\"kind\":\"CODE_TEST\",\"evidence\":\"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero\",\"line\":5,\"phase\":\"PRE\",\"predicate\":[\"and\",[\"gt\",\"a\",0],[\"gt\",\"b\",0]]},{\"kind\":\"CODE_ASSERT\",\"evidence\":\"If this condition is true, the code executes the assertion on line 6: assert 2 * med <= a + b + 1\",\"line\":6,\"phase\":\"PRE\",\"predicate\":[\"le\",[\"mul\",2,\"med\"],[\"add\",\"a\",[\"add\",\"b\",1]]]},{\"kind\":\"CONTROL\",\"evidence\":\"The program then enters a conditional block on line 5 that checks if both a and b are strictly greater than zero. If this condition is true, the code executes the assertion on line 6\",\"line\":6,\"controller_line\":5,\"controller_kind\":\"IF\",\"branch\":\"body\",\"effect\":\"ENTER\",\"predicate\":[\"and\",[\"gt\",\"a\",0],[\"gt\",\"b\",0]]},{\"kind\":\"STATE\",\"evidence\":\"If either a or b is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely\",\"line\":5,\"phase\":\"PRE\",\"predicate\":[\"not\",[\"and\",[\"gt\",\"a\",0],[\"gt\",\"b\",0]]]}]}}}",
+          "tokens_in": 3191,
+          "tokens_out": 479
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "stages": {
+    "scoped_extraction_v3_id___cot__": {
+      "prompt": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\n{\"numbered_code\": \"1: def main(_initial_a: int, _initial_m: int, _initial_j: int):\\n2:     a = _initial_a\\n3:     m = _initial_m\\n4:     j = _initial_j\\n5:     if not a <= _initial_m:\\n6:         return\\n7:     if not j < 1:\\n8:         return\\n9:     k = 0\\n10:     while k < 1:\\n11:         if m < a:\\n12:             m = a\\n13:         k = k + 1\\n14:     assert a >= m\", \"frozen_cot\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_m\": \"int\", \"_initial_j\": \"int\", \"a\": \"int\", \"m\": \"int\", \"j\": \"int\", \"k\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"]}, {\"line\": 3, \"statement\": \"m = _initial_m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"]}, {\"line\": 4, \"statement\": \"j = _initial_j\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 5, \"statement\": \"if not a <= _initial_m:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 6, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 7, \"statement\": \"if not j < 1:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 8, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 9, \"statement\": \"k = 0\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 10, \"statement\": \"while k < 1:\\n    if m < a:\\n        m = a\\n    k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 11, \"statement\": \"if m < a:\\n    m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 12, \"statement\": \"m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 13, \"statement\": \"k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 14, \"statement\": \"assert a >= m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 9, \"end_line\": 9}, {\"start_line\": 11, \"end_line\": 12}, {\"start_line\": 11, \"end_line\": 13}, {\"start_line\": 13, \"end_line\": 13}, {\"start_line\": 12, \"end_line\": 12}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}, {\"controller_line\": 7, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [8]}, {\"controller_line\": 10, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"direct_statement_lines\": [11, 13]}, {\"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [12]}]}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+      "prompt_sha256": "09fe4b51a4bd1ac66d92ef7c30c3e3be53ad1883b0c1b2eed17ad24955472d04",
+      "data": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.",
+              "line": 2,
+              "end_line": 4,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "a",
+                  [
+                    "_initial_a"
+                  ]
+                ],
+                [
+                  "eq",
+                  "m",
+                  [
+                    "_initial_m"
+                  ]
+                ],
+                [
+                  "eq",
+                  "j",
+                  [
+                    "_initial_j"
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "UNREACHABLE",
+              "evidence": "the `return` statement on line 6 is never executed",
+              "line": 6,
+              "phase": "PRE",
+              "predicate": [
+                "false"
+              ]
+            },
+            {
+              "kind": "CONTROL",
+              "evidence": "On line 5, it checks if `a` is not less than or equal to `_initial_m`... Therefore, the `return` statement on line 6 is never executed",
+              "line": 6,
+              "controller_line": 5,
+              "controller_kind": "IF",
+              "branch": "body",
+              "effect": "SKIP",
+              "predicate": [
+                "not",
+                [
+                  "le",
+                  [
+                    "pre",
+                    "a"
+                  ],
+                  [
+                    "_initial_m"
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "on line 7, it checks if `j` is not less than 1",
+              "line": 7,
+              "phase": "PRE",
+              "predicate": [
+                "not",
+                [
+                  "lt",
+                  [
+                    "pre",
+                    "j"
+                  ],
+                  1
+                ]
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.",
+              "line": 9,
+              "phase": "PRE",
+              "predicate": [
+                "ge",
+                [
+                  "_initial_j"
+                ],
+                1
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "a counter `k` is initialized to 0 on line 9",
+              "line": 9,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "k",
+                0
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "A `while` loop runs as long as `k < 1` (line 10)",
+              "line": 10,
+              "phase": "PRE",
+              "predicate": [
+                "lt",
+                [
+                  "pre",
+                  "k"
+                ],
+                1
+              ]
+            },
+            {
+              "kind": "TRANSITION",
+              "evidence": "the loop body executes exactly once... Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13",
+              "line": 10,
+              "end_line": 13,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "k",
+                  [
+                    "add",
+                    [
+                      "pre",
+                      "k"
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              "obligations": [
+                {
+                  "kind": "TRANSITION",
+                  "evidence": "Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12.",
+                  "line": 11,
+                  "end_line": 12,
+                  "phase": "POST",
+                  "predicate": [
+                    "implies",
+                    [
+                      "lt",
+                      [
+                        "pre",
+                        "m"
+                      ],
+                      [
+                        "pre",
+                        "a"
+                      ]
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      [
+                        "pre",
+                        "a"
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "on line 14, an assertion checks if `a >= m`",
+              "line": 14,
+              "phase": "PRE",
+              "predicate": [
+                "ge",
+                [
+                  "pre",
+                  "a"
+                ],
+                [
+                  "pre",
+                  "m"
+                ]
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "the assertion `a >= m` will hold true for all valid execution paths",
+              "line": 14,
+              "phase": "POST",
+              "predicate": [
+                "ge",
+                [
+                  "pre",
+                  "a"
+                ],
+                [
+                  "pre",
+                  "m"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "request": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\n{\"numbered_code\": \"1: def main(_initial_a: int, _initial_m: int, _initial_j: int):\\n2:     a = _initial_a\\n3:     m = _initial_m\\n4:     j = _initial_j\\n5:     if not a <= _initial_m:\\n6:         return\\n7:     if not j < 1:\\n8:         return\\n9:     k = 0\\n10:     while k < 1:\\n11:         if m < a:\\n12:             m = a\\n13:         k = k + 1\\n14:     assert a >= m\", \"frozen_cot\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_m\": \"int\", \"_initial_j\": \"int\", \"a\": \"int\", \"m\": \"int\", \"j\": \"int\", \"k\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"]}, {\"line\": 3, \"statement\": \"m = _initial_m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"]}, {\"line\": 4, \"statement\": \"j = _initial_j\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 5, \"statement\": \"if not a <= _initial_m:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 6, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 7, \"statement\": \"if not j < 1:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 8, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 9, \"statement\": \"k = 0\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 10, \"statement\": \"while k < 1:\\n    if m < a:\\n        m = a\\n    k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 11, \"statement\": \"if m < a:\\n    m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 12, \"statement\": \"m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 13, \"statement\": \"k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 14, \"statement\": \"assert a >= m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 9, \"end_line\": 9}, {\"start_line\": 11, \"end_line\": 12}, {\"start_line\": 11, \"end_line\": 13}, {\"start_line\": 13, \"end_line\": 13}, {\"start_line\": 12, \"end_line\": 12}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}, {\"controller_line\": 7, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [8]}, {\"controller_line\": 10, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"direct_statement_lines\": [11, 13]}, {\"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [12]}]}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+          "raw": "{\"claims\":{\"__cot__\":{\"obligations\":[{\"kind\":\"STATE\",\"evidence\":\"It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\",\"line\":2,\"end_line\":4,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"a\",[\"_initial_a\"]],[\"eq\",\"m\",[\"_initial_m\"]],[\"eq\",\"j\",[\"_initial_j\"]]]},{\"kind\":\"UNREACHABLE\",\"evidence\":\"the `return` statement on line 6 is never executed\",\"line\":6,\"phase\":\"PRE\",\"predicate\":[\"false\"]},{\"kind\":\"CONTROL\",\"evidence\":\"On line 5, it checks if `a` is not less than or equal to `_initial_m`... Therefore, the `return` statement on line 6 is never executed\",\"line\":6,\"controller_line\":5,\"controller_kind\":\"IF\",\"branch\":\"body\",\"effect\":\"SKIP\",\"predicate\":[\"not\",[\"le\",[\"pre\",\"a\"],[\"_initial_m\"]]]},{\"kind\":\"CODE_TEST\",\"evidence\":\"on line 7, it checks if `j` is not less than 1\",\"line\":7,\"phase\":\"PRE\",\"predicate\":[\"not\",[\"lt\",[\"pre\",\"j\"],1]]},{\"kind\":\"STATE\",\"evidence\":\"If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\",\"line\":9,\"phase\":\"PRE\",\"predicate\":[\"ge\",[\"_initial_j\"],1]},{\"kind\":\"STATE\",\"evidence\":\"a counter `k` is initialized to 0 on line 9\",\"line\":9,\"phase\":\"POST\",\"predicate\":[\"eq\",\"k\",0]},{\"kind\":\"CODE_TEST\",\"evidence\":\"A `while` loop runs as long as `k < 1` (line 10)\",\"line\":10,\"phase\":\"PRE\",\"predicate\":[\"lt\",[\"pre\",\"k\"],1]},{\"kind\":\"TRANSITION\",\"evidence\":\"the loop body executes exactly once... Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13\",\"line\":10,\"end_line\":13,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"k\",[\"add\",[\"pre\",\"k\"],1]]], \"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12.\",\"line\":11,\"end_line\":12,\"phase\":\"POST\",\"predicate\":[\"implies\",[\"lt\",[\"pre\",\"m\"],[\"pre\",\"a\"]],[\"eq\",\"m\",[\"pre\",\"a\"]]]}]},{\"kind\":\"CODE_ASSERT\",\"evidence\":\"on line 14, an assertion checks if `a >= m`\",\"line\":14,\"phase\":\"PRE\",\"predicate\":[\"ge\",[\"pre\",\"a\"],[\"pre\",\"m\"]]},{\"kind\":\"STATE\",\"evidence\":\"the assertion `a >= m` will hold true for all valid execution paths\",\"line\":14,\"phase\":\"POST\",\"predicate\":[\"ge\",[\"pre\",\"a\"],[\"pre\",\"m\"]]}]}}}",
+          "tokens_in": 3326,
+          "tokens_out": 726
+        }
+      ]
+    },
+    "scope_repair_v3_id___cot__": {
+      "prompt": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\nReconsider unsupported and repair compiler/intent diagnostics. No solver results are available. Preserve original meaning.\n{\"numbered_code\": \"1: def main(_initial_a: int, _initial_m: int, _initial_j: int):\\n2:     a = _initial_a\\n3:     m = _initial_m\\n4:     j = _initial_j\\n5:     if not a <= _initial_m:\\n6:         return\\n7:     if not j < 1:\\n8:         return\\n9:     k = 0\\n10:     while k < 1:\\n11:         if m < a:\\n12:             m = a\\n13:         k = k + 1\\n14:     assert a >= m\", \"frozen_cot\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_m\": \"int\", \"_initial_j\": \"int\", \"a\": \"int\", \"m\": \"int\", \"j\": \"int\", \"k\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"]}, {\"line\": 3, \"statement\": \"m = _initial_m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"]}, {\"line\": 4, \"statement\": \"j = _initial_j\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 5, \"statement\": \"if not a <= _initial_m:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 6, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 7, \"statement\": \"if not j < 1:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 8, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 9, \"statement\": \"k = 0\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 10, \"statement\": \"while k < 1:\\n    if m < a:\\n        m = a\\n    k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 11, \"statement\": \"if m < a:\\n    m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 12, \"statement\": \"m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 13, \"statement\": \"k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 14, \"statement\": \"assert a >= m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 9, \"end_line\": 9}, {\"start_line\": 11, \"end_line\": 12}, {\"start_line\": 11, \"end_line\": 13}, {\"start_line\": 13, \"end_line\": 13}, {\"start_line\": 12, \"end_line\": 12}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}, {\"controller_line\": 7, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [8]}, {\"controller_line\": 10, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"direct_statement_lines\": [11, 13]}, {\"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [12]}]}, \"invalid_entries\": {\"__cot__\": {\"candidate\": {\"obligations\": [{\"kind\": \"STATE\", \"evidence\": \"It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\", \"line\": 2, \"end_line\": 4, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"a\", [\"_initial_a\"]], [\"eq\", \"m\", [\"_initial_m\"]], [\"eq\", \"j\", [\"_initial_j\"]]]}, {\"kind\": \"UNREACHABLE\", \"evidence\": \"the `return` statement on line 6 is never executed\", \"line\": 6, \"phase\": \"PRE\", \"predicate\": [\"false\"]}, {\"kind\": \"CONTROL\", \"evidence\": \"On line 5, it checks if `a` is not less than or equal to `_initial_m`... Therefore, the `return` statement on line 6 is never executed\", \"line\": 6, \"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"SKIP\", \"predicate\": [\"not\", [\"le\", [\"pre\", \"a\"], [\"_initial_m\"]]]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"on line 7, it checks if `j` is not less than 1\", \"line\": 7, \"phase\": \"PRE\", \"predicate\": [\"not\", [\"lt\", [\"pre\", \"j\"], 1]]}, {\"kind\": \"STATE\", \"evidence\": \"If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\", \"line\": 9, \"phase\": \"PRE\", \"predicate\": [\"ge\", [\"_initial_j\"], 1]}, {\"kind\": \"STATE\", \"evidence\": \"a counter `k` is initialized to 0 on line 9\", \"line\": 9, \"phase\": \"POST\", \"predicate\": [\"eq\", \"k\", 0]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"A `while` loop runs as long as `k < 1` (line 10)\", \"line\": 10, \"phase\": \"PRE\", \"predicate\": [\"lt\", [\"pre\", \"k\"], 1]}, {\"kind\": \"TRANSITION\", \"evidence\": \"the loop body executes exactly once... Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13\", \"line\": 10, \"end_line\": 13, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"k\", [\"add\", [\"pre\", \"k\"], 1]]], \"obligations\": [{\"kind\": \"TRANSITION\", \"evidence\": \"Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12.\", \"line\": 11, \"end_line\": 12, \"phase\": \"POST\", \"predicate\": [\"implies\", [\"lt\", [\"pre\", \"m\"], [\"pre\", \"a\"]], [\"eq\", \"m\", [\"pre\", \"a\"]]]}]}, {\"kind\": \"CODE_ASSERT\", \"evidence\": \"on line 14, an assertion checks if `a >= m`\", \"line\": 14, \"phase\": \"PRE\", \"predicate\": [\"ge\", [\"pre\", \"a\"], [\"pre\", \"m\"]]}, {\"kind\": \"STATE\", \"evidence\": \"the assertion `a >= m` will hold true for all valid execution paths\", \"line\": 14, \"phase\": \"POST\", \"predicate\": [\"ge\", [\"pre\", \"a\"], [\"pre\", \"m\"]]}]}, \"diagnostic\": \"1 validation error for Bundle\\nobligations.7.obligations\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'kind': 'TRANSITION', '...', 'm', ['pre', 'a']]]}], input_type=list]\\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\"}}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+      "prompt_sha256": "f41ba5e5a711e373065fca9290bb9c9db881a4967e0c15c9ce29d08336eb4fe5",
+      "data": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.",
+              "line": 2,
+              "end_line": 4,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "a",
+                  [
+                    "_initial_a"
+                  ]
+                ],
+                [
+                  "eq",
+                  "m",
+                  [
+                    "_initial_m"
+                  ]
+                ],
+                [
+                  "eq",
+                  "j",
+                  [
+                    "_initial_j"
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "UNREACHABLE",
+              "evidence": "the `return` statement on line 6 is never executed",
+              "line": 6,
+              "phase": "PRE",
+              "predicate": [
+                "false"
+              ]
+            },
+            {
+              "kind": "CONTROL",
+              "evidence": "On line 5, it checks if `a` is not less than or equal to `_initial_m`... Therefore, the `return` statement on line 6 is never executed",
+              "line": 6,
+              "controller_line": 5,
+              "controller_kind": "IF",
+              "branch": "body",
+              "effect": "SKIP",
+              "predicate": [
+                "not",
+                [
+                  "le",
+                  [
+                    "pre",
+                    "a"
+                  ],
+                  [
+                    "_initial_m"
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "on line 7, it checks if `j` is not less than 1",
+              "line": 7,
+              "phase": "PRE",
+              "predicate": [
+                "not",
+                [
+                  "lt",
+                  [
+                    "pre",
+                    "j"
+                  ],
+                  1
+                ]
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "For valid inputs where `_initial_j` is 1 or greater, the code proceeds.",
+              "line": 9,
+              "phase": "PRE",
+              "predicate": [
+                "ge",
+                [
+                  "_initial_j"
+                ],
+                1
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "a counter `k` is initialized to 0 on line 9",
+              "line": 9,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "k",
+                0
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "A `while` loop runs as long as `k < 1` (line 10)",
+              "line": 10,
+              "phase": "PRE",
+              "predicate": [
+                "lt",
+                [
+                  "pre",
+                  "k"
+                ],
+                1
+              ]
+            },
+            {
+              "kind": "TRANSITION",
+              "evidence": "the loop body executes exactly once... Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13",
+              "line": 10,
+              "end_line": 13,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "k",
+                  [
+                    "add",
+                    [
+                      "pre",
+                      "k"
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              "obligations": [
+                {
+                  "kind": "TRANSITION",
+                  "evidence": "Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12.",
+                  "line": 11,
+                  "end_line": 12,
+                  "phase": "POST",
+                  "predicate": [
+                    "implies",
+                    [
+                      "lt",
+                      [
+                        "pre",
+                        "m"
+                      ],
+                      [
+                        "pre",
+                        "a"
+                      ]
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      [
+                        "pre",
+                        "a"
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "on line 14, an assertion checks if `a >= m`",
+              "line": 14,
+              "phase": "PRE",
+              "predicate": [
+                "ge",
+                [
+                  "pre",
+                  "a"
+                ],
+                [
+                  "pre",
+                  "m"
+                ]
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "the assertion `a >= m` will hold true for all valid execution paths",
+              "line": 14,
+              "phase": "POST",
+              "predicate": [
+                "ge",
+                [
+                  "pre",
+                  "a"
+                ],
+                [
+                  "pre",
+                  "m"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "request": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\nReconsider unsupported and repair compiler/intent diagnostics. No solver results are available. Preserve original meaning.\n{\"numbered_code\": \"1: def main(_initial_a: int, _initial_m: int, _initial_j: int):\\n2:     a = _initial_a\\n3:     m = _initial_m\\n4:     j = _initial_j\\n5:     if not a <= _initial_m:\\n6:         return\\n7:     if not j < 1:\\n8:         return\\n9:     k = 0\\n10:     while k < 1:\\n11:         if m < a:\\n12:             m = a\\n13:         k = k + 1\\n14:     assert a >= m\", \"frozen_cot\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes three integer arguments: `_initial_a`, `_initial_m`, and `_initial_j`. It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\\n\\nThe function then performs two immediate validation checks. On line 5, it checks if `a` is not less than or equal to `_initial_m`. Since `a` was just assigned the value of `_initial_m` on line 2, this condition `not a <= _initial_m` is equivalent to `not _initial_m <= _initial_m`, which is always false. Therefore, the `return` statement on line 6 is never executed. Similarly, on line 7, it checks if `j` is not less than 1. If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\\n\\nNext, a counter `k` is initialized to 0 on line 9. A `while` loop runs as long as `k < 1` (line 10). Since `k` starts at 0, the loop body executes exactly once. Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13, causing the loop to terminate.\\n\\nFinally, on line 14, an assertion checks if `a >= m`. Given the logic inside the loop, if `m` was originally smaller than `a`, it was set to `a`. If `m` was already greater than or equal to `a`, it remained unchanged. In both cases, the final state ensures that `m` is at least as large as `a`, so the assertion `a >= m` will hold true for all valid execution paths.\"}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_m\": \"int\", \"_initial_j\": \"int\", \"a\": \"int\", \"m\": \"int\", \"j\": \"int\", \"k\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"]}, {\"line\": 3, \"statement\": \"m = _initial_m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"]}, {\"line\": 4, \"statement\": \"j = _initial_j\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 5, \"statement\": \"if not a <= _initial_m:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 6, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 7, \"statement\": \"if not j < 1:\\n    return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 8, \"statement\": \"return\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"]}, {\"line\": 9, \"statement\": \"k = 0\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 10, \"statement\": \"while k < 1:\\n    if m < a:\\n        m = a\\n    k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 11, \"statement\": \"if m < a:\\n    m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 12, \"statement\": \"m = a\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 13, \"statement\": \"k = k + 1\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}, {\"line\": 14, \"statement\": \"assert a >= m\", \"PRE\": [\"_initial_a\", \"_initial_j\", \"_initial_m\", \"a\", \"j\", \"k\", \"m\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 9, \"end_line\": 9}, {\"start_line\": 11, \"end_line\": 12}, {\"start_line\": 11, \"end_line\": 13}, {\"start_line\": 13, \"end_line\": 13}, {\"start_line\": 12, \"end_line\": 12}], \"control_edges\": [{\"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [6]}, {\"controller_line\": 7, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [8]}, {\"controller_line\": 10, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"direct_statement_lines\": [11, 13]}, {\"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [12]}]}, \"invalid_entries\": {\"__cot__\": {\"candidate\": {\"obligations\": [{\"kind\": \"STATE\", \"evidence\": \"It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\", \"line\": 2, \"end_line\": 4, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"a\", [\"_initial_a\"]], [\"eq\", \"m\", [\"_initial_m\"]], [\"eq\", \"j\", [\"_initial_j\"]]]}, {\"kind\": \"UNREACHABLE\", \"evidence\": \"the `return` statement on line 6 is never executed\", \"line\": 6, \"phase\": \"PRE\", \"predicate\": [\"false\"]}, {\"kind\": \"CONTROL\", \"evidence\": \"On line 5, it checks if `a` is not less than or equal to `_initial_m`... Therefore, the `return` statement on line 6 is never executed\", \"line\": 6, \"controller_line\": 5, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"SKIP\", \"predicate\": [\"not\", [\"le\", [\"pre\", \"a\"], [\"_initial_m\"]]]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"on line 7, it checks if `j` is not less than 1\", \"line\": 7, \"phase\": \"PRE\", \"predicate\": [\"not\", [\"lt\", [\"pre\", \"j\"], 1]]}, {\"kind\": \"STATE\", \"evidence\": \"If the input `_initial_j` is 0 or negative, the function returns immediately. For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\", \"line\": 9, \"phase\": \"PRE\", \"predicate\": [\"ge\", [\"_initial_j\"], 1]}, {\"kind\": \"STATE\", \"evidence\": \"a counter `k` is initialized to 0 on line 9\", \"line\": 9, \"phase\": \"POST\", \"predicate\": [\"eq\", \"k\", 0]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"A `while` loop runs as long as `k < 1` (line 10)\", \"line\": 10, \"phase\": \"PRE\", \"predicate\": [\"lt\", [\"pre\", \"k\"], 1]}, {\"kind\": \"TRANSITION\", \"evidence\": \"the loop body executes exactly once... Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13\", \"line\": 10, \"end_line\": 13, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"k\", [\"add\", [\"pre\", \"k\"], 1]]], \"obligations\": [{\"kind\": \"TRANSITION\", \"evidence\": \"Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12.\", \"line\": 11, \"end_line\": 12, \"phase\": \"POST\", \"predicate\": [\"implies\", [\"lt\", [\"pre\", \"m\"], [\"pre\", \"a\"]], [\"eq\", \"m\", [\"pre\", \"a\"]]]}]}, {\"kind\": \"CODE_ASSERT\", \"evidence\": \"on line 14, an assertion checks if `a >= m`\", \"line\": 14, \"phase\": \"PRE\", \"predicate\": [\"ge\", [\"pre\", \"a\"], [\"pre\", \"m\"]]}, {\"kind\": \"STATE\", \"evidence\": \"the assertion `a >= m` will hold true for all valid execution paths\", \"line\": 14, \"phase\": \"POST\", \"predicate\": [\"ge\", [\"pre\", \"a\"], [\"pre\", \"m\"]]}]}, \"diagnostic\": \"1 validation error for Bundle\\nobligations.7.obligations\\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'kind': 'TRANSITION', '...', 'm', ['pre', 'a']]]}], input_type=list]\\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\"}}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+          "raw": "{\"claims\":{\"__cot__\":{\"obligations\":[{\"kind\":\"STATE\",\"evidence\":\"It begins by assigning these inputs to local variables `a`, `m`, and `j` on lines 2 through 4.\",\"line\":2,\"end_line\":4,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"a\",[\"_initial_a\"]],[\"eq\",\"m\",[\"_initial_m\"]],[\"eq\",\"j\",[\"_initial_j\"]]]},{\"kind\":\"UNREACHABLE\",\"evidence\":\"the `return` statement on line 6 is never executed\",\"line\":6,\"phase\":\"PRE\",\"predicate\":[\"false\"]},{\"kind\":\"CONTROL\",\"evidence\":\"On line 5, it checks if `a` is not less than or equal to `_initial_m`... Therefore, the `return` statement on line 6 is never executed\",\"line\":6,\"controller_line\":5,\"controller_kind\":\"IF\",\"branch\":\"body\",\"effect\":\"SKIP\",\"predicate\":[\"not\",[\"le\",[\"pre\",\"a\"],[\"_initial_m\"]]]},{\"kind\":\"CODE_TEST\",\"evidence\":\"on line 7, it checks if `j` is not less than 1\",\"line\":7,\"phase\":\"PRE\",\"predicate\":[\"not\",[\"lt\",[\"pre\",\"j\"],1]]},{\"kind\":\"STATE\",\"evidence\":\"For valid inputs where `_initial_j` is 1 or greater, the code proceeds.\",\"line\":9,\"phase\":\"PRE\",\"predicate\":[\"ge\",[\"_initial_j\"],1]},{\"kind\":\"STATE\",\"evidence\":\"a counter `k` is initialized to 0 on line 9\",\"line\":9,\"phase\":\"POST\",\"predicate\":[\"eq\",\"k\",0]},{\"kind\":\"CODE_TEST\",\"evidence\":\"A `while` loop runs as long as `k < 1` (line 10)\",\"line\":10,\"phase\":\"PRE\",\"predicate\":[\"lt\",[\"pre\",\"k\"],1]},{\"kind\":\"TRANSITION\",\"evidence\":\"the loop body executes exactly once... Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12. After this single iteration, `k` is incremented to 1 on line 13\",\"line\":10,\"end_line\":13,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"k\",[\"add\",[\"pre\",\"k\"],1]]], \"obligations\": [{\"kind\": \"TRANSITION\", \"evidence\": \"Inside the loop, on line 11, it checks if `m` is less than `a`. If true, `m` is updated to the value of `a` on line 12.\", \"line\": 11, \"end_line\": 12, \"phase\": \"POST\", \"predicate\": [\"implies\", [\"lt\", [\"pre\", \"m\"], [\"pre\", \"a\"]], [\"eq\", \"m\", [\"pre\", \"a\"]]]}]} ,{\"kind\":\"CODE_ASSERT\",\"evidence\":\"on line 14, an assertion checks if `a >= m`\",\"line\":14,\"phase\":\"PRE\",\"predicate\":[\"ge\",[\"pre\",\"a\"],[\"pre\",\"m\"]]},{\"kind\":\"STATE\",\"evidence\":\"the assertion `a >= m` will hold true for all valid execution paths\",\"line\":14,\"phase\":\"POST\",\"predicate\":[\"ge\",[\"pre\",\"a\"],[\"pre\",\"m\"]]}]}}}",
+          "tokens_in": 4305,
+          "tokens_out": 726
+        }
+      ]
+    }
+  }
+}

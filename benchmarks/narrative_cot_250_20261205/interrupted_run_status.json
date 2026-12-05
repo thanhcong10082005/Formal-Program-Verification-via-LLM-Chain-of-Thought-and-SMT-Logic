@@ -1,0 +1,14 @@
+{
+  "exit_code": 143,
+  "observed_utc_epoch": 1796493712.885918,
+  "status": {
+    "completed": 206,
+    "total": 500,
+    "errors": {
+      "baseline_a::loops/p0071.py": "RuntimeError",
+      "proposed_scoped_ir::conditionals/p0038.py": "StopIteration",
+      "proposed_scoped_ir::loops/p0090.py": "StopIteration"
+    }
+  },
+  "note": "Process exited with SIGTERM; resume uses immutable completed verdicts and stage checkpoints."
+}

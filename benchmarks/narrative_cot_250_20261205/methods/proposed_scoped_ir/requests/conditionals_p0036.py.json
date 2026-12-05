@@ -1,0 +1,23 @@
+[
+  {
+    "prompt_sha256": "96460dd44881f58dc4b0cfc13849d95da69c17144dff6596eb496f11de0003ab",
+    "tokens_in": 2846,
+    "tokens_out": 433,
+    "finish_reason": "stop",
+    "elapsed_seconds": 23.124578833114356
+  },
+  {
+    "prompt_sha256": "b10965fb51085fe6df491b6a40470a2dffc8558c7c6bc23b6c146e642a11c85e",
+    "tokens_in": 3368,
+    "tokens_out": 208,
+    "finish_reason": "stop",
+    "elapsed_seconds": 8.983199708163738
+  },
+  {
+    "prompt_sha256": "8e05047e450781a453222dca0c42364b09e0e85abc2eb219df0cb8709e66760c",
+    "tokens_in": 3219,
+    "tokens_out": 780,
+    "finish_reason": "stop",
+    "elapsed_seconds": 19.59178312541917
+  }
+]

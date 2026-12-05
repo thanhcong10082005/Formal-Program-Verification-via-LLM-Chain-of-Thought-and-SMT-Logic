@@ -1,0 +1,264 @@
+{
+  "stages": {
+    "scoped_extraction_v3_id___cot__": {
+      "prompt": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 18:\\n4:         a = 2 * x\\n5:         b = 4 * x + 2\\n6:         r = (a + b) // 2\\n7:     else:\\n8:         r = 3 * x\\n9:     assert r == 3 * x\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"a\": \"int\", \"b\": \"int\", \"r\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 18:\\n    a = 2 * x\\n    b = 4 * x + 2\\n    r = (a + b) // 2\\nelse:\\n    r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"a = 2 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"x\"]}, {\"line\": 5, \"statement\": \"b = 4 * x + 2\", \"PRE\": [\"_initial_x\", \"a\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"x\"]}, {\"line\": 6, \"statement\": \"r = (a + b) // 2\", \"PRE\": [\"_initial_x\", \"a\", \"b\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"r\", \"x\"]}, {\"line\": 8, \"statement\": \"r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"r\", \"x\"]}, {\"line\": 9, \"statement\": \"assert r == 3 * x\", \"PRE\": [\"_initial_x\", \"r\", \"x\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 8}, {\"start_line\": 3, \"end_line\": 8}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 5}, {\"start_line\": 4, \"end_line\": 6}, {\"start_line\": 5, \"end_line\": 5}, {\"start_line\": 5, \"end_line\": 6}, {\"start_line\": 6, \"end_line\": 6}, {\"start_line\": 8, \"end_line\": 8}], \"control_edges\": [{\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [4, 5, 6]}, {\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"direct_statement_lines\": [8]}]}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+      "prompt_sha256": "dad1b994f16992d7bd7001e275a33006c08c6ce414c6a6580b3a76fc3db3c56a",
+      "data": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "Inside the function, this value is assigned to variable `x` on line 2.",
+              "line": 2,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "x",
+                "_initial_x"
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "The code then branches based on whether `x` is less than 18.",
+              "line": 3,
+              "phase": "PRE",
+              "predicate": [
+                "lt",
+                "x",
+                18
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs.",
+              "line": 3,
+              "phase": "PRE",
+              "predicate": [
+                "lt",
+                -12,
+                18
+              ]
+            },
+            {
+              "kind": "CONTROL",
+              "evidence": "Consequently, the `else` block starting on line 8 never executes.",
+              "line": 8,
+              "controller_line": 3,
+              "controller_kind": "IF",
+              "branch": "orelse",
+              "effect": "SKIP",
+              "predicate": [
+                "lt",
+                "x",
+                18
+              ]
+            },
+            {
+              "kind": "TRANSITION",
+              "evidence": "Within the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6).",
+              "line": 4,
+              "end_line": 6,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "a",
+                  [
+                    "mul",
+                    2,
+                    "x"
+                  ]
+                ],
+                [
+                  "and",
+                  [
+                    "eq",
+                    "b",
+                    [
+                      "add",
+                      [
+                        "mul",
+                        4,
+                        "x"
+                      ],
+                      2
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "r",
+                  [
+                    "div",
+                    [
+                      "add",
+                      "a",
+                      "b"
+                    ],
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "Thus, `r` simplifies to `3x + 1`.",
+              "line": 6,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "r",
+                [
+                  "add",
+                  [
+                    "mul",
+                    3,
+                    "x"
+                  ],
+                  1
+                ]
+              ]
+            },
+            {
+              "kind": "CODE_ASSERT",
+              "evidence": "Finally, line 9 asserts that `r` equals `3 * x`.",
+              "line": 9,
+              "phase": "PRE",
+              "predicate": [
+                "eq",
+                "r",
+                [
+                  "mul",
+                  3,
+                  "x"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "request": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 18:\\n4:         a = 2 * x\\n5:         b = 4 * x + 2\\n6:         r = (a + b) // 2\\n7:     else:\\n8:         r = 3 * x\\n9:     assert r == 3 * x\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"a\": \"int\", \"b\": \"int\", \"r\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 18:\\n    a = 2 * x\\n    b = 4 * x + 2\\n    r = (a + b) // 2\\nelse:\\n    r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"a = 2 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"x\"]}, {\"line\": 5, \"statement\": \"b = 4 * x + 2\", \"PRE\": [\"_initial_x\", \"a\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"x\"]}, {\"line\": 6, \"statement\": \"r = (a + b) // 2\", \"PRE\": [\"_initial_x\", \"a\", \"b\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"r\", \"x\"]}, {\"line\": 8, \"statement\": \"r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"r\", \"x\"]}, {\"line\": 9, \"statement\": \"assert r == 3 * x\", \"PRE\": [\"_initial_x\", \"r\", \"x\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 8}, {\"start_line\": 3, \"end_line\": 8}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 5}, {\"start_line\": 4, \"end_line\": 6}, {\"start_line\": 5, \"end_line\": 5}, {\"start_line\": 5, \"end_line\": 6}, {\"start_line\": 6, \"end_line\": 6}, {\"start_line\": 8, \"end_line\": 8}], \"control_edges\": [{\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [4, 5, 6]}, {\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"direct_statement_lines\": [8]}]}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+          "raw": "{\"claims\":{\"__cot__\":{\"obligations\":[{\"kind\":\"STATE\",\"evidence\":\"Inside the function, this value is assigned to variable `x` on line 2.\",\"line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",\"_initial_x\"]},{\"kind\":\"CODE_TEST\",\"evidence\":\"The code then branches based on whether `x` is less than 18.\",\"line\":3,\"phase\":\"PRE\",\"predicate\":[\"lt\",\"x\",18]},{\"kind\":\"STATE\",\"evidence\":\"Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs.\",\"line\":3,\"phase\":\"PRE\",\"predicate\":[\"lt\",-12,18]},{\"kind\":\"CONTROL\",\"evidence\":\"Consequently, the `else` block starting on line 8 never executes.\",\"line\":8,\"controller_line\":3,\"controller_kind\":\"IF\",\"branch\":\"orelse\",\"effect\":\"SKIP\",\"predicate\":[\"lt\",\"x\",18]},{\"kind\":\"TRANSITION\",\"evidence\":\"Within the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6).\",\"line\":4,\"end_line\":6,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"a\",[\"mul\",2,\"x\"]],[\"and\",[\"eq\",\"b\",[\"add\",[\"mul\",4,\"x\"],2]]],[\"eq\",\"r\",[\"div\",[\"add\",\"a\",\"b\"],2]]]},{\"kind\":\"STATE\",\"evidence\":\"Thus, `r` simplifies to `3x + 1`.\",\"line\":6,\"phase\":\"POST\",\"predicate\":[\"eq\",\"r\",[\"add\",[\"mul\",3,\"x\"],1]]},{\"kind\":\"CODE_ASSERT\",\"evidence\":\"Finally, line 9 asserts that `r` equals `3 * x`.\",\"line\":9,\"phase\":\"PRE\",\"predicate\":[\"eq\",\"r\",[\"mul\",3,\"x\"]]}]}}}",
+          "tokens_in": 2615,
+          "tokens_out": 458
+        }
+      ]
+    },
+    "scope_repair_v3_id___cot__": {
+      "prompt": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\nReconsider unsupported and repair compiler/intent diagnostics. No solver results are available. Preserve original meaning.\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 18:\\n4:         a = 2 * x\\n5:         b = 4 * x + 2\\n6:         r = (a + b) // 2\\n7:     else:\\n8:         r = 3 * x\\n9:     assert r == 3 * x\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"a\": \"int\", \"b\": \"int\", \"r\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 18:\\n    a = 2 * x\\n    b = 4 * x + 2\\n    r = (a + b) // 2\\nelse:\\n    r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"a = 2 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"x\"]}, {\"line\": 5, \"statement\": \"b = 4 * x + 2\", \"PRE\": [\"_initial_x\", \"a\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"x\"]}, {\"line\": 6, \"statement\": \"r = (a + b) // 2\", \"PRE\": [\"_initial_x\", \"a\", \"b\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"r\", \"x\"]}, {\"line\": 8, \"statement\": \"r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"r\", \"x\"]}, {\"line\": 9, \"statement\": \"assert r == 3 * x\", \"PRE\": [\"_initial_x\", \"r\", \"x\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 8}, {\"start_line\": 3, \"end_line\": 8}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 5}, {\"start_line\": 4, \"end_line\": 6}, {\"start_line\": 5, \"end_line\": 5}, {\"start_line\": 5, \"end_line\": 6}, {\"start_line\": 6, \"end_line\": 6}, {\"start_line\": 8, \"end_line\": 8}], \"control_edges\": [{\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [4, 5, 6]}, {\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"direct_statement_lines\": [8]}]}, \"invalid_entries\": {\"__cot__\": {\"candidate\": {\"obligations\": [{\"kind\": \"STATE\", \"evidence\": \"Inside the function, this value is assigned to variable `x` on line 2.\", \"line\": 2, \"phase\": \"POST\", \"predicate\": [\"eq\", \"x\", \"_initial_x\"]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"The code then branches based on whether `x` is less than 18.\", \"line\": 3, \"phase\": \"PRE\", \"predicate\": [\"lt\", \"x\", 18]}, {\"kind\": \"STATE\", \"evidence\": \"Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs.\", \"line\": 3, \"phase\": \"PRE\", \"predicate\": [\"lt\", -12, 18]}, {\"kind\": \"CONTROL\", \"evidence\": \"Consequently, the `else` block starting on line 8 never executes.\", \"line\": 8, \"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"effect\": \"SKIP\", \"predicate\": [\"lt\", \"x\", 18]}, {\"kind\": \"TRANSITION\", \"evidence\": \"Within the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6).\", \"line\": 4, \"end_line\": 6, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"a\", [\"mul\", 2, \"x\"]], [\"and\", [\"eq\", \"b\", [\"add\", [\"mul\", 4, \"x\"], 2]]], [\"eq\", \"r\", [\"div\", [\"add\", \"a\", \"b\"], 2]]]}, {\"kind\": \"STATE\", \"evidence\": \"Thus, `r` simplifies to `3x + 1`.\", \"line\": 6, \"phase\": \"POST\", \"predicate\": [\"eq\", \"r\", [\"add\", [\"mul\", 3, \"x\"], 1]]}, {\"kind\": \"CODE_ASSERT\", \"evidence\": \"Finally, line 9 asserts that `r` equals `3 * x`.\", \"line\": 9, \"phase\": \"PRE\", \"predicate\": [\"eq\", \"r\", [\"mul\", 3, \"x\"]]}]}, \"diagnostic\": \"and requires at least 2 operands\"}}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+      "prompt_sha256": "34bf0e49fa081599eb442694dbf6cca18dcd7d4102c61de283b07035eab9b3f0",
+      "data": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "Inside the function, this value is assigned to variable `x` on line 2.",
+              "line": 2,
+              "phase": "POST",
+              "predicate": [
+                "eq",
+                "x",
+                "_initial_x"
+              ]
+            },
+            {
+              "kind": "CODE_TEST",
+              "evidence": "The code then branches based on whether `x` is less than 18.",
+              "line": 3,
+              "phase": "PRE",
+              "predicate": [
+                "lt",
+                "x",
+                18
+              ]
+            },
+            {
+              "kind": "STATE",
+              "evidence": "Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs.",
+              "line": 3,
+              "phase": "PRE",
+              "predicate": [
+                "lt",
+                "x",
+                18
+              ]
+            },
+            {
+              "kind": "CONTROL",
+              "evidence": "Consequently, the `else` block starting on line 8 never executes.",
+              "line": 8,
+              "controller_line": 3,
+              "controller_kind": "IF",
+              "branch": "orelse",
+              "effect": "SKIP",
+              "predicate": [
+                "lt",
+                "x",
+                18
+              ]
+            },
+            {
+              "kind": "TRANSITION",
+              "evidence": "Within the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6).",
+              "line": 4,
+              "end_line": 6,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "a",
+                  [
+                    "mul",
+                    2,
+                    "x"
+                  ]
+                ],
+                [
+                  "and",
+                  [
+                    "eq",
+                    "b",
+                    [
+                      "add",
+                      [
+                        "mul",
+                        4,
+                        "x"
+                      ],
+                      2
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "r",
+                  [
+                    "div",
+                    [
+                      "add",
+                      "a",
+                      "b"
+                    ],
+                    2
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "attempts": [
+        {
+          "request": "Translate frozen CoT excerpts into typed scoped IR. NEVER rewrite the CoT,\nfix factual errors, or infer what it ought to say from code. Code identifies program\npoints, variable sorts and timing ONLY. Preserve false assertions as false ones.\nReply ONLY {\"claims\":{\"original_id\":{\"obligations\":[...]},\"other_id\":{\"unsupported\":\"specific reason\"}}}.\nVALID JSON EXAMPLE for quote \"x increases by one\":\n{\"claims\":{\"1\":{\"obligations\":[{\"kind\":\"TRANSITION\",\"evidence\":\"x increases by one\",\"line\":2,\"end_line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",[\"add\",[\"pre\",\"x\"],1]]}]}}}\nAll operator names MUST be double-quoted JSON strings. Always include evidence\ninside EVERY obligation. The following operator grammar is a description,\nnot valid JSON to copy; never write unquoted [eq,x,y].\nEvery original ID must appear. Each obligation carries evidence: an EXACT substring\nof that ID's quote. Together obligations must capture ALL substantive clauses.\nDo not replace a multi-clause quote with one convenient consequence.\n\nCommon fields: kind, evidence, line, phase (PRE default), predicate (typed tree).\nIR leaves: integer, Boolean or declared variable string. Nodes:\n[eq|ne,A,B], [lt|le|gt|ge,A,B], [add|sub|mul,A,B], [div|mod,A,positiveLiteral],\n[neg|abs,A], [min|max,A,B,...], [and|or,Bool,Bool,...], [not,Bool], [implies,Bool,Bool].\nFor POST/TRANSITION, [pre,\"x\"] reads x frozen at entry; bare x is exit value.\nNo Python/SMT strings, return pseudo-expression or undeclared names.\n\nKinds:\nSTATE: line, phase PRE/POST, predicate. PRE before every visit, POST after exact\nsingle assignment. Not every arbitrary program state. Scope is inputs [-12,12].\nOptional assumption is a typed predicate at PRE entry; use ONLY restrictions\nexplicit in the quoted CoT/full context (e.g. negative inputs). An assumption\nrequires a reachable witness, so impossible antecedents never prove by vacuity.\nInitializations belong after initialization, not every visit of a loop header.\nUse a merge PRE point to express facts across ALL branches, e.g. always ok=1.\nA branch-specific POST alone cannot express a quote covering both branches.\n\nTRANSITION: line=start_line, end_line, phase=POST, predicate. Choose one exact\nregion from catalog.regions. PRE is BEFORE start, POST is AFTER end; pre(x) is\nfrozen before start (not before the final assignment). Can cover contiguous\nassignments or entire pure if/else regions. For 'x increments1 and y increments2'\nover L12-L13: line12,end_line13,predicate and(eq(x,add(pre(x),1)),eq(y,add(pre(y),2))).\nDo not anchor this at L13 alone. Region before/after belongs to the SAME visit.\nFor 'if guard then change' use TRANSITION on the described branch plus a CONTROL\nobligation for the guard and branch relationship. Use assumption guard for whole-if transitions that describe only its true case.\nFor 'if false skip, m unchanged'\nuse TRANSITION on the whole if with assumption not(guard), predicate eq(m,pre(m)).\nA quote assigning three locals can be one TRANSITION with three equalities.\nFor a returned variable at a later point prefer STATE if no delta is claimed.\n\nCODE_TEST: line of if/while, PRE, predicate the condition CoT says code TESTS.\nCODE_ASSERT: line of assert, PRE, predicate the condition CoT says code ASSERTS.\nThese mean 'code tests/asserts g', NOT 'g always holds' or 'assert always passes'.\nUse STATE separately if the quote ALSO explicitly says g is true/false/pass.\nLogical descriptions of what a named condition means can use CODE_TEST.\n\nCONTROL: line=target statement, controller_line, controller_kind IF, branch\nbody/orelse, effect ENTER/SKIP, predicate=condition CoT says causes that effect.\nOptional statement_kind RETURN/ASSERT/ASSIGN/IF/WHILE describes the target type.\nENTER body uses the true condition; ENTER orelse uses its negation; SKIP reverses.\nOnly immediate statements in an IF arm have this relation. Preserve the CoT's\nclaimed controller even when AST contradicts it. E.g. CoT falsely describes a\nwhile-else as belonging to an if: encode the claimed IF/orelse relation; DON'T\ncorrect it or mark it unsupported merely because code disagrees. Checker decides.\nDo not claim conditional if-else semantics for an actual loop just to match code.\n\nUNREACHABLE: PRE at explicitly claimed dead statement, predicate false. Guard\nalways false is STATE not(guard), not a dead guard line. 'never triggered' assert\ncan mean UNREACHABLE when full CoT says its branch is impossible.\n\nCompile-supported abs/min/max/ranges/copies are NOT unsupported. Use max(a,b,c)\nfor 'largest' and both equality-to-abs and nonnegative for absolute-value quotes.\nUnsupported only for genuinely unexpressible meaning; explain exact missing\nconstruct. Avoid literal placeholder 'reason'. Never add input restrictions or\nweaken multi-branch/all-path claims. Keep the original quote IDs unchanged.\n\nReconsider unsupported and repair compiler/intent diagnostics. No solver results are available. Preserve original meaning.\n{\"numbered_code\": \"1: def main(_initial_x):\\n2:     x = _initial_x\\n3:     if x < 18:\\n4:         a = 2 * x\\n5:         b = 4 * x + 2\\n6:         r = (a + b) // 2\\n7:     else:\\n8:         r = 3 * x\\n9:     assert r == 3 * x\", \"frozen_cot\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\", \"excerpts\": {\"__cot__\": \"This program defines a function `main` that takes an initial integer input `_initial_x`. Inside the function, this value is assigned to variable `x` on line 2. The code then branches based on whether `x` is less than 18. Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs. Consequently, the `else` block starting on line 8 never executes.\\n\\nWithin the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6). Substituting the expressions for `a` and `b`, we get `r = (2x + 4x + 2) // 2 = (6x + 2) // 2`. For any integer `x`, `6x` is even, so `6x + 2` is also even, making the division exact. Thus, `r` simplifies to `3x + 1`.\\n\\nFinally, line 9 asserts that `r` equals `3 * x`. However, since `r` actually equals `3x + 1`, this assertion will fail for all inputs in the range [-12, 12]. The program is logically flawed because the calculated value of `r` in the always-executed branch does not match the asserted value.\"}, \"symbol_sorts\": {\"_initial_x\": \"int\", \"x\": \"int\", \"a\": \"int\", \"b\": \"int\", \"r\": \"int\"}, \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"x = _initial_x\", \"PRE\": [\"_initial_x\"], \"POST\": [\"_initial_x\", \"x\"]}, {\"line\": 3, \"statement\": \"if x < 18:\\n    a = 2 * x\\n    b = 4 * x + 2\\n    r = (a + b) // 2\\nelse:\\n    r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"]}, {\"line\": 4, \"statement\": \"a = 2 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"x\"]}, {\"line\": 5, \"statement\": \"b = 4 * x + 2\", \"PRE\": [\"_initial_x\", \"a\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"x\"]}, {\"line\": 6, \"statement\": \"r = (a + b) // 2\", \"PRE\": [\"_initial_x\", \"a\", \"b\", \"x\"], \"POST\": [\"_initial_x\", \"a\", \"b\", \"r\", \"x\"]}, {\"line\": 8, \"statement\": \"r = 3 * x\", \"PRE\": [\"_initial_x\", \"x\"], \"POST\": [\"_initial_x\", \"r\", \"x\"]}, {\"line\": 9, \"statement\": \"assert r == 3 * x\", \"PRE\": [\"_initial_x\", \"r\", \"x\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 8}, {\"start_line\": 3, \"end_line\": 8}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 5}, {\"start_line\": 4, \"end_line\": 6}, {\"start_line\": 5, \"end_line\": 5}, {\"start_line\": 5, \"end_line\": 6}, {\"start_line\": 6, \"end_line\": 6}, {\"start_line\": 8, \"end_line\": 8}], \"control_edges\": [{\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [4, 5, 6]}, {\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"direct_statement_lines\": [8]}]}, \"invalid_entries\": {\"__cot__\": {\"candidate\": {\"obligations\": [{\"kind\": \"STATE\", \"evidence\": \"Inside the function, this value is assigned to variable `x` on line 2.\", \"line\": 2, \"phase\": \"POST\", \"predicate\": [\"eq\", \"x\", \"_initial_x\"]}, {\"kind\": \"CODE_TEST\", \"evidence\": \"The code then branches based on whether `x` is less than 18.\", \"line\": 3, \"phase\": \"PRE\", \"predicate\": [\"lt\", \"x\", 18]}, {\"kind\": \"STATE\", \"evidence\": \"Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs.\", \"line\": 3, \"phase\": \"PRE\", \"predicate\": [\"lt\", -12, 18]}, {\"kind\": \"CONTROL\", \"evidence\": \"Consequently, the `else` block starting on line 8 never executes.\", \"line\": 8, \"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"effect\": \"SKIP\", \"predicate\": [\"lt\", \"x\", 18]}, {\"kind\": \"TRANSITION\", \"evidence\": \"Within the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6).\", \"line\": 4, \"end_line\": 6, \"phase\": \"POST\", \"predicate\": [\"and\", [\"eq\", \"a\", [\"mul\", 2, \"x\"]], [\"and\", [\"eq\", \"b\", [\"add\", [\"mul\", 4, \"x\"], 2]]], [\"eq\", \"r\", [\"div\", [\"add\", \"a\", \"b\"], 2]]]}, {\"kind\": \"STATE\", \"evidence\": \"Thus, `r` simplifies to `3x + 1`.\", \"line\": 6, \"phase\": \"POST\", \"predicate\": [\"eq\", \"r\", [\"add\", [\"mul\", 3, \"x\"], 1]]}, {\"kind\": \"CODE_ASSERT\", \"evidence\": \"Finally, line 9 asserts that `r` equals `3 * x`.\", \"line\": 9, \"phase\": \"PRE\", \"predicate\": [\"eq\", \"r\", [\"mul\", 3, \"x\"]]}]}, \"diagnostic\": \"and requires at least 2 operands\"}}}\nOnly process original ID \"__cot__\". Return ONLY JSON with top-level key \"claims\", containing exactly this ID. Include exact evidence in every obligation. No placeholder IDs. Every operator name is a JSON string.",
+          "raw": "{\"claims\":{\"__cot__\":{\"obligations\":[{\"kind\":\"STATE\",\"evidence\":\"Inside the function, this value is assigned to variable `x` on line 2.\",\"line\":2,\"phase\":\"POST\",\"predicate\":[\"eq\",\"x\",\"_initial_x\"]},{\"kind\":\"CODE_TEST\",\"evidence\":\"The code then branches based on whether `x` is less than 18.\",\"line\":3,\"phase\":\"PRE\",\"predicate\":[\"lt\",\"x\",18]},{\"kind\":\"STATE\",\"evidence\":\"Since the input range is restricted to [-12, 12], the condition `x < 18` on line 3 is always true for all valid inputs.\",\"line\":3,\"phase\":\"PRE\",\"predicate\":[\"lt\",\"x\",18]},{\"kind\":\"CONTROL\",\"evidence\":\"Consequently, the `else` block starting on line 8 never executes.\",\"line\":8,\"controller_line\":3,\"controller_kind\":\"IF\",\"branch\":\"orelse\",\"effect\":\"SKIP\",\"predicate\":[\"lt\",\"x\",18]},{\"kind\":\"TRANSITION\",\"evidence\":\"Within the true branch, the program calculates `a` as `2 * x` (line 4) and `b` as `4 * x + 2` (line 5). It then computes `r` using integer division: `(a + b) // 2` (line 6).\",\"line\":4,\"end_line\":6,\"phase\":\"POST\",\"predicate\":[\"and\",[\"eq\",\"a\",[\"mul\",2,\"x\"]],[\"and\",[\"eq\",\"b\",[\"add\",[\"mul\",4,\"x\"],2]]],[\"eq\",\"r\",[\"div\",[\"add\",\"a\",\"b\"],2]]]}]}}}",
+          "tokens_in": 3210,
+          "tokens_out": 359
+        }
+      ]
+    }
+  }
+}

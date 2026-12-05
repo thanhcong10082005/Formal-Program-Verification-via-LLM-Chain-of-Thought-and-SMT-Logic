@@ -1,0 +1,10 @@
+{
+  "status": "STOPPED_AT_USER_REQUEST",
+  "observed_utc_epoch": 1796493876.155457,
+  "method_status": {
+    "completed": 225,
+    "total": 500,
+    "errors": {}
+  },
+  "note": "No final 250-program metrics. Frozen inputs/reference and partial method checkpoints retained; no further TokenLab requests scheduled."
+}

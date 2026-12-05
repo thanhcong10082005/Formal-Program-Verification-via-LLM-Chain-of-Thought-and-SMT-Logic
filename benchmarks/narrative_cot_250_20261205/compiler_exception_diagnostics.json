@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "program": "conditionals/p0038.py",
+      "exception": "StopIteration",
+      "location": "src/astverifier/core/scoped_ir.py:186",
+      "valid_point_lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "repaired_ir": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "This program defines a function `main` that takes four integer arguments, representing two intervals `[l1, r1]` and `[l2, r2]`.",
+              "line": 1,
+              "phase": "PRE",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "l1",
+                  [
+                    "_initial_l1"
+                  ]
+                ],
+                [
+                  "eq",
+                  "r1",
+                  [
+                    "_initial_r1"
+                  ]
+                ],
+                [
+                  "eq",
+                  "l2",
+                  [
+                    "_initial_l2"
+                  ]
+                ],
+                [
+                  "eq",
+                  "r2",
+                  [
+                    "_initial_r2"
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "reproduction": "Offline replay of cached extraction/repair; no new model calls; original checkpoints untouched."
+    },
+    {
+      "program": "loops/p0090.py",
+      "exception": "StopIteration",
+      "location": "src/astverifier/core/scoped_ir.py:186",
+      "valid_point_lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "repaired_ir": {
+        "__cot__": {
+          "obligations": [
+            {
+              "kind": "STATE",
+              "evidence": "This program defines a function `main` that takes three integer inputs: `_initial_x`, `_initial_z`, and `_initial_tmp`.",
+              "line": 1,
+              "phase": "PRE",
+              "predicate": []
+            },
+            {
+              "kind": "STATE",
+              "evidence": "It initializes local variables `x`, `z`, and `tmp` with these input values.",
+              "line": 4,
+              "phase": "POST",
+              "predicate": [
+                "and",
+                [
+                  "eq",
+                  "x",
+                  "_initial_x"
+                ],
+                [
+                  "eq",
+                  "z",
+                  "_initial_z"
+                ],
+                [
+                  "eq",
+                  "tmp",
+                  "_initial_tmp"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "reproduction": "Offline replay of cached extraction/repair; no new model calls; original checkpoints untouched."
+    }
+  ]
+}
