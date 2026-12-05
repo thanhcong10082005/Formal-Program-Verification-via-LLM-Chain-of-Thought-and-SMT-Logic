@@ -1,0 +1,199 @@
+{
+  "reachability": {
+    "arithmetic/p0026.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "conditionals/p0011.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    "conditionals/p0018.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "loops/p0029.py": {
+      "inputs_checked": 1,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "loops/p0080.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17
+      ]
+    },
+    "unreachable/p0001.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3
+      ]
+    },
+    "unreachable/p0003.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "unreachable/p0005.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4
+      ]
+    },
+    "unreachable/p0007.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4
+      ]
+    },
+    "unreachable/p0009.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    "unreachable/p0012.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+      ]
+    },
+    "unreachable/p0015.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4
+      ]
+    },
+    "unreachable/p0018.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "unreachable/p0023.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    "unreachable/p0030.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0,
+      "reached_lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "all_dead_assertion_checks_passed": true,
+  "counterexamples_verified": [
+    "arithmetic/p0026.py:n=-1 raises AssertionError at r=10",
+    "conditionals/p0011.py:m=12 gives res=1",
+    "loops/p0080.py:n=0,nd_1=0 gives x+y=3 and fails assert"
+  ],
+  "while_else_witness": {
+    "n": 2,
+    "nd_1": 0,
+    "line10_visits": 2,
+    "line15_visits": 1,
+    "line16_visits": 1
+  },
+  "reference_label_counts": {
+    "TRUE": 71,
+    "FALSE": 1
+  }
+}

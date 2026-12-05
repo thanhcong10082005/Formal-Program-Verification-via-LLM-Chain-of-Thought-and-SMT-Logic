@@ -1,0 +1,13 @@
+{
+  "completed_cases_per_method": {
+    "direct_judge": 15,
+    "trace_judge": 15,
+    "etf": 15,
+    "geval": 15,
+    "referee:Name inconsistency": 15,
+    "referee:Type inconsistency": 15,
+    "referee:Functionality inconsistency": 15,
+    "referee:Irrelevant context": 15
+  },
+  "errors": {}
+}

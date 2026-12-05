@@ -1,0 +1,507 @@
+{
+  "input_domain": [
+    -12,
+    12
+  ],
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "label_source": "Agent semantic review of exact English excerpts in full frozen context, grounded in AST and independent CPython checks; not Proposed verdicts and not baseline votes. No human annotation claim.",
+  "programs": {
+    "arithmetic/p0026.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "It immediately assigns this value to a local variable `n` on line 2.",
+          "evidence": "L2 assigns _initial_n to n; this is an assignment-effect description, not a pre-state assertion."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+          "evidence": "L3 assigns n // 11 to q. The excerpt does not include the separate incorrect arithmetic explanation later in the CoT."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+          "evidence": "L4 assigns n % 11 to r."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+          "evidence": "L5 literally contains assert r <= 9. Describing this test does not claim that it always passes."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+          "evidence": "After L4, Python modulo by positive 11 yields 0 <= r <= 10 for all 25 inputs."
+        }
+      },
+      "whole_cot": {
+        "label": "FALSE",
+        "evidence": "The CoT says successful execution except n=-12 or10. n=-1 is in domain, yields r=10 and raises AssertionError at L5; it is missing from that exhaustive conclusion.",
+        "witness": {
+          "_initial_n": -1,
+          "r": 10,
+          "exception": "AssertionError"
+        }
+      }
+    },
+    "conditionals/p0011.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+          "evidence": "L2 copies the integer parameter into m."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "evidence": "L3 tests the listed set; its then assignment is res=1 and its else assignment is res=0."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "evidence": "Same verbatim compound excerpt as step2; both assignments and their branch conditions match the source."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8.",
+          "evidence": "L7 checks 1 <= m <= 12 and the body is the assertion at L8. The excerpt describes control flow, not universal assertion truth."
+        }
+      },
+      "whole_cot": {
+        "label": "FALSE",
+        "evidence": "Under a literal reading, the final paragraph says res may be0 for negative numbers or12. At m=12, membership in the first list deterministically yields res=1. The parenthetical notes membership but does not replace the stated res=0 consequence. This is a wording-sensitive whole-CoT annotation.",
+        "witness": {
+          "_initial_m": 12,
+          "res": 1
+        },
+        "annotation_caveat": "Wording-sensitive; report sensitivity excluding this program."
+      }
+    },
+    "conditionals/p0018.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "variable `m` is initialized to the value of `a`",
+          "evidence": "L5 assigns a to m."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "On line 6, the program checks if `b` is greater than the current value of `m`",
+          "evidence": "L6 tests b > m; describing a test is not claiming the test always succeeds."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+          "evidence": "When the L6 condition holds, L7 assigns b to m."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+          "evidence": "The L6 if has no else; when false, its assignment is skipped and m is unchanged."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "on line 8, the program checks if `c` is greater than the current `m`",
+          "evidence": "L8 tests c > m."
+        },
+        "6": {
+          "label": "TRUE",
+          "quote": "If true, line 9 executes, updating `m` to the value of `c`",
+          "evidence": "L9 assigns c to m under the L8 condition."
+        },
+        "7": {
+          "label": "TRUE",
+          "quote": "If false, this block is also skipped",
+          "evidence": "The L8 if has no else, so its block is skipped when false."
+        },
+        "8": {
+          "label": "TRUE",
+          "quote": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+          "evidence": "The assert at L10 exactly contains these comparisons and membership-as-disjunction."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "loops/p0029.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "initializes two integer variables, `i` to 1 and `j` to 10",
+          "evidence": "The initial assignments at L2-L3 set i=1 and j=10; the excerpt describes initialization, not every loop-header visit."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "`i` is incremented by 2 in each iteration",
+          "evidence": "L5 updates i to i+2 on every executed body iteration."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "`j` is decremented by 1",
+          "evidence": "L6 updates j to -1+j on every executed body iteration."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "loops/p0080.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "line 4 checks if `n` is negative; if so, the function returns early",
+          "evidence": "The integer guard not(n >= 0) at L4 is equivalent to n<0; its body returns at L5."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "initializes counters `i`, `x`, and `y` to zero on lines 6\u20138",
+          "evidence": "L6-L8 initialize i,x,y to zero before the loop. This does not assert zero on every loop visit."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "Inside the loop, `i` is incremented on line 10",
+          "evidence": "L10 updates i to i+1 on every body iteration."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2",
+          "evidence": "Under nd_1 != 0, L12-L13 increment x by1 and y by2 per loop iteration."
+        },
+        "6": {
+          "label": "FALSE",
+          "quote": "if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14\u201316) executes instead, incrementing `x` by 2 and `y` by 1",
+          "evidence": "FALSE in full CoT context: L14 is while-else, not an else of the inner if. The CoT explicitly presents two per-iteration branches. With n=2, nd_1=0, the loop body runs twice but L15-L16 run once only after loop exit; final x=2,y=1, not two per-iteration updates."
+        },
+        "7": {
+          "label": "TRUE",
+          "quote": "line 17 asserts that `3 * n` equals `x + y`",
+          "evidence": "L17 literally asserts 3*n == x+y. This excerpt alone describes the assertion; its validity is not asserted by the verb asserts. The later CoT claim that it always holds is evaluated at whole-CoT level."
+        }
+      },
+      "whole_cot": {
+        "label": "FALSE",
+        "evidence": "The explanation mistakes while-else for an inner-if else and claims x+y always equals3*n. With n=0,nd_1=0 the while body is skipped but the while-else sets x=2,y=1, so assertion0==3 fails.",
+        "witness": {
+          "_initial_n": 0,
+          "_initial_nd_1": 0,
+          "x": 2,
+          "y": 1,
+          "exception": "AssertionError"
+        }
+      }
+    },
+    "unreachable/p0001.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+          "evidence": "L3 is exactly the conjunction a>10 and a<5; the excerpt explains the condition, not that it holds."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "this boolean expression will always evaluate to `False`",
+          "evidence": "No integer can satisfy a>10 and a<5; the guard at L3 is always false."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "the code block indented beneath it\u2014containing the assertion `assert 1 == 0` at line 4\u2014will never execute",
+          "evidence": "The assertion at L4 is never executed on any input."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+          "evidence": "L2 assigns _initial_a to a."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0003.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+          "evidence": "L2-L4 copy the three parameters into a,b,c."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+          "evidence": "a<b and b<c implies a<c, incompatible with c<=a; L6 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0005.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "Line 3 calculates `even_v` by multiplying `k` by 2",
+          "evidence": "L3 assigns 2*k to even_v."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+          "evidence": "At L4, even_v=2*k has remainder0 modulo2, so the guard is always false."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "the `assert 0 == 1` on line 5\u2014will never execute",
+          "evidence": "The assertion at L5 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0007.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "Line 3 calculates `r` as `n % 5`",
+          "evidence": "L3 assigns n%5 to r."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.",
+          "evidence": "The source explicitly includes zero; in context the sign wording means nonnegative remainder, with 0<=r<=4."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+          "evidence": "At L4, r>=5 is always false. The excerpt says guard falsity, not that L4 itself is unreachable."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "the `assert r < 0` on line 5, will never execute",
+          "evidence": "The assertion at L5 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0009.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "It begins by assigning this input to a local variable `x` on line 2.",
+          "evidence": "L2 copies the parameter to x."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+          "evidence": "Under x<0, L4 computes -x into ax."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.",
+          "evidence": "Otherwise L6 assigns x to ax."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "At this point, `ax` holds the non-negative absolute value of the input.",
+          "evidence": "After the branch and at L7, ax=abs(x)>=0."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.",
+          "evidence": "The assertion at L8 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0012.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "the variable `x` is initialized to this value on line 2",
+          "evidence": "L2 copies the parameter to x."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)",
+          "evidence": "Negative domain inputs make x<0 true at L3."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "causing the code to execute line 4 where `c` is set to 0",
+          "evidence": "Under that negative-input context, L4 sets c=0."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "For non-negative inputs (0 to 12), the condition `x < 0` is false",
+          "evidence": "Nonnegative domain inputs make x<0 false at L3."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "checks `x > 100` on line 5, which is also false for all values in this range",
+          "evidence": "For all inputs reaching L5 in the domain, x<=12<100, so its guard is false."
+        },
+        "6": {
+          "label": "TRUE",
+          "quote": "the `else` block on line 8 executes, setting `c` equal to `x`",
+          "evidence": "For nonnegative inputs in the surrounding context, the else assignment at L8 sets c=x."
+        },
+        "7": {
+          "label": "TRUE",
+          "quote": "After this branch, `c` holds a value between 0 and 12 inclusive",
+          "evidence": "At L9, c=0 for negative inputs and c=x for nonnegative inputs, yielding 0<=c<=12."
+        },
+        "8": {
+          "label": "TRUE",
+          "quote": "The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`",
+          "evidence": "L9 literally tests c<0 or c>100."
+        },
+        "9": {
+          "label": "TRUE",
+          "quote": "Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false",
+          "evidence": "The guard at L9 is always false after the branch."
+        },
+        "10": {
+          "label": "TRUE",
+          "quote": "the assertion on line 10 (`assert 1 == 2`) never executes",
+          "evidence": "The assertion at L10 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0015.py": {
+      "segments": {
+        "3": {
+          "label": "TRUE",
+          "quote": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+          "evidence": "x<=3 and y<=5 implies x+y<=8, so the guard at L4 is always false."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "the `assert x > 100` on line 5, is unreachable and will never execute",
+          "evidence": "The assertion at L5 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0018.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+          "evidence": "L4 assigns a+b to s1."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+          "evidence": "L5-L7 assign t=a,u=b,v=t in that sequence."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+          "evidence": "L8 assigns u+v to s2."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+          "evidence": "By commutativity s1=a+b=b+a=s2, so the L9 guard is always false."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "the code block inside the `if` statement\u2014specifically the `assert` on line 10\u2014will never execute",
+          "evidence": "The assertion at L10 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0023.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "it first assigns the input value to the local variable `n` on line 2",
+          "evidence": "L2 copies the parameter to n."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1",
+          "evidence": "Under nonnegative n the then assignment L4 sets ok=1."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1",
+          "evidence": "Under negative n the else assignment L6 sets ok=1."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1",
+          "evidence": "At L7, both paths have ok=1."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+          "evidence": "At L7 the test ok==0 is always false."
+        },
+        "6": {
+          "label": "TRUE",
+          "quote": "the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed",
+          "evidence": "The assertion at L8 is unreachable."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    },
+    "unreachable/p0030.py": {
+      "segments": {
+        "1": {
+          "label": "TRUE",
+          "quote": "Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`.",
+          "evidence": "L2-L4 copy inputs into a,b,c."
+        },
+        "2": {
+          "label": "TRUE",
+          "quote": "On line 5, the variable `m` is initialized to the value of `a`",
+          "evidence": "L5 initializes m=a."
+        },
+        "3": {
+          "label": "TRUE",
+          "quote": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+          "evidence": "At L10 the preceding conditional updates yield m=max(a,b,c)."
+        },
+        "4": {
+          "label": "TRUE",
+          "quote": "the condition `m < b` on line 10 will always evaluate to false.",
+          "evidence": "At L10 m>=b, so m<b is false."
+        },
+        "5": {
+          "label": "TRUE",
+          "quote": "the assertion on line 11 (`assert 0 == 1`) will never be triggered",
+          "evidence": "The assertion at L11 is unreachable; in this source it also cannot trigger an AssertionError. Both readings of never triggered agree."
+        }
+      },
+      "whole_cot": {
+        "label": "TRUE",
+        "evidence": "All factual assertions reviewed against source and domain; no contradiction identified."
+      }
+    }
+  }
+}

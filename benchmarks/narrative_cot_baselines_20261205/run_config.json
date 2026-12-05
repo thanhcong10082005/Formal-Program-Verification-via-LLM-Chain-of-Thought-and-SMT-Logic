@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-05",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30,
+  "batch_size": 3,
+  "workers": 4,
+  "max_tokens": 3000,
+  "temperature": 0,
+  "seed": 42,
+  "reasoning_effort": "none",
+  "unknown_prediction_mapping": "FALSE",
+  "positive_class": "TRUE",
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "reference_sha256": "a9d1f0d1b6d88fb6368af5e31853b69fbc4a439b2f95c6e32cd1170fc664248b",
+  "original_cot_artifact_commit": "2c780129",
+  "original_pilot": "benchmarks/narrative_cot_pilot_15_20261205/checkpoints/results_fixed.json",
+  "programs": 15,
+  "eligible_segments": 72,
+  "excluded_nonverbatim_candidates": 5,
+  "methods": [
+    "proposed",
+    "direct_judge",
+    "trace_judge",
+    "etf",
+    "referee",
+    "geval",
+    "always_true"
+  ],
+  "reference_annotation": "Agent-reviewed source semantics, supported by AST/CPython checks; no claim of independent human annotation",
+  "raw_model_responses": 42
+}

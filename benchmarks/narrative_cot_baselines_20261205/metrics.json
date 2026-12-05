@@ -1,0 +1,1632 @@
+{
+  "prediction_unknown_policy": "UNKNOWN -> FALSE; not an automatic error if the reference is FALSE",
+  "positive_class": "TRUE",
+  "zero_division": 0,
+  "segment_reference_counts": {
+    "TRUE": 71,
+    "FALSE": 1
+  },
+  "whole_cot_reference_counts": {
+    "FALSE": 3,
+    "TRUE": 12
+  },
+  "segment_metrics": {
+    "proposed": {
+      "n": 72,
+      "tp": 17,
+      "fp": 0,
+      "tn": 1,
+      "fn": 54,
+      "accuracy": 0.25,
+      "precision_true": 1.0,
+      "recall_true": 0.23943661971830985,
+      "f1_true": 0.38636363636363635,
+      "f1_false": 0.03571428571428571,
+      "macro_f1": 0.21103896103896103,
+      "balanced_accuracy": 0.6197183098591549,
+      "raw_predictions": {
+        "UNKNOWN": 55,
+        "TRUE": 17
+      },
+      "unknown_mapped_to_false": 55,
+      "binary_predictions": {
+        "FALSE": 55,
+        "TRUE": 17
+      }
+    },
+    "direct_judge": {
+      "n": 72,
+      "tp": 71,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.9861111111111112,
+      "precision_true": 0.9861111111111112,
+      "recall_true": 1.0,
+      "f1_true": 0.993006993006993,
+      "f1_false": 0.0,
+      "macro_f1": 0.4965034965034965,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 72
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 72
+      }
+    },
+    "trace_judge": {
+      "n": 72,
+      "tp": 71,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.9861111111111112,
+      "precision_true": 0.9861111111111112,
+      "recall_true": 1.0,
+      "f1_true": 0.993006993006993,
+      "f1_false": 0.0,
+      "macro_f1": 0.4965034965034965,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 72
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 72
+      }
+    },
+    "etf": {
+      "n": 72,
+      "tp": 60,
+      "fp": 1,
+      "tn": 0,
+      "fn": 11,
+      "accuracy": 0.8333333333333334,
+      "precision_true": 0.9836065573770492,
+      "recall_true": 0.8450704225352113,
+      "f1_true": 0.9090909090909091,
+      "f1_false": 0.0,
+      "macro_f1": 0.45454545454545453,
+      "balanced_accuracy": 0.4225352112676056,
+      "raw_predictions": {
+        "TRUE": 61,
+        "UNKNOWN": 11
+      },
+      "unknown_mapped_to_false": 11,
+      "binary_predictions": {
+        "TRUE": 61,
+        "FALSE": 11
+      }
+    },
+    "referee": {
+      "n": 72,
+      "tp": 71,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.9861111111111112,
+      "precision_true": 0.9861111111111112,
+      "recall_true": 1.0,
+      "f1_true": 0.993006993006993,
+      "f1_false": 0.0,
+      "macro_f1": 0.4965034965034965,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 72
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 72
+      }
+    },
+    "geval": {
+      "n": 72,
+      "tp": 71,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.9861111111111112,
+      "precision_true": 0.9861111111111112,
+      "recall_true": 1.0,
+      "f1_true": 0.993006993006993,
+      "f1_false": 0.0,
+      "macro_f1": 0.4965034965034965,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 72
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 72
+      }
+    },
+    "always_true": {
+      "n": 72,
+      "tp": 71,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.9861111111111112,
+      "precision_true": 0.9861111111111112,
+      "recall_true": 1.0,
+      "f1_true": 0.993006993006993,
+      "f1_false": 0.0,
+      "macro_f1": 0.4965034965034965,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 72
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 72
+      }
+    }
+  },
+  "whole_cot_metrics": {
+    "proposed": {
+      "n": 15,
+      "tp": 1,
+      "fp": 0,
+      "tn": 3,
+      "fn": 11,
+      "accuracy": 0.26666666666666666,
+      "precision_true": 1.0,
+      "recall_true": 0.08333333333333333,
+      "f1_true": 0.15384615384615385,
+      "f1_false": 0.35294117647058826,
+      "macro_f1": 0.25339366515837103,
+      "balanced_accuracy": 0.5416666666666666,
+      "raw_predictions": {
+        "UNKNOWN": 14,
+        "TRUE": 1
+      },
+      "unknown_mapped_to_false": 14,
+      "binary_predictions": {
+        "FALSE": 14,
+        "TRUE": 1
+      }
+    },
+    "direct_judge": {
+      "n": 15,
+      "tp": 12,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8,
+      "precision_true": 0.8,
+      "recall_true": 1.0,
+      "f1_true": 0.8888888888888888,
+      "f1_false": 0.0,
+      "macro_f1": 0.4444444444444444,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 15
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 15
+      }
+    },
+    "trace_judge": {
+      "n": 15,
+      "tp": 12,
+      "fp": 2,
+      "tn": 1,
+      "fn": 0,
+      "accuracy": 0.8666666666666667,
+      "precision_true": 0.8571428571428571,
+      "recall_true": 1.0,
+      "f1_true": 0.9230769230769231,
+      "f1_false": 0.5,
+      "macro_f1": 0.7115384615384616,
+      "balanced_accuracy": 0.6666666666666666,
+      "raw_predictions": {
+        "TRUE": 14,
+        "FALSE": 1
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 14,
+        "FALSE": 1
+      }
+    },
+    "etf": {
+      "n": 15,
+      "tp": 12,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8,
+      "precision_true": 0.8,
+      "recall_true": 1.0,
+      "f1_true": 0.8888888888888888,
+      "f1_false": 0.0,
+      "macro_f1": 0.4444444444444444,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 15
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 15
+      }
+    },
+    "referee": {
+      "n": 15,
+      "tp": 12,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8,
+      "precision_true": 0.8,
+      "recall_true": 1.0,
+      "f1_true": 0.8888888888888888,
+      "f1_false": 0.0,
+      "macro_f1": 0.4444444444444444,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 15
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 15
+      }
+    },
+    "geval": {
+      "n": 15,
+      "tp": 12,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8,
+      "precision_true": 0.8,
+      "recall_true": 1.0,
+      "f1_true": 0.8888888888888888,
+      "f1_false": 0.0,
+      "macro_f1": 0.4444444444444444,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 15
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 15
+      }
+    },
+    "always_true": {
+      "n": 15,
+      "tp": 12,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8,
+      "precision_true": 0.8,
+      "recall_true": 1.0,
+      "f1_true": 0.8888888888888888,
+      "f1_false": 0.0,
+      "macro_f1": 0.4444444444444444,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 15
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 15
+      }
+    }
+  },
+  "whole_cot_sensitivity_excluding_wording_sensitive_case": {
+    "proposed": {
+      "n": 14,
+      "tp": 1,
+      "fp": 0,
+      "tn": 2,
+      "fn": 11,
+      "accuracy": 0.21428571428571427,
+      "precision_true": 1.0,
+      "recall_true": 0.08333333333333333,
+      "f1_true": 0.15384615384615385,
+      "f1_false": 0.26666666666666666,
+      "macro_f1": 0.21025641025641026,
+      "balanced_accuracy": 0.5416666666666666,
+      "raw_predictions": {
+        "UNKNOWN": 13,
+        "TRUE": 1
+      },
+      "unknown_mapped_to_false": 13,
+      "binary_predictions": {
+        "FALSE": 13,
+        "TRUE": 1
+      }
+    },
+    "direct_judge": {
+      "n": 14,
+      "tp": 12,
+      "fp": 2,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8571428571428571,
+      "precision_true": 0.8571428571428571,
+      "recall_true": 1.0,
+      "f1_true": 0.9230769230769231,
+      "f1_false": 0.0,
+      "macro_f1": 0.46153846153846156,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 14
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 14
+      }
+    },
+    "trace_judge": {
+      "n": 14,
+      "tp": 12,
+      "fp": 1,
+      "tn": 1,
+      "fn": 0,
+      "accuracy": 0.9285714285714286,
+      "precision_true": 0.9230769230769231,
+      "recall_true": 1.0,
+      "f1_true": 0.96,
+      "f1_false": 0.6666666666666666,
+      "macro_f1": 0.8133333333333332,
+      "balanced_accuracy": 0.75,
+      "raw_predictions": {
+        "TRUE": 13,
+        "FALSE": 1
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 13,
+        "FALSE": 1
+      }
+    },
+    "etf": {
+      "n": 14,
+      "tp": 12,
+      "fp": 2,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8571428571428571,
+      "precision_true": 0.8571428571428571,
+      "recall_true": 1.0,
+      "f1_true": 0.9230769230769231,
+      "f1_false": 0.0,
+      "macro_f1": 0.46153846153846156,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 14
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 14
+      }
+    },
+    "referee": {
+      "n": 14,
+      "tp": 12,
+      "fp": 2,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8571428571428571,
+      "precision_true": 0.8571428571428571,
+      "recall_true": 1.0,
+      "f1_true": 0.9230769230769231,
+      "f1_false": 0.0,
+      "macro_f1": 0.46153846153846156,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 14
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 14
+      }
+    },
+    "geval": {
+      "n": 14,
+      "tp": 12,
+      "fp": 2,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8571428571428571,
+      "precision_true": 0.8571428571428571,
+      "recall_true": 1.0,
+      "f1_true": 0.9230769230769231,
+      "f1_false": 0.0,
+      "macro_f1": 0.46153846153846156,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 14
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 14
+      }
+    },
+    "always_true": {
+      "n": 14,
+      "tp": 12,
+      "fp": 2,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.8571428571428571,
+      "precision_true": 0.8571428571428571,
+      "recall_true": 1.0,
+      "f1_true": 0.9230769230769231,
+      "f1_false": 0.0,
+      "macro_f1": 0.46153846153846156,
+      "balanced_accuracy": 0.5,
+      "raw_predictions": {
+        "TRUE": 14
+      },
+      "unknown_mapped_to_false": 0,
+      "binary_predictions": {
+        "TRUE": 14
+      }
+    }
+  },
+  "segments": [
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "1",
+      "quote": "It immediately assigns this value to a local variable `n` on line 2.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "2",
+      "quote": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "3",
+      "quote": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "4",
+      "quote": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "5",
+      "quote": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "1",
+      "quote": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "2",
+      "quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "3",
+      "quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "4",
+      "quote": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "1",
+      "quote": "variable `m` is initialized to the value of `a`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "2",
+      "quote": "On line 6, the program checks if `b` is greater than the current value of `m`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "3",
+      "quote": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "4",
+      "quote": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "5",
+      "quote": "on line 8, the program checks if `c` is greater than the current `m`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "6",
+      "quote": "If true, line 9 executes, updating `m` to the value of `c`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "7",
+      "quote": "If false, this block is also skipped",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "8",
+      "quote": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "1",
+      "quote": "initializes two integer variables, `i` to 1 and `j` to 10",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "3",
+      "quote": "`i` is incremented by 2 in each iteration",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "4",
+      "quote": "`j` is decremented by 1",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "1",
+      "quote": "line 4 checks if `n` is negative; if so, the function returns early",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "2",
+      "quote": "initializes counters `i`, `x`, and `y` to zero on lines 6\u20138",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "4",
+      "quote": "Inside the loop, `i` is incremented on line 10",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "5",
+      "quote": "if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "6",
+      "quote": "if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14\u201316) executes instead, incrementing `x` by 2 and `y` by 1",
+      "reference": "FALSE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "7",
+      "quote": "line 17 asserts that `3 * n` equals `x + y`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "1",
+      "quote": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "2",
+      "quote": "this boolean expression will always evaluate to `False`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "3",
+      "quote": "the code block indented beneath it\u2014containing the assertion `assert 1 == 0` at line 4\u2014will never execute",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "4",
+      "quote": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0003.py",
+      "step": "1",
+      "quote": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0003.py",
+      "step": "2",
+      "quote": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "1",
+      "quote": "Line 3 calculates `even_v` by multiplying `k` by 2",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "2",
+      "quote": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "3",
+      "quote": "the `assert 0 == 1` on line 5\u2014will never execute",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "1",
+      "quote": "Line 3 calculates `r` as `n % 5`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "2",
+      "quote": "In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "3",
+      "quote": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "4",
+      "quote": "the `assert r < 0` on line 5, will never execute",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "1",
+      "quote": "It begins by assigning this input to a local variable `x` on line 2.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "2",
+      "quote": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "3",
+      "quote": "Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "4",
+      "quote": "At this point, `ax` holds the non-negative absolute value of the input.",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "5",
+      "quote": "the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "1",
+      "quote": "the variable `x` is initialized to this value on line 2",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "2",
+      "quote": "the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "3",
+      "quote": "causing the code to execute line 4 where `c` is set to 0",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "4",
+      "quote": "For non-negative inputs (0 to 12), the condition `x < 0` is false",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "5",
+      "quote": "checks `x > 100` on line 5, which is also false for all values in this range",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "6",
+      "quote": "the `else` block on line 8 executes, setting `c` equal to `x`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "7",
+      "quote": "After this branch, `c` holds a value between 0 and 12 inclusive",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "8",
+      "quote": "The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "9",
+      "quote": "Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "10",
+      "quote": "the assertion on line 10 (`assert 1 == 2`) never executes",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "step": "3",
+      "quote": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "step": "4",
+      "quote": "the `assert x > 100` on line 5, is unreachable and will never execute",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "1",
+      "quote": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "2",
+      "quote": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "3",
+      "quote": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "4",
+      "quote": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "5",
+      "quote": "the code block inside the `if` statement\u2014specifically the `assert` on line 10\u2014will never execute",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "1",
+      "quote": "it first assigns the input value to the local variable `n` on line 2",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "2",
+      "quote": "If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "3",
+      "quote": "If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "4",
+      "quote": "Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "5",
+      "quote": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "6",
+      "quote": "the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "1",
+      "quote": "Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`.",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "2",
+      "quote": "On line 5, the variable `m` is initialized to the value of `a`",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "3",
+      "quote": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "4",
+      "quote": "the condition `m < b` on line 10 will always evaluate to false.",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "5",
+      "quote": "the assertion on line 11 (`assert 0 == 1`) will never be triggered",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    }
+  ],
+  "whole_cots": [
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "__cot__",
+      "reference": "FALSE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "__cot__",
+      "reference": "FALSE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "__cot__",
+      "reference": "FALSE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "FALSE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0003.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "TRUE",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "__cot__",
+      "reference": "TRUE",
+      "proposed": "UNKNOWN",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "always_true": "TRUE"
+    }
+  ],
+  "excluded_nonverbatim_candidates": [
+    {
+      "program": "loops/p0029.py",
+      "id": "2",
+      "quote": "while loop that continues executing as long as `j` is greater than or equal to `i`",
+      "reason": "Not an exact substring of frozen CoT"
+    },
+    {
+      "program": "loops/p0029.py",
+      "id": "5",
+      "quote": "assert j == 6",
+      "reason": "Not an exact substring of frozen CoT"
+    },
+    {
+      "program": "loops/p0080.py",
+      "id": "3",
+      "quote": "while loop (line 9) that iterates `n` times",
+      "reason": "Not an exact substring of frozen CoT"
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "id": "1",
+      "quote": "x = _initial_x",
+      "reason": "Not an exact substring of frozen CoT"
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "id": "2",
+      "quote": "y = _initial_y",
+      "reason": "Not an exact substring of frozen CoT"
+    }
+  ],
+  "limitations": [
+    "Agent-reviewed semantic reference, not independent human annotations.",
+    "Segment cohort is strongly imbalanced and misses errors elsewhere in the original CoTs.",
+    "Whole-CoT Proposed uses a conservative conjunction over all original extracted candidates; it does not prove extraction completeness.",
+    "Whole-CoT conditionals/p0011.py is wording-sensitive; the 14-program sensitivity is reported separately.",
+    "Same MiniCPM family generated and judged explanations; baseline variants adapt the published rubrics and use full context."
+  ],
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec"
+}

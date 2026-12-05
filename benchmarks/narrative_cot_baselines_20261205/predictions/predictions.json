@@ -1,0 +1,1756 @@
+{
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30,
+  "cohort_sha256": "b3883b81ed0a44aa4699ae071c90719d31267f178cbb720e62f815eb1419d1ec",
+  "rows": [
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT",
+        "q": "CORRECT"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT",
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "IRRELEVANT",
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_n": "CORRECT",
+        "main": "CORRECT",
+        "n": "CORRECT",
+        "q": "CORRECT",
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_m": "CORRECT",
+        "m": "CORRECT",
+        "main": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "m": "CORRECT",
+        "res": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "m": "CORRECT",
+        "res": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_m": "CORRECT",
+        "m": "CORRECT",
+        "main": "CORRECT",
+        "res": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "b": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "b": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "b": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "c": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "6",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "c": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "7",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "8",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "c": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_a": "CORRECT",
+        "_initial_b": "CORRECT",
+        "_initial_c": "CORRECT",
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "c": "CORRECT",
+        "m": "CORRECT",
+        "main": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "i": "CORRECT",
+        "j": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "i": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "j": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "i": "CORRECT",
+        "j": "CORRECT",
+        "main": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "i": "CORRECT",
+        "x": "CORRECT",
+        "y": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "i": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "nd_1": "CORRECT",
+        "x": "CORRECT",
+        "y": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "6",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "nd_1": "CORRECT",
+        "x": "CORRECT",
+        "y": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "7",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT",
+        "x": "CORRECT",
+        "y": "CORRECT"
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "FALSE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_n": "CORRECT",
+        "_initial_nd_1": "CORRECT",
+        "i": "CORRECT",
+        "main": "CORRECT",
+        "n": "CORRECT",
+        "nd_1": "CORRECT",
+        "x": "CORRECT",
+        "y": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_a": "CORRECT",
+        "a": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0001.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_a": "CORRECT",
+        "a": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0003.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "c": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0003.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "b": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0003.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_a": "CORRECT",
+        "_initial_b": "CORRECT",
+        "_initial_c": "CORRECT",
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "c": "CORRECT",
+        "main": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "even_v": "CORRECT",
+        "k": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "even_v": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_k": "CORRECT",
+        "even_v": "CORRECT",
+        "k": "CORRECT",
+        "main": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT",
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0007.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "main": "CORRECT",
+        "n": "CORRECT",
+        "r": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "ax": "CORRECT",
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "ax": "CORRECT",
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "ax": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_x": "CORRECT",
+        "ax": "CORRECT",
+        "main": "CORRECT",
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "c": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "6",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "c": "CORRECT",
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "7",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "c": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "8",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "c": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "9",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "c": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "10",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_x": "CORRECT",
+        "c": "CORRECT",
+        "main": "CORRECT",
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "x": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_x": "CORRECT",
+        "_initial_y": "CORRECT",
+        "main": "CORRECT",
+        "x": "CORRECT",
+        "y": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "s1": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "t": "CORRECT",
+        "u": "CORRECT",
+        "v": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "s2": "CORRECT",
+        "u": "CORRECT",
+        "v": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "s1": "CORRECT",
+        "s2": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_a": "CORRECT",
+        "_initial_b": "CORRECT",
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "main": "CORRECT",
+        "s1": "CORRECT",
+        "s2": "CORRECT",
+        "t": "CORRECT",
+        "u": "CORRECT",
+        "v": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT",
+        "ok": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "n": "CORRECT",
+        "ok": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "ok": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "ok": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "6",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_n": "CORRECT",
+        "n": "CORRECT",
+        "ok": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "1",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "c": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "2",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "3",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "c": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "4",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "b": "CORRECT",
+        "m": "CORRECT"
+      }
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "5",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "UNKNOWN",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {}
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "__cot__",
+      "direct_judge": "TRUE",
+      "trace_judge": "TRUE",
+      "etf": "TRUE",
+      "referee": "TRUE",
+      "geval": "TRUE",
+      "referee_criteria": {
+        "Name inconsistency": 1,
+        "Type inconsistency": 1,
+        "Functionality inconsistency": 1,
+        "Irrelevant context": 1
+      },
+      "geval_rating": 5,
+      "etf_entity_scores": {
+        "_initial_a": "CORRECT",
+        "_initial_b": "CORRECT",
+        "_initial_c": "CORRECT",
+        "a": "CORRECT",
+        "b": "CORRECT",
+        "c": "CORRECT",
+        "m": "CORRECT",
+        "main": "CORRECT"
+      }
+    }
+  ],
+  "errors": {}
+}
