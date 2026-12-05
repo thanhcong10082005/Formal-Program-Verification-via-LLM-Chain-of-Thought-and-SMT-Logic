@@ -40,7 +40,7 @@ Gọi $D$ là số câu chấm đúng, $S$ là số câu chấm sai, $U$ là s�
 \end{align*}
 Tỷ lệ đúng trên toàn tập chấm dùng chung mẫu số cho mọi phương pháp. Hai chỉ số còn lại cho thấy mức độ đánh đổi giữa việc đưa ra kết luận và độ tin cậy của các kết luận đó. Bên cạnh đó, chương này báo cáo riêng số câu bác bỏ đúng trên nhóm 17 câu không khả đạt.
 
-\section{Kết quả trên cùng tập câu}
+\section{Kết quả trên cùng tập câu (RQ1)}
 \label{sec:overall_benchmark_results}
 \label{sec:research_question_results}
 
@@ -68,13 +68,13 @@ G-Eval điều chỉnh & 397 & 169 & 78 & 61,6\% & 87,9\% & 70,1\% & 1 / 17 \\
 
 Proposed chấm đúng \textbf{594/644} câu (92,2\%), cao hơn 112 câu so với đối chứng tốt nhất là LLM judge kèm trace (482/644, 74,8\%). Proposed đưa ra 600 kết luận, trong đó 594 đúng (độ đúng khi kết luận đạt \textbf{99,0\%}), chỉ sai 6 câu. Các đối chứng còn lại có số câu sai từ 145 đến 186 câu.
 
-\subsection{Phát hiện mô tả sai, nhánh chết và so sánh với SatLM}
+\subsection{Phát hiện mô tả sai, nhánh chết và so sánh với SatLM (RQ2, RQ3, RQ4)}
 
 Trên 189 câu có nhãn \texttt{FALSE}, Proposed bác bỏ đúng \textbf{182/189} câu (gồm \textbf{165/172} câu có phản ví dụ thực thi và \textbf{17/17} câu không khả đạt nhờ truy vấn khả đạt của Giao thức Hai truy vấn Z3) và để lại 7 câu chưa kết luận. Ngược lại, dù đã được nhắc rõ quy ước khả đạt trong prompt, các đối chứng dùng LLM thuần chỉ bác bỏ được từ 1/17 (G-Eval) đến 7/17 (LLM judge trực tiếp) câu trên nhánh chết.
 
 Đối chứng \textbf{SatLM điều chỉnh} (dịch trực tiếp sang SMT-LIB2) đạt 397/644 (61,6\%) và bác bỏ được 12/17 câu không khả đạt, nhưng chỉ bác bỏ đúng 50/172 câu có phản ví dụ (trong đó 16 câu bị mã hóa sai dẫn tới gán nhầm \texttt{UNREACHABLE} dù tham chiếu tìm thấy lần ghé vi phạm). Chênh lệch lớn nhất giữa Proposed và SatLM nằm ở nhóm chương trình vòng lặp: Proposed chấm đúng \textbf{350/385} câu so với \textbf{179/385} của SatLM, cho thấy việc dựng quan hệ trạng thái độc lập từ AST và kiểm chứng bất biến giúp tránh sai lệch do LLM tự mã hóa SMT.
 
-\subsection{Lỗi của Proposed và trường hợp chưa kết luận}
+\subsection{Lỗi của Proposed và trường hợp chưa kết luận (RQ2)}
 
 Cả 6 lỗi của Proposed đều là bác bỏ nhầm câu có nhãn \texttt{TRUE}, xuất hiện trong nhóm chương trình vòng lặp. Chẳng hạn, ở \path{loops/p0068.py}, câu mô tả yêu cầu đẳng thức giữa \texttt{m} và \texttt{a} phải sai khi \texttt{m < a}. Biểu thức ứng viên giữ đẳng thức \texttt{m == a} ở vế kết luận và bỏ mất phủ định. Trường hợp này minh họa vì sao kết quả kiểm chứng biểu thức còn phụ thuộc vào bước đối chiếu nghĩa.
 
@@ -92,5 +92,3 @@ Trong \path{arithmetic/p0016.py}, câu thứ ba mô tả rằng trước dòng 5
     \item \textbf{Nhãn tham chiếu.} CPython kiểm tra vị từ tham chiếu trên miền hữu hạn. Độ tin cậy của nhãn còn phụ thuộc vào cách diễn giải câu thành vị từ tham chiếu.
     \item \textbf{Cấu hình đối chứng.} ETF, ReFEree, G-Eval và SatLM được điều chỉnh cho bài toán chấm câu mô tả hành vi kèm quy ước khả đạt và dùng cùng mô hình MiniCPM. Phép so sánh đo hiệu quả toàn pipeline và chưa tách riêng hiệu quả từng khâu đối chiếu nghĩa, bất biến hoặc replay.
 \end{itemize}
-
-Tập câu, nhãn và đầu ra của bảy phương pháp được lưu ở \path{benchmarks/behavior_250/reachability/} và \path{benchmarks/behavior_250/reachability/satlm_250/}. Bảng \ref{tab:cot-behavior-comparison} lấy số đếm từ \path{scores.json} tương ứng. Phụ lục \ref{app:baselines_specification} trình bày cách chấm lại ngoại tuyến từ dữ liệu đã lưu. Thí nghiệm assert lịch sử được lưu trên nhánh \path{archive/assert-benchmark-250}.
