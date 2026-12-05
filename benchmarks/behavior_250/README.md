@@ -5,6 +5,8 @@ phương pháp chấm cùng 750 câu đã cố định. Nhãn tham chiếu đư�
 miền số nguyên từ −12 đến 12 cho mỗi tham số. Có 627 câu có nhãn TRUE hoặc FALSE
 được tính điểm và 123 câu có nhãn UNKNOWN được giữ trong dữ liệu.
 
+[Thí nghiệm với điều kiện khả đạt](reachability/README.md) giữ nguyên 750 câu và chấm trên 644 câu có nhãn xác định. Xem [so sánh SatLM với Proposed trên toàn bộ tập](reachability/satlm_250/README.md).
+
 | Thư mục | Nội dung |
 | --- | --- |
 | [`inputs/`](inputs/) | Câu mô tả gốc, theo ID trong [danh sách 250 chương trình](../../dataset_250/program_ids_250.json) |
