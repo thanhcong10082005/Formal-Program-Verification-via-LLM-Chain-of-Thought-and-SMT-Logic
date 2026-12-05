@@ -67,13 +67,19 @@ the fallback is safe.
 from __future__ import annotations
 
 import ast
-import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import z3
 
-from .structure import AssertSite, ProgramShape, StructureError, analyze, site_precondition
+from .structure import (
+    AssertSite,
+    ProgramShape,
+    StructureError,
+    analyze,
+    site_precondition,
+)
 from .symexec import Explorer, SymExecError, SymPath, coerce_bool, eval_expr
 
 VERDICT_VERIFIED = "VERIFIED"
@@ -188,6 +194,10 @@ def _body_paths(
     stmts: list[ast.stmt],
     env: dict[str, z3.ExprRef],
     acc: list[tuple[z3.BoolRef, dict[str, z3.ExprRef]]],
+    *,
+    condition: z3.BoolRef | None = None,
+    capture: Callable[[ast.stmt, z3.BoolRef, dict[str, z3.ExprRef]], None]
+    | None = None,
 ) -> None:
     """Enumerate every branch of a loop body.
 
@@ -195,21 +205,25 @@ def _body_paths(
     condition is the conjunction of the branch conditions that lead to that
     state, so it can be used directly as the guard of a Datalog rule.
     """
+    if condition is None:
+        condition = z3.BoolVal(True)
     if not stmts:
-        acc.append((z3.BoolVal(True), dict(env)))
+        acc.append((condition, dict(env)))
         return
 
     stmt, rest = stmts[0], stmts[1:]
+    if capture is not None:
+        capture(stmt, condition, env)
 
     if isinstance(stmt, ast.Pass):
-        _body_paths(rest, env, acc)
+        _body_paths(rest, env, acc, condition=condition, capture=capture)
 
     elif isinstance(stmt, ast.Assign):
         if len(stmt.targets) != 1 or not isinstance(stmt.targets[0], ast.Name):
             raise SymExecError("only single-name assignment targets are supported")
         new_env = dict(env)
         new_env[stmt.targets[0].id] = eval_expr(stmt.value, new_env)
-        _body_paths(rest, new_env, acc)
+        _body_paths(rest, new_env, acc, condition=condition, capture=capture)
 
     elif isinstance(stmt, ast.AugAssign):
         if not isinstance(stmt.target, ast.Name):
@@ -218,38 +232,40 @@ def _body_paths(
         new_env[stmt.target.id] = _augment(
             new_env[stmt.target.id], stmt.op, stmt.value, new_env
         )
-        _body_paths(rest, new_env, acc)
+        _body_paths(rest, new_env, acc, condition=condition, capture=capture)
 
     elif isinstance(stmt, ast.If):
-        cond = eval_expr(stmt.test, env)
-        branches = [(cond, stmt.body)]
-        if stmt.orelse:
-            branches.append((z3.Not(cond), stmt.orelse))
-        else:
-            # An ``if`` without an ``else`` has an implicit fall-through
-            # branch: when the test fails, the body is skipped and the
-            # state is unchanged. Omitting it would silently drop a path.
-            branches.append((z3.Not(cond), [ast.Pass()]))
+        test = coerce_bool(eval_expr(stmt.test, env))
+        for branch_cond, branch in ((test, stmt.body), (z3.Not(test), stmt.orelse)):
+            _body_paths(
+                branch + rest,
+                env,
+                acc,
+                condition=z3.And(condition, branch_cond),
+                capture=capture,
+            )
 
-        for branch_cond, branch in branches:
-            inner: list[tuple[z3.BoolRef, dict[str, z3.ExprRef]]] = []
-            _body_paths(branch, dict(env), inner)
-            for inner_cond, inner_env in inner:
-                tail: list[tuple[z3.BoolRef, dict[str, z3.ExprRef]]] = []
-                _body_paths(rest, inner_env, tail)
-                for tail_cond, tail_env in tail:
-                    acc.append(
-                        (z3.And(branch_cond, inner_cond, tail_cond), tail_env)
-                    )
+    elif isinstance(stmt, ast.Return):
+        return
+
+    elif isinstance(stmt, ast.Assert):
+        _body_paths(
+            rest,
+            env,
+            acc,
+            condition=z3.And(condition, coerce_bool(eval_expr(stmt.test, env))),
+            capture=capture,
+        )
 
     else:
         raise SymExecError(f"statement {type(stmt).__name__} is not supported")
 
 
-def _loop_written(loop: ast.While) -> set[str]:
+def _loop_written(loop: ast.While, *, body_only: bool = False) -> set[str]:
     """Return the names the loop body writes."""
     written: set[str] = set()
-    for node in ast.walk(loop):
+    roots = loop.body if body_only else [loop]
+    for node in (item for root in roots for item in ast.walk(root)):
         if isinstance(node, ast.Assign):
             for target in node.targets:
                 if isinstance(target, ast.Name):
@@ -310,29 +326,50 @@ def _suffix_sites(
             raise SymExecError(f"statement {type(stmt).__name__} is not supported")
 
 
-def _encode(shape: ProgramShape, tag: str) -> _Encoding:
+def _loop_prefix(
+    body: list[ast.stmt], loop: ast.While
+) -> list[tuple[ast.stmt, bool | None]] | None:
+    """Statements and enclosing if decisions on the path to the loop."""
+    prefix: list[tuple[ast.stmt, bool | None]] = []
+    for stmt in body:
+        if stmt is loop:
+            return prefix
+        if isinstance(stmt, ast.If):
+            for take_branch, branch in ((True, stmt.body), (False, stmt.orelse)):
+                nested = _loop_prefix(branch, loop)
+                if nested is not None:
+                    return [*prefix, (stmt, take_branch), *nested]
+        prefix.append((stmt, None))
+    return None
+
+
+def _encode(shape: ProgramShape, tag: str, *, loop_target: bool = False) -> _Encoding:
     """Build the Spacer encoding of one program."""
     func = shape.func
     params = shape.params
     param_symbols = {name: z3.Int(f"{tag}_p_{name}") for name in params}
 
     body = func.body
-    if shape.loop is None:
+    loop = shape.loop
+    if loop is None:
         raise ProverError("the program has no loop")
 
-    loop_index = next(
-        (i for i, s in enumerate(body) if isinstance(s, ast.While)), -1
-    )
-    if loop_index < 0:
-        raise ProverError("only a top-level loop is supported")
-    prefix = body[:loop_index]
-    loop = shape.loop
-    suffix = body[loop_index + 1:]
+    if loop_target:
+        prefix = _loop_prefix(body, loop)
+        if prefix is None:
+            raise ProverError("the path to the loop uses unsupported control flow")
+        suffix = []
+    else:
+        if loop not in body:
+            raise ProverError("only a top-level loop is supported")
+        loop_index = body.index(loop)
+        prefix = [(stmt, None) for stmt in body[:loop_index]]
+        suffix = body[loop_index + 1:]
 
     # --- the prologue ------------------------------------------------------
     env = dict(param_symbols)
     path = z3.BoolVal(True)
-    for stmt in prefix:
+    for stmt, take_branch in prefix:
         if isinstance(stmt, ast.Assign):
             if len(stmt.targets) != 1 or not isinstance(stmt.targets[0], ast.Name):
                 raise SymExecError("only single-name assignment targets are supported")
@@ -340,16 +377,22 @@ def _encode(shape: ProgramShape, tag: str) -> _Encoding:
         elif isinstance(stmt, ast.Pass):
             continue
         elif isinstance(stmt, ast.If):
+            test = coerce_bool(eval_expr(stmt.test, env))
+            if take_branch is not None:
+                path = z3.And(path, test if take_branch else z3.Not(test))
+                continue
             # An early-return guard: execution continues only when the
             # guard's test does *not* hold.
             if stmt.orelse or not all(isinstance(s, ast.Return) for s in stmt.body):
                 raise SymExecError("only return guards are supported")
-            path = z3.And(path, z3.Not(eval_expr(stmt.test, env)))
+            path = z3.And(path, z3.Not(test))
+        elif loop_target and isinstance(stmt, ast.Assert):
+            path = z3.And(path, coerce_bool(eval_expr(stmt.test, env)))
         else:
             raise SymExecError(f"statement {type(stmt).__name__} is not supported")
 
     # --- the loop's own variables -----------------------------------------
-    written = _loop_written(loop)
+    written = _loop_written(loop, body_only=loop_target)
     shadowed = written & set(params)
     if shadowed:
         # The loop rebinds a parameter. The relation carries the parameters
@@ -360,10 +403,12 @@ def _encode(shape: ProgramShape, tag: str) -> _Encoding:
             f"the loop rebinds the parameter(s) {sorted(shadowed)}"
         )
     live = sorted(
-        name for name in written if not name.startswith(JUNK_PREFIX)
+        name for name in written if loop_target or not name.startswith(JUNK_PREFIX)
     )
     if not live:
         raise ProverError("the loop writes no observable variable")
+    if loop_target and not set(live) <= env.keys():
+        raise ProverError("a loop-carried variable is uninitialized at entry")
 
     live_symbols = {name: z3.Int(f"{tag}_v_{name}") for name in live}
     entry = [env.get(name, z3.Int(f"{tag}_u_{name}")) for name in live]
@@ -393,11 +438,11 @@ def _encode(shape: ProgramShape, tag: str) -> _Encoding:
 
     # --- the transition rules ----------------------------------------------
     head_env = {**env, **live_symbols}
-    guard = eval_expr(loop.test, head_env)
+    guard = coerce_bool(eval_expr(loop.test, head_env))
 
     branches: list[tuple[z3.BoolRef, dict[str, z3.ExprRef]]] = []
     _body_paths(loop.body, dict(head_env), branches)
-    if not branches:
+    if not branches and not loop_target:
         raise ProverError("the loop body has no fall-through path")
 
     for index, (branch_cond, branch_env) in enumerate(branches):
@@ -429,7 +474,8 @@ def _encode(shape: ProgramShape, tag: str) -> _Encoding:
     pre_loop_env = dict(env)
 
     raw_sites: list[tuple[z3.BoolRef, dict[str, z3.ExprRef], ast.Assert]] = []
-    _suffix_sites(suffix, exit_env, z3.And(path, exit_guard), raw_sites)
+    if not loop_target:
+        _suffix_sites(suffix, exit_env, z3.And(path, exit_guard), raw_sites)
 
     by_node = {s.node: s for s in shape.sites}
     sites: list[_Site] = []
@@ -602,6 +648,175 @@ def _relation_args(encoding: _Encoding) -> list[z3.ExprRef]:
     ] + [encoding.live_symbols[name] for name in encoding.live]
 
 
+def prove_loop_target(
+    source: str,
+    target: ast.stmt,
+    claim: ast.expr,
+    *,
+    precondition: str | None = None,
+    timeout_ms: int = 1500,
+) -> ProofResult:
+    """Check a statement's pre-state over all iterations of a supported while loop."""
+    started = time.perf_counter()
+
+    def result(verdict, reason, witness=None):
+        return ProofResult(
+            verdict, reason, witness, elapsed=time.perf_counter() - started
+        )
+
+    try:
+        shape = analyze(source)
+        loop = shape.loop
+        if loop is None:
+            raise ProverError("no supported while loop was found")
+        prefix = _loop_prefix(shape.func.body, loop)
+        if prefix is None:
+            raise ProverError("the path to the loop uses unsupported control flow")
+        args = shape.func.args
+        if args.posonlyargs or args.kwonlyargs or args.vararg or args.kwarg:
+            raise ProverError("unsupported function parameters")
+        location = type(target), target.lineno, target.col_offset
+        body_nodes = (node for stmt in loop.body for node in ast.walk(stmt))
+        sites = [
+            stmt
+            for stmt in (loop, *body_nodes)
+            if isinstance(stmt, ast.stmt)
+            and (type(stmt), stmt.lineno, stmt.col_offset) == location
+        ]
+        if len(sites) != 1:
+            raise ProverError("the exact loop target was not found")
+        target_node = sites[0]
+        assumption_node = ast.parse(precondition or "True", mode="eval").body
+        roots = [
+            *(stmt.test if isinstance(stmt, ast.If) else stmt for stmt, _ in prefix),
+            loop.test,
+            *loop.body,
+            claim,
+            assumption_node,
+        ]
+        nodes = [node for root in roots for node in ast.walk(root)]
+        for node in nodes:
+            if isinstance(node, ast.Constant) and node.value is None:
+                raise ProverError("None-valued states are outside the integer model")
+            if isinstance(node, (ast.BinOp, ast.AugAssign)) and isinstance(
+                node.op, (ast.FloorDiv, ast.Mod)
+            ):
+                divisor = node.right if isinstance(node, ast.BinOp) else node.value
+                if (
+                    not isinstance(divisor, ast.Constant)
+                    or type(divisor.value) is not int
+                    or divisor.value <= 0
+                ):
+                    raise ProverError("division requires a positive integer divisor")
+
+        encoding = _encode(shape, "target", loop_target=True)
+        if any(
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id in encoding.head_env
+            for node in nodes
+        ):
+            raise ProverError("a callable name is shadowed by a local variable")
+        assumption = coerce_bool(eval_expr(assumption_node, encoding.param_symbols))
+        paths: list[tuple[z3.BoolRef, dict[str, z3.ExprRef]]] = []
+
+        def capture(stmt, condition, env):
+            if stmt is target_node:
+                paths.append((condition, env))
+
+        if target_node is loop:
+            paths.append((z3.BoolVal(True), encoding.head_env))
+        else:
+            _body_paths(
+                loop.body,
+                encoding.head_env,
+                [],
+                condition=encoding.guard,
+                capture=capture,
+            )
+
+        reaches = z3.Or(*(cond for cond, _ in paths))
+        violation = z3.Or(
+            *(
+                z3.And(cond, z3.Not(coerce_bool(eval_expr(claim, env))))
+                for cond, env in paths
+            )
+        )
+        head = encoding.relation(*_relation_args(encoding))
+        fixedpoint = encoding.fixedpoint
+        fixedpoint.set(timeout=timeout_ms)
+        reachable = fixedpoint.query(z3.And(head, assumption, reaches))
+        if reachable == z3.unsat:
+            return result(
+                VERDICT_UNREACHABLE, "Spacer proved the loop target unreachable"
+            )
+        if reachable != z3.sat:
+            return result(
+                VERDICT_INCONCLUSIVE, "Spacer could not establish target reachability"
+            )
+
+        # Lift the target property to the header and try it as a candidate
+        # invariant before asking Spacer to synthesize a stronger one.
+        solver = z3.Solver()
+        solver.set(timeout=timeout_ms)
+        solver.add(assumption, encoding.entry_condition)
+
+        def at_state(formula, env):
+            return z3.substitute(
+                formula,
+                *(
+                    (symbol, env[name])
+                    for name, symbol in encoding.live_symbols.items()
+                ),
+            )
+
+        if solver.check(at_state(violation, encoding.entry_env)) == z3.unsat and all(
+            solver.check(
+                z3.Not(violation), encoding.guard, cond, at_state(violation, env)
+            )
+            == z3.unsat
+            for cond, env in encoding.branches
+        ):
+            return result(
+                VERDICT_VERIFIED,
+                "induction proved the claim before every visit to the loop target",
+            )
+
+        invalid = fixedpoint.query(z3.And(head, assumption, violation))
+        if invalid == z3.unsat:
+            return result(
+                VERDICT_VERIFIED,
+                "Spacer proved the claim before every visit to the loop target",
+            )
+        if invalid == z3.sat:
+            witness = (
+                _extract_witness(fixedpoint, "target", encoding.params)
+                if encoding.params
+                else {}
+            )
+            if witness is not None and witness.keys() == set(encoding.params):
+                return result(
+                    VERDICT_COUNTEREXAMPLE,
+                    "Spacer found a violating loop visit",
+                    witness,
+                )
+        return result(
+            VERDICT_INCONCLUSIVE,
+            "the loop target proof did not produce a verdict with a usable witness",
+        )
+    except (
+        SyntaxError,
+        StructureError,
+        ProverError,
+        SymExecError,
+        z3.Z3Exception,
+    ) as exc:
+        return result(
+            VERDICT_INCONCLUSIVE,
+            f"loop target encoding or proof could not complete: {exc}",
+        )
+
+
 def _extract_witness(
     fixedpoint: z3.Fixedpoint, tag: str, params: list[str]
 ) -> dict[str, int] | None:
@@ -615,24 +830,19 @@ def _extract_witness(
         answer = fixedpoint.get_answer()
     except z3.Z3Exception:
         return None
-    text = answer.sexpr()
-    # The answer is a proof term such as
-    #   (mp ((_ hyper-res 0 0) (asserted ...) (q_Inv 0 0 0)) ...)
-    # The ground application of the relation carries the witness.
-    pattern = re.compile(rf"\({re.escape(tag)}_Inv\s+([^)]*)\)")
-    for raw in pattern.findall(text):
-        parts = [p.strip() for p in raw.split()]
-        if len(parts) < len(params):
+    pending = [answer]
+    seen = set()
+    while pending:
+        node = pending.pop()
+        if node.get_id() in seen or not z3.is_app(node):
             continue
-        values: dict[str, int] = {}
-        for name, part in zip(params, parts, strict=False):
-            try:
-                values[name] = int(part)
-            except ValueError:
-                values = {}
-                break
-        if values:
-            return values
+        seen.add(node.get_id())
+        children = node.children()
+        if node.decl().name() == f"{tag}_Inv" and len(children) >= len(params):
+            values = [z3.simplify(arg) for arg in children[:len(params)]]
+            if all(z3.is_int_value(value) for value in values):
+                return {name: value.as_long() for name, value in zip(params, values, strict=True)}
+        pending.extend(reversed(children))
     return None
 
 

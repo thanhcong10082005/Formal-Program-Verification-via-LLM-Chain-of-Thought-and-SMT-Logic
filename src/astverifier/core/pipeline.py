@@ -77,6 +77,7 @@ def run_pipeline(
     llm_error_message: str | None = None,
     enable_feedback: bool = True,
     enable_invariants: bool = True,
+    enable_loop_target_invariants: bool = True,
     feedback_loop=None,
     invariant_generator=None,
     precondition: str | None = None,
@@ -105,6 +106,7 @@ def run_pipeline(
             error instead of aborting the run.
         enable_feedback: Allow the retrospective feedback loop to run.
         enable_invariants: Allow the loop-invariant generator to run.
+        enable_loop_target_invariants: Prove claims at loop headers and body statements.
         feedback_loop: An explicit feedback loop instance.
         invariant_generator: An explicit invariant generator instance.
 
@@ -233,6 +235,7 @@ def run_pipeline(
                 cot_trace=cot_trace,
                 precondition=precondition,
                 feedback_on_asserts=feedback_on_asserts,
+                enable_loop_target_invariants=enable_invariants and enable_loop_target_invariants,
             )
         )
 
@@ -379,6 +382,15 @@ def _loops_in_function(
     # A loop that contains the anchor comes first in source order.
     loops.sort(key=lambda node: getattr(node, "lineno", 0))
     return loops
+
+
+def _anchor_within_loop(executor: TrustedSymbolicExecutor, claim: Claim) -> bool:
+    return any(
+        node is claim.anchor_node
+        for loop in ast.walk(executor.tree)
+        if isinstance(loop, (ast.While, ast.For))
+        for node in ast.walk(loop)
+    )
 
 
 def _loop_entry_state(
@@ -672,6 +684,7 @@ def _process_claim(
     cot_trace: str = "",
     precondition: str | None = None,
     feedback_on_asserts: bool = True,
+    enable_loop_target_invariants: bool = True,
 ) -> ClaimResult:
     """Run the target-specific reachability and validity queries for a claim."""
     reachability_list = list(reachabilities or [])
@@ -691,7 +704,8 @@ def _process_claim(
             reason="Expression could not be parsed to AST",
         )
 
-    if not reachability_list:
+    target_within_loop = _anchor_within_loop(executor, claim)
+    if not reachability_list and not (target_within_loop and enable_loop_target_invariants):
         return ClaimResult(
             claim_id=claim.claim_id,
             claim_text=claim.expr_source,
@@ -705,14 +719,13 @@ def _process_claim(
     reachable_paths = 0
 
     # --- Loop-invariant assistance ------------------------------------------
-    # A claim that lives under a loop cannot be settled by bounded unrolling
-    # alone: the executor marks the path incomplete, so the run would end as
-    # UNKNOWN_TIMEOUT.  When a loop invariant can be synthesized and verified
-    # by Z3, it is conjoined into the path relation so that the two-query
-    # protocol can reason over all iterations instead of a bounded prefix.
+    # The invariant route summarises loop exits. A claim anchored at a
+    # loop header or in its body needs coverage of each visit instead.
     invariant_verification: InvariantVerification | None = None
-    if invariant_generator is not None and any(
-        not item.complete for item in reachability_list
+    if (
+        invariant_generator is not None
+        and not target_within_loop
+        and any(not item.complete for item in reachability_list)
     ):
         reachability_list, invariant_verification = _invariant_assisted_paths(
             claim=claim,
@@ -795,6 +808,26 @@ def _process_claim(
                 feedback_on_asserts=feedback_on_asserts,
             )
 
+    if target_within_loop:
+        if enable_loop_target_invariants and isinstance(claim.anchor_node, ast.stmt):
+            invariant_result = _prove_loop_target_claim(
+                source,
+                claim,
+                anchor_info,
+                precondition=precondition,
+                do_replay=do_replay,
+            )
+            if invariant_result is not None:
+                return invariant_result
+        return ClaimResult(
+            claim_id=claim.claim_id,
+            claim_text=claim.expr_source,
+            status=StatusEnum.UNKNOWN_TIMEOUT,
+            anchor=anchor_info,
+            z3_stats={"reach_ms": reach_ms, "valid_ms": valid_ms},
+            reason="symbolic paths do not establish coverage of every visit to the loop target",
+        )
+
     if reachable_paths == 0:
         if any(not item.complete for item in reachability_list):
             return ClaimResult(
@@ -861,6 +894,40 @@ def _process_claim(
     )
 
 
+def _prove_loop_target_claim(source, claim, anchor_info, *, precondition, do_replay):
+    from ..shared.prover import VERDICT_INCONCLUSIVE, prove_loop_target
+
+    proof = prove_loop_target(
+        source, claim.anchor_node, claim.expr_node, precondition=precondition
+    )
+    if proof.verdict == VERDICT_INCONCLUSIVE:
+        return None
+    status = StatusEnum(proof.verdict)
+    counterexample = None
+    if status == StatusEnum.COUNTEREXAMPLE:
+        if proof.witness is None or not do_replay:
+            return None
+        replay = _replay_with_model(source, proof.witness, claim)
+        if not replay.success:
+            return None
+        counterexample = CounterexampleInfo(
+            z3_model=proof.witness,
+            replay_verdict=True,
+            replay_output=replay.output_repr,
+            replay_iteration_count=replay.failing_iteration_count,
+            replay_failing_state=replay.failing_variable_state,
+        )
+    return ClaimResult(
+        claim_id=claim.claim_id,
+        claim_text=claim.expr_source,
+        status=status,
+        anchor=anchor_info,
+        counterexample=counterexample,
+        z3_stats={"loop_proof_ms": proof.elapsed * 1000},
+        reason=proof.reason,
+    )
+
+
 def _counterexample_result(
     *,
     claim: Claim,
@@ -897,6 +964,8 @@ def _counterexample_result(
             and allow_feedback
             and feedback_loop is not None
             and claim.anchor is not None
+            and not _anchor_within_loop(executor, claim)
+            and all(path.complete for path in reachabilities)
         ):
             refined = _run_feedback_loop(
                 feedback_loop=feedback_loop,

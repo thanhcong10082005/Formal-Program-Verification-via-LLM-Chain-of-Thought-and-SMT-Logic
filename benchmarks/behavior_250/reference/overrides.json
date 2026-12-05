@@ -1,0 +1,140 @@
+{
+  "arithmetic/p0014.py": {
+    "3": {
+      "line": 6,
+      "expression": "(a + b) % 2 != 0 or 2 * med == a + b",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "arithmetic/p0022.py": {
+    "2": {
+      "line": 3,
+      "expression": "'d' not in _state and 7 * h >= h",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "conditionals/p0009.py": {
+    "2": {
+      "line": 7,
+      "expression": "(a <= b <= c) or (c <= b <= a)",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "conditionals/p0012.py": {
+    "1": {
+      "line": 5,
+      "expression": "(a < 0 and b > 0) or (a > 0 and b < 0)",
+      "note": "Manually normalized from the frozen sentence and original code."
+    },
+    "2": {
+      "line": 7,
+      "expression": "not ((a < 0 and b > 0) or (a > 0 and b < 0)) or opp == 1",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "conditionals/p0014.py": {
+    "1": {
+      "line": 3,
+      "expression": "m in (4,6,9,11) or m not in (4,6,9,11)",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "conditionals/p0015.py": {
+    "1": {
+      "line": 5,
+      "expression": "not (a == b == c) or 'cnt' not in _state",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "conditionals/p0026.py": {
+    "3": {
+      "line": 11,
+      "expression": "med != b or (a <= b <= c) or (c <= b <= a)",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "conditionals/p0038.py": {
+    "1": {
+      "line": 6,
+      "expression": "l1 <= r2 or 'ov' not in _state",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "loops/p0003.py": {
+    "3": {
+      "line": 7,
+      "expression": "i <= _initial_i",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "loops/p0053.py": {
+    "1": {
+      "line": 4,
+      "expression": "x == 1 or (x > 1 and (x & (x - 1)) == 0)",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "loops/p0068.py": {
+    "2": {
+      "line": 7,
+      "expression": "not (m < a) or m != a",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "loops/p0088.py": {
+    "3": {
+      "line": 8,
+      "expression": "n < 0 or y == n - n + x",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "loops/p0132.py": {
+    "2": {
+      "line": 7,
+      "expression": "not (m < a) or m != a",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "loops/p0146.py": {
+    "2": {
+      "line": 7,
+      "expression": "not (z <= y) or y != z",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "unreachable/p0002.py": {
+    "1": {
+      "line": 4,
+      "expression": "x >= y or y > x",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "unreachable/p0004.py": {
+    "3": {
+      "line": 4,
+      "expression": "not (y <= x) or y - x != 1",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "unreachable/p0019.py": {
+    "2": {
+      "line": 3,
+      "expression": "not (type(x) is int and -12 <= x <= 12) or not (x > 4 and x < 5)",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "unreachable/p0021.py": {
+    "3": {
+      "line": 3,
+      "expression": "x > 0 or 's' not in _state",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  },
+  "unreachable/p0026.py": {
+    "2": {
+      "line": 3,
+      "expression": "n % 3 == 0 or n % 9 != 6",
+      "note": "Manually normalized from the frozen sentence and original code."
+    }
+  }
+}

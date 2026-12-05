@@ -237,6 +237,7 @@ class OpenAICompatibleClient:
         seed: int | None = 42,
         max_tokens: int | None = 1024,
         reasoning_effort: str | None = None,
+        response_format: dict[str, str] | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -247,6 +248,7 @@ class OpenAICompatibleClient:
         self.seed = seed
         self.max_tokens = max_tokens
         self.reasoning_effort = reasoning_effort
+        self.response_format = response_format
         self._wait_for_attempt: Callable[[], None] | None = None
 
     def complete(
@@ -273,6 +275,8 @@ class OpenAICompatibleClient:
             payload["max_tokens"] = self.max_tokens
         if self.reasoning_effort:
             payload["reasoning_effort"] = self.reasoning_effort
+        if self.response_format is not None:
+            payload["response_format"] = self.response_format
 
         url = f"{self.base_url}/chat/completions"
         body = json.dumps(payload).encode("utf-8")

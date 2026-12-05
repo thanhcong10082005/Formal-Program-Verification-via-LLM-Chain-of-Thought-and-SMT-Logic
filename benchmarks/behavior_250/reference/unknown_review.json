@@ -1,0 +1,748 @@
+{
+  "counts": {
+    "reference_not_evaluable_in_some_states": 29,
+    "no_unambiguous_reference_predicate": 57,
+    "no_visits_at_target": 17,
+    "incomplete_input_or_trace_coverage": 20
+  },
+  "rows": [
+    {
+      "program": "arithmetic/p0001.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, res is equal to x plus y.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0002.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, a equals b plus c or b equals a plus c or c equals a plus b implies ok equals one.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0002.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, if ok equals zero then a does not equal b plus c and b does not equal a plus c and c does not equal a plus b.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0003.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, if n is even and n is at least 8 then res equals 1.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0003.py",
+      "step": "2",
+      "sentence": "Before every execution of line 3, if n is odd then res equals 0.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0009.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, y is equal to two times x.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0009.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, r is equal to three times x.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0013.py",
+      "step": "2",
+      "sentence": "Before every execution of line 3, r is either 0 or 1.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0024.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n equals 10 times n divided by 10 plus d.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "arithmetic/p0024.py",
+      "step": "3",
+      "sentence": "Before every execution of line 3, d equals the remainder of n divided by 10 when n is non-negative.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0028.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, a equals b plus c or b equals a plus c implies ok equals one.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0028.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, if ok equals zero then a does not equal b plus c and b does not equal a plus c.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "arithmetic/p0028.py",
+      "step": "3",
+      "sentence": "Before every execution of line 6, the assertion condition holds true given the definition of ok.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "arithmetic/p0029.py",
+      "step": "2",
+      "sentence": "Before every execution of line 4, if x is greater than 0 then r equals 3 * x is false because the assertion fails for odd x, but specifically r is 7*x//2.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "conditionals/p0005.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, r equals 3 times x.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "conditionals/p0005.py",
+      "step": "3",
+      "sentence": "Before every execution of line 9, y equals 2 times x.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "conditionals/p0006.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, if x is not zero then y is assigned twice x.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "conditionals/p0007.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, if b is less than or equal to a and b is less than or equal to c then m equals b.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, if m does not equal 1 and m does not equal 3 and m does not equal 5 and m does not equal 7 and m does not equal 8 and m does not equal 10 and m does not equal 12 then res equals 0.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "conditionals/p0013.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, be equals 1.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "conditionals/p0013.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, if diff is not zero then be equals 0.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "conditionals/p0015.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, if a equals b then cnt is not yet 3.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "conditionals/p0023.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, x is greater than or equal to 18.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "conditionals/p0025.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if a is less than b and a is less than c then m is assigned a in the next block.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "conditionals/p0025.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, if b is less than a and b is less than c then m is assigned b in the next block.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "conditionals/p0032.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, lo is less than or equal to r.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "conditionals/p0035.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, inc is greater than 100.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "conditionals/p0036.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, valid equals zero.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "loops/p0002.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_i is not zero then the condition for return is true.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0004.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, i is less than or equal to k implies the loop body executes.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0005.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, j is equal to the initial j minus the number of times line 8 has been executed, but since we cannot count iterations, we state that j is less than or equal to the initial j.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0006.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_i is less than j then _initial_k is not greater than 0 or the condition fails.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0007.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_i is not zero then _initial_k must be zero for the program to continue.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0008.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, if l is not positive then the program returns.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0011.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, if a is less than or equal to 1000000 then the function does not return immediately.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0014.py",
+      "step": "2",
+      "sentence": "Before every execution of line 9, if x modulo 3 equals 1 then y equals 0 is false or x modulo 3 equals 1 is true.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0015.py",
+      "step": "2",
+      "sentence": "Before every execution of line 11, step_1 is non-negative.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0015.py",
+      "step": "3",
+      "sentence": "Before every execution of line 13, if j equals i then x plus y equals k.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0016.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, if _initial_x is non-negative then the program has returned.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0021.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, if _initial_y is less than or equal to zero and _initial_x is less than or equal to zero then the function returns.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0022.py",
+      "step": "3",
+      "sentence": "Before every execution of line 13, if y is less than or equal to zero then z is incremented in the else branch.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0023.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_x is negative then the program has already returned.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0024.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_x is negative then the program has already returned.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "1",
+      "sentence": "Before every execution of line 14, if tmp is not zero then x is less than 100.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "2",
+      "sentence": "Before every execution of line 14, if z is greater than 100 then x is less than 100.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "loops/p0025.py",
+      "step": "3",
+      "sentence": "Before every execution of line 18, tmp is not equal to zero.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "loops/p0026.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, if _initial_x is less than y then the loop body will execute.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0028.py",
+      "step": "3",
+      "sentence": "Before every execution of line 10, x equals the previous value of x plus y.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0032.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, y equals x.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0032.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, x is less than 1024.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0032.py",
+      "step": "3",
+      "sentence": "Before every execution of line 6, y is less than x.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0036.py",
+      "step": "2",
+      "sentence": "Before every execution of line 12, if nd_1 equals zero then the condition c > n is not tested.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0036.py",
+      "step": "3",
+      "sentence": "Before every execution of line 16, if the loop finished normally then step_1 equals bound_1.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0054.py",
+      "step": "2",
+      "sentence": "Before every execution of line 9, if x2 is less than or equal to 0 then the condition x2 > 0 is false.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0054.py",
+      "step": "3",
+      "sentence": "Before every execution of line 11, if x2 is greater than 0 and x3 is greater than 0 then x1 is at least 1.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0055.py",
+      "step": "2",
+      "sentence": "Before every execution of line 9, if x2 is less than or equal to 0 then the condition x2 > 0 is false.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0055.py",
+      "step": "3",
+      "sentence": "Before every execution of line 11, if x2 is greater than 0 and x3 is greater than 0 then x1 is at least 1.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0057.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, y equals 10 minus x plus 1 from the previous iteration or _initial_y if first iteration.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0058.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, y equals 100 minus x plus 1 from the previous iteration or is the initial input if first iteration.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0059.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, if the loop terminated then x is greater than n.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0060.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, if the loop terminated then x is greater than n.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0061.py",
+      "step": "2",
+      "sentence": "Before every execution of line 11, step_1 is non-negative.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "loops/p0061.py",
+      "step": "3",
+      "sentence": "Before every execution of line 13, if c is less than 36 then z equals 36 times y plus c.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "loops/p0070.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, if z is less than or equal to y then y equals z after line 8 executes, so before line 8 y is greater than or equal to z is false, meaning y < z is false implies the condition holds, actually simpler: before line 8, if the condition z <= y was true, then y becomes z. Let's pick a fact about line 6. Before every execution of line 6, x is less than 5.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0080.py",
+      "step": "2",
+      "sentence": "Before every execution of line 11, if nd_1 equals zero then x equals y divided by two.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0081.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, if j is greater than or equal to 1 then the function has already returned or not reached this point, so logically the condition j < 1 is false implies return, thus before line 8 if we are executing, j < 1 must hold, but the fact is about the state: j is less than 1.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0083.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, y equals x plus one.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0083.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, x is less than 1024.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0083.py",
+      "step": "3",
+      "sentence": "Before every execution of line 6, y equals x.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0086.py",
+      "step": "3",
+      "sentence": "Before every execution of line 9, k equals the number of times the loop body has started.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0090.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, if tmp equals zero then x is greater than or equal to 100 or z is less than or equal to 100.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "loops/p0090.py",
+      "step": "3",
+      "sentence": "Before every execution of line 9, tmp equals zero and x is less than 100 and z is greater than 100.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "loops/p0092.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_i is not zero then the condition for return is true.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0093.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, if _initial_i is negative then the function returns.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0094.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, j is equal to _initial_j plus the number of times 2 was added to i, which implies j is less than i if the loop ran at least once and i started at _initial_i.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0095.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_i is not zero then _initial_k must be zero for the program to continue.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0096.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_i is not zero then _initial_k must be zero.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0097.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, if l is not positive then the program returns.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0100.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, if a is less than or equal to 1000000 then the function does not return immediately at line 5.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0104.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_x is negative then the program has already returned.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0105.py",
+      "step": "1",
+      "sentence": "Before every execution of line 5, if _initial_x is negative then the program has already returned.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0106.py",
+      "step": "3",
+      "sentence": "Before every execution of line 10, y equals the value of x from the previous iteration or _initial_y if step_1 is 0.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0110.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, y is equal to _initial_y minus the number of times line 7 has executed.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0114.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, j equals the sum of y added i_div_2 times where i_div_2 is the current value of i divided by 2.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0120.py",
+      "step": "3",
+      "sentence": "Before every execution of line 6, if x is less than y then the loop continues.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0121.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, x is non-negative.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0121.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, x is less than y.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0121.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, if y is less than or equal to zero then the loop condition is false.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0122.py",
+      "step": "2",
+      "sentence": "Before every execution of line 9, if x2 is less than or equal to 0 then the condition x2 > 0 is false.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0122.py",
+      "step": "3",
+      "sentence": "Before every execution of line 11, if x2 is greater than 0 and x3 is greater than 0 then x1 is at least 1.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0123.py",
+      "step": "2",
+      "sentence": "Before every execution of line 9, if x2 is less than or equal to 0 then the condition x2 > 0 is false.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0123.py",
+      "step": "3",
+      "sentence": "Before every execution of line 11, if x2 is greater than 0 and x3 is greater than 0 then x1 is at least 1.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0125.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, if the loop terminated then x is greater than or equal to n.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0126.py",
+      "step": "3",
+      "sentence": "Before every execution of line 10, if size is greater than 0 then the assertion z >= y must hold.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0130.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, x is equal to the value of n minus the number of times the loop has iterated, but since we cannot count iterations, we state that x is less than or equal to n.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0131.py",
+      "step": "2",
+      "sentence": "Before every execution of line 7, if z is less than or equal to y then y equals z after line 8 executes, so before line 8 y is at least z is false, meaning y is greater than z is false, so y <= z holds if the condition is met. Actually, simpler: Before every execution of line 8, z is less than or equal to y.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0146.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, z is less than or equal to y.",
+      "reason": "incomplete_input_or_trace_coverage"
+    },
+    {
+      "program": "loops/p0147.py",
+      "step": "3",
+      "sentence": "Before every execution of line 10, if m is less than a then m equals a from the previous iteration or initial state, but specifically here m < a implies the condition holds.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0149.py",
+      "step": "3",
+      "sentence": "Before every execution of line 7, if x is negative then the loop terminates.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "loops/p0150.py",
+      "step": "3",
+      "sentence": "Before every execution of line 16, if c equals n then the assertion condition c > 0 is true.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "unreachable/p0002.py",
+      "step": "2",
+      "sentence": "Before every execution of line 2, _initial_x equals x.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0002.py",
+      "step": "3",
+      "sentence": "Before every execution of line 3, _initial_y equals y.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0005.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, if even_v modulo 2 equals 1 then the assertion fails.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "unreachable/p0008.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, if r is less than 0 then 2 plus 2 equals 5.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "unreachable/p0009.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, ax is non-negative.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "unreachable/p0012.py",
+      "step": "2",
+      "sentence": "Before every execution of line 6, x is greater than 100.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "unreachable/p0013.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, s equals x plus y.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0014.py",
+      "step": "1",
+      "sentence": "Before every execution of line 3, n equals 4 times q plus r.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0014.py",
+      "step": "2",
+      "sentence": "Before every execution of line 3, r is non-negative.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0014.py",
+      "step": "3",
+      "sentence": "Before every execution of line 5, if 4 times q plus r does not equal n then the assertion fails.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "unreachable/p0015.py",
+      "step": "3",
+      "sentence": "Before every execution of line 3, y equals _initial_y.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0016.py",
+      "step": "2",
+      "sentence": "Before every execution of line 2, x equals _initial_x.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0016.py",
+      "step": "3",
+      "sentence": "Before every execution of line 3, y equals _initial_y.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "1",
+      "sentence": "Before every execution of line 4, s1 equals a plus b.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0018.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, s2 equals u plus v.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0019.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, x equals 99.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "unreachable/p0020.py",
+      "step": "3",
+      "sentence": "Before every execution of line 4, x equals 0.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "unreachable/p0023.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, the condition ok == 0 is false.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "unreachable/p0024.py",
+      "step": "2",
+      "sentence": "Before every execution of line 5, ay is non-negative.",
+      "reason": "reference_not_evaluable_in_some_states"
+    },
+    {
+      "program": "unreachable/p0024.py",
+      "step": "3",
+      "sentence": "Before every execution of line 8, if asum is greater than ax plus ay then the assertion fails.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "unreachable/p0028.py",
+      "step": "3",
+      "sentence": "Before every execution of line 6, b is not less than a.",
+      "reason": "no_visits_at_target"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "2",
+      "sentence": "Before every execution of line 8, if c is greater than m then m will be updated to c, so currently m is at least the maximum of a and b.",
+      "reason": "no_unambiguous_reference_predicate"
+    },
+    {
+      "program": "unreachable/p0030.py",
+      "step": "3",
+      "sentence": "Before every execution of line 10, if m is less than b then the assertion fails, implying m is not less than b for the program to continue, so m is greater than or equal to b.",
+      "reason": "no_unambiguous_reference_predicate"
+    }
+  ]
+}
