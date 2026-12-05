@@ -1,0 +1,154 @@
+{
+  "previous": {
+    "mode": "3 paired sentences and predicates",
+    "programs_completed": 14,
+    "candidate_rows": 42,
+    "aligned": {
+      "True": 27,
+      "None": 7,
+      "False": 8
+    }
+  },
+  "current": {
+    "mode": "frozen natural narrative, then variable extraction",
+    "programs_completed": 15,
+    "candidate_rows": 77,
+    "passed_extraction_gate": 18,
+    "aligned": {
+      "None": 60,
+      "True": 17
+    }
+  },
+  "warning": "Different generated content, extraction gates, numbers of claims and completed programs. Raw accuracy ratios are not a matched comparison of LLM reasoning quality. Inconclusive extraction is not an LLM factual error.",
+  "by_program": {
+    "unreachable/p0001.py": {
+      "candidate_extractions": 4,
+      "passed_extraction_gate": 1,
+      "aligned": {
+        "None": 3,
+        "True": 1
+      },
+      "omissions": 1
+    },
+    "unreachable/p0003.py": {
+      "candidate_extractions": 2,
+      "passed_extraction_gate": 2,
+      "aligned": {
+        "True": 2
+      },
+      "omissions": 1
+    },
+    "unreachable/p0005.py": {
+      "candidate_extractions": 3,
+      "passed_extraction_gate": 2,
+      "aligned": {
+        "None": 1,
+        "True": 2
+      },
+      "omissions": 1
+    },
+    "unreachable/p0007.py": {
+      "candidate_extractions": 4,
+      "passed_extraction_gate": 1,
+      "aligned": {
+        "None": 3,
+        "True": 1
+      },
+      "omissions": 1
+    },
+    "unreachable/p0009.py": {
+      "candidate_extractions": 5,
+      "passed_extraction_gate": 2,
+      "aligned": {
+        "None": 3,
+        "True": 2
+      },
+      "omissions": 1
+    },
+    "unreachable/p0012.py": {
+      "candidate_extractions": 10,
+      "passed_extraction_gate": 1,
+      "aligned": {
+        "None": 9,
+        "True": 1
+      },
+      "omissions": 0
+    },
+    "unreachable/p0015.py": {
+      "candidate_extractions": 4,
+      "passed_extraction_gate": 1,
+      "aligned": {
+        "None": 3,
+        "True": 1
+      },
+      "omissions": 1
+    },
+    "unreachable/p0018.py": {
+      "candidate_extractions": 5,
+      "passed_extraction_gate": 3,
+      "aligned": {
+        "None": 3,
+        "True": 2
+      },
+      "omissions": 0
+    },
+    "unreachable/p0023.py": {
+      "candidate_extractions": 6,
+      "passed_extraction_gate": 2,
+      "aligned": {
+        "None": 4,
+        "True": 2
+      },
+      "omissions": 0
+    },
+    "unreachable/p0030.py": {
+      "candidate_extractions": 5,
+      "passed_extraction_gate": 3,
+      "aligned": {
+        "True": 3,
+        "None": 2
+      },
+      "omissions": 1
+    },
+    "arithmetic/p0026.py": {
+      "candidate_extractions": 5,
+      "passed_extraction_gate": 0,
+      "aligned": {
+        "None": 5
+      },
+      "omissions": 2
+    },
+    "conditionals/p0011.py": {
+      "candidate_extractions": 4,
+      "passed_extraction_gate": 0,
+      "aligned": {
+        "None": 4
+      },
+      "omissions": 2
+    },
+    "conditionals/p0018.py": {
+      "candidate_extractions": 8,
+      "passed_extraction_gate": 0,
+      "aligned": {
+        "None": 8
+      },
+      "omissions": 1
+    },
+    "loops/p0029.py": {
+      "candidate_extractions": 5,
+      "passed_extraction_gate": 0,
+      "aligned": {
+        "None": 5
+      },
+      "omissions": 1
+    },
+    "loops/p0080.py": {
+      "candidate_extractions": 7,
+      "passed_extraction_gate": 0,
+      "aligned": {
+        "None": 7
+      },
+      "omissions": 2
+    }
+  }
+}

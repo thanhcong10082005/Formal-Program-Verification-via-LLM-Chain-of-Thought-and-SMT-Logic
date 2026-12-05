@@ -1,0 +1,158 @@
+{
+  "protocol": "narrative_cot_v1",
+  "program": "unreachable/p0001.py",
+  "source_sha256": "744f84adf8df8a09fcc88ee76da547c84d224a03628819ee126cb0e452d0c8ef",
+  "stages": {
+    "narrative": {
+      "data": "When reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.",
+      "attempts": [
+        {
+          "prompt": "Explain how this Python program works for integer inputs in [-12,12],\nas if you were reading and checking the code for another developer. Relate the\nexplanation to the relevant line numbers, follow variable values through branches\nand loops, and explain which parts can or cannot execute and why when relevant.\nWrite a natural, connected explanation in prose. Do not output a list of claims,\nverification expressions, labels, or JSON. There is no required number of facts\nor sentences. Keep the explanation focused on this program, about 150-300 words.\n\nNumbered program:\n1: def main(_initial_a):\n2:     a = _initial_a\n3:     if a > 10 and a < 5:\n4:         assert 1 == 0",
+          "raw": "When reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.",
+          "tokens_in": 184,
+          "tokens_out": 245
+        }
+      ]
+    },
+    "extraction": {
+      "data": {
+        "claims": [
+          {
+            "source_quote": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+            "text": "At line 3, the condition (a > 10 and a < 5) is evaluated.",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "a > 10 and a < 5"
+          },
+          {
+            "source_quote": "this boolean expression will always evaluate to `False`",
+            "text": "At line 3, the expression (a > 10 and a < 5) is always False.",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "False"
+          },
+          {
+            "source_quote": "the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute",
+            "text": "Line 4 is unreachable.",
+            "kind": "UNREACHABLE",
+            "line": 4,
+            "expression": "False"
+          },
+          {
+            "source_quote": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+            "text": "At line 2, a is assigned the value of _initial_a.",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "a == _initial_a"
+          }
+        ],
+        "omissions": [
+          {
+            "source_quote": "Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once",
+            "reason": "The explanation restricts the domain to [-12, 12] for this specific claim, but the code itself does not restrict input to this range. Representing this as a general STATE claim about the code would be inaccurate without the domain constraint, and the prompt asks to extract assertions from the explanation. However, the core logical impossibility is captured in the 'always False' claim. The specific range mention is a supporting detail for the general claim."
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "prompt": "Extract independently checkable factual assertions from the frozen\ncode explanation below. Do not solve the program, correct the explanation, or add\nanything it does not explicitly assert. Its assertions may be false. Extract a\nvariable number of atomic claims, not a fixed number. Avoid duplicate meanings.\nEach claim must retain its conditions, quantifiers and timing, with a verbatim\nsource_quote that is an EXACT contiguous substring of the explanation.\n\nA claim is either:\n- STATE: a fact about variable values immediately BEFORE an executable statement\n  at line L, on EVERY visit to L. Use only names already assigned there. A fact\n  described AFTER an assignment can be anchored before a later statement only\n  if its timing and branch conditions are preserved. Preserve conditional facts\n  as implications. Do not silently assert a branch guard on every visit to its\n  if/while line, or omit the final while condition test.\n- UNREACHABLE: the explanation EXPLICITLY says a particular line or statement\n  cannot execute. Anchor that dead statement itself, expression \"False\".\n  A guard being false does not by itself authorize inventing a dead-line claim.\n\nDo not weaken a transition, return-value or temporal claim into an inequivalent\nstate claim. Put claims that cannot be represented faithfully into omissions,\nwith their source_quote and reason. Claims about what a condition tests are not\nclaims that the condition always holds. Use the code ONLY to locate the stated\nprogram point, identify variables, and preserve timing, never to repair a fact.\nThe normalized text must state the complete meaning of the atomic assertion.\nReturn ONLY valid JSON:\n{\"claims\":[{\"source_quote\":\"exact excerpt\", \"text\":\"normalized meaning\",\n\"kind\":\"STATE\", \"line\":5, \"expression\":\"x >= 0\"}],\n\"omissions\":[{\"source_quote\":\"exact excerpt\", \"reason\":\"why not representable\"}]}.\n\nUse plain Python Boolean expressions over integer variables and constants, with comparisons, and/or/not, arithmetic, abs/min/max; no implies token, membership, lists or sets. For implication use (not C) or P. Preserve strictness and guards. Return null if unsupported or ambiguous.\nNumbered program:\n1: def main(_initial_a):\n2:     a = _initial_a\n3:     if a > 10 and a < 5:\n4:         assert 1 == 0\nFROZEN EXPLANATION:\nWhen reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.",
+          "raw": "```json\n{\n  \"claims\": [\n    {\n      \"source_quote\": \"The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.\",\n      \"text\": \"At line 3, the condition (a > 10 and a < 5) is evaluated.\",\n      \"kind\": \"STATE\",\n      \"line\": 3,\n      \"expression\": \"a > 10 and a < 5\"\n    },\n    {\n      \"source_quote\": \"this boolean expression will always evaluate to `False`\",\n      \"text\": \"At line 3, the expression (a > 10 and a < 5) is always False.\",\n      \"kind\": \"STATE\",\n      \"line\": 3,\n      \"expression\": \"False\"\n    },\n    {\n      \"source_quote\": \"the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute\",\n      \"text\": \"Line 4 is unreachable.\",\n      \"kind\": \"UNREACHABLE\",\n      \"line\": 4,\n      \"expression\": \"False\"\n    },\n    {\n      \"source_quote\": \"The variable `a` is simply assigned the value of `_initial_a` at line 2\",\n      \"text\": \"At line 2, a is assigned the value of _initial_a.\",\n      \"kind\": \"STATE\",\n      \"line\": 2,\n      \"expression\": \"a == _initial_a\"\n    }\n  ],\n  \"omissions\": [\n    {\n      \"source_quote\": \"Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once\",\n      \"reason\": \"The explanation restricts the domain to [-12, 12] for this specific claim, but the code itself does not restrict input to this range. Representing this as a general STATE claim about the code would be inaccurate without the domain constraint, and the prompt asks to extract assertions from the explanation. However, the core logical impossibility is captured in the 'always False' claim. The specific range mention is a supporting detail for the general claim.\"\n    }\n  ]\n}\n```",
+          "tokens_in": 771,
+          "tokens_out": 515
+        }
+      ]
+    },
+    "audit": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states the condition requires a to be simultaneously > 10 and < 5. The candidate normalizes this to the evaluation of that condition at line 3. The meaning is preserved."
+          },
+          "2": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states the boolean expression will always evaluate to False. The candidate captures this state assertion at line 3. The logic holds."
+          },
+          "3": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states the code block containing line 4 'will never execute'. The candidate marks line 4 as unreachable. The explanation provides the explicit basis for unreachableability."
+          },
+          "4": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states 'a is simply assigned the value of _initial_a at line 2'. The candidate normalizes this to the state a == _initial_a at line 2. This matches the assignment semantics described."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_a):\n2:     a = _initial_a\n3:     if a > 10 and a < 5:\n4:         assert 1 == 0\nFROZEN EXPLANATION:\nWhen reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.\nCANDIDATES:\n{\"1\": {\"sentence\": \"The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.\", \"normalized_text\": \"At line 3, the condition (a > 10 and a < 5) is evaluated.\", \"kind\": \"STATE\", \"line\": 3, \"expression\": \"a > 10 and a < 5\", \"extracted_candidate\": {\"source_quote\": \"The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.\", \"text\": \"At line 3, the condition (a > 10 and a < 5) is evaluated.\", \"kind\": \"STATE\", \"line\": 3, \"expression\": \"a > 10 and a < 5\"}}, \"2\": {\"sentence\": \"this boolean expression will always evaluate to `False`\", \"normalized_text\": \"At line 3, the expression (a > 10 and a < 5) is always False.\", \"kind\": \"STATE\", \"line\": 3, \"expression\": \"False\", \"extracted_candidate\": {\"source_quote\": \"this boolean expression will always evaluate to `False`\", \"text\": \"At line 3, the expression (a > 10 and a < 5) is always False.\", \"kind\": \"STATE\", \"line\": 3, \"expression\": \"False\"}}, \"3\": {\"sentence\": \"the code block indented beneath it\\u2014containing the assertion `assert 1 == 0` at line 4\\u2014will never execute\", \"normalized_text\": \"Line 4 is unreachable.\", \"kind\": \"UNREACHABLE\", \"line\": 4, \"expression\": \"False\", \"extracted_candidate\": {\"source_quote\": \"the code block indented beneath it\\u2014containing the assertion `assert 1 == 0` at line 4\\u2014will never execute\", \"text\": \"Line 4 is unreachable.\", \"kind\": \"UNREACHABLE\", \"line\": 4, \"expression\": \"False\"}}, \"4\": {\"sentence\": \"The variable `a` is simply assigned the value of `_initial_a` at line 2\", \"normalized_text\": \"At line 2, a is assigned the value of _initial_a.\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"a == _initial_a\", \"extracted_candidate\": {\"source_quote\": \"The variable `a` is simply assigned the value of `_initial_a` at line 2\", \"text\": \"At line 2, a is assigned the value of _initial_a.\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"a == _initial_a\"}}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation explicitly states the condition requires a to be simultaneously > 10 and < 5. The candidate normalizes this to the evaluation of that condition at line 3. The meaning is preserved.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states the boolean expression will always evaluate to False. The candidate captures this state assertion at line 3. The logic holds.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"The explanation explicitly states the code block containing line 4 'will never execute'. The candidate marks line 4 as unreachable. The explanation provides the explicit basis for unreachableability.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states 'a is simply assigned the value of _initial_a at line 2'. The candidate normalizes this to the state a == _initial_a at line 2. This matches the assignment semantics described.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1225,
+          "tokens_out": 409
+        }
+      ]
+    },
+    "audit_v2": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the logical requirement of the condition (a > 10 AND a < 5), stating what it 'requires'. It does not assert that the condition is TRUE at line 3. In fact, the explanation states the expression evaluates to False. The canonical meaning claims the expression is TRUE, which contradicts the explanation's core claim that it is impossible/False. Furthermore, 'requires... to be' is a description of the predicate's semantics, not an assertion of its truth value at the program point."
+          },
+          "2": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote states 'this boolean expression will always evaluate to `False`'. The canonical meaning is 'Immediately before EVERY execution of line 3, the Boolean expression (False) is TRUE'. This is a direct semantic match: if the expression evaluates to False always, then the proposition 'the expression is False' is always true. Note: The canonical meaning phrasing '(False) is TRUE' is awkward but logically corresponds to the assertion that the value is the constant False. The explanation explicitly supports that the expression's value is False at every check."
+          },
+          "3": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states the code block at line 4 'will never execute'. The canonical meaning is 'Line 4 is never executed'. The explanation explicitly links the impossibility of the guard to the non-execution of line 4, satisfying the explicit_unreachable condition."
+          },
+          "4": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states 'The variable `a` is simply assigned the value of `_initial_a` at line 2'. This describes the action happening AT line 2. The canonical meaning claims that IMMEDIATELY BEFORE EVERY execution of line 2, `a == _initial_a` is true. This is incorrect timing. Before line 2 executes, `a` has not yet been assigned `_initial_a` (it might be undefined or hold a previous value). The assignment happens *at* line 2, so the equality holds *after* line 2, not before. The source text does not make a claim about the state *before* line 2."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nThe ONLY candidate meaning is canonical_meaning, generated directly from the\nactual expression sent to Z3. Do not substitute a nicer natural-language\nparaphrase for that expression. Compare meanings on arbitrary integer states\nat the program point, without assuming the code makes either assertion true.\nExamples of INVALID extractions:\n- \"the program tests g\" does NOT assert that g is true at every visit;\n- \"g always evaluates to False\" means not(g), NEVER the constant False;\n- \"after x = n + 1, x equals n + 1\" is not a claim before that assignment;\n- \"this guard is always false\" does not say the guard LINE is unreachable.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_a):\n2:     a = _initial_a\n3:     if a > 10 and a < 5:\n4:         assert 1 == 0\nFROZEN EXPLANATION:\nWhen reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.\nCANDIDATES:\n{\"1\": {\"source_quote\": \"The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.\", \"kind\": \"STATE\", \"line\": 3, \"expression\": \"a > 10 and a < 5\", \"canonical_meaning\": \"Immediately before EVERY execution of line 3, the Boolean expression (a > 10 and a < 5) is TRUE.\"}, \"2\": {\"source_quote\": \"this boolean expression will always evaluate to `False`\", \"kind\": \"STATE\", \"line\": 3, \"expression\": \"False\", \"canonical_meaning\": \"Immediately before EVERY execution of line 3, the Boolean expression (False) is TRUE.\"}, \"3\": {\"source_quote\": \"the code block indented beneath it\\u2014containing the assertion `assert 1 == 0` at line 4\\u2014will never execute\", \"kind\": \"UNREACHABLE\", \"line\": 4, \"expression\": \"False\", \"canonical_meaning\": \"Line 4 is never executed.\"}, \"4\": {\"source_quote\": \"The variable `a` is simply assigned the value of `_initial_a` at line 2\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"a == _initial_a\", \"canonical_meaning\": \"Immediately before EVERY execution of line 2, the Boolean expression (a == _initial_a) is TRUE.\"}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote describes the logical requirement of the condition (a > 10 AND a < 5), stating what it 'requires'. It does not assert that the condition is TRUE at line 3. In fact, the explanation states the expression evaluates to False. The canonical meaning claims the expression is TRUE, which contradicts the explanation's core claim that it is impossible/False. Furthermore, 'requires... to be' is a description of the predicate's semantics, not an assertion of its truth value at the program point.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote states 'this boolean expression will always evaluate to `False`'. The canonical meaning is 'Immediately before EVERY execution of line 3, the Boolean expression (False) is TRUE'. This is a direct semantic match: if the expression evaluates to False always, then the proposition 'the expression is False' is always true. Note: The canonical meaning phrasing '(False) is TRUE' is awkward but logically corresponds to the assertion that the value is the constant False. The explanation explicitly supports that the expression's value is False at every check.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"The source quote explicitly states the code block at line 4 'will never execute'. The canonical meaning is 'Line 4 is never executed'. The explanation explicitly links the impossibility of the guard to the non-execution of line 4, satisfying the explicit_unreachable condition.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote states 'The variable `a` is simply assigned the value of `_initial_a` at line 2'. This describes the action happening AT line 2. The canonical meaning claims that IMMEDIATELY BEFORE EVERY execution of line 2, `a == _initial_a` is true. This is incorrect timing. Before line 2 executes, `a` has not yet been assigned `_initial_a` (it might be undefined or hold a previous value). The assignment happens *at* line 2, so the equality holds *after* line 2, not before. The source text does not make a claim about the state *before* line 2.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1074,
+          "tokens_out": 673
+        }
+      ]
+    }
+  }
+}

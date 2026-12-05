@@ -1,0 +1,115 @@
+{
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "input_domain": [
+    -12,
+    12
+  ],
+  "programs_completed": 15,
+  "programs_attempted": 15,
+  "errors": {},
+  "claims": 77,
+  "counting_unit": "extracted candidates including rejected extractions",
+  "kinds": {
+    "STATE": 65,
+    "UNREACHABLE": 12
+  },
+  "aligned": {
+    "None": 60,
+    "True": 17
+  },
+  "alignment_by_kind": {
+    "STATE": {
+      "None": 57,
+      "True": 8
+    },
+    "UNREACHABLE": {
+      "True": 9,
+      "None": 3
+    }
+  },
+  "solver_statuses": {
+    "None": 59,
+    "UNREACHABLE": 9,
+    "VERIFIED": 8,
+    "UNSUPPORTED": 1
+  },
+  "unreachable_claims": {
+    "extracted_candidates": 12,
+    "rejected_extractions": 3,
+    "total": 9,
+    "correct_by_exhaustive_oracle": 9,
+    "incorrect_by_exhaustive_oracle": 0,
+    "inconclusive_oracle": 0,
+    "solver_oracle_disagreements": []
+  },
+  "oracle_runs": {
+    "unreachable/p0001.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0003.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0005.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0007.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0009.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0012.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0015.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0018.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0023.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "unreachable/p0030.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0
+    },
+    "arithmetic/p0026.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "conditionals/p0011.py": {
+      "inputs_checked": 25,
+      "incomplete_inputs": 0
+    },
+    "conditionals/p0018.py": {
+      "inputs_checked": 15625,
+      "incomplete_inputs": 0
+    },
+    "loops/p0029.py": {
+      "inputs_checked": 1,
+      "incomplete_inputs": 0
+    },
+    "loops/p0080.py": {
+      "inputs_checked": 625,
+      "incomplete_inputs": 0
+    }
+  },
+  "extraction_audit": {
+    "False": 59,
+    "True": 18
+  },
+  "passed_extraction_gate": 18,
+  "omitted_assertions": 15,
+  "state_claims_at_dead_lines": [],
+  "oracle_scope": "Reachability only, independently traced over all inputs; state predicate truth and English translation are not independently labelled."
+}

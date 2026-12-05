@@ -1,0 +1,186 @@
+{
+  "protocol": "narrative_cot_v1",
+  "program": "conditionals/p0018.py",
+  "source_sha256": "06f9cb81f559b3e319706ad03f4933f8b93ec0ed124b35c6836abf06a8eb72d1",
+  "stages": {
+    "narrative": {
+      "data": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+      "attempts": [
+        {
+          "prompt": "Explain how this Python program works for integer inputs in [-12,12],\nas if you were reading and checking the code for another developer. Relate the\nexplanation to the relevant line numbers, follow variable values through branches\nand loops, and explain which parts can or cannot execute and why when relevant.\nWrite a natural, connected explanation in prose. Do not output a list of claims,\nverification expressions, labels, or JSON. There is no required number of facts\nor sentences. Keep the explanation focused on this program, about 150-300 words.\n\nNumbered program:\n1: def main(_initial_a, _initial_b, _initial_c):\n2:     a = _initial_a\n3:     b = _initial_b\n4:     c = _initial_c\n5:     m = a\n6:     if b > m:\n7:         m = b\n8:     if c > m:\n9:         m = c\n10:     assert m >= a and m >= b and m >= c and (m == a or m == b or m == c)",
+          "raw": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+          "tokens_in": 254,
+          "tokens_out": 339
+        }
+      ]
+    },
+    "extraction": {
+      "data": {
+        "claims": [
+          {
+            "source_quote": "variable `m` is initialized to the value of `a`",
+            "text": "At line 5, immediately after execution, m equals a",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "m == a"
+          },
+          {
+            "source_quote": "On line 6, the program checks if `b` is greater than the current value of `m`",
+            "text": "At line 6, the condition b > m is evaluated",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "b > m"
+          },
+          {
+            "source_quote": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+            "text": "If b > m is true at line 6, then after line 7 executes, m equals b",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "(b > m) implies (m == b)"
+          },
+          {
+            "source_quote": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+            "text": "If b > m is false at line 6, then after line 7 (skipped), m remains unchanged from before line 6",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "(not (b > m)) implies (m == a)"
+          },
+          {
+            "source_quote": "on line 8, the program checks if `c` is greater than the current `m`",
+            "text": "At line 8, the condition c > m is evaluated",
+            "kind": "STATE",
+            "line": 8,
+            "expression": "c > m"
+          },
+          {
+            "source_quote": "If true, line 9 executes, updating `m` to the value of `c`",
+            "text": "If c > m is true at line 8, then after line 9 executes, m equals c",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(c > m) implies (m == c)"
+          },
+          {
+            "source_quote": "If false, this block is also skipped",
+            "text": "If c > m is false at line 8, then after line 9 (skipped), m remains unchanged from before line 8",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(not (c > m)) implies (m == m)"
+          },
+          {
+            "source_quote": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+            "text": "At line 10, the assertion m >= a and m >= b and m >= c and (m == a or m == b or m == c) holds",
+            "kind": "STATE",
+            "line": 10,
+            "expression": "m >= a and m >= b and m >= c and (m == a or m == b or m == c)"
+          }
+        ],
+        "omissions": [
+          {
+            "source_quote": "For any integer inputs in the range [-12, 12], this assertion will always pass",
+            "reason": "This is a claim about a specific input range and runtime behavior that cannot be represented as a static state assertion at a specific line without quantifying over all possible inputs, which exceeds the allowed expression format."
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "prompt": "Extract independently checkable factual assertions from the frozen\ncode explanation below. Do not solve the program, correct the explanation, or add\nanything it does not explicitly assert. Its assertions may be false. Extract a\nvariable number of atomic claims, not a fixed number. Avoid duplicate meanings.\nEach claim must retain its conditions, quantifiers and timing, with a verbatim\nsource_quote that is an EXACT contiguous substring of the explanation.\n\nA claim is either:\n- STATE: a fact about variable values immediately BEFORE an executable statement\n  at line L, on EVERY visit to L. Use only names already assigned there. A fact\n  described AFTER an assignment can be anchored before a later statement only\n  if its timing and branch conditions are preserved. Preserve conditional facts\n  as implications. Do not silently assert a branch guard on every visit to its\n  if/while line, or omit the final while condition test.\n- UNREACHABLE: the explanation EXPLICITLY says a particular line or statement\n  cannot execute. Anchor that dead statement itself, expression \"False\".\n  A guard being false does not by itself authorize inventing a dead-line claim.\n\nDo not weaken a transition, return-value or temporal claim into an inequivalent\nstate claim. Put claims that cannot be represented faithfully into omissions,\nwith their source_quote and reason. Claims about what a condition tests are not\nclaims that the condition always holds. Use the code ONLY to locate the stated\nprogram point, identify variables, and preserve timing, never to repair a fact.\nThe normalized text must state the complete meaning of the atomic assertion.\nReturn ONLY valid JSON:\n{\"claims\":[{\"source_quote\":\"exact excerpt\", \"text\":\"normalized meaning\",\n\"kind\":\"STATE\", \"line\":5, \"expression\":\"x >= 0\"}],\n\"omissions\":[{\"source_quote\":\"exact excerpt\", \"reason\":\"why not representable\"}]}.\n\nUse plain Python Boolean expressions over integer variables and constants, with comparisons, and/or/not, arithmetic, abs/min/max; no implies token, membership, lists or sets. For implication use (not C) or P. Preserve strictness and guards. Return null if unsupported or ambiguous.\nNumbered program:\n1: def main(_initial_a, _initial_b, _initial_c):\n2:     a = _initial_a\n3:     b = _initial_b\n4:     c = _initial_c\n5:     m = a\n6:     if b > m:\n7:         m = b\n8:     if c > m:\n9:         m = c\n10:     assert m >= a and m >= b and m >= c and (m == a or m == b or m == c)\nFROZEN EXPLANATION:\nThis program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+          "raw": "```json\n{\n  \"claims\": [\n    {\n      \"source_quote\": \"variable `m` is initialized to the value of `a`\",\n      \"text\": \"At line 5, immediately after execution, m equals a\",\n      \"kind\": \"STATE\",\n      \"line\": 5,\n      \"expression\": \"m == a\"\n    },\n    {\n      \"source_quote\": \"On line 6, the program checks if `b` is greater than the current value of `m`\",\n      \"text\": \"At line 6, the condition b > m is evaluated\",\n      \"kind\": \"STATE\",\n      \"line\": 6,\n      \"expression\": \"b > m\"\n    },\n    {\n      \"source_quote\": \"If this condition is true, line 7 executes, updating `m` to hold the value of `b`\",\n      \"text\": \"If b > m is true at line 6, then after line 7 executes, m equals b\",\n      \"kind\": \"STATE\",\n      \"line\": 7,\n      \"expression\": \"(b > m) implies (m == b)\"\n    },\n    {\n      \"source_quote\": \"If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value\",\n      \"text\": \"If b > m is false at line 6, then after line 7 (skipped), m remains unchanged from before line 6\",\n      \"kind\": \"STATE\",\n      \"line\": 7,\n      \"expression\": \"(not (b > m)) implies (m == a)\"\n    },\n    {\n      \"source_quote\": \"on line 8, the program checks if `c` is greater than the current `m`\",\n      \"text\": \"At line 8, the condition c > m is evaluated\",\n      \"kind\": \"STATE\",\n      \"line\": 8,\n      \"expression\": \"c > m\"\n    },\n    {\n      \"source_quote\": \"If true, line 9 executes, updating `m` to the value of `c`\",\n      \"text\": \"If c > m is true at line 8, then after line 9 executes, m equals c\",\n      \"kind\": \"STATE\",\n      \"line\": 9,\n      \"expression\": \"(c > m) implies (m == c)\"\n    },\n    {\n      \"source_quote\": \"If false, this block is also skipped\",\n      \"text\": \"If c > m is false at line 8, then after line 9 (skipped), m remains unchanged from before line 8\",\n      \"kind\": \"STATE\",\n      \"line\": 9,\n      \"expression\": \"(not (c > m)) implies (m == m)\"\n    },\n    {\n      \"source_quote\": \"line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them\",\n      \"text\": \"At line 10, the assertion m >= a and m >= b and m >= c and (m == a or m == b or m == c) holds\",\n      \"kind\": \"STATE\",\n      \"line\": 10,\n      \"expression\": \"m >= a and m >= b and m >= c and (m == a or m == b or m == c)\"\n    }\n  ],\n  \"omissions\": [\n    {\n      \"source_quote\": \"For any integer inputs in the range [-12, 12], this assertion will always pass\",\n      \"reason\": \"This is a claim about a specific input range and runtime behavior that cannot be represented as a static state assertion at a specific line without quantifying over all possible inputs, which exceeds the allowed expression format.\"\n    }\n  ]\n}\n```",
+          "tokens_in": 935,
+          "tokens_out": 880
+        }
+      ]
+    },
+    "audit": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states 'm is initialized to the value of a' on line 5. The candidate interprets this as 'At line 5, immediately after execution, m equals a'. This matches the semantic meaning of initialization. Although the STATE definition usually implies 'before execution', the normalized text explicitly clarifies 'immediately after execution', which aligns with the 'initialized to' description. The extraction preserves the full meaning."
+          },
+          "2": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states 'On line 6, the program checks if b is greater than the current value of m'. The candidate normalizes this to 'At line 6, the condition b > m is evaluated'. This is a direct and accurate extraction of the check operation described."
+          },
+          "5": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states 'on line 8, the program checks if c is greater than the current m'. The candidate normalizes this to 'At line 8, the condition c > m is evaluated'. This accurately reflects the conditional check described in the text."
+          },
+          "8": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states line 10 contains an assertion checking 'm is greater than or equal to a, b, and c, and that m is exactly equal to one of them'. The candidate correctly extracts this logical conjunction as the state at line 10. The normalization preserves the full scope and polarity of the assertion."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_a, _initial_b, _initial_c):\n2:     a = _initial_a\n3:     b = _initial_b\n4:     c = _initial_c\n5:     m = a\n6:     if b > m:\n7:         m = b\n8:     if c > m:\n9:         m = c\n10:     assert m >= a and m >= b and m >= c and (m == a or m == b or m == c)\nFROZEN EXPLANATION:\nThis program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.\nCANDIDATES:\n{\"1\": {\"sentence\": \"variable `m` is initialized to the value of `a`\", \"normalized_text\": \"At line 5, immediately after execution, m equals a\", \"kind\": \"STATE\", \"line\": 5, \"expression\": \"m == a\", \"extracted_candidate\": {\"source_quote\": \"variable `m` is initialized to the value of `a`\", \"text\": \"At line 5, immediately after execution, m equals a\", \"kind\": \"STATE\", \"line\": 5, \"expression\": \"m == a\"}}, \"2\": {\"sentence\": \"On line 6, the program checks if `b` is greater than the current value of `m`\", \"normalized_text\": \"At line 6, the condition b > m is evaluated\", \"kind\": \"STATE\", \"line\": 6, \"expression\": \"b > m\", \"extracted_candidate\": {\"source_quote\": \"On line 6, the program checks if `b` is greater than the current value of `m`\", \"text\": \"At line 6, the condition b > m is evaluated\", \"kind\": \"STATE\", \"line\": 6, \"expression\": \"b > m\"}}, \"5\": {\"sentence\": \"on line 8, the program checks if `c` is greater than the current `m`\", \"normalized_text\": \"At line 8, the condition c > m is evaluated\", \"kind\": \"STATE\", \"line\": 8, \"expression\": \"c > m\", \"extracted_candidate\": {\"source_quote\": \"on line 8, the program checks if `c` is greater than the current `m`\", \"text\": \"At line 8, the condition c > m is evaluated\", \"kind\": \"STATE\", \"line\": 8, \"expression\": \"c > m\"}}, \"8\": {\"sentence\": \"line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them\", \"normalized_text\": \"At line 10, the assertion m >= a and m >= b and m >= c and (m == a or m == b or m == c) holds\", \"kind\": \"STATE\", \"line\": 10, \"expression\": \"m >= a and m >= b and m >= c and (m == a or m == b or m == c)\", \"extracted_candidate\": {\"source_quote\": \"line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them\", \"text\": \"At line 10, the assertion m >= a and m >= b and m >= c and (m == a or m == b or m == c) holds\", \"kind\": \"STATE\", \"line\": 10, \"expression\": \"m >= a and m >= b and m >= c and (m == a or m == b or m == c)\"}}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states 'm is initialized to the value of a' on line 5. The candidate interprets this as 'At line 5, immediately after execution, m equals a'. This matches the semantic meaning of initialization. Although the STATE definition usually implies 'before execution', the normalized text explicitly clarifies 'immediately after execution', which aligns with the 'initialized to' description. The extraction preserves the full meaning.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states 'On line 6, the program checks if b is greater than the current value of m'. The candidate normalizes this to 'At line 6, the condition b > m is evaluated'. This is a direct and accurate extraction of the check operation described.\"\n    },\n    \"5\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states 'on line 8, the program checks if c is greater than the current m'. The candidate normalizes this to 'At line 8, the condition c > m is evaluated'. This accurately reflects the conditional check described in the text.\"\n    },\n    \"8\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states line 10 contains an assertion checking 'm is greater than or equal to a, b, and c, and that m is exactly equal to one of them'. The candidate correctly extracts this logical conjunction as the state at line 10. The normalization preserves the full scope and polarity of the assertion.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1443,
+          "tokens_out": 521
+        }
+      ]
+    },
+    "audit_v2": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states m is initialized to a (happening AT line 5), but the canonical meaning claims (m == a) is true IMMEDIATELY BEFORE every execution of line 5. Before line 5 executes, m has not yet been assigned a, so (m == a) is not necessarily true. The timing and condition do not match."
+          },
+          "2": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote says the program 'checks if b > m', which describes the evaluation of the guard. The canonical meaning claims (b > m) is TRUE immediately before every execution of line 6. This is incorrect; the guard is evaluated, but it is not always true (it can be false). The candidate asserts the guard's truth value rather than its evaluation."
+          },
+          "5": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Similar to candidate 2, the source quote describes checking a condition (c > m). The canonical meaning incorrectly asserts that (c > m) is TRUE immediately before every execution of line 8. The condition is tested, but it is not invariably true."
+          },
+          "8": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the assertion's content (what it checks). The canonical meaning claims this expression is TRUE immediately BEFORE every execution of line 10. However, an assertion is a check performed AT the line. More critically, the explanation states the assertion 'will always pass', implying it holds after the logic, but the canonical meaning places the truth requirement before execution. In formal verification, 'assert P' means P must hold at that point, but the extraction 'Immediately before... P is TRUE' is semantically distinct from the act of asserting. Furthermore, the explanation's claim about the range [-12, 12] is a specific constraint not present in the general code logic, and the canonical meaning drops the context that this is a verification step. The most direct error is that the canonical meaning treats the assertion's expression as a pre-condition state property for 'every execution', whereas the code only executes line 10 once per function call, and the 'state' interpretation is misaligned with the 'assertion' action described."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nThe ONLY candidate meaning is canonical_meaning, generated directly from the\nactual expression sent to Z3. Do not substitute a nicer natural-language\nparaphrase for that expression. Compare meanings on arbitrary integer states\nat the program point, without assuming the code makes either assertion true.\nExamples of INVALID extractions:\n- \"the program tests g\" does NOT assert that g is true at every visit;\n- \"g always evaluates to False\" means not(g), NEVER the constant False;\n- \"after x = n + 1, x equals n + 1\" is not a claim before that assignment;\n- \"this guard is always false\" does not say the guard LINE is unreachable.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_a, _initial_b, _initial_c):\n2:     a = _initial_a\n3:     b = _initial_b\n4:     c = _initial_c\n5:     m = a\n6:     if b > m:\n7:         m = b\n8:     if c > m:\n9:         m = c\n10:     assert m >= a and m >= b and m >= c and (m == a or m == b or m == c)\nFROZEN EXPLANATION:\nThis program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.\nCANDIDATES:\n{\"1\": {\"source_quote\": \"variable `m` is initialized to the value of `a`\", \"kind\": \"STATE\", \"line\": 5, \"expression\": \"m == a\", \"canonical_meaning\": \"Immediately before EVERY execution of line 5, the Boolean expression (m == a) is TRUE.\"}, \"2\": {\"source_quote\": \"On line 6, the program checks if `b` is greater than the current value of `m`\", \"kind\": \"STATE\", \"line\": 6, \"expression\": \"b > m\", \"canonical_meaning\": \"Immediately before EVERY execution of line 6, the Boolean expression (b > m) is TRUE.\"}, \"5\": {\"source_quote\": \"on line 8, the program checks if `c` is greater than the current `m`\", \"kind\": \"STATE\", \"line\": 8, \"expression\": \"c > m\", \"canonical_meaning\": \"Immediately before EVERY execution of line 8, the Boolean expression (c > m) is TRUE.\"}, \"8\": {\"source_quote\": \"line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them\", \"kind\": \"STATE\", \"line\": 10, \"expression\": \"m >= a and m >= b and m >= c and (m == a or m == b or m == c)\", \"canonical_meaning\": \"Immediately before EVERY execution of line 10, the Boolean expression (m >= a and m >= b and m >= c and (m == a or m == b or m == c)) is TRUE.\"}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote states m is initialized to a (happening AT line 5), but the canonical meaning claims (m == a) is true IMMEDIATELY BEFORE every execution of line 5. Before line 5 executes, m has not yet been assigned a, so (m == a) is not necessarily true. The timing and condition do not match.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote says the program 'checks if b > m', which describes the evaluation of the guard. The canonical meaning claims (b > m) is TRUE immediately before every execution of line 6. This is incorrect; the guard is evaluated, but it is not always true (it can be false). The candidate asserts the guard's truth value rather than its evaluation.\"\n    },\n    \"5\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Similar to candidate 2, the source quote describes checking a condition (c > m). The canonical meaning incorrectly asserts that (c > m) is TRUE immediately before every execution of line 8. The condition is tested, but it is not invariably true.\"\n    },\n    \"8\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote describes the assertion's content (what it checks). The canonical meaning claims this expression is TRUE immediately BEFORE every execution of line 10. However, an assertion is a check performed AT the line. More critically, the explanation states the assertion 'will always pass', implying it holds after the logic, but the canonical meaning places the truth requirement before execution. In formal verification, 'assert P' means P must hold at that point, but the extraction 'Immediately before... P is TRUE' is semantically distinct from the act of asserting. Furthermore, the explanation's claim about the range [-12, 12] is a specific constraint not present in the general code logic, and the canonical meaning drops the context that this is a verification step. The most direct error is that the canonical meaning treats the assertion's expression as a pre-condition state property for 'every execution', whereas the code only executes line 10 once per function call, and the 'state' interpretation is misaligned with the 'assertion' action described.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1285,
+          "tokens_out": 674
+        }
+      ]
+    }
+  }
+}

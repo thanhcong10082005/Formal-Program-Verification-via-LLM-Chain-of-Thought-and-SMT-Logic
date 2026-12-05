@@ -1,0 +1,2413 @@
+{
+  "protocol": "narrative_cot_v1",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "rpm": 30.0,
+  "input_domain": [
+    -12,
+    12
+  ],
+  "generation_mode": "frozen_narrative_then_extraction",
+  "loop_target_invariants": true,
+  "alignment_mode": "strict_extraction_audit",
+  "extraction_audit_stage": "audit_v2",
+  "programs": {
+    "unreachable/p0001.py": {
+      "program": "unreachable/p0001.py",
+      "narrative": "When reviewing this function, I notice that the core logic relies on a conditional statement at line 3 that is logically impossible to satisfy. The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5. Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once, this boolean expression will always evaluate to `False`.\n\nBecause the condition at line 3 is never true, the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute. This means the program will never trigger an AssertionError, regardless of whether the input `_initial_a` is -12, 0, or 12. The variable `a` is simply assigned the value of `_initial_a` at line 2 and then effectively ignored since the control flow does not enter the `if` branch. Consequently, for any integer input within the specified range, the function completes silently without performing any further operations or raising errors. It acts as a no-op for this specific input domain.",
+      "narrative_sha256": "ec3d434710d3e7e456eb84b3d465fdfe78608a37ccab817b54bf5bb83a72cd81",
+      "rows": {
+        "1": {
+          "sentence": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+          "normalized_text": "At line 3, the condition (a > 10 and a < 5) is evaluated.",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "a > 10 and a < 5",
+          "extracted_candidate": {
+            "source_quote": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+            "text": "At line 3, the condition (a > 10 and a < 5) is evaluated.",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "a > 10 and a < 5"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the logical requirement of the condition (a > 10 AND a < 5), stating what it 'requires'. It does not assert that the condition is TRUE at line 3. In fact, the explanation states the expression evaluates to False. The canonical meaning claims the expression is TRUE, which contradicts the explanation's core claim that it is impossible/False. Furthermore, 'requires... to be' is a description of the predicate's semantics, not an assertion of its truth value at the program point."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "this boolean expression will always evaluate to `False`",
+          "normalized_text": "At line 3, the expression (a > 10 and a < 5) is always False.",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "this boolean expression will always evaluate to `False`",
+            "text": "At line 3, the expression (a > 10 and a < 5) is always False.",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "False"
+          },
+          "unsupported_reason": "The quoted falsity of a condition/expression cannot be encoded as the constant False",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote states 'this boolean expression will always evaluate to `False`'. The canonical meaning is 'Immediately before EVERY execution of line 3, the Boolean expression (False) is TRUE'. This is a direct semantic match: if the expression evaluates to False always, then the proposition 'the expression is False' is always true. Note: The canonical meaning phrasing '(False) is TRUE' is awkward but logically corresponds to the assertion that the value is the constant False. The explanation explicitly supports that the expression's value is False at every check."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute",
+          "normalized_text": "Line 4 is unreachable.",
+          "kind": "UNREACHABLE",
+          "line": 4,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute",
+            "text": "Line 4 is unreachable.",
+            "kind": "UNREACHABLE",
+            "line": 4,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states the code block at line 4 'will never execute'. The canonical meaning is 'Line 4 is never executed'. The explanation explicitly links the impossibility of the guard to the non-execution of line 4, satisfying the explicit_unreachable condition."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L4:C8#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        },
+        "4": {
+          "sentence": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+          "normalized_text": "At line 2, a is assigned the value of _initial_a.",
+          "kind": "STATE",
+          "line": 2,
+          "expression": "a == _initial_a",
+          "extracted_candidate": {
+            "source_quote": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+            "text": "At line 2, a is assigned the value of _initial_a.",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "a == _initial_a"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states 'The variable `a` is simply assigned the value of `_initial_a` at line 2'. This describes the action happening AT line 2. The canonical meaning claims that IMMEDIATELY BEFORE EVERY execution of line 2, `a == _initial_a` is true. This is incorrect timing. Before line 2 executes, `a` has not yet been assigned `_initial_a` (it might be undefined or hold a previous value). The assignment happens *at* line 2, so the equality holds *after* line 2, not before. The source text does not make a claim about the state *before* line 2."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "Since no real number, and specifically no integer in the range [-12, 12], can meet both criteria at once",
+          "reason": "The explanation restricts the domain to [-12, 12] for this specific claim, but the code itself does not restrict input to this range. Representing this as a general STATE claim about the code would be inaccurate without the domain constraint, and the prompt asks to extract assertions from the explanation. However, the core logical impossibility is captured in the 'always False' claim. The specific range mention is a supporting detail for the general claim."
+        }
+      ]
+    },
+    "unreachable/p0003.py": {
+      "program": "unreachable/p0003.py",
+      "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, assigning them to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic resides in the conditional statement on line 5, which checks if `a` is strictly less than `b`, `b` is strictly less than `c`, and `c` is less than or equal to `a`.\n\nFor any integer inputs, this condition `a < b and b < c and c <= a` is logically impossible to satisfy. If `a < b` and `b < c` are true, then by transitivity, `a < c` must be true. However, the third part of the condition requires `c <= a`, which contradicts `a < c`. Therefore, the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input.\n\nSince the condition on line 5 always evaluates to `False` for integers in the range [-12, 12] (or any other integers), the program simply completes the function definition and returns without triggering the assertion error. The assertion is effectively dead code in this context because the prerequisite condition cannot be met. There are no loops or other branches, so the execution flow is straightforward: assign values, evaluate the impossible condition, and exit.",
+      "narrative_sha256": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+      "rows": {
+        "1": {
+          "sentence": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+          "normalized_text": "Before line 5, a equals _initial_a, b equals _initial_b, and c equals _initial_c",
+          "kind": "STATE",
+          "line": 5,
+          "expression": "a == _initial_a and b == _initial_b and c == _initial_c",
+          "extracted_candidate": {
+            "source_quote": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+            "text": "Before line 5, a equals _initial_a, b equals _initial_b, and c equals _initial_c",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "a == _initial_a and b == _initial_b and c == _initial_c"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states that variables a, b, c are assigned from _initial_a, _initial_b, _initial_c on lines 2-4. Since there are no modifications to a, b, c between lines 4 and 5, the state immediately before line 5 holds a == _initial_a and b == _initial_b and c == _initial_c. The candidate's canonical meaning matches this atomic assertion."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "a == _initial_a and b == _initial_b and c == _initial_c",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L5:C4#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.6396250575780869,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+          "normalized_text": "Line 6 is unreachable",
+          "kind": "UNREACHABLE",
+          "line": 6,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+            "text": "Line 6 is unreachable",
+            "kind": "UNREACHABLE",
+            "line": 6,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states 'the body of the `if` statement on line 6 ... can never execute'. This directly supports the UNREACHABLE claim for line 6. The canonical meaning 'Line 6 is never executed' matches the source quote's assertion of impossibility."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L6:C8#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "Since the condition on line 5 always evaluates to `False` for integers in the range [-12, 12]",
+          "reason": "The explanation restricts this claim to a specific range [-12, 12], but the general logical impossibility claim applies to all integers. Representing the range-specific state claim 'condition is False' at line 5 requires assuming the input range constraint which is a specific instance of the general logic, but the prompt asks to extract assertions. The assertion that the condition is False for ALL integers is covered by the UNREACHABLE claim. A STATE claim at line 5 saying 'condition is False' is technically true based on the explanation's logic, but the explanation ties the 'always False' property to the range [-12, 12] explicitly in one sentence and general integers in another. To be precise and avoid ambiguity about whether the 'always False' state applies to the specific range mention or the general case, and since the UNREACHABLE claim captures the consequence, we omit the redundant STATE claim for the condition value itself to avoid potential misinterpretation of the range constraint vs general logic."
+        }
+      ]
+    },
+    "unreachable/p0005.py": {
+      "program": "unreachable/p0005.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_k`. On line 2, this input is assigned to the variable `k`. Line 3 calculates `even_v` by multiplying `k` by 2, effectively ensuring `even_v` is always an even number regardless of the input value within the specified range of [-12, 12].\n\nThe critical logic occurs in the `if` statement on line 4, which checks whether `even_v` is odd by evaluating `even_v % 2 == 1`. Since `even_v` is constructed as `2 * k`, it is mathematically guaranteed to be even for any integer `k`. Consequently, the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs. Because this condition is never met, the code block inside the `if` statement—specifically the `assert 0 == 1` on line 5—will never execute. This assertion, if reached, would raise an `AssertionError` because 0 does not equal 1, but the program structure prevents this from happening. Therefore, for any integer input between -12 and 12, the function completes successfully without errors, simply computing and storing the even double of the input in `even_v` before implicitly returning `None`.",
+      "narrative_sha256": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+      "rows": {
+        "1": {
+          "sentence": "Line 3 calculates `even_v` by multiplying `k` by 2",
+          "normalized_text": "At line 3, after the assignment, even_v equals 2 * k",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "even_v == 2 * k",
+          "extracted_candidate": {
+            "source_quote": "Line 3 calculates `even_v` by multiplying `k` by 2",
+            "text": "At line 3, after the assignment, even_v equals 2 * k",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "even_v == 2 * k"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the calculation *on* line 3 (assignment), whereas the canonical meaning asserts the equality holds *immediately before* line 3 executes. Before line 3, `even_v` is undefined or holds a previous value, so `even_v == 2 * k` is not necessarily true. The explanation context 'Line 3 calculates...' implies the result after execution, not the state before."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+          "normalized_text": "At line 4, before the if statement check, the condition even_v % 2 == 1 is False",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "(even_v % 2 == 1) == False",
+          "extracted_candidate": {
+            "source_quote": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+            "text": "At line 4, before the if statement check, the condition even_v % 2 == 1 is False",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "(even_v % 2 == 1) == False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote states the condition `even_v % 2 == 1` 'will always evaluate to `False`'. This matches the canonical meaning that immediately before every execution of line 4, the expression `((even_v % 2 == 1) == False)` is true. The explanation explicitly links this to 'all valid integer inputs' and the construction of `even_v`."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "(even_v % 2 == 1) == False",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L4:C4#0"
+              ],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 3.1346669420599937,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "the `assert 0 == 1` on line 5—will never execute",
+          "normalized_text": "Line 5 is unreachable",
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the `assert 0 == 1` on line 5—will never execute",
+            "text": "Line 5 is unreachable",
+            "kind": "UNREACHABLE",
+            "line": 5,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states the assert 'will never execute'. The canonical meaning is 'Line 5 is never executed'. The explanation explicitly states 'the code block inside the if statement... will never execute' and 'prevents this from happening', satisfying the explicit_unreachable condition."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "within the specified range of [-12, 12]",
+          "reason": "The explanation restricts the domain to [-12, 12] but the code does not enforce this; representing this as a state claim at a specific line would require anchoring a precondition not present in the code structure itself, and the prompt asks to extract assertions from the explanation. However, since the claim 'even_v is always even' is derived from '2*k', the range restriction is an external constraint mentioned in the explanation. A state claim 'if -12 <= k <= 12 then even_v % 2 == 0' is technically representable but the explanation asserts the condition is *always* false for *all* valid integer inputs, implying the range is just context. The most direct factual assertion is the mathematical one. The range constraint is a condition on the input, not a state of the program variables at a line. It is ambiguous whether 'valid integer inputs' refers to the code's domain or the explanation's domain. To be safe and avoid adding conditions not in the code, we omit the range-specific implication as it's a meta-constraint on the input rather than a program state."
+        }
+      ]
+    },
+    "unreachable/p0007.py": {
+      "program": "unreachable/p0007.py",
+      "narrative": "Looking at this code, I see a function `main` that takes an initial integer input. On line 2, it assigns this input to variable `n`. Line 3 calculates `r` as `n % 5`, which is the remainder when `n` is divided by 5. In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.\n\nThis means the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5. Consequently, the code block inside this `if` statement, specifically the `assert r < 0` on line 5, will never execute. Since the condition is impossible to satisfy, the assertion is unreachable code.\n\nFor any integer input in the range [-12, 12], the program will simply calculate `n % 5` and store it in `r`, then finish execution without entering the `if` block or triggering the assertion. The logic seems flawed or incomplete, as the assertion checks for a negative `r`, but `r` can never be negative or greater than or equal to 5 in this context. The program effectively does nothing but compute a modulo operation and exit, regardless of the input value within the specified range.",
+      "narrative_sha256": "e7d8ca7b8fa8dde58f4f54f9bc4875d491bc72178a3590b2093ce35910915074",
+      "rows": {
+        "1": {
+          "sentence": "Line 3 calculates `r` as `n % 5`",
+          "normalized_text": "At line 3, r is assigned the value of n % 5",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "r == n % 5",
+          "extracted_candidate": {
+            "source_quote": "Line 3 calculates `r` as `n % 5`",
+            "text": "At line 3, r is assigned the value of n % 5",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "r == n % 5"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the calculation happening ON line 3. The canonical meaning claims the expression holds IMMEDIATELY BEFORE every execution of line 3. Before line 3 executes, r is undefined or holds a previous value, so r == n % 5 is not true. The timing is incorrect."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.",
+          "normalized_text": "For any integer input, after line 3, r is in the range [0, 4]",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "0 <= r <= 4",
+          "extracted_candidate": {
+            "source_quote": "In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.",
+            "text": "For any integer input, after line 3, r is in the range [0, 4]",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "0 <= r <= 4"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states that r will be in [0, 4] as a result of the modulo operation (implying AFTER line 3). The canonical meaning claims this holds IMMEDIATELY BEFORE every execution of line 3. Before line 3, r has not yet been assigned the modulo result, so the range constraint does not hold."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+          "normalized_text": "At line 4, the condition r >= 5 is always false",
+          "kind": "UNREACHABLE",
+          "line": 4,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+            "text": "At line 4, the condition r >= 5 is always false",
+            "kind": "UNREACHABLE",
+            "line": 4,
+            "expression": "False"
+          },
+          "unsupported_reason": "No explicit dead-statement wording; a false guard does not imply its line is dead",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source explicitly states the condition 'can never be true', leading to the conclusion that the block is unreachable. The candidate interprets this as Line 4 being never executed. The explanation explicitly supports the unreachable claim."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "the `assert r < 0` on line 5, will never execute",
+          "normalized_text": "Line 5 is unreachable code",
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the `assert r < 0` on line 5, will never execute",
+            "text": "Line 5 is unreachable code",
+            "kind": "UNREACHABLE",
+            "line": 5,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source explicitly states the assert 'will never execute'. The candidate interprets this as Line 5 being never executed. The explanation explicitly supports the unreachable claim."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "For any integer input in the range [-12, 12], the program will simply calculate `n % 5` and store it in `r`, then finish execution without entering the `if` block or triggering the assertion.",
+          "reason": "The explanation restricts this behavior to a specific input range [-12, 12], but the general state claim about r being in [0, 4] holds for all integers. The specific range limitation makes it a conditional claim that is partially covered by the general modulo property, but the explicit range constraint is not a universal state fact for all inputs."
+        }
+      ]
+    },
+    "unreachable/p0009.py": {
+      "program": "unreachable/p0009.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_x`. It begins by assigning this input to a local variable `x` on line 2. The code then checks if `x` is negative on line 3. If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4. Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6. At this point, `ax` holds the non-negative absolute value of the input.\n\nNext, the program evaluates a second condition on line 7: `if ax < 0`. Since `ax` is guaranteed to be non-negative (either `-x` where `x` was negative, or `x` itself where `x` was non-negative), this condition will never be true for any valid integer input. Consequently, the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute. The assertion `assert ax == -1` would only trigger if `ax` were negative, which contradicts the logic established in the previous `if-else` block. Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion, as the branch containing it is logically impossible to reach.",
+      "narrative_sha256": "3d741947e7f3384f572655a83012132704063c1386c1d94c2dc9ef8b06bc2809",
+      "rows": {
+        "1": {
+          "sentence": "It begins by assigning this input to a local variable `x` on line 2.",
+          "normalized_text": "At line 2, immediately before the assignment, x is unassigned; immediately after the assignment on line 2, x equals _initial_x.",
+          "kind": "STATE",
+          "line": 2,
+          "expression": "x == _initial_x",
+          "extracted_candidate": {
+            "source_quote": "It begins by assigning this input to a local variable `x` on line 2.",
+            "text": "At line 2, immediately before the assignment, x is unassigned; immediately after the assignment on line 2, x equals _initial_x.",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "x == _initial_x"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": null,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the assignment action on line 2. The canonical meaning claims the equality (x == _initial_x) holds IMMEDIATELY BEFORE execution of line 2. Before line 2 executes, x is undefined (or holds a previous value), so x == _initial_x is not necessarily true. The quote implies the result AFTER the assignment, not the state BEFORE."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+          "normalized_text": "If the condition x < 0 holds at line 3, then at line 4, ax is assigned the value -x.",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "ax == -x",
+          "extracted_candidate": {
+            "source_quote": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+            "text": "If the condition x < 0 holds at line 3, then at line 4, ax is assigned the value -x.",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "ax == -x"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": null,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the assignment action on line 4 (storing -x in ax). The canonical meaning claims (ax == -x) holds IMMEDIATELY BEFORE execution of line 4. Before line 4 executes, ax has not yet been assigned -x in this branch, so the equality does not hold. The quote describes the post-condition, not the pre-condition."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.",
+          "normalized_text": "If the condition x < 0 does not hold at line 3 (i.e., x >= 0), then at line 6, ax is assigned the value x.",
+          "kind": "STATE",
+          "line": 6,
+          "expression": "ax == x",
+          "extracted_candidate": {
+            "source_quote": "Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.",
+            "text": "If the condition x < 0 does not hold at line 3 (i.e., x >= 0), then at line 6, ax is assigned the value x.",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "ax == x"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": null,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the assignment action on line 6. The canonical meaning claims (ax == x) holds IMMEDIATELY BEFORE execution of line 6. Before line 6 executes, ax has not yet been assigned x in this branch, so the equality does not hold. The quote describes the post-condition, not the pre-condition."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "At this point, `ax` holds the non-negative absolute value of the input.",
+          "normalized_text": "After line 6 (or line 4), ax is non-negative (ax >= 0).",
+          "kind": "STATE",
+          "line": 7,
+          "expression": "ax >= 0",
+          "extracted_candidate": {
+            "source_quote": "At this point, `ax` holds the non-negative absolute value of the input.",
+            "text": "After line 6 (or line 4), ax is non-negative (ax >= 0).",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "ax >= 0"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote states 'At this point, `ax` holds the non-negative absolute value', referring to the state after the if-else block (line 6) and before line 7. The canonical meaning claims (ax >= 0) immediately before line 7. This matches the logic: ax is guaranteed non-negative before the check on line 7."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "ax >= 0",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L7:C4#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 3.0349157750606537,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "5": {
+          "sentence": "the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.",
+          "normalized_text": "Line 8 is unreachable.",
+          "kind": "UNREACHABLE",
+          "line": 8,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.",
+            "text": "Line 8 is unreachable.",
+            "kind": "UNREACHABLE",
+            "line": 8,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states the assertion on line 8 'is unreachable and will never execute'. The canonical meaning claims 'Line 8 is never executed'. The explanation explicitly supports the unreachable claim."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L8:C8#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "Therefore, for all integer inputs in the range [-12, 12], the function computes the absolute value of `x` into `ax` and then terminates without hitting the assertion",
+          "reason": "The explanation asserts a specific input range [-12, 12] which is not present in the code structure itself and acts as a contextual constraint not derivable as a general state invariant from the code lines alone without external assumptions. Additionally, 'terminates' is a control flow property not easily mapped to a single state expression at a specific line without defining the end-of-function state."
+        }
+      ]
+    },
+    "unreachable/p0012.py": {
+      "program": "unreachable/p0012.py",
+      "narrative": "When `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.",
+      "narrative_sha256": "a4e3ef1d88a7043388aa7164b0912993a278bff92a5a35024a645038d584a086",
+      "rows": {
+        "1": {
+          "sentence": "the variable `x` is initialized to this value on line 2",
+          "normalized_text": "At line 2, x is assigned the value of _initial_x",
+          "kind": "STATE",
+          "line": 2,
+          "expression": "x == _initial_x",
+          "extracted_candidate": {
+            "source_quote": "the variable `x` is initialized to this value on line 2",
+            "text": "At line 2, x is assigned the value of _initial_x",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "x == _initial_x"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the state AFTER line 2 executes (x is initialized to _initial_x). The canonical meaning requires the expression (x == _initial_x) to be true IMMEDIATELY BEFORE execution of line 2. Before line 2, x is undefined or holds a previous value, so x == _initial_x is not guaranteed true. The timing/point does not match."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)",
+          "normalized_text": "On line 3, if _initial_x is in [-12, -1], the condition x < 0 is true",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "(-12 <= _initial_x <= -1) implies (x < 0)",
+          "extracted_candidate": {
+            "source_quote": "the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)",
+            "text": "On line 3, if _initial_x is in [-12, -1], the condition x < 0 is true",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "(-12 <= _initial_x <= -1) implies (x < 0)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "causing the code to execute line 4 where `c` is set to 0",
+          "normalized_text": "If the condition on line 3 is true, then at line 4, c is assigned 0",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "(x < 0) implies (c == 0)",
+          "extracted_candidate": {
+            "source_quote": "causing the code to execute line 4 where `c` is set to 0",
+            "text": "If the condition on line 3 is true, then at line 4, c is assigned 0",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "(x < 0) implies (c == 0)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "For non-negative inputs (0 to 12), the condition `x < 0` is false",
+          "normalized_text": "On line 3, if _initial_x is in [0, 12], the condition x < 0 is false",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "(0 <= _initial_x <= 12) implies (not (x < 0))",
+          "extracted_candidate": {
+            "source_quote": "For non-negative inputs (0 to 12), the condition `x < 0` is false",
+            "text": "On line 3, if _initial_x is in [0, 12], the condition x < 0 is false",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "(0 <= _initial_x <= 12) implies (not (x < 0))"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "5": {
+          "sentence": "checks `x > 100` on line 5, which is also false for all values in this range",
+          "normalized_text": "On line 5, if _initial_x is in [0, 12], the condition x > 100 is false",
+          "kind": "STATE",
+          "line": 5,
+          "expression": "(0 <= _initial_x <= 12) implies (not (x > 100))",
+          "extracted_candidate": {
+            "source_quote": "checks `x > 100` on line 5, which is also false for all values in this range",
+            "text": "On line 5, if _initial_x is in [0, 12], the condition x > 100 is false",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "(0 <= _initial_x <= 12) implies (not (x > 100))"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "6": {
+          "sentence": "the `else` block on line 8 executes, setting `c` equal to `x`",
+          "normalized_text": "If the conditions on lines 3 and 5 are false, then at line 8, c is assigned x",
+          "kind": "STATE",
+          "line": 8,
+          "expression": "(not (x < 0)) and (not (x > 100)) implies (c == x)",
+          "extracted_candidate": {
+            "source_quote": "the `else` block on line 8 executes, setting `c` equal to `x`",
+            "text": "If the conditions on lines 3 and 5 are false, then at line 8, c is assigned x",
+            "kind": "STATE",
+            "line": 8,
+            "expression": "(not (x < 0)) and (not (x > 100)) implies (c == x)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "7": {
+          "sentence": "After this branch, `c` holds a value between 0 and 12 inclusive",
+          "normalized_text": "After line 8, c is in the range [0, 12]",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "(0 <= c <= 12)",
+          "extracted_candidate": {
+            "source_quote": "After this branch, `c` holds a value between 0 and 12 inclusive",
+            "text": "After line 8, c is in the range [0, 12]",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(0 <= c <= 12)"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": false,
+            "same_polarity": true,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote claims c is in [0, 12] for inputs in [-12, 12]. The canonical meaning asserts this holds before EVERY execution of line 9. However, the source restricts the domain to inputs [-12, 12], while the canonical meaning implies a universal state property at line 9 regardless of input (or at least doesn't explicitly restrict the 'every' quantifier to only those inputs in the logical assertion itself, though the context implies it). More critically, the source says 'After this branch... c holds...', implying a specific path or result of the branch. The canonical meaning is a state assertion. The main issue is scope: the source is conditional on input range [-12, 12], the canonical meaning is an absolute state assertion at line 9. If we interpret 'every execution' as 'every execution given the input constraints', it might hold, but strictly, the source quote is about the result of the branch for a specific input range, not a general invariant. Also, 'between 0 and 12 inclusive' matches (0 <= c <= 12). The reverse implication fails because c could be in [0, 12] without the input being in [-12, 12] (e.g., if input was 50, c=50, not in [0,12]; if input was 150, c=100. Actually, if input is 5, c=5. If input is -5, c=0. The mapping is surjective onto [0,12] for inputs [-12,12]. But if the program runs with input 200, c=100, which is not in [0,12]. So the canonical meaning 'Before EVERY execution... (0<=c<=12)' is false for inputs outside [-12,12]. The source quote only claims it for inputs in [-12,12]. Thus, Source -> Canonical is true (within the context), but Canonical -> Source is false (Canonical is a stronger/unrestricted claim). Wait, the candidate is the EXTRACTED meaning. We check if the candidate meaning matches the source. Source: 'for inputs in [-12,12], c in [0,12]'. Candidate: 'Before every exec of line 9, c in [0,12]'. The candidate drops the input constraint. Thus Source does not imply Candidate (if input is 200, Source is silent/true vacuously? No, Source is a claim about a specific case. Candidate is a universal claim. Universal claim is stronger. So Source does not imply Candidate. Candidate implies Source? If Candidate is true (c always in [0,12]), then Source (c in [0,12] for inputs [-12,12]) is true. So Reverse implies Source. Source does not imply Reverse."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "8": {
+          "sentence": "The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`",
+          "normalized_text": "At line 9, the condition (c < 0 or c > 100) is evaluated",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "True",
+          "extracted_candidate": {
+            "source_quote": "The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`",
+            "text": "At line 9, the condition (c < 0 or c > 100) is evaluated",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "True"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the action of 'checking' a condition. The canonical meaning asserts the Boolean expression (True) is true before line 9. This is a mismatch. The source is about the program flow/structure (reaching the check), not asserting a tautology as the state. Furthermore, 'checking if P' does not mean 'P is True' or 'True is True' as a state invariant. It means the guard is evaluated. The canonical meaning 'True' is trivially true, but it doesn't capture the 'checking' aspect or the specific condition (c < 0 or c > 100). It's an invented/trivialized claim."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "9": {
+          "sentence": "Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false",
+          "normalized_text": "At line 9, the condition (c < 0 or c > 100) is false",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "(not (c < 0 or c > 100))",
+          "extracted_candidate": {
+            "source_quote": "Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false",
+            "text": "At line 9, the condition (c < 0 or c > 100) is false",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(not (c < 0 or c > 100))"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": false,
+            "same_polarity": true,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states the condition `(c < 0 or c > 100)` is 'always false' GIVEN that `c` is in `[0, 12]` for inputs in `[-12, 12]`. The canonical meaning asserts `(not (c < 0 or c > 100))` is true before EVERY execution of line 9. The source restricts the truth to the specific input domain `[-12, 12]`. The canonical meaning drops this input domain restriction, asserting it for ALL executions (implying all possible inputs). Therefore, the Source (restricted) does not imply the Canonical (unrestricted). The Canonical is a stronger claim. Reverse: If Canonical is true (always false), then Source (false for specific inputs) is true. So Reverse implies Source. Scope/Polarity match, but Scope (quantifier over inputs) does not."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "10": {
+          "sentence": "the assertion on line 10 (`assert 1 == 2`) never executes",
+          "normalized_text": "Line 10 is unreachable",
+          "kind": "UNREACHABLE",
+          "line": 10,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the assertion on line 10 (`assert 1 == 2`) never executes",
+            "text": "Line 10 is unreachable",
+            "kind": "UNREACHABLE",
+            "line": 10,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states 'the assertion on line 10 ... never executes'. The canonical meaning is 'Line 10 is never executed'. These are identical. The explanation explicitly justifies this by saying the condition is always false for the given domain, leading to the conclusion that it never executes. explicit_unreachable is true because the text says 'never executes'."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L10:C8#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": []
+    },
+    "unreachable/p0015.py": {
+      "program": "unreachable/p0015.py",
+      "narrative": "This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3. The core logic resides in the conditional statement on line 4, which checks if the sum of `x` and `y` is at least 10, while simultaneously ensuring `x` is no greater than 3 and `y` is no greater than 5.\n\nFor integer inputs within the range [-12, 12], we must determine if this condition can ever be true. If `x` is at most 3 and `y` is at most 5, the maximum possible sum of `x + y` is 3 + 5 = 8. However, the condition requires `x + y >= 10`. Since 8 is strictly less than 10, the condition on line 4 can never evaluate to true for any valid inputs in the specified range. Consequently, the code block inside the `if` statement, specifically the `assert x > 100` on line 5, is unreachable and will never execute. The program effectively acts as a no-op for all inputs in [-12, 12], proceeding past the conditional without triggering an assertion error or any other side effects.",
+      "narrative_sha256": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+      "rows": {
+        "1": {
+          "sentence": "x = _initial_x",
+          "normalized_text": "At line 2, variable x is assigned the value of _initial_x.",
+          "kind": "STATE",
+          "line": 2,
+          "expression": "x == _initial_x",
+          "extracted_candidate": {
+            "source_quote": "x = _initial_x",
+            "text": "At line 2, variable x is assigned the value of _initial_x.",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "x == _initial_x"
+          },
+          "unsupported_reason": "No exact source quote in the frozen narrative",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "y = _initial_y",
+          "normalized_text": "At line 3, variable y is assigned the value of _initial_y.",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "y == _initial_y",
+          "extracted_candidate": {
+            "source_quote": "y = _initial_y",
+            "text": "At line 3, variable y is assigned the value of _initial_y.",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "y == _initial_y"
+          },
+          "unsupported_reason": "No exact source quote in the frozen narrative",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+          "normalized_text": "For inputs in the range [-12, 12], the condition (x + y >= 10 and x <= 3 and y <= 5) at line 4 is always false.",
+          "kind": "UNREACHABLE",
+          "line": 4,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+            "text": "For inputs in the range [-12, 12], the condition (x + y >= 10 and x <= 3 and y <= 5) at line 4 is always false.",
+            "kind": "UNREACHABLE",
+            "line": 4,
+            "expression": "False"
+          },
+          "unsupported_reason": "No explicit dead-statement wording; a false guard does not imply its line is dead",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states the condition on line 4 can never evaluate to true, implying the line is never executed. The candidate claims Line 4 is never executed. The explanation restricts this to inputs in [-12, 12], and the candidate's canonical meaning 'Line 4 is never executed' is interpreted in the context of the explanation's scope. The explanation explicitly links the impossibility of the condition to the unreachability."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "the `assert x > 100` on line 5, is unreachable and will never execute",
+          "normalized_text": "The statement at line 5 (assert x > 100) is unreachable.",
+          "kind": "UNREACHABLE",
+          "line": 5,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the `assert x > 100` on line 5, is unreachable and will never execute",
+            "text": "The statement at line 5 (assert x > 100) is unreachable.",
+            "kind": "UNREACHABLE",
+            "line": 5,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states the assert on line 5 is unreachable and will never execute. The candidate claims Line 5 is never executed. This is a direct match."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L5:C8#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "For integer inputs within the range [-12, 12]",
+          "reason": "The claim is restricted to a specific input range [-12, 12] not defined in the code itself, making it a contextual assertion rather than a general program state. However, since the explanation explicitly ties the unreachable nature to this range, it is captured in the UNREACHABLE claims above with the range context implied in the text. No further atomic state claims about variable values before line 4 can be made without assuming the range constraint which is external to the code's general logic."
+        }
+      ]
+    },
+    "unreachable/p0018.py": {
+      "program": "unreachable/p0018.py",
+      "narrative": "This program defines a function `main` that takes two initial integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. The code then performs a series of arithmetic and assignment operations to verify a specific logical property. On line 4, `s1` is calculated as the sum of `a` and `b`. Subsequently, lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`).\n\nOn line 8, `s2` is computed as the sum of `u` and `v`. Since `u` holds the value of `b` and `v` holds the value of `a`, `s2` is effectively `b + a`. Mathematically, `s1` and `s2` are identical because addition is commutative. Therefore, the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs, including those in the range [-12, 12]. Because this condition is never met, the code block inside the `if` statement—specifically the `assert` on line 10—will never execute. The program essentially performs redundant calculations to demonstrate that the sum remains consistent regardless of how the operands are temporarily stored, and it safely terminates without triggering an assertion error since the branch containing the assertion is unreachable.",
+      "narrative_sha256": "2d94bffcc97f29e721e697fd30e37c537a2892f831be0d38d6d629a83804c109",
+      "rows": {
+        "1": {
+          "sentence": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+          "normalized_text": "At line 4, before the assignment to s1, a and b hold their values from lines 2 and 3; after the assignment, s1 equals a + b.",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "s1 == a + b",
+          "extracted_candidate": {
+            "source_quote": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+            "text": "At line 4, before the assignment to s1, a and b hold their values from lines 2 and 3; after the assignment, s1 equals a + b.",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "s1 == a + b"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states s1 is calculated as a + b on line 4. The candidate asserts the state before line 4 is s1 == a + b. While the assignment happens ON line 4, the explanation's description of the calculation implies the relationship holds in the context of that line's execution. However, strictly, 'calculated as' describes the action. The canonical meaning is 'Before line 4, s1 == a + b'. The code sets s1 = a + b ON line 4. Before line 4, s1 is undefined or old value. The explanation implies the result of the operation. Let's look closer. 'On line 4, s1 is calculated...' describes the event. The candidate claims the state BEFORE line 4 satisfies s1 == a + b. This is technically false in the code (s1 is assigned on line 4). But we must check fidelity to the EXPLANATION. The explanation says 's1 is calculated as the sum'. It does not explicitly state the state BEFORE line 4. It describes the line's action. The candidate 'STATE' at line 4 usually implies the precondition. If the explanation meant 'After line 4', it would say 's1 becomes'. It says 'On line 4... is calculated'. This is ambiguous. However, looking at candidate 2 and 3, they follow the same pattern. Let's look at the 'canonical_meaning' provided in the prompt: 'Immediately before EVERY execution...'. The explanation does NOT support the state BEFORE line 4. It supports the state AFTER or DURING. Thus, source does not imply reverse. The explanation describes the assignment, not the precondition. So source_implies_reverse is false."
+          },
+          "nli_pass": true,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L4",
+            "claim_text": "s1 == a + b",
+            "status": "UNSUPPORTED",
+            "kind": "STATE",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [
+                4
+              ],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "Claim rejected by Anchor Gate (UNSUPPORTED)",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+          "normalized_text": "After line 7, t equals a, u equals b, and v equals t (which is a).",
+          "kind": "STATE",
+          "line": 7,
+          "expression": "t == a and u == b and v == t",
+          "extracted_candidate": {
+            "source_quote": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+            "text": "After line 7, t equals a, u equals b, and v equals t (which is a).",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "t == a and u == b and v == t"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation describes the effect of lines 5-7 ('t becomes a', etc.). The candidate asserts the state BEFORE line 7. The explanation describes the result of the assignments, which holds AFTER the assignments. It does not explicitly state the state BEFORE line 7 is true (in fact, before line 7, v is not yet assigned t). The explanation's 'v becomes the value of t' is a post-condition description. Fidelity fails because the timing (before vs after) does not match."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+          "normalized_text": "At line 8, before the assignment to s2, u holds b and v holds a; after the assignment, s2 equals u + v.",
+          "kind": "STATE",
+          "line": 8,
+          "expression": "s2 == u + v",
+          "extracted_candidate": {
+            "source_quote": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+            "text": "At line 8, before the assignment to s2, u holds b and v holds a; after the assignment, s2 equals u + v.",
+            "kind": "STATE",
+            "line": 8,
+            "expression": "s2 == u + v"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "Similar to 1 and 2. The explanation 's2 is computed as...' describes the action on line 8. The candidate claims the state BEFORE line 8 is s2 == u + v. The explanation does not assert the precondition; it asserts the computation result. Fidelity fails on timing."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+          "normalized_text": "At line 9, the condition s1 != s2 is always false.",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "s1 == s2",
+          "extracted_candidate": {
+            "source_quote": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+            "text": "At line 9, the condition s1 != s2 is always false.",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "s1 == s2"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states 'the condition if s1 != s2 ... will always evaluate to false'. This is logically equivalent to 's1 == s2' always being true. The candidate asserts 'Immediately before EVERY execution of line 9, s1 == s2'. This matches the explanation's claim about the condition's evaluation."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L9",
+            "claim_text": "s1 == s2",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L9:C4#0"
+              ],
+              "source_lines": [
+                9
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.249500084668398,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "5": {
+          "sentence": "the code block inside the `if` statement—specifically the `assert` on line 10—will never execute",
+          "normalized_text": "Line 10 is unreachable.",
+          "kind": "UNREACHABLE",
+          "line": 10,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the code block inside the `if` statement—specifically the `assert` on line 10—will never execute",
+            "text": "Line 10 is unreachable.",
+            "kind": "UNREACHABLE",
+            "line": 10,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states 'the assert on line 10—will never execute' and 'the branch containing the assertion is unreachable'. The candidate claims line 10 is never executed. This is a direct match."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L10:C8#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": []
+    },
+    "unreachable/p0023.py": {
+      "program": "unreachable/p0023.py",
+      "narrative": "When this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].",
+      "narrative_sha256": "7b2a9f35e4bf2fa4f825c4e17b8ca2d563859bcd59479ebdbfcc2a64e7c7cf37",
+      "rows": {
+        "1": {
+          "sentence": "it first assigns the input value to the local variable `n` on line 2",
+          "normalized_text": "At line 2, n is assigned the value of _initial_n",
+          "kind": "STATE",
+          "line": 2,
+          "expression": "n == _initial_n",
+          "extracted_candidate": {
+            "source_quote": "it first assigns the input value to the local variable `n` on line 2",
+            "text": "At line 2, n is assigned the value of _initial_n",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "n == _initial_n"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes an assignment action happening AT line 2. The canonical meaning claims the expression (n == _initial_n) holds IMMEDIATELY BEFORE every execution of line 2. Before line 2 executes, n is undefined or holds a previous value, so n == _initial_n is not necessarily true. The quote does not assert the state before the line."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1",
+          "normalized_text": "If n >= 0 at line 3, then after line 4, ok is 1",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "ok == 1",
+          "extracted_candidate": {
+            "source_quote": "If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1",
+            "text": "If n >= 0 at line 3, then after line 4, ok is 1",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "ok == 1"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states that IF n is non-negative, the program executes line 4 AND sets ok to 1. This implies that AFTER execution of line 4, ok == 1. The canonical meaning claims ok == 1 IMMEDIATELY BEFORE every execution of line 4. The quote does not assert the state of ok before the assignment; it asserts the result of the assignment."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1",
+          "normalized_text": "If n < 0 at line 3, then after line 6, ok is 1",
+          "kind": "STATE",
+          "line": 6,
+          "expression": "ok == 1",
+          "extracted_candidate": {
+            "source_quote": "If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1",
+            "text": "If n < 0 at line 3, then after line 6, ok is 1",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "ok == 1"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Similar to candidate 2, the source quote describes the consequence of entering the else block: executing line 6 sets ok to 1. This is a post-condition of line 6. The canonical meaning asserts the pre-condition (ok == 1 before line 6). The quote does not support the claim about the state before execution."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1",
+          "normalized_text": "After the first conditional block (lines 3-6), ok is always 1",
+          "kind": "STATE",
+          "line": 7,
+          "expression": "ok == 1",
+          "extracted_candidate": {
+            "source_quote": "Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1",
+            "text": "After the first conditional block (lines 3-6), ok is always 1",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "ok == 1"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote states 'ok is always assigned the value 1' regardless of input. This implies that after the first if-else block (lines 3-6), ok is 1. Line 7 follows immediately after. The canonical meaning claims that immediately before EVERY execution of line 7, ok == 1. Since the code structure ensures ok is set to 1 in all branches before reaching line 7, and the quote asserts this universality ('regardless... always'), the meaning matches. Note: 'always assigned' in the quote context refers to the guarantee established by the preceding blocks."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L7",
+            "claim_text": "ok == 1",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L7:C4#0"
+              ],
+              "source_lines": [
+                7
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 3.036415670067072,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "5": {
+          "sentence": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+          "normalized_text": "At line 7, the condition ok == 0 is false",
+          "kind": "STATE",
+          "line": 7,
+          "expression": "(ok == 0) is False",
+          "extracted_candidate": {
+            "source_quote": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+            "text": "At line 7, the condition ok == 0 is false",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "(ok == 0) is False"
+          },
+          "unsupported_reason": "comparison operator Is not allowed",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "6": {
+          "sentence": "the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed",
+          "normalized_text": "Line 8 is unreachable",
+          "kind": "UNREACHABLE",
+          "line": 8,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed",
+            "text": "Line 8 is unreachable",
+            "kind": "UNREACHABLE",
+            "line": 8,
+            "expression": "False"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states 'the body of this if statement on line 8 ... is never executed'. The canonical meaning for UNREACHABLE is 'Line 8 is never executed'. The quote explicitly supports the unreachable claim."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "UNREACHABLE",
+          "predicate": {
+            "claim_id": "llm_claim_1_L8",
+            "claim_text": "False",
+            "status": "UNREACHABLE",
+            "kind": "UNREACHABLE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assert:L8:C8#0"
+              ],
+              "source_lines": [
+                8
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 0.0
+            },
+            "reason": "all bounded paths to the exact claim node are unreachable",
+            "explanation": ""
+          }
+        }
+      },
+      "omissions": []
+    },
+    "unreachable/p0030.py": {
+      "program": "unreachable/p0030.py",
+      "narrative": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, and attempts to find the maximum value among them. Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`. On line 5, the variable `m` is initialized to the value of `a`, serving as a temporary holder for the current maximum.\n\nThe core logic unfolds in the subsequent conditional blocks. Lines 6 and 7 check if `b` is greater than the current maximum `m`; if so, `m` is updated to `b`. Similarly, lines 8 and 9 check if `c` exceeds `m`, updating `m` to `c` if it does. By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.\n\nHowever, the program contains a critical logical flaw on line 10. It checks if `m` is less than `b`. Since `m` was potentially updated to `b` (or a value larger than `b`) in lines 6-7, `m` can never be strictly less than `b` unless the initial assumption that `m` started as `a` and `b` was larger is contradicted by later logic. Specifically, if `b` was the largest value, `m` becomes `b`, so `m < b` is false. If `a` or `c` was larger, `m` is greater than `b`, so `m < b` is also false. The only way `m < b` could be true is if the logic failed to update `m` to `b` when `b` was greater, which contradicts lines 6-7. Therefore, for any valid integer input in the range [-12, 12], the condition `m < b` on line 10 will always evaluate to false. Consequently, the assertion on line 11 (`assert 0 == 1`) will never be triggered, and the program will complete without error for all inputs in this range.",
+      "narrative_sha256": "9a64ad026c23d7822d7ee6fd96faa2e1c0bb71819b15ab881ef85bd1fd6b6392",
+      "rows": {
+        "1": {
+          "sentence": "Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`.",
+          "normalized_text": "At line 5, immediately before the assignment `m = a`, the variables `a`, `b`, and `c` hold the values of `_initial_a`, `_initial_b`, and `_initial_c` respectively.",
+          "kind": "STATE",
+          "line": 5,
+          "expression": "a == _initial_a and b == _initial_b and c == _initial_c",
+          "extracted_candidate": {
+            "source_quote": "Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`.",
+            "text": "At line 5, immediately before the assignment `m = a`, the variables `a`, `b`, and `c` hold the values of `_initial_a`, `_initial_b`, and `_initial_c` respectively.",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "a == _initial_a and b == _initial_b and c == _initial_c"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states lines 2-4 assign inputs to a, b, c. Immediately before line 5, these assignments have occurred, so a, b, c hold their initial values. The canonical meaning matches the source quote's assertion about the state."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L5",
+            "claim_text": "a == _initial_a and b == _initial_b and c == _initial_c",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@Assign:L5:C4#0"
+              ],
+              "source_lines": [
+                5
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.181749626994133,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "2": {
+          "sentence": "On line 5, the variable `m` is initialized to the value of `a`",
+          "normalized_text": "At line 6, immediately before the check `if b > m`, the variable `m` holds the value of `a`.",
+          "kind": "STATE",
+          "line": 6,
+          "expression": "m == a",
+          "extracted_candidate": {
+            "source_quote": "On line 5, the variable `m` is initialized to the value of `a`",
+            "text": "At line 6, immediately before the check `if b > m`, the variable `m` holds the value of `a`.",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "m == a"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states m is initialized to a on line 5. Immediately before line 6, this initialization has just happened, so m == a holds. The canonical meaning matches the source quote."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L6",
+            "claim_text": "m == a",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L6:C4#0"
+              ],
+              "source_lines": [
+                6
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 1.1555408127605915,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "3": {
+          "sentence": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+          "normalized_text": "At line 10, immediately before the check `if m < b`, the variable `m` holds the maximum value among `a`, `b`, and `c`.",
+          "kind": "STATE",
+          "line": 10,
+          "expression": "m == max(a, b, c)",
+          "extracted_candidate": {
+            "source_quote": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+            "text": "At line 10, immediately before the check `if m < b`, the variable `m` holds the maximum value among `a`, `b`, and `c`.",
+            "kind": "STATE",
+            "line": 10,
+            "expression": "m == max(a, b, c)"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": true,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The explanation claims m holds the largest value 'By the end of this sequence' (after line 9). The candidate asserts this state 'Immediately before EVERY execution of line 10'. While line 10 is the next line, the phrase 'By the end of this sequence' implies the state after the updates (lines 6-9) are complete. However, the candidate quantifies 'EVERY execution'. If the code were looped, this might differ, but here it's linear. The bigger issue is scope: the explanation describes the result of the logic, while the candidate is a strict pre-condition assertion. More critically, the explanation says 'm holds the largest value', which is a post-condition of the if-blocks. The candidate places this as the state before line 10. In this linear flow, they align. However, the explanation's claim is about the *result* of the logic, not necessarily a guaranteed invariant for *every* possible execution path if the code were different. But sticking to the text: 'By the end... m holds...'. This implies the state after line 9. Line 10 follows line 9. So the state before 10 is the state after 9. This seems valid. Wait, look at the 'canonical_meaning' vs 'source_quote'. The source quote says 'm holds the largest value'. The canonical meaning is 'm == max(a,b,c)'. This is a direct translation. Is it 'EVERY' execution? Yes, line 10 executes once. So this is likely valid. BUT, the explanation contains a logical flaw in its reasoning about line 10 being false. Does that affect candidate 3? No. Candidate 3 is about the state *before* line 10. The explanation says 'm holds the largest value'. This is presented as a fact. So source implies candidate. Does candidate imply source? If m == max(a,b,c), does m hold the largest value? Yes. Same polarity. Same scope? The explanation says 'By the end of this sequence'. The candidate says 'Before line 10'. These are the same point in this linear code. So this should be valid. However, let's look closer. The explanation says 'm holds the largest value among a, b, and c'. The canonical meaning is 'm == max(a, b, c)'. This is equivalent. So 3 is valid."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "the condition `m < b` on line 10 will always evaluate to false.",
+          "normalized_text": "At line 10, the condition `m < b` is always false.",
+          "kind": "STATE",
+          "line": 10,
+          "expression": "not (m < b)",
+          "extracted_candidate": {
+            "source_quote": "the condition `m < b` on line 10 will always evaluate to false.",
+            "text": "At line 10, the condition `m < b` is always false.",
+            "kind": "STATE",
+            "line": 10,
+            "expression": "not (m < b)"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states 'the condition m < b on line 10 will always evaluate to false'. The candidate canonical meaning is 'Immediately before EVERY execution of line 10, not (m < b) is TRUE'. This is a direct match in meaning, polarity, and scope."
+          },
+          "nli_pass": true,
+          "aligned": true,
+          "text_with_fix": "VERIFIED",
+          "predicate": {
+            "claim_id": "llm_claim_1_L10",
+            "claim_text": "not (m < b)",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [
+                "main@If:L10:C4#0"
+              ],
+              "source_lines": [
+                10
+              ],
+              "has_grounding": true
+            },
+            "counterexample": null,
+            "z3_stats": {
+              "reach_ms": 4.885958041995764,
+              "valid_ms": 0.0
+            },
+            "reason": "claim holds on every complete path to its exact target node",
+            "explanation": ""
+          }
+        },
+        "5": {
+          "sentence": "the assertion on line 11 (`assert 0 == 1`) will never be triggered",
+          "normalized_text": "The statement at line 11 is unreachable.",
+          "kind": "UNREACHABLE",
+          "line": 11,
+          "expression": "False",
+          "extracted_candidate": {
+            "source_quote": "the assertion on line 11 (`assert 0 == 1`) will never be triggered",
+            "text": "The statement at line 11 is unreachable.",
+            "kind": "UNREACHABLE",
+            "line": 11,
+            "expression": "False"
+          },
+          "unsupported_reason": "No explicit dead-statement wording; a false guard does not imply its line is dead",
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states 'the assertion on line 11 ... will never be triggered'. The candidate kind is UNREACHABLE for line 11. The explanation provides the explicit statement that the line cannot execute (is never triggered). Thus explicit_unreachable is true."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "for any valid integer input in the range [-12, 12]",
+          "reason": "The explanation restricts the claim to a specific input range [-12, 12], but the code does not enforce or mention this range. Representing this as a universal state claim over all integers would contradict the explanation's specific constraint, and representing it as a conditional claim requires external context not present in the code structure itself. However, the core logical assertion about the condition being false is captured above. This specific range limitation is an external constraint mentioned in the explanation but not encoded in the program logic provided."
+        }
+      ]
+    },
+    "arithmetic/p0026.py": {
+      "program": "arithmetic/p0026.py",
+      "narrative": "This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\n\nFor inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\n\nThe critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\n\nThus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "rows": {
+        "1": {
+          "sentence": "It immediately assigns this value to a local variable `n` on line 2.",
+          "normalized_text": "At line 2, n is assigned the value of _initial_n.",
+          "kind": "STATE",
+          "line": 2,
+          "expression": "n == _initial_n",
+          "extracted_candidate": {
+            "source_quote": "It immediately assigns this value to a local variable `n` on line 2.",
+            "text": "At line 2, n is assigned the value of _initial_n.",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "n == _initial_n"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes an assignment action ('assigns this value') occurring on line 2. The candidate claims a state property (n == _initial_n) holding *before* line 2 executes. Before line 2, n is undefined or holds a previous value, so n == _initial_n is not necessarily true. The quote does not assert the state before the line, but rather the effect of the line."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+          "normalized_text": "At line 3, q is assigned the integer division of n by 11.",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "q == n // 11",
+          "extracted_candidate": {
+            "source_quote": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+            "text": "At line 3, q is assigned the integer division of n by 11.",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "q == n // 11"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states that q *is calculated* as n // 11 on line 3. This describes the operation performed *at* line 3. The candidate claims that *before* line 3 executes, q == n // 11 is true. Before execution, q has not yet been assigned the result of n // 11. The quote does not support the state holding prior to the assignment."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+          "normalized_text": "At line 4, r is assigned the remainder of n divided by 11.",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "r == n % 11",
+          "extracted_candidate": {
+            "source_quote": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+            "text": "At line 4, r is assigned the remainder of n divided by 11.",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "r == n % 11"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Similar to candidate 2, the source quote states r *is calculated* as n % 11 on line 4. This refers to the action at line 4. The candidate claims the equality holds *before* line 4 executes. Before the assignment, r does not necessarily equal n % 11. The quote describes the post-condition of the line, not the pre-condition."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+          "normalized_text": "At line 5, the program asserts that r is less than or equal to 9.",
+          "kind": "STATE",
+          "line": 5,
+          "expression": "r <= 9",
+          "extracted_candidate": {
+            "source_quote": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+            "text": "At line 5, the program asserts that r is less than or equal to 9.",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "r <= 9"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote identifies line 5 as an assertion `assert r <= 9`. An assertion checks a condition; if it fails, the program terminates. The candidate claims `r <= 9` is true *before EVERY execution* of line 5. However, the explanation explicitly states that for inputs like n=-12 or n=10, the assertion fails (r=10). Thus, `r <= 9` is not true before every execution (specifically, it's false when the assertion is about to fail and raise an error, or rather, the check evaluates to false). More precisely, the quote says it's a constraint/check, not that it always holds. The explanation shows cases where it doesn't hold."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "5": {
+          "sentence": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+          "normalized_text": "The value of r is always in the range [0, 10].",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "0 <= r <= 10",
+          "extracted_candidate": {
+            "source_quote": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+            "text": "The value of r is always in the range [0, 10].",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "0 <= r <= 10"
+          },
+          "nli": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": null,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote states: 'In Python, the result of `n % 11` always ... meaning `r` will always be in the range [0, 10].' This is a general property of the modulo operation described in the context of calculating `r` on line 4. The candidate claims that immediately before every execution of line 4, `0 <= r <= 10`. However, *before* line 4 executes, `r` has not yet been assigned the result of `n % 11`. The quote describes the value of `r` *after* it is calculated (or the property of the expression `n % 11`). The candidate places this state *before* the calculation. Therefore, the source does not imply the candidate. The source says `r` (the variable) will be in [0,10] *as a result* of the calculation. Before the calculation, `r` is undefined or old. Thus, source_implies_reverse is false."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "if `n` is -12, `n // 11` is -2 ... and `-12 % 11` equals 10",
+          "reason": "This is a specific trace example for a specific input value, not a general state assertion valid on every visit to the line without conditioning on n=-12. The general state claim is already captured by the modulo property."
+        },
+        {
+          "source_quote": "Thus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10.",
+          "reason": "This is a conclusion about the program's behavior over a specific input range, not an atomic state assertion at a specific line."
+        }
+      ]
+    },
+    "conditionals/p0011.py": {
+      "program": "conditionals/p0011.py",
+      "narrative": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\n\nFollowing this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \"positive\" months or days defined in the first condition.",
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "rows": {
+        "1": {
+          "sentence": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+          "normalized_text": "At line 2, immediately before the assignment m = _initial_m, the variable _initial_m is the input integer. Immediately after the assignment at line 2, m equals _initial_m.",
+          "kind": "STATE",
+          "line": 2,
+          "expression": "m == _initial_m",
+          "extracted_candidate": {
+            "source_quote": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+            "text": "At line 2, immediately before the assignment m = _initial_m, the variable _initial_m is the input integer. Immediately after the assignment at line 2, m equals _initial_m.",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "m == _initial_m"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": null,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the assignment action (m becomes _initial_m) which happens AT line 2. The candidate assertion 'm == _initial_m' is evaluated IMMEDIATELY BEFORE line 2 executes. Before line 2, m is undefined (or holds a previous value), so it does not necessarily equal _initial_m. The explanation describes the result of the line, not the state prior to it."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "normalized_text": "At line 3, if m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12 is true, then immediately after line 4, res == 1. If m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12 is false, then immediately after line 6, res == 0.",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "(m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12) implies (res == 1)",
+          "extracted_candidate": {
+            "source_quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+            "text": "At line 3, if m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12 is true, then immediately after line 4, res == 1. If m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12 is false, then immediately after line 6, res == 0.",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "(m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12) implies (res == 1)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+          "normalized_text": "At line 3, if m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12 is false, then immediately after line 6, res == 0.",
+          "kind": "STATE",
+          "line": 6,
+          "expression": "(not (m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12)) implies (res == 0)",
+          "extracted_candidate": {
+            "source_quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+            "text": "At line 3, if m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12 is false, then immediately after line 6, res == 0.",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "(not (m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12)) implies (res == 0)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8.",
+          "normalized_text": "At line 7, if 1 <= m and m <= 12 is true, then the assertion at line 8 is executed. The assertion checks: not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0.",
+          "kind": "STATE",
+          "line": 8,
+          "expression": "(1 <= m and m <= 12) implies (not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0)",
+          "extracted_candidate": {
+            "source_quote": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8.",
+            "text": "At line 7, if 1 <= m and m <= 12 is true, then the assertion at line 8 is executed. The assertion checks: not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0.",
+            "kind": "STATE",
+            "line": 8,
+            "expression": "(1 <= m and m <= 12) implies (not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is).",
+          "reason": "The explanation introduces external constraints (input range [-12, 12]) and specific behavioral predictions about inputs like 0, -1, 13 that are not explicitly asserted as factual states within the code logic itself, but rather as interpretive commentary. The claim about 12 leading to res=1 is covered by the first claim, but the specific enumeration of bypassed inputs and their consequences is interpretive."
+        },
+        {
+          "source_quote": "The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \"positive\" months or days defined in the first condition.",
+          "reason": "This is a high-level interpretive summary of the code's purpose, not an atomic factual assertion about variable values or control flow at a specific line."
+        }
+      ]
+    },
+    "conditionals/p0018.py": {
+      "program": "conditionals/p0018.py",
+      "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "rows": {
+        "1": {
+          "sentence": "variable `m` is initialized to the value of `a`",
+          "normalized_text": "At line 5, immediately after execution, m equals a",
+          "kind": "STATE",
+          "line": 5,
+          "expression": "m == a",
+          "extracted_candidate": {
+            "source_quote": "variable `m` is initialized to the value of `a`",
+            "text": "At line 5, immediately after execution, m equals a",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "m == a"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states m is initialized to a (happening AT line 5), but the canonical meaning claims (m == a) is true IMMEDIATELY BEFORE every execution of line 5. Before line 5 executes, m has not yet been assigned a, so (m == a) is not necessarily true. The timing and condition do not match."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "On line 6, the program checks if `b` is greater than the current value of `m`",
+          "normalized_text": "At line 6, the condition b > m is evaluated",
+          "kind": "STATE",
+          "line": 6,
+          "expression": "b > m",
+          "extracted_candidate": {
+            "source_quote": "On line 6, the program checks if `b` is greater than the current value of `m`",
+            "text": "At line 6, the condition b > m is evaluated",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "b > m"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote says the program 'checks if b > m', which describes the evaluation of the guard. The canonical meaning claims (b > m) is TRUE immediately before every execution of line 6. This is incorrect; the guard is evaluated, but it is not always true (it can be false). The candidate asserts the guard's truth value rather than its evaluation."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+          "normalized_text": "If b > m is true at line 6, then after line 7 executes, m equals b",
+          "kind": "STATE",
+          "line": 7,
+          "expression": "(b > m) implies (m == b)",
+          "extracted_candidate": {
+            "source_quote": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+            "text": "If b > m is true at line 6, then after line 7 executes, m equals b",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "(b > m) implies (m == b)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+          "normalized_text": "If b > m is false at line 6, then after line 7 (skipped), m remains unchanged from before line 6",
+          "kind": "STATE",
+          "line": 7,
+          "expression": "(not (b > m)) implies (m == a)",
+          "extracted_candidate": {
+            "source_quote": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+            "text": "If b > m is false at line 6, then after line 7 (skipped), m remains unchanged from before line 6",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "(not (b > m)) implies (m == a)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "5": {
+          "sentence": "on line 8, the program checks if `c` is greater than the current `m`",
+          "normalized_text": "At line 8, the condition c > m is evaluated",
+          "kind": "STATE",
+          "line": 8,
+          "expression": "c > m",
+          "extracted_candidate": {
+            "source_quote": "on line 8, the program checks if `c` is greater than the current `m`",
+            "text": "At line 8, the condition c > m is evaluated",
+            "kind": "STATE",
+            "line": 8,
+            "expression": "c > m"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Similar to candidate 2, the source quote describes checking a condition (c > m). The canonical meaning incorrectly asserts that (c > m) is TRUE immediately before every execution of line 8. The condition is tested, but it is not invariably true."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "6": {
+          "sentence": "If true, line 9 executes, updating `m` to the value of `c`",
+          "normalized_text": "If c > m is true at line 8, then after line 9 executes, m equals c",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "(c > m) implies (m == c)",
+          "extracted_candidate": {
+            "source_quote": "If true, line 9 executes, updating `m` to the value of `c`",
+            "text": "If c > m is true at line 8, then after line 9 executes, m equals c",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(c > m) implies (m == c)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "7": {
+          "sentence": "If false, this block is also skipped",
+          "normalized_text": "If c > m is false at line 8, then after line 9 (skipped), m remains unchanged from before line 8",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "(not (c > m)) implies (m == m)",
+          "extracted_candidate": {
+            "source_quote": "If false, this block is also skipped",
+            "text": "If c > m is false at line 8, then after line 9 (skipped), m remains unchanged from before line 8",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(not (c > m)) implies (m == m)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "8": {
+          "sentence": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+          "normalized_text": "At line 10, the assertion m >= a and m >= b and m >= c and (m == a or m == b or m == c) holds",
+          "kind": "STATE",
+          "line": 10,
+          "expression": "m >= a and m >= b and m >= c and (m == a or m == b or m == c)",
+          "extracted_candidate": {
+            "source_quote": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+            "text": "At line 10, the assertion m >= a and m >= b and m >= c and (m == a or m == b or m == c) holds",
+            "kind": "STATE",
+            "line": 10,
+            "expression": "m >= a and m >= b and m >= c and (m == a or m == b or m == c)"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the assertion's content (what it checks). The canonical meaning claims this expression is TRUE immediately BEFORE every execution of line 10. However, an assertion is a check performed AT the line. More critically, the explanation states the assertion 'will always pass', implying it holds after the logic, but the canonical meaning places the truth requirement before execution. In formal verification, 'assert P' means P must hold at that point, but the extraction 'Immediately before... P is TRUE' is semantically distinct from the act of asserting. Furthermore, the explanation's claim about the range [-12, 12] is a specific constraint not present in the general code logic, and the canonical meaning drops the context that this is a verification step. The most direct error is that the canonical meaning treats the assertion's expression as a pre-condition state property for 'every execution', whereas the code only executes line 10 once per function call, and the 'state' interpretation is misaligned with the 'assertion' action described."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "For any integer inputs in the range [-12, 12], this assertion will always pass",
+          "reason": "This is a claim about a specific input range and runtime behavior that cannot be represented as a static state assertion at a specific line without quantifying over all possible inputs, which exceeds the allowed expression format."
+        }
+      ]
+    },
+    "loops/p0029.py": {
+      "program": "loops/p0029.py",
+      "narrative": "This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\n\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\n\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.",
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "rows": {
+        "1": {
+          "sentence": "initializes two integer variables, `i` to 1 and `j` to 10",
+          "normalized_text": "At line 2, i is 1. At line 3, j is 10.",
+          "kind": "STATE",
+          "line": 3,
+          "expression": "i == 1 and j == 10",
+          "extracted_candidate": {
+            "source_quote": "initializes two integer variables, `i` to 1 and `j` to 10",
+            "text": "At line 2, i is 1. At line 3, j is 10.",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "i == 1 and j == 10"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the initialization action at line 2/3. The canonical meaning claims the state (i==1 and j==10) holds immediately BEFORE every execution of line 3. However, line 3 is only executed once (at the start). More critically, the expression 'i == 1 and j == 10' is the result OF the assignment at line 3, not the state BEFORE it. Before line 3 executes, i and j are uninitialized (or undefined in this context). The explanation says it 'initializes... to 1 and 10', implying the state holds AFTER the assignment. The candidate claims it holds BEFORE. Furthermore, 'every execution' implies a loop or repeated call, which is not the case for the function body start. The mismatch in timing (before vs after) and the implication of repeated execution makes the extraction invalid."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "while loop that continues executing as long as `j` is greater than or equal to `i`",
+          "normalized_text": "At line 4, the loop condition is j >= i.",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "j >= i",
+          "extracted_candidate": {
+            "source_quote": "while loop that continues executing as long as `j` is greater than or equal to `i`",
+            "text": "At line 4, the loop condition is j >= i.",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "j >= i"
+          },
+          "unsupported_reason": "No exact source quote in the frozen narrative",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "`i` is incremented by 2 in each iteration",
+          "normalized_text": "At line 5, i is updated to i + 2.",
+          "kind": "STATE",
+          "line": 5,
+          "expression": "i == old_i + 2",
+          "extracted_candidate": {
+            "source_quote": "`i` is incremented by 2 in each iteration",
+            "text": "At line 5, i is updated to i + 2.",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "i == old_i + 2"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote '`i` is incremented by 2 in each iteration' describes the effect of the assignment at line 5 (i = i + 2). It implies that AFTER line 5 executes, i has increased by 2 relative to its value before line 5. The canonical meaning claims that IMMEDIATELY BEFORE every execution of line 5, the expression (i == old_i + 2) is TRUE. This is incorrect. 'old_i' typically refers to the value before the current statement. The condition (i == old_i + 2) would mean i is already 2 greater than its previous value BEFORE the increment happens, which is logically nonsensical in this context. The increment happens DURING/AT line 5, not BEFORE. The state before line 5 is just the loop invariant condition (j >= i) and the values from the previous iteration. The candidate confuses the post-condition with the pre-condition."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "`j` is decremented by 1",
+          "normalized_text": "At line 6, j is updated to j - 1.",
+          "kind": "STATE",
+          "line": 6,
+          "expression": "j == old_j - 1",
+          "extracted_candidate": {
+            "source_quote": "`j` is decremented by 1",
+            "text": "At line 6, j is updated to j - 1.",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "j == old_j - 1"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Similar to candidate 3, the source quote '`j` is decremented by 1' describes the effect of line 6 (j = -1 + j). It implies the change happens as a result of executing line 6. The canonical meaning claims that IMMEDIATELY BEFORE every execution of line 6, the expression (j == old_j - 1) is TRUE. This is incorrect. Before line 6 executes, j has its value from the end of the previous iteration (or initial value). It is not yet decremented. The relation j == old_j - 1 would describe the state AFTER the decrement (if old_j was the pre-value), or it's a confused pre-condition. The extraction incorrectly places the post-assignment relationship as a pre-assignment truth."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "5": {
+          "sentence": "assert j == 6",
+          "normalized_text": "At line 7, j equals 6.",
+          "kind": "STATE",
+          "line": 7,
+          "expression": "j == 6",
+          "extracted_candidate": {
+            "source_quote": "assert j == 6",
+            "text": "At line 7, j equals 6.",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "j == 6"
+          },
+          "unsupported_reason": "No exact source quote in the frozen narrative",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "Let's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.",
+          "reason": "This text describes specific execution traces and intermediate states (e.g., 'i becomes 3', 'j becomes 9') that are not explicitly defined as invariant STATE claims at specific line visits in the formal sense required (which must hold on EVERY visit). While true for this specific run, the prompt asks to extract assertions from the explanation, and these are narrative descriptions of a trace rather than formal state assertions at program points. However, the core assertions about initial values, loop condition, updates, and final assertion are captured above."
+        }
+      ]
+    },
+    "loops/p0080.py": {
+      "program": "loops/p0080.py",
+      "narrative": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+      "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+      "rows": {
+        "1": {
+          "sentence": "line 4 checks if `n` is negative; if so, the function returns early",
+          "normalized_text": "At line 4, if n < 0, the function returns immediately.",
+          "kind": "STATE",
+          "line": 4,
+          "expression": "(n < 0) => return",
+          "extracted_candidate": {
+            "source_quote": "line 4 checks if `n` is negative; if so, the function returns early",
+            "text": "At line 4, if n < 0, the function returns immediately.",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "(n < 0) => return"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "2": {
+          "sentence": "initializes counters `i`, `x`, and `y` to zero on lines 6–8",
+          "normalized_text": "Immediately before line 9, i is 0, x is 0, and y is 0.",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "i == 0 and x == 0 and y == 0",
+          "extracted_candidate": {
+            "source_quote": "initializes counters `i`, `x`, and `y` to zero on lines 6–8",
+            "text": "Immediately before line 9, i is 0, x is 0, and y is 0.",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "i == 0 and x == 0 and y == 0"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The explanation states initialization happens on lines 6-8. The candidate claims the state holds immediately before EVERY execution of line 9. While true for the first iteration, the loop body (lines 10-16) modifies i, x, y. Thus, before the 2nd execution of line 9, i is 1, not 0. The explanation does not support the 'EVERY' quantifier for this specific expression at this line."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "3": {
+          "sentence": "while loop (line 9) that iterates `n` times",
+          "normalized_text": "The loop at line 9 executes as long as i < n.",
+          "kind": "STATE",
+          "line": 9,
+          "expression": "i < n",
+          "extracted_candidate": {
+            "source_quote": "while loop (line 9) that iterates `n` times",
+            "text": "The loop at line 9 executes as long as i < n.",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "i < n"
+          },
+          "unsupported_reason": "No exact source quote in the frozen narrative",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "4": {
+          "sentence": "Inside the loop, `i` is incremented on line 10",
+          "normalized_text": "At line 10, i is updated to i + 1.",
+          "kind": "STATE",
+          "line": 10,
+          "expression": "i == old_i + 1",
+          "extracted_candidate": {
+            "source_quote": "Inside the loop, `i` is incremented on line 10",
+            "text": "At line 10, i is updated to i + 1.",
+            "kind": "STATE",
+            "line": 10,
+            "expression": "i == old_i + 1"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The explanation says 'i is incremented on line 10'. This describes the effect of the assignment at line 10. The candidate claims that IMMEDIATELY BEFORE execution of line 10, the expression 'i == old_i + 1' is true. 'old_i' is not defined in the program state; the state before line 10 just has a value for i. The expression 'i == old_i + 1' is a post-condition style relation, not a pre-condition state assertion present in the text. Furthermore, the text does not define 'old_i'."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "5": {
+          "sentence": "if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2",
+          "normalized_text": "At line 11, if nd_1 != 0, then after lines 12-13, x is old_x + 1 and y is old_y + 2.",
+          "kind": "STATE",
+          "line": 11,
+          "expression": "(nd_1 != 0) => (x == old_x + 1 and y == old_y + 2)",
+          "extracted_candidate": {
+            "source_quote": "if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2",
+            "text": "At line 11, if nd_1 != 0, then after lines 12-13, x is old_x + 1 and y is old_y + 2.",
+            "kind": "STATE",
+            "line": 11,
+            "expression": "(nd_1 != 0) => (x == old_x + 1 and y == old_y + 2)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "6": {
+          "sentence": "if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1",
+          "normalized_text": "At line 11, if nd_1 == 0, then after lines 14-16, x is old_x + 2 and y is old_y + 1.",
+          "kind": "STATE",
+          "line": 11,
+          "expression": "(nd_1 == 0) => (x == old_x + 2 and y == old_y + 1)",
+          "extracted_candidate": {
+            "source_quote": "if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1",
+            "text": "At line 11, if nd_1 == 0, then after lines 14-16, x is old_x + 2 and y is old_y + 1.",
+            "kind": "STATE",
+            "line": 11,
+            "expression": "(nd_1 == 0) => (x == old_x + 2 and y == old_y + 1)"
+          },
+          "unsupported_reason": "invalid syntax",
+          "nli": null,
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        },
+        "7": {
+          "sentence": "line 17 asserts that `3 * n` equals `x + y`",
+          "normalized_text": "At line 17, the condition 3 * n == x + y holds.",
+          "kind": "STATE",
+          "line": 17,
+          "expression": "3 * n == x + y",
+          "extracted_candidate": {
+            "source_quote": "line 17 asserts that `3 * n` equals `x + y`",
+            "text": "At line 17, the condition 3 * n == x + y holds.",
+            "kind": "STATE",
+            "line": 17,
+            "expression": "3 * n == x + y"
+          },
+          "nli": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The explanation states line 17 'asserts' 3*n == x+y. An assertion is a check performed AT that line. The candidate claims the expression is true IMMEDIATELY BEFORE EVERY execution of line 17. While the loop invariant logic suggests it might be true, the explanation explicitly frames it as an assertion (a check), not a pre-condition state that holds by definition before the line runs. More critically, the explanation says the assertion 'holds true because...' implying it is a consequence, not a pre-existing state guarantee for 'EVERY' execution (though line 17 is only reached once). The mismatch is in the modality: 'asserts' vs 'state is true before'. Also, if the loop doesn't run (n=0), it still holds, but the 'EVERY' quantifier combined with the explanation's focus on the 'assertion' event makes the strict equivalence fail. The explanation does not explicitly state the condition holds *before* the line, only that the line asserts it."
+          },
+          "nli_pass": false,
+          "aligned": null,
+          "text_with_fix": "UNDECIDED"
+        }
+      },
+      "omissions": [
+        {
+          "source_quote": "For valid inputs where `n` is between 0 and 12",
+          "reason": "The explanation asserts a specific range (0 to 12) for n, but the code only checks n >= 0. This constraint is not reflected in the code logic and appears to be an external assertion or error in the explanation that cannot be faithfully represented as a code state claim without contradicting the code's actual behavior for n > 12."
+        },
+        {
+          "source_quote": "This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3",
+          "reason": "This is a reasoning/justification claim about why the assertion holds, not a direct state claim about variable values at a specific line. It describes a temporal property of the loop invariant which is complex to map to a single STATE claim at a specific line without losing the 'per iteration' nuance or requiring an invariant specification not explicitly anchored to a line's pre-state."
+        }
+      ]
+    }
+  },
+  "errors": {},
+  "local_evidence_gate": "explicit_dead_statement_and_false_guard_v1"
+}

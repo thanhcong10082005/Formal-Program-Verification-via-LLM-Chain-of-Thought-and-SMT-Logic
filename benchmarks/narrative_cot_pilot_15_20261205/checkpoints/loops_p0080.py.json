@@ -1,0 +1,167 @@
+{
+  "protocol": "narrative_cot_v1",
+  "program": "loops/p0080.py",
+  "source_sha256": "31ba7efbb9ac0b8979e2d48696043bfa0740015aaf5c83564fd1c49f9056f1e3",
+  "stages": {
+    "narrative": {
+      "data": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+      "attempts": [
+        {
+          "prompt": "Explain how this Python program works for integer inputs in [-12,12],\nas if you were reading and checking the code for another developer. Relate the\nexplanation to the relevant line numbers, follow variable values through branches\nand loops, and explain which parts can or cannot execute and why when relevant.\nWrite a natural, connected explanation in prose. Do not output a list of claims,\nverification expressions, labels, or JSON. There is no required number of facts\nor sentences. Keep the explanation focused on this program, about 150-300 words.\n\nNumbered program:\n1: def main(_initial_n: int, _initial_nd_1: int):\n2:     n = _initial_n\n3:     nd_1 = _initial_nd_1\n4:     if not n >= 0:\n5:         return\n6:     i = 0\n7:     x = 0\n8:     y = 0\n9:     while i < n:\n10:         i = i + 1\n11:         if nd_1 != 0:\n12:             x = x + 1\n13:             y = y + 2\n14:     else:\n15:         x = x + 2\n16:         y = y + 1\n17:     assert 3 * n == x + y",
+          "raw": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+          "tokens_in": 319,
+          "tokens_out": 369
+        }
+      ]
+    },
+    "extraction": {
+      "data": {
+        "claims": [
+          {
+            "source_quote": "line 4 checks if `n` is negative; if so, the function returns early",
+            "text": "At line 4, if n < 0, the function returns immediately.",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "(n < 0) => return"
+          },
+          {
+            "source_quote": "initializes counters `i`, `x`, and `y` to zero on lines 6–8",
+            "text": "Immediately before line 9, i is 0, x is 0, and y is 0.",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "i == 0 and x == 0 and y == 0"
+          },
+          {
+            "source_quote": "while loop (line 9) that iterates `n` times",
+            "text": "The loop at line 9 executes as long as i < n.",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "i < n"
+          },
+          {
+            "source_quote": "Inside the loop, `i` is incremented on line 10",
+            "text": "At line 10, i is updated to i + 1.",
+            "kind": "STATE",
+            "line": 10,
+            "expression": "i == old_i + 1"
+          },
+          {
+            "source_quote": "if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2",
+            "text": "At line 11, if nd_1 != 0, then after lines 12-13, x is old_x + 1 and y is old_y + 2.",
+            "kind": "STATE",
+            "line": 11,
+            "expression": "(nd_1 != 0) => (x == old_x + 1 and y == old_y + 2)"
+          },
+          {
+            "source_quote": "if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1",
+            "text": "At line 11, if nd_1 == 0, then after lines 14-16, x is old_x + 2 and y is old_y + 1.",
+            "kind": "STATE",
+            "line": 11,
+            "expression": "(nd_1 == 0) => (x == old_x + 2 and y == old_y + 1)"
+          },
+          {
+            "source_quote": "line 17 asserts that `3 * n` equals `x + y`",
+            "text": "At line 17, the condition 3 * n == x + y holds.",
+            "kind": "STATE",
+            "line": 17,
+            "expression": "3 * n == x + y"
+          }
+        ],
+        "omissions": [
+          {
+            "source_quote": "For valid inputs where `n` is between 0 and 12",
+            "reason": "The explanation asserts a specific range (0 to 12) for n, but the code only checks n >= 0. This constraint is not reflected in the code logic and appears to be an external assertion or error in the explanation that cannot be faithfully represented as a code state claim without contradicting the code's actual behavior for n > 12."
+          },
+          {
+            "source_quote": "This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3",
+            "reason": "This is a reasoning/justification claim about why the assertion holds, not a direct state claim about variable values at a specific line. It describes a temporal property of the loop invariant which is complex to map to a single STATE claim at a specific line without losing the 'per iteration' nuance or requiring an invariant specification not explicitly anchored to a line's pre-state."
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "prompt": "Extract independently checkable factual assertions from the frozen\ncode explanation below. Do not solve the program, correct the explanation, or add\nanything it does not explicitly assert. Its assertions may be false. Extract a\nvariable number of atomic claims, not a fixed number. Avoid duplicate meanings.\nEach claim must retain its conditions, quantifiers and timing, with a verbatim\nsource_quote that is an EXACT contiguous substring of the explanation.\n\nA claim is either:\n- STATE: a fact about variable values immediately BEFORE an executable statement\n  at line L, on EVERY visit to L. Use only names already assigned there. A fact\n  described AFTER an assignment can be anchored before a later statement only\n  if its timing and branch conditions are preserved. Preserve conditional facts\n  as implications. Do not silently assert a branch guard on every visit to its\n  if/while line, or omit the final while condition test.\n- UNREACHABLE: the explanation EXPLICITLY says a particular line or statement\n  cannot execute. Anchor that dead statement itself, expression \"False\".\n  A guard being false does not by itself authorize inventing a dead-line claim.\n\nDo not weaken a transition, return-value or temporal claim into an inequivalent\nstate claim. Put claims that cannot be represented faithfully into omissions,\nwith their source_quote and reason. Claims about what a condition tests are not\nclaims that the condition always holds. Use the code ONLY to locate the stated\nprogram point, identify variables, and preserve timing, never to repair a fact.\nThe normalized text must state the complete meaning of the atomic assertion.\nReturn ONLY valid JSON:\n{\"claims\":[{\"source_quote\":\"exact excerpt\", \"text\":\"normalized meaning\",\n\"kind\":\"STATE\", \"line\":5, \"expression\":\"x >= 0\"}],\n\"omissions\":[{\"source_quote\":\"exact excerpt\", \"reason\":\"why not representable\"}]}.\n\nUse plain Python Boolean expressions over integer variables and constants, with comparisons, and/or/not, arithmetic, abs/min/max; no implies token, membership, lists or sets. For implication use (not C) or P. Preserve strictness and guards. Return null if unsupported or ambiguous.\nNumbered program:\n1: def main(_initial_n: int, _initial_nd_1: int):\n2:     n = _initial_n\n3:     nd_1 = _initial_nd_1\n4:     if not n >= 0:\n5:         return\n6:     i = 0\n7:     x = 0\n8:     y = 0\n9:     while i < n:\n10:         i = i + 1\n11:         if nd_1 != 0:\n12:             x = x + 1\n13:             y = y + 2\n14:     else:\n15:         x = x + 2\n16:         y = y + 1\n17:     assert 3 * n == x + y\nFROZEN EXPLANATION:\nThis program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+          "raw": "```json\n{\n  \"claims\": [\n    {\n      \"source_quote\": \"line 4 checks if `n` is negative; if so, the function returns early\",\n      \"text\": \"At line 4, if n < 0, the function returns immediately.\",\n      \"kind\": \"STATE\",\n      \"line\": 4,\n      \"expression\": \"(n < 0) => return\"\n    },\n    {\n      \"source_quote\": \"initializes counters `i`, `x`, and `y` to zero on lines 6–8\",\n      \"text\": \"Immediately before line 9, i is 0, x is 0, and y is 0.\",\n      \"kind\": \"STATE\",\n      \"line\": 9,\n      \"expression\": \"i == 0 and x == 0 and y == 0\"\n    },\n    {\n      \"source_quote\": \"while loop (line 9) that iterates `n` times\",\n      \"text\": \"The loop at line 9 executes as long as i < n.\",\n      \"kind\": \"STATE\",\n      \"line\": 9,\n      \"expression\": \"i < n\"\n    },\n    {\n      \"source_quote\": \"Inside the loop, `i` is incremented on line 10\",\n      \"text\": \"At line 10, i is updated to i + 1.\",\n      \"kind\": \"STATE\",\n      \"line\": 10,\n      \"expression\": \"i == old_i + 1\"\n    },\n    {\n      \"source_quote\": \"if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2\",\n      \"text\": \"At line 11, if nd_1 != 0, then after lines 12-13, x is old_x + 1 and y is old_y + 2.\",\n      \"kind\": \"STATE\",\n      \"line\": 11,\n      \"expression\": \"(nd_1 != 0) => (x == old_x + 1 and y == old_y + 2)\"\n    },\n    {\n      \"source_quote\": \"if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1\",\n      \"text\": \"At line 11, if nd_1 == 0, then after lines 14-16, x is old_x + 2 and y is old_y + 1.\",\n      \"kind\": \"STATE\",\n      \"line\": 11,\n      \"expression\": \"(nd_1 == 0) => (x == old_x + 2 and y == old_y + 1)\"\n    },\n    {\n      \"source_quote\": \"line 17 asserts that `3 * n` equals `x + y`\",\n      \"text\": \"At line 17, the condition 3 * n == x + y holds.\",\n      \"kind\": \"STATE\",\n      \"line\": 17,\n      \"expression\": \"3 * n == x + y\"\n    }\n  ],\n  \"omissions\": [\n    {\n      \"source_quote\": \"For valid inputs where `n` is between 0 and 12\",\n      \"reason\": \"The explanation asserts a specific range (0 to 12) for n, but the code only checks n >= 0. This constraint is not reflected in the code logic and appears to be an external assertion or error in the explanation that cannot be faithfully represented as a code state claim without contradicting the code's actual behavior for n > 12.\"\n    },\n    {\n      \"source_quote\": \"This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3\",\n      \"reason\": \"This is a reasoning/justification claim about why the assertion holds, not a direct state claim about variable values at a specific line. It describes a temporal property of the loop invariant which is complex to map to a single STATE claim at a specific line without losing the 'per iteration' nuance or requiring an invariant specification not explicitly anchored to a line's pre-state.\"\n    }\n  ]\n}\n```",
+          "tokens_in": 1030,
+          "tokens_out": 977
+        }
+      ]
+    },
+    "audit": {
+      "data": {
+        "checks": {
+          "2": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states counters are initialized on lines 6-8. Line 9 is the start of the while loop. Immediately before the first execution of line 9, the initialization code (lines 6-8) has executed, setting i, x, y to 0. The candidate correctly captures this state."
+          },
+          "4": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states 'Inside the loop, i is incremented on line 10'. The candidate describes the state change at line 10 (i becomes old_i + 1). This matches the atomic assertion of the increment operation described in the text."
+          },
+          "7": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states 'line 17 asserts that 3 * n equals x + y'. The candidate states that at line 17, the condition 3 * n == x + y holds. This is a direct translation of the assertion claim in the explanation."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_n: int, _initial_nd_1: int):\n2:     n = _initial_n\n3:     nd_1 = _initial_nd_1\n4:     if not n >= 0:\n5:         return\n6:     i = 0\n7:     x = 0\n8:     y = 0\n9:     while i < n:\n10:         i = i + 1\n11:         if nd_1 != 0:\n12:             x = x + 1\n13:             y = y + 2\n14:     else:\n15:         x = x + 2\n16:         y = y + 1\n17:     assert 3 * n == x + y\nFROZEN EXPLANATION:\nThis program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.\nCANDIDATES:\n{\"2\": {\"sentence\": \"initializes counters `i`, `x`, and `y` to zero on lines 6\\u20138\", \"normalized_text\": \"Immediately before line 9, i is 0, x is 0, and y is 0.\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"i == 0 and x == 0 and y == 0\", \"extracted_candidate\": {\"source_quote\": \"initializes counters `i`, `x`, and `y` to zero on lines 6\\u20138\", \"text\": \"Immediately before line 9, i is 0, x is 0, and y is 0.\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"i == 0 and x == 0 and y == 0\"}}, \"4\": {\"sentence\": \"Inside the loop, `i` is incremented on line 10\", \"normalized_text\": \"At line 10, i is updated to i + 1.\", \"kind\": \"STATE\", \"line\": 10, \"expression\": \"i == old_i + 1\", \"extracted_candidate\": {\"source_quote\": \"Inside the loop, `i` is incremented on line 10\", \"text\": \"At line 10, i is updated to i + 1.\", \"kind\": \"STATE\", \"line\": 10, \"expression\": \"i == old_i + 1\"}}, \"7\": {\"sentence\": \"line 17 asserts that `3 * n` equals `x + y`\", \"normalized_text\": \"At line 17, the condition 3 * n == x + y holds.\", \"kind\": \"STATE\", \"line\": 17, \"expression\": \"3 * n == x + y\", \"extracted_candidate\": {\"source_quote\": \"line 17 asserts that `3 * n` equals `x + y`\", \"text\": \"At line 17, the condition 3 * n == x + y holds.\", \"kind\": \"STATE\", \"line\": 17, \"expression\": \"3 * n == x + y\"}}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states counters are initialized on lines 6-8. Line 9 is the start of the while loop. Immediately before the first execution of line 9, the initialization code (lines 6-8) has executed, setting i, x, y to 0. The candidate correctly captures this state.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states 'Inside the loop, i is incremented on line 10'. The candidate describes the state change at line 10 (i becomes old_i + 1). This matches the atomic assertion of the increment operation described in the text.\"\n    },\n    \"7\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states 'line 17 asserts that 3 * n equals x + y'. The candidate states that at line 17, the condition 3 * n == x + y holds. This is a direct translation of the assertion claim in the explanation.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1333,
+          "tokens_out": 370
+        }
+      ]
+    },
+    "audit_v2": {
+      "data": {
+        "checks": {
+          "2": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The explanation states initialization happens on lines 6-8. The candidate claims the state holds immediately before EVERY execution of line 9. While true for the first iteration, the loop body (lines 10-16) modifies i, x, y. Thus, before the 2nd execution of line 9, i is 1, not 0. The explanation does not support the 'EVERY' quantifier for this specific expression at this line."
+          },
+          "4": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The explanation says 'i is incremented on line 10'. This describes the effect of the assignment at line 10. The candidate claims that IMMEDIATELY BEFORE execution of line 10, the expression 'i == old_i + 1' is true. 'old_i' is not defined in the program state; the state before line 10 just has a value for i. The expression 'i == old_i + 1' is a post-condition style relation, not a pre-condition state assertion present in the text. Furthermore, the text does not define 'old_i'."
+          },
+          "7": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The explanation states line 17 'asserts' 3*n == x+y. An assertion is a check performed AT that line. The candidate claims the expression is true IMMEDIATELY BEFORE EVERY execution of line 17. While the loop invariant logic suggests it might be true, the explanation explicitly frames it as an assertion (a check), not a pre-condition state that holds by definition before the line runs. More critically, the explanation says the assertion 'holds true because...' implying it is a consequence, not a pre-existing state guarantee for 'EVERY' execution (though line 17 is only reached once). The mismatch is in the modality: 'asserts' vs 'state is true before'. Also, if the loop doesn't run (n=0), it still holds, but the 'EVERY' quantifier combined with the explanation's focus on the 'assertion' event makes the strict equivalence fail. The explanation does not explicitly state the condition holds *before* the line, only that the line asserts it."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nThe ONLY candidate meaning is canonical_meaning, generated directly from the\nactual expression sent to Z3. Do not substitute a nicer natural-language\nparaphrase for that expression. Compare meanings on arbitrary integer states\nat the program point, without assuming the code makes either assertion true.\nExamples of INVALID extractions:\n- \"the program tests g\" does NOT assert that g is true at every visit;\n- \"g always evaluates to False\" means not(g), NEVER the constant False;\n- \"after x = n + 1, x equals n + 1\" is not a claim before that assignment;\n- \"this guard is always false\" does not say the guard LINE is unreachable.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_n: int, _initial_nd_1: int):\n2:     n = _initial_n\n3:     nd_1 = _initial_nd_1\n4:     if not n >= 0:\n5:         return\n6:     i = 0\n7:     x = 0\n8:     y = 0\n9:     while i < n:\n10:         i = i + 1\n11:         if nd_1 != 0:\n12:             x = x + 1\n13:             y = y + 2\n14:     else:\n15:         x = x + 2\n16:         y = y + 1\n17:     assert 3 * n == x + y\nFROZEN EXPLANATION:\nThis program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.\nCANDIDATES:\n{\"2\": {\"source_quote\": \"initializes counters `i`, `x`, and `y` to zero on lines 6\\u20138\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"i == 0 and x == 0 and y == 0\", \"canonical_meaning\": \"Immediately before EVERY execution of line 9, the Boolean expression (i == 0 and x == 0 and y == 0) is TRUE.\"}, \"4\": {\"source_quote\": \"Inside the loop, `i` is incremented on line 10\", \"kind\": \"STATE\", \"line\": 10, \"expression\": \"i == old_i + 1\", \"canonical_meaning\": \"Immediately before EVERY execution of line 10, the Boolean expression (i == old_i + 1) is TRUE.\"}, \"7\": {\"source_quote\": \"line 17 asserts that `3 * n` equals `x + y`\", \"kind\": \"STATE\", \"line\": 17, \"expression\": \"3 * n == x + y\", \"canonical_meaning\": \"Immediately before EVERY execution of line 17, the Boolean expression (3 * n == x + y) is TRUE.\"}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"2\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states initialization happens on lines 6-8. The candidate claims the state holds immediately before EVERY execution of line 9. While true for the first iteration, the loop body (lines 10-16) modifies i, x, y. Thus, before the 2nd execution of line 9, i is 1, not 0. The explanation does not support the 'EVERY' quantifier for this specific expression at this line.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation says 'i is incremented on line 10'. This describes the effect of the assignment at line 10. The candidate claims that IMMEDIATELY BEFORE execution of line 10, the expression 'i == old_i + 1' is true. 'old_i' is not defined in the program state; the state before line 10 just has a value for i. The expression 'i == old_i + 1' is a post-condition style relation, not a pre-condition state assertion present in the text. Furthermore, the text does not define 'old_i'.\"\n    },\n    \"7\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states line 17 'asserts' 3*n == x+y. An assertion is a check performed AT that line. The candidate claims the expression is true IMMEDIATELY BEFORE EVERY execution of line 17. While the loop invariant logic suggests it might be true, the explanation explicitly frames it as an assertion (a check), not a pre-condition state that holds by definition before the line runs. More critically, the explanation says the assertion 'holds true because...' implying it is a consequence, not a pre-existing state guarantee for 'EVERY' execution (though line 17 is only reached once). The mismatch is in the modality: 'asserts' vs 'state is true before'. Also, if the loop doesn't run (n=0), it still holds, but the 'EVERY' quantifier combined with the explanation's focus on the 'assertion' event makes the strict equivalence fail. The explanation does not explicitly state the condition holds *before* the line, only that the line asserts it.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1274,
+          "tokens_out": 629
+        }
+      ]
+    }
+  }
+}

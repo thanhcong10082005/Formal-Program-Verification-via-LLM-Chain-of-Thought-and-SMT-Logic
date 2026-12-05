@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-05",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "rpm": 30,
+  "protocol": "narrative_cot_v1",
+  "input_domain": [
+    -12,
+    12
+  ],
+  "max_tokens_per_request": 4000,
+  "temperature": 0,
+  "seed": 42,
+  "steps": [
+    "freeze prose walkthrough",
+    "extract variable number of atomic claims with verbatim quotes",
+    "audit fidelity and explicit unreachable assertions",
+    "Z3 with replay and Spacer",
+    "exhaustive CPython reachability oracle"
+  ],
+  "comparison": "benchmarks/unreachable_pilot_15_20261205",
+  "sampling": "Same 15 purposively selected programs as previous run; not random",
+  "fixed_claim_count": false,
+  "final_extraction_audit_stage": "audit_v2",
+  "audit_revision": "Initial audit incorrectly accepted an extractor paraphrase that differed from the actual SMT expression. Re-audit canonical solver propositions, preserving all narratives and extractions.",
+  "local_evidence_gate": "Reject false-guard quotes used as dead-line claims; reject quoted guard falsity translated to the constant False. Applied offline without changing CoT or extracted candidates."
+}

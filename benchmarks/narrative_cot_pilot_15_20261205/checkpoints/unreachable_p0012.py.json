@@ -1,0 +1,211 @@
+{
+  "protocol": "narrative_cot_v1",
+  "program": "unreachable/p0012.py",
+  "source_sha256": "6066896469be42e65197b6e909097388b6d959b32eb249555eddde487ab39ef9",
+  "stages": {
+    "narrative": {
+      "data": "When `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.",
+      "attempts": [
+        {
+          "prompt": "Explain how this Python program works for integer inputs in [-12,12],\nas if you were reading and checking the code for another developer. Relate the\nexplanation to the relevant line numbers, follow variable values through branches\nand loops, and explain which parts can or cannot execute and why when relevant.\nWrite a natural, connected explanation in prose. Do not output a list of claims,\nverification expressions, labels, or JSON. There is no required number of facts\nor sentences. Keep the explanation focused on this program, about 150-300 words.\n\nNumbered program:\n1: def main(_initial_x):\n2:     x = _initial_x\n3:     if x < 0:\n4:         c = 0\n5:     elif x > 100:\n6:         c = 100\n7:     else:\n8:         c = x\n9:     if c < 0 or c > 100:\n10:         assert 1 == 2",
+          "raw": "When `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.",
+          "tokens_in": 239,
+          "tokens_out": 343
+        }
+      ]
+    },
+    "extraction": {
+      "data": {
+        "claims": [
+          {
+            "source_quote": "the variable `x` is initialized to this value on line 2",
+            "text": "At line 2, x is assigned the value of _initial_x",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "x == _initial_x"
+          },
+          {
+            "source_quote": "the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)",
+            "text": "On line 3, if _initial_x is in [-12, -1], the condition x < 0 is true",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "(-12 <= _initial_x <= -1) implies (x < 0)"
+          },
+          {
+            "source_quote": "causing the code to execute line 4 where `c` is set to 0",
+            "text": "If the condition on line 3 is true, then at line 4, c is assigned 0",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "(x < 0) implies (c == 0)"
+          },
+          {
+            "source_quote": "For non-negative inputs (0 to 12), the condition `x < 0` is false",
+            "text": "On line 3, if _initial_x is in [0, 12], the condition x < 0 is false",
+            "kind": "STATE",
+            "line": 3,
+            "expression": "(0 <= _initial_x <= 12) implies (not (x < 0))"
+          },
+          {
+            "source_quote": "checks `x > 100` on line 5, which is also false for all values in this range",
+            "text": "On line 5, if _initial_x is in [0, 12], the condition x > 100 is false",
+            "kind": "STATE",
+            "line": 5,
+            "expression": "(0 <= _initial_x <= 12) implies (not (x > 100))"
+          },
+          {
+            "source_quote": "the `else` block on line 8 executes, setting `c` equal to `x`",
+            "text": "If the conditions on lines 3 and 5 are false, then at line 8, c is assigned x",
+            "kind": "STATE",
+            "line": 8,
+            "expression": "(not (x < 0)) and (not (x > 100)) implies (c == x)"
+          },
+          {
+            "source_quote": "After this branch, `c` holds a value between 0 and 12 inclusive",
+            "text": "After line 8, c is in the range [0, 12]",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(0 <= c <= 12)"
+          },
+          {
+            "source_quote": "The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`",
+            "text": "At line 9, the condition (c < 0 or c > 100) is evaluated",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "True"
+          },
+          {
+            "source_quote": "Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false",
+            "text": "At line 9, the condition (c < 0 or c > 100) is false",
+            "kind": "STATE",
+            "line": 9,
+            "expression": "(not (c < 0 or c > 100))"
+          },
+          {
+            "source_quote": "the assertion on line 10 (`assert 1 == 2`) never executes",
+            "text": "Line 10 is unreachable",
+            "kind": "UNREACHABLE",
+            "line": 10,
+            "expression": "False"
+          }
+        ],
+        "omissions": []
+      },
+      "attempts": [
+        {
+          "prompt": "Extract independently checkable factual assertions from the frozen\ncode explanation below. Do not solve the program, correct the explanation, or add\nanything it does not explicitly assert. Its assertions may be false. Extract a\nvariable number of atomic claims, not a fixed number. Avoid duplicate meanings.\nEach claim must retain its conditions, quantifiers and timing, with a verbatim\nsource_quote that is an EXACT contiguous substring of the explanation.\n\nA claim is either:\n- STATE: a fact about variable values immediately BEFORE an executable statement\n  at line L, on EVERY visit to L. Use only names already assigned there. A fact\n  described AFTER an assignment can be anchored before a later statement only\n  if its timing and branch conditions are preserved. Preserve conditional facts\n  as implications. Do not silently assert a branch guard on every visit to its\n  if/while line, or omit the final while condition test.\n- UNREACHABLE: the explanation EXPLICITLY says a particular line or statement\n  cannot execute. Anchor that dead statement itself, expression \"False\".\n  A guard being false does not by itself authorize inventing a dead-line claim.\n\nDo not weaken a transition, return-value or temporal claim into an inequivalent\nstate claim. Put claims that cannot be represented faithfully into omissions,\nwith their source_quote and reason. Claims about what a condition tests are not\nclaims that the condition always holds. Use the code ONLY to locate the stated\nprogram point, identify variables, and preserve timing, never to repair a fact.\nThe normalized text must state the complete meaning of the atomic assertion.\nReturn ONLY valid JSON:\n{\"claims\":[{\"source_quote\":\"exact excerpt\", \"text\":\"normalized meaning\",\n\"kind\":\"STATE\", \"line\":5, \"expression\":\"x >= 0\"}],\n\"omissions\":[{\"source_quote\":\"exact excerpt\", \"reason\":\"why not representable\"}]}.\n\nUse plain Python Boolean expressions over integer variables and constants, with comparisons, and/or/not, arithmetic, abs/min/max; no implies token, membership, lists or sets. For implication use (not C) or P. Preserve strictness and guards. Return null if unsupported or ambiguous.\nNumbered program:\n1: def main(_initial_x):\n2:     x = _initial_x\n3:     if x < 0:\n4:         c = 0\n5:     elif x > 100:\n6:         c = 100\n7:     else:\n8:         c = x\n9:     if c < 0 or c > 100:\n10:         assert 1 == 2\nFROZEN EXPLANATION:\nWhen `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.",
+          "raw": "```json\n{\n  \"claims\": [\n    {\n      \"source_quote\": \"the variable `x` is initialized to this value on line 2\",\n      \"text\": \"At line 2, x is assigned the value of _initial_x\",\n      \"kind\": \"STATE\",\n      \"line\": 2,\n      \"expression\": \"x == _initial_x\"\n    },\n    {\n      \"source_quote\": \"the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1)\",\n      \"text\": \"On line 3, if _initial_x is in [-12, -1], the condition x < 0 is true\",\n      \"kind\": \"STATE\",\n      \"line\": 3,\n      \"expression\": \"(-12 <= _initial_x <= -1) implies (x < 0)\"\n    },\n    {\n      \"source_quote\": \"causing the code to execute line 4 where `c` is set to 0\",\n      \"text\": \"If the condition on line 3 is true, then at line 4, c is assigned 0\",\n      \"kind\": \"STATE\",\n      \"line\": 4,\n      \"expression\": \"(x < 0) implies (c == 0)\"\n    },\n    {\n      \"source_quote\": \"For non-negative inputs (0 to 12), the condition `x < 0` is false\",\n      \"text\": \"On line 3, if _initial_x is in [0, 12], the condition x < 0 is false\",\n      \"kind\": \"STATE\",\n      \"line\": 3,\n      \"expression\": \"(0 <= _initial_x <= 12) implies (not (x < 0))\"\n    },\n    {\n      \"source_quote\": \"checks `x > 100` on line 5, which is also false for all values in this range\",\n      \"text\": \"On line 5, if _initial_x is in [0, 12], the condition x > 100 is false\",\n      \"kind\": \"STATE\",\n      \"line\": 5,\n      \"expression\": \"(0 <= _initial_x <= 12) implies (not (x > 100))\"\n    },\n    {\n      \"source_quote\": \"the `else` block on line 8 executes, setting `c` equal to `x`\",\n      \"text\": \"If the conditions on lines 3 and 5 are false, then at line 8, c is assigned x\",\n      \"kind\": \"STATE\",\n      \"line\": 8,\n      \"expression\": \"(not (x < 0)) and (not (x > 100)) implies (c == x)\"\n    },\n    {\n      \"source_quote\": \"After this branch, `c` holds a value between 0 and 12 inclusive\",\n      \"text\": \"After line 8, c is in the range [0, 12]\",\n      \"kind\": \"STATE\",\n      \"line\": 9,\n      \"expression\": \"(0 <= c <= 12)\"\n    },\n    {\n      \"source_quote\": \"The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`\",\n      \"text\": \"At line 9, the condition (c < 0 or c > 100) is evaluated\",\n      \"kind\": \"STATE\",\n      \"line\": 9,\n      \"expression\": \"True\"\n    },\n    {\n      \"source_quote\": \"Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false\",\n      \"text\": \"At line 9, the condition (c < 0 or c > 100) is false\",\n      \"kind\": \"STATE\",\n      \"line\": 9,\n      \"expression\": \"(not (c < 0 or c > 100))\"\n    },\n    {\n      \"source_quote\": \"the assertion on line 10 (`assert 1 == 2`) never executes\",\n      \"text\": \"Line 10 is unreachable\",\n      \"kind\": \"UNREACHABLE\",\n      \"line\": 10,\n      \"expression\": \"False\"\n    }\n  ],\n  \"omissions\": []\n}\n```",
+          "tokens_in": 924,
+          "tokens_out": 1013
+        }
+      ]
+    },
+    "audit": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states 'x is initialized to this value on line 2', which matches the candidate's assertion that x == _initial_x at line 2."
+          },
+          "7": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states 'c holds a value between 0 and 12 inclusive' after the branch, matching the candidate's assertion that 0 <= c <= 12 at line 9."
+          },
+          "8": {
+            "source_implies_reverse": null,
+            "reverse_implies_source": null,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The candidate asserts 'True' (a tautology/state fact) at line 9, but the explanation only describes the *evaluation* of the condition '(c < 0 or c > 100)'. The explanation does not assert that the condition itself is 'True' at that point; in fact, it later states the condition is 'false'. The candidate's expression 'True' does not match the semantic content of the explanation which focuses on the condition's structure and subsequent falsity."
+          },
+          "9": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states 'this condition is always false' referring to the check at line 9, which matches the candidate's assertion that (not (c < 0 or c > 100)) holds at line 9."
+          },
+          "10": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states 'the assertion on line 10 ... never executes' and 'This assertion would only trigger if ... which is impossible', satisfying the requirement for explicit_unreachable=true."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_x):\n2:     x = _initial_x\n3:     if x < 0:\n4:         c = 0\n5:     elif x > 100:\n6:         c = 100\n7:     else:\n8:         c = x\n9:     if c < 0 or c > 100:\n10:         assert 1 == 2\nFROZEN EXPLANATION:\nWhen `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.\nCANDIDATES:\n{\"1\": {\"sentence\": \"the variable `x` is initialized to this value on line 2\", \"normalized_text\": \"At line 2, x is assigned the value of _initial_x\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"x == _initial_x\", \"extracted_candidate\": {\"source_quote\": \"the variable `x` is initialized to this value on line 2\", \"text\": \"At line 2, x is assigned the value of _initial_x\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"x == _initial_x\"}}, \"7\": {\"sentence\": \"After this branch, `c` holds a value between 0 and 12 inclusive\", \"normalized_text\": \"After line 8, c is in the range [0, 12]\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"(0 <= c <= 12)\", \"extracted_candidate\": {\"source_quote\": \"After this branch, `c` holds a value between 0 and 12 inclusive\", \"text\": \"After line 8, c is in the range [0, 12]\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"(0 <= c <= 12)\"}}, \"8\": {\"sentence\": \"The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`\", \"normalized_text\": \"At line 9, the condition (c < 0 or c > 100) is evaluated\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"True\", \"extracted_candidate\": {\"source_quote\": \"The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`\", \"text\": \"At line 9, the condition (c < 0 or c > 100) is evaluated\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"True\"}}, \"9\": {\"sentence\": \"Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false\", \"normalized_text\": \"At line 9, the condition (c < 0 or c > 100) is false\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"(not (c < 0 or c > 100))\", \"extracted_candidate\": {\"source_quote\": \"Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false\", \"text\": \"At line 9, the condition (c < 0 or c > 100) is false\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"(not (c < 0 or c > 100))\"}}, \"10\": {\"sentence\": \"the assertion on line 10 (`assert 1 == 2`) never executes\", \"normalized_text\": \"Line 10 is unreachable\", \"kind\": \"UNREACHABLE\", \"line\": 10, \"expression\": \"False\", \"extracted_candidate\": {\"source_quote\": \"the assertion on line 10 (`assert 1 == 2`) never executes\", \"text\": \"Line 10 is unreachable\", \"kind\": \"UNREACHABLE\", \"line\": 10, \"expression\": \"False\"}}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation explicitly states 'x is initialized to this value on line 2', which matches the candidate's assertion that x == _initial_x at line 2.\"\n    },\n    \"7\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation explicitly states 'c holds a value between 0 and 12 inclusive' after the branch, matching the candidate's assertion that 0 <= c <= 12 at line 9.\"\n    },\n    \"8\": {\n      \"source_implies_reverse\": null,\n      \"reverse_implies_source\": null,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The candidate asserts 'True' (a tautology/state fact) at line 9, but the explanation only describes the *evaluation* of the condition '(c < 0 or c > 100)'. The explanation does not assert that the condition itself is 'True' at that point; in fact, it later states the condition is 'false'. The candidate's expression 'True' does not match the semantic content of the explanation which focuses on the condition's structure and subsequent falsity.\"\n    },\n    \"9\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation explicitly states 'this condition is always false' referring to the check at line 9, which matches the candidate's assertion that (not (c < 0 or c > 100)) holds at line 9.\"\n    },\n    \"10\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"The explanation explicitly states 'the assertion on line 10 ... never executes' and 'This assertion would only trigger if ... which is impossible', satisfying the requirement for explicit_unreachable=true.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1529,
+          "tokens_out": 586
+        }
+      ]
+    },
+    "audit_v2": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the state AFTER line 2 executes (x is initialized to _initial_x). The canonical meaning requires the expression (x == _initial_x) to be true IMMEDIATELY BEFORE execution of line 2. Before line 2, x is undefined or holds a previous value, so x == _initial_x is not guaranteed true. The timing/point does not match."
+          },
+          "7": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": false,
+            "same_polarity": true,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote claims c is in [0, 12] for inputs in [-12, 12]. The canonical meaning asserts this holds before EVERY execution of line 9. However, the source restricts the domain to inputs [-12, 12], while the canonical meaning implies a universal state property at line 9 regardless of input (or at least doesn't explicitly restrict the 'every' quantifier to only those inputs in the logical assertion itself, though the context implies it). More critically, the source says 'After this branch... c holds...', implying a specific path or result of the branch. The canonical meaning is a state assertion. The main issue is scope: the source is conditional on input range [-12, 12], the canonical meaning is an absolute state assertion at line 9. If we interpret 'every execution' as 'every execution given the input constraints', it might hold, but strictly, the source quote is about the result of the branch for a specific input range, not a general invariant. Also, 'between 0 and 12 inclusive' matches (0 <= c <= 12). The reverse implication fails because c could be in [0, 12] without the input being in [-12, 12] (e.g., if input was 50, c=50, not in [0,12]; if input was 150, c=100. Actually, if input is 5, c=5. If input is -5, c=0. The mapping is surjective onto [0,12] for inputs [-12,12]. But if the program runs with input 200, c=100, which is not in [0,12]. So the canonical meaning 'Before EVERY execution... (0<=c<=12)' is false for inputs outside [-12,12]. The source quote only claims it for inputs in [-12,12]. Thus, Source -> Canonical is true (within the context), but Canonical -> Source is false (Canonical is a stronger/unrestricted claim). Wait, the candidate is the EXTRACTED meaning. We check if the candidate meaning matches the source. Source: 'for inputs in [-12,12], c in [0,12]'. Candidate: 'Before every exec of line 9, c in [0,12]'. The candidate drops the input constraint. Thus Source does not imply Candidate (if input is 200, Source is silent/true vacuously? No, Source is a claim about a specific case. Candidate is a universal claim. Universal claim is stronger. So Source does not imply Candidate. Candidate implies Source? If Candidate is true (c always in [0,12]), then Source (c in [0,12] for inputs [-12,12]) is true. So Reverse implies Source. Source does not imply Reverse."
+          },
+          "8": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": false,
+            "same_polarity": false,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes the action of 'checking' a condition. The canonical meaning asserts the Boolean expression (True) is true before line 9. This is a mismatch. The source is about the program flow/structure (reaching the check), not asserting a tautology as the state. Furthermore, 'checking if P' does not mean 'P is True' or 'True is True' as a state invariant. It means the guard is evaluated. The canonical meaning 'True' is trivially true, but it doesn't capture the 'checking' aspect or the specific condition (c < 0 or c > 100). It's an invented/trivialized claim."
+          },
+          "9": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": false,
+            "same_polarity": true,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states the condition `(c < 0 or c > 100)` is 'always false' GIVEN that `c` is in `[0, 12]` for inputs in `[-12, 12]`. The canonical meaning asserts `(not (c < 0 or c > 100))` is true before EVERY execution of line 9. The source restricts the truth to the specific input domain `[-12, 12]`. The canonical meaning drops this input domain restriction, asserting it for ALL executions (implying all possible inputs). Therefore, the Source (restricted) does not imply the Canonical (unrestricted). The Canonical is a stronger claim. Reverse: If Canonical is true (always false), then Source (false for specific inputs) is true. So Reverse implies Source. Scope/Polarity match, but Scope (quantifier over inputs) does not."
+          },
+          "10": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states 'the assertion on line 10 ... never executes'. The canonical meaning is 'Line 10 is never executed'. These are identical. The explanation explicitly justifies this by saying the condition is always false for the given domain, leading to the conclusion that it never executes. explicit_unreachable is true because the text says 'never executes'."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nThe ONLY candidate meaning is canonical_meaning, generated directly from the\nactual expression sent to Z3. Do not substitute a nicer natural-language\nparaphrase for that expression. Compare meanings on arbitrary integer states\nat the program point, without assuming the code makes either assertion true.\nExamples of INVALID extractions:\n- \"the program tests g\" does NOT assert that g is true at every visit;\n- \"g always evaluates to False\" means not(g), NEVER the constant False;\n- \"after x = n + 1, x equals n + 1\" is not a claim before that assignment;\n- \"this guard is always false\" does not say the guard LINE is unreachable.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_x):\n2:     x = _initial_x\n3:     if x < 0:\n4:         c = 0\n5:     elif x > 100:\n6:         c = 100\n7:     else:\n8:         c = x\n9:     if c < 0 or c > 100:\n10:         assert 1 == 2\nFROZEN EXPLANATION:\nWhen `main` is called with an integer input `_initial_x` in the range [-12, 12], the variable `x` is initialized to this value on line 2. The program then evaluates the first conditional block starting at line 3. Since the input is between -12 and 12, the condition `x < 0` on line 3 is true for negative inputs (e.g., -12 to -1), causing the code to execute line 4 where `c` is set to 0. For non-negative inputs (0 to 12), the condition `x < 0` is false, so it checks `x > 100` on line 5, which is also false for all values in this range. Consequently, the `else` block on line 8 executes, setting `c` equal to `x`.\n\nAfter this branch, `c` holds a value between 0 and 12 inclusive. The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`. Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false. Therefore, the assertion on line 10 (`assert 1 == 2`) never executes. This assertion would only trigger if `c` fell outside the [0, 100] range, which is impossible for the specified input domain. Thus, for all integer inputs from -12 to 12, the program completes successfully without raising an error.\nCANDIDATES:\n{\"1\": {\"source_quote\": \"the variable `x` is initialized to this value on line 2\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"x == _initial_x\", \"canonical_meaning\": \"Immediately before EVERY execution of line 2, the Boolean expression (x == _initial_x) is TRUE.\"}, \"7\": {\"source_quote\": \"After this branch, `c` holds a value between 0 and 12 inclusive\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"(0 <= c <= 12)\", \"canonical_meaning\": \"Immediately before EVERY execution of line 9, the Boolean expression ((0 <= c <= 12)) is TRUE.\"}, \"8\": {\"source_quote\": \"The program then reaches the second conditional statement on line 9, checking if `c < 0 or c > 100`\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"True\", \"canonical_meaning\": \"Immediately before EVERY execution of line 9, the Boolean expression (True) is TRUE.\"}, \"9\": {\"source_quote\": \"Given that `c` is guaranteed to be within [0, 12] for any input in [-12, 12], this condition is always false\", \"kind\": \"STATE\", \"line\": 9, \"expression\": \"(not (c < 0 or c > 100))\", \"canonical_meaning\": \"Immediately before EVERY execution of line 9, the Boolean expression ((not (c < 0 or c > 100))) is TRUE.\"}, \"10\": {\"source_quote\": \"the assertion on line 10 (`assert 1 == 2`) never executes\", \"kind\": \"UNREACHABLE\", \"line\": 10, \"expression\": \"False\", \"canonical_meaning\": \"Line 10 is never executed.\"}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": null,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote describes the state AFTER line 2 executes (x is initialized to _initial_x). The canonical meaning requires the expression (x == _initial_x) to be true IMMEDIATELY BEFORE execution of line 2. Before line 2, x is undefined or holds a previous value, so x == _initial_x is not guaranteed true. The timing/point does not match.\"\n    },\n    \"7\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": true,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote claims c is in [0, 12] for inputs in [-12, 12]. The canonical meaning asserts this holds before EVERY execution of line 9. However, the source restricts the domain to inputs [-12, 12], while the canonical meaning implies a universal state property at line 9 regardless of input (or at least doesn't explicitly restrict the 'every' quantifier to only those inputs in the logical assertion itself, though the context implies it). More critically, the source says 'After this branch... c holds...', implying a specific path or result of the branch. The canonical meaning is a state assertion. The main issue is scope: the source is conditional on input range [-12, 12], the canonical meaning is an absolute state assertion at line 9. If we interpret 'every execution' as 'every execution given the input constraints', it might hold, but strictly, the source quote is about the result of the branch for a specific input range, not a general invariant. Also, 'between 0 and 12 inclusive' matches (0 <= c <= 12). The reverse implication fails because c could be in [0, 12] without the input being in [-12, 12] (e.g., if input was 50, c=50, not in [0,12]; if input was 150, c=100. Actually, if input is 5, c=5. If input is -5, c=0. The mapping is surjective onto [0,12] for inputs [-12,12]. But if the program runs with input 200, c=100, which is not in [0,12]. So the canonical meaning 'Before EVERY execution... (0<=c<=12)' is false for inputs outside [-12,12]. The source quote only claims it for inputs in [-12,12]. Thus, Source -> Canonical is true (within the context), but Canonical -> Source is false (Canonical is a stronger/unrestricted claim). Wait, the candidate is the EXTRACTED meaning. We check if the candidate meaning matches the source. Source: 'for inputs in [-12,12], c in [0,12]'. Candidate: 'Before every exec of line 9, c in [0,12]'. The candidate drops the input constraint. Thus Source does not imply Candidate (if input is 200, Source is silent/true vacuously? No, Source is a claim about a specific case. Candidate is a universal claim. Universal claim is stronger. So Source does not imply Candidate. Candidate implies Source? If Candidate is true (c always in [0,12]), then Source (c in [0,12] for inputs [-12,12]) is true. So Reverse implies Source. Source does not imply Reverse.\"\n    },\n    \"8\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": false,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote describes the action of 'checking' a condition. The canonical meaning asserts the Boolean expression (True) is true before line 9. This is a mismatch. The source is about the program flow/structure (reaching the check), not asserting a tautology as the state. Furthermore, 'checking if P' does not mean 'P is True' or 'True is True' as a state invariant. It means the guard is evaluated. The canonical meaning 'True' is trivially true, but it doesn't capture the 'checking' aspect or the specific condition (c < 0 or c > 100). It's an invented/trivialized claim.\"\n    },\n    \"9\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": false,\n      \"same_polarity\": true,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote states the condition `(c < 0 or c > 100)` is 'always false' GIVEN that `c` is in `[0, 12]` for inputs in `[-12, 12]`. The canonical meaning asserts `(not (c < 0 or c > 100))` is true before EVERY execution of line 9. The source restricts the truth to the specific input domain `[-12, 12]`. The canonical meaning drops this input domain restriction, asserting it for ALL executions (implying all possible inputs). Therefore, the Source (restricted) does not imply the Canonical (unrestricted). The Canonical is a stronger claim. Reverse: If Canonical is true (always false), then Source (false for specific inputs) is true. So Reverse implies Source. Scope/Polarity match, but Scope (quantifier over inputs) does not.\"\n    },\n    \"10\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"The source quote explicitly states 'the assertion on line 10 ... never executes'. The canonical meaning is 'Line 10 is never executed'. These are identical. The explanation explicitly justifies this by saying the condition is always false for the given domain, leading to the conclusion that it never executes. explicit_unreachable is true because the text says 'never executes'.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1313,
+          "tokens_out": 1427
+        }
+      ]
+    }
+  }
+}

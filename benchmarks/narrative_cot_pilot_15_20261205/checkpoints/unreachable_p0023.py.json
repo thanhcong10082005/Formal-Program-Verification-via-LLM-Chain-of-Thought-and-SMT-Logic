@@ -1,0 +1,183 @@
+{
+  "protocol": "narrative_cot_v1",
+  "program": "unreachable/p0023.py",
+  "source_sha256": "a4a5f77f3103f93ccc7e01aa76400a7b5543e56b14860963625d9eb7319b9c7c",
+  "stages": {
+    "narrative": {
+      "data": "When this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].",
+      "attempts": [
+        {
+          "prompt": "Explain how this Python program works for integer inputs in [-12,12],\nas if you were reading and checking the code for another developer. Relate the\nexplanation to the relevant line numbers, follow variable values through branches\nand loops, and explain which parts can or cannot execute and why when relevant.\nWrite a natural, connected explanation in prose. Do not output a list of claims,\nverification expressions, labels, or JSON. There is no required number of facts\nor sentences. Keep the explanation focused on this program, about 150-300 words.\n\nNumbered program:\n1: def main(_initial_n):\n2:     n = _initial_n\n3:     if n >= 0:\n4:         ok = 1\n5:     else:\n6:         ok = 1\n7:     if ok == 0:\n8:         assert 0 == 1",
+          "raw": "When this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].",
+          "tokens_in": 210,
+          "tokens_out": 296
+        }
+      ]
+    },
+    "extraction": {
+      "data": {
+        "claims": [
+          {
+            "source_quote": "it first assigns the input value to the local variable `n` on line 2",
+            "text": "At line 2, n is assigned the value of _initial_n",
+            "kind": "STATE",
+            "line": 2,
+            "expression": "n == _initial_n"
+          },
+          {
+            "source_quote": "If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1",
+            "text": "If n >= 0 at line 3, then after line 4, ok is 1",
+            "kind": "STATE",
+            "line": 4,
+            "expression": "ok == 1"
+          },
+          {
+            "source_quote": "If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1",
+            "text": "If n < 0 at line 3, then after line 6, ok is 1",
+            "kind": "STATE",
+            "line": 6,
+            "expression": "ok == 1"
+          },
+          {
+            "source_quote": "Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1",
+            "text": "After the first conditional block (lines 3-6), ok is always 1",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "ok == 1"
+          },
+          {
+            "source_quote": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+            "text": "At line 7, the condition ok == 0 is false",
+            "kind": "STATE",
+            "line": 7,
+            "expression": "(ok == 0) is False"
+          },
+          {
+            "source_quote": "the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed",
+            "text": "Line 8 is unreachable",
+            "kind": "UNREACHABLE",
+            "line": 8,
+            "expression": "False"
+          }
+        ],
+        "omissions": []
+      },
+      "attempts": [
+        {
+          "prompt": "Extract independently checkable factual assertions from the frozen\ncode explanation below. Do not solve the program, correct the explanation, or add\nanything it does not explicitly assert. Its assertions may be false. Extract a\nvariable number of atomic claims, not a fixed number. Avoid duplicate meanings.\nEach claim must retain its conditions, quantifiers and timing, with a verbatim\nsource_quote that is an EXACT contiguous substring of the explanation.\n\nA claim is either:\n- STATE: a fact about variable values immediately BEFORE an executable statement\n  at line L, on EVERY visit to L. Use only names already assigned there. A fact\n  described AFTER an assignment can be anchored before a later statement only\n  if its timing and branch conditions are preserved. Preserve conditional facts\n  as implications. Do not silently assert a branch guard on every visit to its\n  if/while line, or omit the final while condition test.\n- UNREACHABLE: the explanation EXPLICITLY says a particular line or statement\n  cannot execute. Anchor that dead statement itself, expression \"False\".\n  A guard being false does not by itself authorize inventing a dead-line claim.\n\nDo not weaken a transition, return-value or temporal claim into an inequivalent\nstate claim. Put claims that cannot be represented faithfully into omissions,\nwith their source_quote and reason. Claims about what a condition tests are not\nclaims that the condition always holds. Use the code ONLY to locate the stated\nprogram point, identify variables, and preserve timing, never to repair a fact.\nThe normalized text must state the complete meaning of the atomic assertion.\nReturn ONLY valid JSON:\n{\"claims\":[{\"source_quote\":\"exact excerpt\", \"text\":\"normalized meaning\",\n\"kind\":\"STATE\", \"line\":5, \"expression\":\"x >= 0\"}],\n\"omissions\":[{\"source_quote\":\"exact excerpt\", \"reason\":\"why not representable\"}]}.\n\nUse plain Python Boolean expressions over integer variables and constants, with comparisons, and/or/not, arithmetic, abs/min/max; no implies token, membership, lists or sets. For implication use (not C) or P. Preserve strictness and guards. Return null if unsupported or ambiguous.\nNumbered program:\n1: def main(_initial_n):\n2:     n = _initial_n\n3:     if n >= 0:\n4:         ok = 1\n5:     else:\n6:         ok = 1\n7:     if ok == 0:\n8:         assert 0 == 1\nFROZEN EXPLANATION:\nWhen this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].",
+          "raw": "```json\n{\n  \"claims\": [\n    {\n      \"source_quote\": \"it first assigns the input value to the local variable `n` on line 2\",\n      \"text\": \"At line 2, n is assigned the value of _initial_n\",\n      \"kind\": \"STATE\",\n      \"line\": 2,\n      \"expression\": \"n == _initial_n\"\n    },\n    {\n      \"source_quote\": \"If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1\",\n      \"text\": \"If n >= 0 at line 3, then after line 4, ok is 1\",\n      \"kind\": \"STATE\",\n      \"line\": 4,\n      \"expression\": \"ok == 1\"\n    },\n    {\n      \"source_quote\": \"If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1\",\n      \"text\": \"If n < 0 at line 3, then after line 6, ok is 1\",\n      \"kind\": \"STATE\",\n      \"line\": 6,\n      \"expression\": \"ok == 1\"\n    },\n    {\n      \"source_quote\": \"Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1\",\n      \"text\": \"After the first conditional block (lines 3-6), ok is always 1\",\n      \"kind\": \"STATE\",\n      \"line\": 7,\n      \"expression\": \"ok == 1\"\n    },\n    {\n      \"source_quote\": \"The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false\",\n      \"text\": \"At line 7, the condition ok == 0 is false\",\n      \"kind\": \"STATE\",\n      \"line\": 7,\n      \"expression\": \"(ok == 0) is False\"\n    },\n    {\n      \"source_quote\": \"the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed\",\n      \"text\": \"Line 8 is unreachable\",\n      \"kind\": \"UNREACHABLE\",\n      \"line\": 8,\n      \"expression\": \"False\"\n    }\n  ],\n  \"omissions\": []\n}\n```",
+          "tokens_in": 848,
+          "tokens_out": 602
+        }
+      ]
+    },
+    "audit": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation explicitly states that line 2 assigns the input value to n. The candidate 'n == _initial_n' at line 2 (before execution) matches the assignment action described."
+          },
+          "2": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states that if n >= 0, line 4 executes setting ok to 1. The candidate asserts ok == 1 after line 4 under the condition n >= 0, which matches the text."
+          },
+          "3": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation states that if n is negative, line 6 executes setting ok to 1. The candidate asserts ok == 1 after line 6 under the condition n < 0, which matches the text."
+          },
+          "4": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The explanation concludes that regardless of input, ok is always assigned 1. The candidate asserts ok == 1 at line 7 (after the conditional block), which matches the 'always assigned' claim."
+          },
+          "6": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The explanation explicitly states that the body of the if statement on line 8 'is never executed'. This directly supports the UNREACHABLE claim for line 8."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_n):\n2:     n = _initial_n\n3:     if n >= 0:\n4:         ok = 1\n5:     else:\n6:         ok = 1\n7:     if ok == 0:\n8:         assert 0 == 1\nFROZEN EXPLANATION:\nWhen this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].\nCANDIDATES:\n{\"1\": {\"sentence\": \"it first assigns the input value to the local variable `n` on line 2\", \"normalized_text\": \"At line 2, n is assigned the value of _initial_n\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"n == _initial_n\", \"extracted_candidate\": {\"source_quote\": \"it first assigns the input value to the local variable `n` on line 2\", \"text\": \"At line 2, n is assigned the value of _initial_n\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"n == _initial_n\"}}, \"2\": {\"sentence\": \"If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1\", \"normalized_text\": \"If n >= 0 at line 3, then after line 4, ok is 1\", \"kind\": \"STATE\", \"line\": 4, \"expression\": \"ok == 1\", \"extracted_candidate\": {\"source_quote\": \"If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1\", \"text\": \"If n >= 0 at line 3, then after line 4, ok is 1\", \"kind\": \"STATE\", \"line\": 4, \"expression\": \"ok == 1\"}}, \"3\": {\"sentence\": \"If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1\", \"normalized_text\": \"If n < 0 at line 3, then after line 6, ok is 1\", \"kind\": \"STATE\", \"line\": 6, \"expression\": \"ok == 1\", \"extracted_candidate\": {\"source_quote\": \"If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1\", \"text\": \"If n < 0 at line 3, then after line 6, ok is 1\", \"kind\": \"STATE\", \"line\": 6, \"expression\": \"ok == 1\"}}, \"4\": {\"sentence\": \"Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1\", \"normalized_text\": \"After the first conditional block (lines 3-6), ok is always 1\", \"kind\": \"STATE\", \"line\": 7, \"expression\": \"ok == 1\", \"extracted_candidate\": {\"source_quote\": \"Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1\", \"text\": \"After the first conditional block (lines 3-6), ok is always 1\", \"kind\": \"STATE\", \"line\": 7, \"expression\": \"ok == 1\"}}, \"6\": {\"sentence\": \"the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed\", \"normalized_text\": \"Line 8 is unreachable\", \"kind\": \"UNREACHABLE\", \"line\": 8, \"expression\": \"False\", \"extracted_candidate\": {\"source_quote\": \"the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed\", \"text\": \"Line 8 is unreachable\", \"kind\": \"UNREACHABLE\", \"line\": 8, \"expression\": \"False\"}}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation explicitly states that line 2 assigns the input value to n. The candidate 'n == _initial_n' at line 2 (before execution) matches the assignment action described.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states that if n >= 0, line 4 executes setting ok to 1. The candidate asserts ok == 1 after line 4 under the condition n >= 0, which matches the text.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation states that if n is negative, line 6 executes setting ok to 1. The candidate asserts ok == 1 after line 6 under the condition n < 0, which matches the text.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The explanation concludes that regardless of input, ok is always assigned 1. The candidate asserts ok == 1 at line 7 (after the conditional block), which matches the 'always assigned' claim.\"\n    },\n    \"6\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"The explanation explicitly states that the body of the if statement on line 8 'is never executed'. This directly supports the UNREACHABLE claim for line 8.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1517,
+          "tokens_out": 523
+        }
+      ]
+    },
+    "audit_v2": {
+      "data": {
+        "checks": {
+          "1": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote describes an assignment action happening AT line 2. The canonical meaning claims the expression (n == _initial_n) holds IMMEDIATELY BEFORE every execution of line 2. Before line 2 executes, n is undefined or holds a previous value, so n == _initial_n is not necessarily true. The quote does not assert the state before the line."
+          },
+          "2": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "The source quote states that IF n is non-negative, the program executes line 4 AND sets ok to 1. This implies that AFTER execution of line 4, ok == 1. The canonical meaning claims ok == 1 IMMEDIATELY BEFORE every execution of line 4. The quote does not assert the state of ok before the assignment; it asserts the result of the assignment."
+          },
+          "3": {
+            "source_implies_reverse": false,
+            "reverse_implies_source": null,
+            "same_polarity": null,
+            "same_scope": false,
+            "explicit_unreachable": false,
+            "reason": "Similar to candidate 2, the source quote describes the consequence of entering the else block: executing line 6 sets ok to 1. This is a post-condition of line 6. The canonical meaning asserts the pre-condition (ok == 1 before line 6). The quote does not support the claim about the state before execution."
+          },
+          "4": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": false,
+            "reason": "The source quote states 'ok is always assigned the value 1' regardless of input. This implies that after the first if-else block (lines 3-6), ok is 1. Line 7 follows immediately after. The canonical meaning claims that immediately before EVERY execution of line 7, ok == 1. Since the code structure ensures ok is set to 1 in all branches before reaching line 7, and the quote asserts this universality ('regardless... always'), the meaning matches. Note: 'always assigned' in the quote context refers to the guarantee established by the preceding blocks."
+          },
+          "6": {
+            "source_implies_reverse": true,
+            "reverse_implies_source": true,
+            "same_polarity": true,
+            "same_scope": true,
+            "explicit_unreachable": true,
+            "reason": "The source quote explicitly states 'the body of this if statement on line 8 ... is never executed'. The canonical meaning for UNREACHABLE is 'Line 8 is never executed'. The quote explicitly supports the unreachable claim."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "prompt": "Audit extraction fidelity, NOT factual correctness of the program.\nThe frozen explanation can contain errors; preserve those errors. For each\ncandidate, check that its full meaning, conditions, quantifiers, location and\ntiming match an atomic assertion explicitly present in the quoted text IN ITS\nFULL EXPLANATION CONTEXT. Reject invented claims or claims strengthened by\ndropping conditions. Do not assume a branch guard holds before every execution\nof an if/while. A loop header includes the final failed test. Use code only to\nunderstand program-point timing; do not use program truth to repair a claim.\n\nThe ONLY candidate meaning is canonical_meaning, generated directly from the\nactual expression sent to Z3. Do not substitute a nicer natural-language\nparaphrase for that expression. Compare meanings on arbitrary integer states\nat the program point, without assuming the code makes either assertion true.\nExamples of INVALID extractions:\n- \"the program tests g\" does NOT assert that g is true at every visit;\n- \"g always evaluates to False\" means not(g), NEVER the constant False;\n- \"after x = n + 1, x equals n + 1\" is not a claim before that assignment;\n- \"this guard is always false\" does not say the guard LINE is unreachable.\n\nFor STATE interpret the candidate as: immediately before EVERY execution of the\nspecified line, its expression holds. For UNREACHABLE interpret it as: the stated\nline is never executed (not as the state proposition False). Check both semantic\ndirections between the atomic assertion and the candidate, polarity and scope.\nAlso set explicit_unreachable=true ONLY if the explanation explicitly states\nthat the candidate's target line/statement cannot execute. A fact about a guard\nalone is insufficient. Return concise reasons and ONLY valid JSON:\n{\"checks\":{\"1\":{\"source_implies_reverse\":true,\"reverse_implies_source\":true,\n\"same_polarity\":true,\"same_scope\":true,\"explicit_unreachable\":false,\n\"reason\":\"short reason\"}}}. Use null for any uncertain Boolean.\n\nNumbered program:\n1: def main(_initial_n):\n2:     n = _initial_n\n3:     if n >= 0:\n4:         ok = 1\n5:     else:\n6:         ok = 1\n7:     if ok == 0:\n8:         assert 0 == 1\nFROZEN EXPLANATION:\nWhen this program executes with an integer input `_initial_n` in the range [-12, 12], it first assigns the input value to the local variable `n` on line 2. The control flow then encounters the first conditional block starting at line 3. If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1. If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1.\n\nConsequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1. The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false for any valid input in the specified range. Therefore, the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed. The assertion would cause a runtime error if it were reached, but the logic of the preceding branches ensures it remains unreachable. The function effectively completes without error or output for all inputs in [-12, 12].\nCANDIDATES:\n{\"1\": {\"source_quote\": \"it first assigns the input value to the local variable `n` on line 2\", \"kind\": \"STATE\", \"line\": 2, \"expression\": \"n == _initial_n\", \"canonical_meaning\": \"Immediately before EVERY execution of line 2, the Boolean expression (n == _initial_n) is TRUE.\"}, \"2\": {\"source_quote\": \"If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1\", \"kind\": \"STATE\", \"line\": 4, \"expression\": \"ok == 1\", \"canonical_meaning\": \"Immediately before EVERY execution of line 4, the Boolean expression (ok == 1) is TRUE.\"}, \"3\": {\"source_quote\": \"If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1\", \"kind\": \"STATE\", \"line\": 6, \"expression\": \"ok == 1\", \"canonical_meaning\": \"Immediately before EVERY execution of line 6, the Boolean expression (ok == 1) is TRUE.\"}, \"4\": {\"source_quote\": \"Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1\", \"kind\": \"STATE\", \"line\": 7, \"expression\": \"ok == 1\", \"canonical_meaning\": \"Immediately before EVERY execution of line 7, the Boolean expression (ok == 1) is TRUE.\"}, \"6\": {\"source_quote\": \"the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed\", \"kind\": \"UNREACHABLE\", \"line\": 8, \"expression\": \"False\", \"canonical_meaning\": \"Line 8 is never executed.\"}}",
+          "raw": "```json\n{\n  \"checks\": {\n    \"1\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": null,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote describes an assignment action happening AT line 2. The canonical meaning claims the expression (n == _initial_n) holds IMMEDIATELY BEFORE every execution of line 2. Before line 2 executes, n is undefined or holds a previous value, so n == _initial_n is not necessarily true. The quote does not assert the state before the line.\"\n    },\n    \"2\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": null,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote states that IF n is non-negative, the program executes line 4 AND sets ok to 1. This implies that AFTER execution of line 4, ok == 1. The canonical meaning claims ok == 1 IMMEDIATELY BEFORE every execution of line 4. The quote does not assert the state of ok before the assignment; it asserts the result of the assignment.\"\n    },\n    \"3\": {\n      \"source_implies_reverse\": false,\n      \"reverse_implies_source\": null,\n      \"same_polarity\": null,\n      \"same_scope\": false,\n      \"explicit_unreachable\": false,\n      \"reason\": \"Similar to candidate 2, the source quote describes the consequence of entering the else block: executing line 6 sets ok to 1. This is a post-condition of line 6. The canonical meaning asserts the pre-condition (ok == 1 before line 6). The quote does not support the claim about the state before execution.\"\n    },\n    \"4\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": false,\n      \"reason\": \"The source quote states 'ok is always assigned the value 1' regardless of input. This implies that after the first if-else block (lines 3-6), ok is 1. Line 7 follows immediately after. The canonical meaning claims that immediately before EVERY execution of line 7, ok == 1. Since the code structure ensures ok is set to 1 in all branches before reaching line 7, and the quote asserts this universality ('regardless... always'), the meaning matches. Note: 'always assigned' in the quote context refers to the guarantee established by the preceding blocks.\"\n    },\n    \"6\": {\n      \"source_implies_reverse\": true,\n      \"reverse_implies_source\": true,\n      \"same_polarity\": true,\n      \"same_scope\": true,\n      \"explicit_unreachable\": true,\n      \"reason\": \"The source quote explicitly states 'the body of this if statement on line 8 ... is never executed'. The canonical meaning for UNREACHABLE is 'Line 8 is never executed'. The quote explicitly supports the unreachable claim.\"\n    }\n  }\n}\n```",
+          "tokens_in": 1263,
+          "tokens_out": 714
+        }
+      ]
+    }
+  }
+}
