@@ -29,7 +29,7 @@ benchmarks/behavior_250/
 \label{sec:core_modules_implementation}
 
 \subsection{Lớp Kết quả và Trạng thái Chuẩn tắc (\texttt{shared/schemas.py})}
-Kiểu \texttt{StatusEnum} định nghĩa sáu trạng thái: \texttt{VERIFIED}, \texttt{COUNTEREXAMPLE}, \texttt{UNREACHABLE}, \texttt{UNSUPPORTED}, \texttt{TRANSLATION\_ERROR} và \texttt{UNKNOWN\_TIMEOUT}. Mỗi \texttt{ClaimResult} lưu nội dung khẳng định, trạng thái, thông tin neo và phản ví dụ nếu có. \texttt{ProgramResult} lưu danh sách \texttt{claim\_results}, số lượng claim theo trạng thái, thời gian chạy và lượng token ghi nhận.
+Kiểu \texttt{StatusEnum} định nghĩa sáu trạng thái: \texttt{VERIFIED}, \texttt{COUNTEREXAMPLE}, \texttt{UNREACHABLE}, \texttt{UNSUPPORTED}, \texttt{TRANSLATION\_ERROR} và \texttt{UNKNOWN\_TIMEOUT}. Mỗi \texttt{ClaimResult} lưu nội dung khẳng định, trạng thái, thông tin neo và phản ví dụ nếu có. \texttt{ProgramResult} lưu danh sách \texttt{claim\_results}, số lượng claim theo trạng thái và thời gian chạy.
 
 \subsection{Bộ điều phối pipeline (\texttt{core/pipeline.py})}
 Hàm \texttt{run\_pipeline} nhận mã nguồn và trả về \texttt{ProgramResult}. Pipeline trích xuất claim từ \texttt{assert}, có thể bổ sung claim do LLM đề xuất, rồi xử lý từng claim tại vị trí neo. Bước tổng hợp đếm số claim theo từng trạng thái trong mỗi chương trình.
@@ -60,8 +60,6 @@ Hàm \texttt{replay\_counterexample} khởi chạy một tiến trình con CPyth
 \label{sec:safety_fault_tolerance}
 
 Benchmark runner bắt ngoại lệ tại bước xử lý từng chương trình và tạo kết quả dự phòng kèm thông tin chẩn đoán. Mỗi truy vấn khả đạt hoặc hợp lệ của pipeline chính có giới hạn 5.000 ms trong Z3. Tiến trình con dùng cho replay mặc định có giới hạn 2.000 ms.
-
-Khi sinh claim qua API mô hình ngôn ngữ (Gemini hoặc endpoint tương thích OpenAI như AMD Token Lab), hệ thống ghi nhận lượng token đầu vào và đầu ra từ siêu dữ liệu phản hồi (\texttt{usage\_metadata} hoặc trường \texttt{usage}). Chỉ số chi phí cần nêu rõ các lượt gọi LLM mà bộ đếm đã ghi nhận, đặc biệt khi bật sinh bất biến hoặc phản hồi hồi cứu.
 
 \section{Kiểm thử hệ thống}
 \label{sec:testing_quality_assurance}

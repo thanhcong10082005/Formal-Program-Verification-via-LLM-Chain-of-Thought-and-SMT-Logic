@@ -201,7 +201,7 @@ Khi áp dụng vào việc kiểm chứng một khẳng định $\text{Claim}(s)
 
 \begin{theorem}[Hiểm họa Chứng minh Rỗng trên Nhánh Chết]
 \label{thm:vacuous_hazard}
-Giả sử đường thực thi $\pi$ là một nhánh chết (dead-code / unreachable path), nghĩa là điều kiện tiếp cận là vô nghiệm:
+Giả sử đường thực thi $\pi$ là một nhánh chết (không khả đạt), nghĩa là điều kiện tiếp cận là vô nghiệm:
 \begin{equation}
 \forall s_0, s. \quad R_{\pi}(s_0, s) \equiv \text{False}
 \end{equation}
@@ -291,11 +291,11 @@ Trong đó $c \in \mathbb{Z}$ là các hằng số nguyên, và $x \in \mathcal{
 \label{sec:llm_and_cot}
 
 \subsection{Cơ chế Sinh Tự hồi quy của Mô hình Ngôn ngữ Lớn}
-Các mô hình ngôn ngữ lớn hiện đại như GPT-4 hay Google Gemini hoạt động dựa trên kiến trúc Transformer chỉ có bộ giải mã (Decoder-only Transformer). Xét về bản chất toán học, mô hình xấp xỉ phân bố xác suất có điều kiện của từ (token) tiếp theo $w_t$ dựa trên chuỗi ngữ cảnh các từ xuất hiện trước đó $w_1, w_2, \dots, w_{t-1}$:
+Các mô hình ngôn ngữ lớn tự hồi quy hiện đại hoạt động dựa trên kiến trúc Transformer chỉ có bộ giải mã (Decoder-only Transformer). Xét về bản chất toán học, mô hình xấp xỉ phân bố xác suất có điều kiện của từ (token) tiếp theo $w_t$ dựa trên chuỗi ngữ cảnh các từ xuất hiện trước đó $w_1, w_2, \dots, w_{t-1}$:
 \begin{equation}
 P(W) = \prod_{t=1}^{N} P(w_t \mid w_1, w_2, \dots, w_{t-1}; \Theta)
 \end{equation}
-Trong đó $\Theta$ là ma trận hàng trăm tỷ tham số trọng số được tối ưu hóa qua giai đoạn tiền huấn luyện tự giám sát (self-supervised pre-training) trên hàng nghìn tỷ token văn bản và mã nguồn.
+Trong đó $\Theta$ là tập hợp các tham số trọng số của mô hình được tối ưu hóa qua giai đoạn tiền huấn luyện tự giám sát (self-supervised pre-training) trên kho dữ liệu văn bản và mã nguồn quy mô lớn.
 
 \subsection{Kỹ thuật Chuỗi Lý luận (Chain-of-Thought -- CoT)}
 Kỹ thuật gợi mở Chuỗi lý luận (Chain-of-Thought Prompting) \cite{wei2022chain} yêu cầu mô hình phát sinh một chuỗi các bước suy luận trung gian bằng ngôn ngữ tự nhiên trước khi đưa ra câu trả lời cuối cùng:

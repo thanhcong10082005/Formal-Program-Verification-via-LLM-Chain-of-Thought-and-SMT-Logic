@@ -181,7 +181,7 @@ Khi kết quả là \texttt{SAT}, hệ thống lấy mô hình để xây dựng
 \subsection{Tổng hợp theo claim}
 Nếu mọi đường được xét đều vô nghiệm ở truy vấn khả đạt, hệ thống kết luận \texttt{UNREACHABLE} khi đã bao phủ đầy đủ các đường tới nút đích. Nếu ít nhất một đường có nghiệm và truy vấn thứ hai vô nghiệm trên mọi đường có nghiệm, hệ thống có thể kết luận \texttt{VERIFIED} khi độ bao phủ đầy đủ hoặc khi có bản tóm lược vòng lặp đủ để bảo đảm độ bao phủ. Khi chỉ có một tiền tố duỗi vòng lặp hữu hạn và chưa đủ bằng chứng, hệ thống trả về \texttt{UNKNOWN\_TIMEOUT}.
 
-\section{Giai đoạn 7: Tổng hợp Bất biến Vòng lặp và Quy nạp \texorpdfstring{$k$}{k}-Induction}
+\section{Giai đoạn 7: Tổng hợp và Kiểm chứng Bất biến Vòng lặp Quy nạp}
 \label{sec:loop_invariant_synthesis_method}
 
 Đối với các chương trình chứa vòng lặp không thể xác định cận lặp tĩnh, việc duỗi vòng lặp sẽ dẫn đến kết quả \texttt{UNKNOWN\_TIMEOUT}. Để đạt được kết luận \texttt{VERIFIED} đầy đủ, mô-đun \texttt{LoopInvariantGenerator} kích hoạt quy trình sinh và kiểm chứng bất biến:
