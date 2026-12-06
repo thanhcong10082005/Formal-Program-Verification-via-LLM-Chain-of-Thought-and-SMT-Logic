@@ -6,37 +6,51 @@ Chương này trình bày chi tiết về mặt kỹ thuật phần mềm, cấu
 \section{Kiến trúc Phần mềm và Tổ chức Mã nguồn}
 \label{sec:software_architecture}
 
-Bảng \ref{tab:repo_structure} tóm tắt cấu trúc thư mục của gói \texttt{astverifier}, các kịch bản thực nghiệm và dữ liệu benchmark trên nhánh \texttt{main}.
+Hình \ref{fig:repo_tree} trình bày cây thư mục tổ chức mã nguồn của gói \texttt{astverifier}, các kịch bản thực nghiệm và dữ liệu benchmark trên nhánh \texttt{main}.
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
 \centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\caption{Tổ chức mã nguồn và dữ liệu benchmark của hệ thống}
-\label{tab:repo_structure}
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Đường dẫn} & \textbf{Vai trò chính} \\
-\midrule
-\textbf{\texttt{src/astverifier/}} & \textbf{Gói lõi của framework kiểm chứng} \\
-\quad\texttt{core/} & Pipeline chính: neo AST (\texttt{binding.py}), thực thi ký hiệu (\texttt{executor.py}), hai truy vấn Z3 (\texttt{obligations.py}), bất biến vòng lặp (\texttt{invariants.py}), điều phối (\texttt{pipeline.py}). \\
-\quad\texttt{shared/} & Mô-đun dùng chung: kiểm tra biểu thức (\texttt{expressions.py}), định danh \texttt{NodeId} (\texttt{anchors.py}), Z3/Spacer (\texttt{prover.py}), replay CPython (\texttt{replay.py}), thăm dò thực thi (\texttt{concrete\_probes.py}), schema (\texttt{schemas.py}). \\
-\quad\texttt{baselines/llm.py} & Giao diện \texttt{LLMClient} dùng chung cho các lượt gọi mô hình ngôn ngữ. \\
-\midrule
-\textbf{\texttt{tools/}} & \textbf{Kịch bản chạy thí nghiệm, đối chứng và chấm điểm} \\
-\quad\texttt{run\_cot\_pilot.py} & Sinh câu mô tả, đối chiếu nghĩa hai chiều (Tầng 1) và gọi pipeline kiểm chứng (Tầng 2). \\
-\quad\texttt{label\_cot\_reference.py} & Lập vị từ tham chiếu và gán nhãn \texttt{TRUE}/\texttt{FALSE} độc lập trên CPython. \\
-\quad\texttt{run\_cot\_behavior\_baselines.py} & Chạy hai đối chứng LLM judge (trực tiếp và kèm vết thực thi). \\
-\quad\texttt{run\_etf\_cot\_baseline.py} & Adapter đối chứng ETF điều chỉnh (ánh xạ tên qua AST Python). \\
-\quad\texttt{run\_cot\_referee.py} & Adapter đối chứng ReFEree và G-Eval điều chỉnh từ bản phát hành upstream. \\
-\quad\texttt{run\_satlm\_cot\_baseline.py} & Adapter đối chứng SatLM điều chỉnh (dịch trực tiếp sang SMT-LIB2 và giải bằng Z3). \\
-\quad\texttt{score\_cot\_behavior.py} & Ghép dự đoán theo định danh, đối chiếu mã băm câu nguồn và tổng hợp chỉ số. \\
-\midrule
-\textbf{\texttt{dataset\_250/}} & 250 chương trình Python phân theo 4 nhóm (\texttt{arithmetic}, \texttt{conditionals}, \texttt{loops}, \texttt{unreachable}). \\
-\textbf{\texttt{benchmarks/behavior\_250/}} & Dữ liệu đầu vào (\texttt{inputs/}), vị từ tham chiếu (\texttt{reference/}), dự đoán (\texttt{predictions/}), điểm số (\texttt{metrics/}) và thí nghiệm khả đạt kèm SatLM (\texttt{reachability/}). \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\setlength{\fboxsep}{8pt}
+\fcolorbox{lightgray}{backcolour}{%
+\begin{minipage}{0.95\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l@{\hspace{8pt}}l@{}}
+\texttt{\textbf{Formal-Program-Verification/}} & \\
+\texttt{|-- \textbf{src/astverifier/}} & \textcolor{codegreen}{\# Gói lõi của framework kiểm chứng} \\
+\texttt{|\ \ \ |-- \textbf{core/}} & \textcolor{codegreen}{\# Pipeline chính (Tầng 2)} \\
+\texttt{|\ \ \ |\ \ \ |-- pipeline.py} & \textcolor{codegray}{\# Bộ điều phối kiểm chứng từng claim} \\
+\texttt{|\ \ \ |\ \ \ |-- binding.py} & \textcolor{codegray}{\# Cổng neo AST và phân tích phạm vi biến} \\
+\texttt{|\ \ \ |\ \ \ |-- executor.py} & \textcolor{codegray}{\# Trình thực thi ký hiệu SSA} \\
+\texttt{|\ \ \ |\ \ \ |-- obligations.py} & \textcolor{codegray}{\# Giao thức Hai truy vấn Z3} \\
+\texttt{|\ \ \ |\ \ \ |-- invariants.py} & \textcolor{codegray}{\# Tổng hợp và kiểm chứng bất biến vòng lặp} \\
+\texttt{|\ \ \ |\ \ \ \textbackslash-- feedback.py} & \textcolor{codegray}{\# Mô-đun phản hồi hồi cứu} \\
+\texttt{|\ \ \ |-- \textbf{shared/}} & \textcolor{codegreen}{\# Các mô-đun tiện ích dùng chung} \\
+\texttt{|\ \ \ |\ \ \ |-- expressions.py} & \textcolor{codegray}{\# Kiểm tra cú pháp và phạm vi biểu thức} \\
+\texttt{|\ \ \ |\ \ \ |-- anchors.py} & \textcolor{codegray}{\# Cấp phát định danh nút chính tắc NodeId} \\
+\texttt{|\ \ \ |\ \ \ |-- prover.py} & \textcolor{codegray}{\# Bộ chứng minh Z3 / Spacer cho vòng lặp} \\
+\texttt{|\ \ \ |\ \ \ |-- replay.py} & \textcolor{codegray}{\# Tái hiện phản ví dụ trên CPython} \\
+\texttt{|\ \ \ |\ \ \ |-- concrete\_probes.py} & \textcolor{codegray}{\# Thực thi cụ thể có chặn kiểm tra bổ sung} \\
+\texttt{|\ \ \ |\ \ \ \textbackslash-- schemas.py} & \textcolor{codegray}{\# StatusEnum, ClaimResult, ProgramResult} \\
+\texttt{|\ \ \ \textbackslash-- \textbf{baselines/llm.py}} & \textcolor{codegray}{\# Giao diện LLMClient dùng chung} \\
+\texttt{|-- \textbf{tools/}} & \textcolor{codegreen}{\# Kịch bản thí nghiệm, đối chứng và chấm} \\
+\texttt{|\ \ \ |-- run\_cot\_pilot.py} & \textcolor{codegray}{\# Sinh câu, đối chiếu nghĩa (Tầng 1) \& gọi core} \\
+\texttt{|\ \ \ |-- label\_cot\_reference.py} & \textcolor{codegray}{\# Lập vị từ và gán nhãn tham chiếu CPython} \\
+\texttt{|\ \ \ |-- run\_cot\_behavior\_baselines.py} & \textcolor{codegray}{\# Hai đối chứng LLM judge (trực tiếp \& trace)} \\
+\texttt{|\ \ \ |-- run\_etf\_cot\_baseline.py} & \textcolor{codegray}{\# Adapter đối chứng ETF điều chỉnh} \\
+\texttt{|\ \ \ |-- run\_cot\_referee.py} & \textcolor{codegray}{\# Adapter ReFEree và G-Eval điều chỉnh} \\
+\texttt{|\ \ \ |-- run\_satlm\_cot\_baseline.py} & \textcolor{codegray}{\# Adapter SatLM điều chỉnh (SMT-LIB2)} \\
+\texttt{|\ \ \ \textbackslash-- score\_cot\_behavior.py} & \textcolor{codegray}{\# Ghép dự đoán, kiểm tra mã băm \& tính điểm} \\
+\texttt{|-- \textbf{dataset\_250/}} & \textcolor{codegreen}{\# 250 chương trình Python (4 nhóm bài toán)} \\
+\texttt{\textbackslash-- \textbf{benchmarks/behavior\_250/}} & \textcolor{codegreen}{\# Dữ liệu câu, nhãn và kết quả 7 phương pháp} \\
+\texttt{\ \ \ \ |-- inputs/, reference/} & \textcolor{codegray}{\# Câu nguồn cố định và vị từ tham chiếu} \\
+\texttt{\ \ \ \ |-- predictions/, metrics/} & \textcolor{codegray}{\# Dự đoán và điểm tổng hợp} \\
+\texttt{\ \ \ \ \textbackslash-- reachability/} & \textcolor{codegray}{\# Thí nghiệm 644 câu kèm SatLM (satlm\_250/)} \\
+\end{tabular}
+\end{minipage}}
+\caption{Cấu trúc cây thư mục mã nguồn và dữ liệu benchmark của dự án}
+\label{fig:repo_tree}
+\end{figure}
 
 \section{Hiện thực Các Mô-đun Cốt lõi của Proposed Method}
 \label{sec:core_modules_implementation}
