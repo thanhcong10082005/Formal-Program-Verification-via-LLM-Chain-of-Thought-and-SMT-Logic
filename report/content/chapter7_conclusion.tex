@@ -5,16 +5,16 @@
 \label{sec:conclusion_summary}
 \label{sec:contributions_highlight}
 
-Đồ án hiện thực pipeline kiểm chứng câu mô tả hành vi Python do LLM sinh. Pipeline đối chiếu câu với biểu thức Boolean, gắn biểu thức vào trạng thái trước một câu lệnh, tìm bằng chứng bằng hai truy vấn Z3 và kiểm tra phản ví dụ qua thực thi cụ thể. Dữ liệu đánh giá gồm câu gốc, biểu thức tham chiếu, nhãn và dự đoán của bảy phương pháp.
+Đồ án hướng tới mục tiêu kiểm chứng tính đúng đắn logic của chuỗi lý luận CoT bằng ngôn ngữ tự nhiên của LLM theo kiến trúc hai tầng: chuyển đổi câu CoT sang biểu thức logic, rồi kiểm chứng hình thức biểu thức đó. Trong phạm vi hiện thực hiện tại, nhóm đã \textbf{hoàn thiện tầng kiểm chứng biểu thức hình thức} (neo AST, thực thi ký hiệu SSA, hai truy vấn Z3 kèm bất biến vòng lặp/Spacer và replay phản ví dụ trên CPython) và \textbf{hiện thực bước đầu tầng chuyển đổi} cho các câu CoT có cấu trúc độc lập gắn vị trí dòng. Dữ liệu đánh giá gồm câu gốc, biểu thức tham chiếu, nhãn \texttt{TRUE}/\texttt{FALSE} và dự đoán của bảy phương pháp.
 
 Trên 644 câu mô tả hành vi, phương pháp đề xuất chấm đúng 594 câu (92,2\%), sai 6 câu và chưa kết luận 44 câu, trong đó phát hiện chính xác cả 17/17 câu trên nhánh không khả đạt. Độ bao phủ đạt 93,2\% và độ đúng trên các câu đã kết luận đạt 99,0\%. Đối chứng có nhiều câu đúng nhất là LLM judge kèm trace với 482/644 câu (74,8\%).
 
 \section{Giới hạn}
 \label{sec:limitations}
 
-Thực nghiệm giới hạn ở một mô hình sinh, một mẫu prompt, tập con Python và miền số nguyên $[-12,12]$. Sáu kết luận sai còn lại là bác bỏ nhầm câu đúng. Đối chiếu nghĩa bằng LLM có thể chấp nhận bản dịch sai, đặc biệt ở câu điều kiện hoặc câu có phủ định.
+Giới hạn lớn nhất của hiện thực hiện tại nằm ở \textbf{Tầng 1 (chuyển đổi CoT ngôn ngữ tự nhiên sang biểu thức)}: hệ thống mới xử lý được các câu CoT có cấu trúc độc lập nêu rõ dòng lệnh, chưa hỗ trợ phân rã đoạn CoT văn xuôi tự do gồm nhiều câu phụ thuộc chéo hay ẩn vị trí dòng. Ngoài ra, bước đối chiếu nghĩa dùng LLM vẫn có thể chấp nhận bản dịch sai ở câu điều kiện hoặc câu có phủ định — đây chính là nguyên nhân của cả 6 lỗi bác bỏ nhầm câu đúng còn lại. Về dữ liệu, thực nghiệm mới khảo sát một mô hình sinh, một mẫu prompt, tập con Python được mô hình hóa và miền số nguyên $[-12,12]$.
 
 \section{Hướng phát triển}
 \label{sec:future_work}
 
-Có thể đánh giá riêng độ khớp giữa câu và biểu thức bằng các nhãn ngữ nghĩa do nhiều người rà soát độc lập. Các thí nghiệm tiếp theo có thể thay đổi prompt và mô hình sinh, mở rộng phạm vi câu và so sánh các cấu hình có hoặc thiếu từng khâu trên cùng tập câu cố định.
+Ưu tiên hàng đầu trong hướng phát triển tiếp theo là \textbf{hoàn thiện Tầng 1 cho CoT ngôn ngữ tự nhiên tự do}: xây dựng mô-đun phân rã chuỗi lập luận văn xuôi thành các khẳng định trạng thái nguyên tử, giải tham chiếu biến/ngữ cảnh giữa các bước liên tiếp và tự động suy luận vị trí dòng AST tương ứng khi câu không nêu sẵn số dòng. Bên cạnh đó, có thể đánh giá riêng chất lượng dịch nghĩa của Tầng 1 bằng nhãn do nhiều người rà soát độc lập, mở rộng thí nghiệm sang nhiều mô hình sinh và mẫu prompt khác nhau, đồng thời đo đóng góp riêng của từng khâu (đối chiếu nghĩa, bất biến vòng lặp, replay) trên cùng tập câu cố định.

@@ -6,7 +6,7 @@ Chương này trình bày chi tiết và toàn diện về mặt toán học cũ
 \section{Tổng quan Kiến trúc Hệ thống}
 \label{sec:architecture_overview}
 
-Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Trước khi đến cổng này, biểu thức ứng viên phải qua đối chiếu với câu nguồn. Hình \ref{fig:system_architecture} trình bày pipeline kiểm chứng đề xuất với mã nguồn Python và CoT kèm biểu thức ứng viên là hai đầu vào.
+Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Kiến trúc tổng thể gồm hai tầng tách biệt: \textbf{Tầng 1} (Khối B -- hiện thực bước đầu cho các câu CoT có cấu trúc độc lập) chuyển đổi và đối chiếu nghĩa giữa câu nguồn với biểu thức logic ứng viên; \textbf{Tầng 2} (các Khối A, C và D -- đã hoàn thiện cho tập con Python được mô hình hóa) dựng mô hình chương trình, neo biểu thức vào AST, kiểm chứng bằng hai truy vấn Z3 và xác nhận phản ví dụ trên CPython. Hình \ref{fig:system_architecture} trình bày chi tiết luồng xử lý của pipeline.
 
 \begin{figure}[htbp]
 \centering
@@ -87,10 +87,10 @@ PC_{\pi} = \bigwedge_{e = (u, w) \in \pi} \text{BranchGuard}(e)
 \end{equation}
 Quan hệ $R_\pi(s_0,s)$ kết hợp $PC_\pi$ với các phương trình liên hệ trạng thái đầu vào $s_0$ và trạng thái ký hiệu $s$ tại nút đích.
 
-\section{Giai đoạn 3: Sinh câu và đối chiếu nghĩa}
+\section{Giai đoạn 3: Chuyển đổi câu CoT có cấu trúc và đối chiếu nghĩa (Tầng 1)}
 \label{sec:llm_structured_cot}
 
-MiniCPM nhận mã nguồn đánh số dòng và miền đầu vào rồi sinh ba cặp câu tiếng Anh và biểu thức Python ứng viên trong cùng lượt. Câu mô tả trạng thái ngay trước mọi lần thực thi dòng đã nêu. Ví dụ sau là một cặp thuộc tập benchmark:
+Giai đoạn này là hiện thực bước đầu của Tầng 1, áp dụng cho các câu CoT có cấu trúc độc lập nêu rõ dòng lệnh. MiniCPM nhận mã nguồn đánh số dòng và miền đầu vào rồi sinh ba cặp câu tiếng Anh và biểu thức Python ứng viên trong cùng lượt. Câu mô tả trạng thái ngay trước mọi lần thực thi dòng đã nêu. Ví dụ sau là một cặp thuộc tập benchmark:
 
 \begin{lstlisting}[caption={Cặp câu và biểu thức trong benchmark}]
 {
