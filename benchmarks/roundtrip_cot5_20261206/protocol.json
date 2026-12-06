@@ -1,0 +1,49 @@
+{
+  "selection": "First five lexicographically sorted IDs from original15, not selected by method outcomes",
+  "programs": [
+    "arithmetic/p0026.py",
+    "conditionals/p0011.py",
+    "conditionals/p0018.py",
+    "loops/p0029.py",
+    "loops/p0080.py"
+  ],
+  "unit": "entire frozen CoT",
+  "reference_source": "Exact locked whole-CoT labels from narrative250; no relabeling",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "seed": 42,
+  "temperature": 0,
+  "method_max_tokens": 3000,
+  "requested_rpm_ceiling": 30,
+  "effective_rpm": 15,
+  "max_roundtrip_repairs": 3,
+  "syntax_repairs_per_stage": 1,
+  "unknown_policy": "UNKNOWN -> FALSE",
+  "adaptation": "Direct Boolean SMT terms over trusted symbol/state interface; parse into existing trusted obligation compiler, no12-obligation bundle cap. Existing Proposed/A unchanged. No auxiliary NLI gating.",
+  "fidelity_check": "Point/kind/phase/control/assumption scope plus SMT equivalence without program constraints; does not certify original NL coverage",
+  "evaluation": "Exploratory development pilot, assistant-reviewed fidelity after verdicts, not human gold",
+  "source_sha256": {
+    "arithmetic/p0026.py": "9e1e34706bf12015a5f4050e469fee9a307e3d3984f7747289c275a105e18894",
+    "conditionals/p0011.py": "b32c96a17064728d4dd2c69ceb47e591f6ba0e650514dc6c198d0cdb587e40b4",
+    "conditionals/p0018.py": "06f9cb81f559b3e319706ad03f4933f8b93ec0ed124b35c6836abf06a8eb72d1",
+    "loops/p0029.py": "be5d67919726642653c910f548e1ea08417a11f53784029114963ec3345fc667",
+    "loops/p0080.py": "31ba7efbb9ac0b8979e2d48696043bfa0740015aaf5c83564fd1c49f9056f1e3"
+  },
+  "implementation_sha256": {
+    "src/astverifier/core/roundtrip.py": "599edda661d8dc9144ea4ac00919d4c6bf47d5c7b5c571e82b4808e37ec6cb52",
+    "tools/run_roundtrip_cot5.py": "6e80d8653f3cdf84f748ddb752a4e5640583dcbf6367f73bb97010ac045f25e1"
+  },
+  "original_method_sha256": {
+    "src/astverifier/core/scoped_ir.py": "bef122009d23e3424244c9585d50a22c710efe717d2eb14859c969560b08a926",
+    "src/astverifier/core/claim_ir.py": "bfe4eb4dee0e01d709b55ad194c20cfb4a20699cd101a0f239afcf4ac95ad2b0",
+    "src/astverifier/core/executor.py": "a39a27b52ddfac68257a6bc8653b0a10bafafd2e13b8769f8ad220d333aa012a",
+    "src/astverifier/core/pipeline.py": "e5562186ddfaee35fe151099ce08aa45a68798494aadf27967585414980077df",
+    "src/astverifier/core/obligations.py": "cf9a242bab7c6cdd542fdd13338c44dccbc6efb81e632bafc6742c1a45590b32",
+    "src/astverifier/core/binding.py": "5c55d240d543b62dc11bd5a2774b7ce5707d478ecf15b52db8166eae9d2ca713",
+    "src/astverifier/shared/prover.py": "e05281bc512548bedb2bce37cce4879883f7de8c1c573f6c50fbfd2cf8b9befc",
+    "src/astverifier/shared/schemas.py": "44b7cfd5fd9fd2ea0728507abb46a68a475e402d98e5727b383a0231b10d2a34",
+    "src/astverifier/baselines/a_direct_smt.py": "832f6cccbc850cd8dab6a28f77f0a1b927c8642a8607e9cd8b7a72762f6a1b02",
+    "tools/run_scoped_ir_pilot.py": "a440cf5f7137f3137ea83149f0decbe60abf10f3aaad91efee642039bd43ae4b",
+    "tools/run_narrative_baseline_a.py": "f155ea842a31299c9d870202febd4b9106bc0631da99b36049aad308046903f2"
+  }
+}
