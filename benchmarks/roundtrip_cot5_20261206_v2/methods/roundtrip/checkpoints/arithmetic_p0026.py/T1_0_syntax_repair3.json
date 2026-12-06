@@ -1,0 +1,128 @@
+{
+  "system": "Translate the ENTIRE frozen natural CoT into scoped SMT claims. Never correct\nits factual mistakes using code. Code provides symbols, executable points and timing.\nPreserve every factual assertion, scope/condition, negation and false statement.\nA description of what code tests/asserts is not a claim that it always holds.\nReturn only JSON {\"claims\":[...],\"unsupported\":[],\"coverage_complete\":true}.\nEach claim: id (unique string), span_id from supplied paragraphs, kind, line, phase,\nformula (one raw Boolean SMT-LIB TERM, no declarations/assert/commands).\nKinds and metadata:\nSTATE: PRE before EVERY visit or POST after an exact simple assignment, formula\nasserted true on all reachable visits; at least one visit must exist. Input [-12,12].\nUNREACHABLE: PRE at the explicitly dead statement, formula \"false\". A guard always\nfalse is STATE (not guard), not an unreachable guard. Never infer unreachable.\nCODE_TEST/CODE_ASSERT: PRE at actual if/while/assert, formula is what code TESTS\nor ASSERTS according to prose. This does not assert it always passes.\nTRANSITION: POST, line and end_line MUST match a catalog region exactly. formula\nrelates bare variables at exit to pre__NAME snapshots at region entry. May cover\ncontiguous assignments or total pure if/else, never a loop region.\nCONTROL: PRE at target statement plus controller_line, controller_kind \"IF\",\nbranch \"body\"/\"orelse\", effect \"ENTER\"/\"SKIP\", optional statement_kind.\nformula is the condition the CoT says causes this effect. Only direct IF arms.\nOptional assumption is a Boolean SMT TERM, for STATE PRE or TRANSITION only,\nrepresenting restrictions EXPLICIT in the CoT. Do not add code-derived assumptions.\nNo end_line except TRANSITION, no controller fields except CONTROL. No line1\nfunction definition as a state. POST available only where catalog lists it.\nSymbols/types from schema only. pre__NAME is frozen at exact region/assignment\nentry (allowed only POST/TRANSITION). Raw names denote state at chosen point.\nOperators = distinct < <= > >= + - * div mod and or not => ite; div/mod only positive\ninteger literal divisor. No quantifiers, arbitrary functions or return pseudo-var.\nDo not fabricate return values. Every supplied paragraph must be represented by\nclaims, but every factual clause INSIDE it must also be captured. Unlimited small\nclaims, not a single convenient consequence. Use extra claims for both state AND\nstructural assertions. Non-factual prose/function introduction need no fake predicate.\nIf any substantive clause cannot be represented, put exact missing meaning and\nspan_id in unsupported and coverage_complete=false; do not approximate or omit it.\nConjunctive updates can be one formula. Keep statements about checks distinct from\nstatements about safety. Explicit wrong line numbers must remain wrong, not fixed.\n",
+  "prompt": "{\"numbered_source\": \"1: def main(_initial_n):\\n2:     n = _initial_n\\n3:     q = n // 11\\n4:     r = n % 11\\n5:     assert r <= 9\", \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"n = _initial_n\", \"PRE\": [\"_initial_n\"], \"POST\": [\"_initial_n\", \"n\"]}, {\"line\": 3, \"statement\": \"q = n // 11\", \"PRE\": [\"_initial_n\", \"n\"], \"POST\": [\"_initial_n\", \"n\", \"q\"]}, {\"line\": 4, \"statement\": \"r = n % 11\", \"PRE\": [\"_initial_n\", \"n\", \"q\"], \"POST\": [\"_initial_n\", \"n\", \"q\", \"r\"]}, {\"line\": 5, \"statement\": \"assert r <= 9\", \"PRE\": [\"_initial_n\", \"n\", \"q\", \"r\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 4}], \"control_edges\": []}, \"symbol_sorts\": {\"_initial_n\": \"int\", \"n\": \"int\", \"q\": \"int\", \"r\": \"int\"}, \"SMT_symbols\": {\"_initial_n\": \"int\", \"n\": \"int\", \"q\": \"int\", \"r\": \"int\", \"pre___initial_n\": \"int\", \"pre__n\": \"int\", \"pre__q\": \"int\", \"pre__r\": \"int\"}, \"input_domain\": [-12, 12], \"frozen_text\": \"This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\\n\\nFor inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\\n\\nThe critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\\n\\nThus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.\", \"paragraphs\": {\"p1\": \"This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\", \"p2\": \"For inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\", \"p3\": \"The critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\", \"p4\": \"Thus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.\"}, \"invalid_candidate\": {\"claims\": [{\"id\": \"state_line2_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line2_post\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"n = _initial_n\"}, {\"id\": \"state_line3_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line3_post\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"formula\": \"q = n // 11\"}, {\"id\": \"state_line4_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line4_post\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"r = n % 11\"}, {\"id\": \"assert_line5_pre\", \"span_id\": \"p3\", \"kind\": \"STATE\", \"line\": 5, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"assert_line5_test\", \"span_id\": \"p3\", \"kind\": \"CODE_TEST\", \"line\": 5, \"phase\": \"PRE\", \"formula\": \"r <= 9\"}, {\"id\": \"mod_range_p2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"0 <= r and r <= 10\"}, {\"id\": \"neg12_case_p2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"ite(n = -12, r = 10, true)\"}, {\"id\": \"neg11_case_p2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"ite(n = -11, r = 0, true)\"}, {\"id\": \"fail_cases_p3\", \"span_id\": \"p3\", \"kind\": \"CODE_TEST\", \"line\": 5, \"phase\": \"PRE\", \"formula\": \"ite(or(n = -12, n = 10), r = 10, true)\"}, {\"id\": \"success_condition_p4\", \"span_id\": \"p4\", \"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"formula\": \"ite(and(n != -12, n != 10), true, false)\"}, {\"id\": \"input_domain\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 1, \"phase\": \"PRE\", \"formula\": \"and(<= -12 _initial_n), (<= _initial_n 12))\"}], \"unsupported\": [], \"coverage_complete\": true}, \"compiler_diagnostic\": \"SCHEMA_OR_SMT: claim 1: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'); no Python/English/infix equality; claim 3: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'); no Python/English/infix equality; claim 5: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'); no Python/English/infix equality; claim 7: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'); no Python/English/infix equality; claim 8: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'); no Python/English/infix equality; claim 9: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 9: unknown constant ite\\\")\\\\n'); no Python/English/infix equality; claim 10: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 9: unknown constant ite\\\")\\\\n'); no Python/English/infix equality; claim 11: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 9: unknown constant ite\\\")\\\\n'); no Python/English/infix equality; claim 12: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 9: unknown constant ite\\\")\\\\n'); no Python/English/infix equality; claim 13: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \\\"line 1 column 12: invalid assert command, \\\\')\\\\' expected\\\")\\\\n'); no Python/English/infix equality\", \"instruction\": \"Repair translation only. Never change original false assertions or add missing code preconditions.\"}",
+  "prompt_sha256": "641b9246e24aeea386c6ef50cc76a8b7b0f1164354810b811d55d25d6361abf2",
+  "raw": "{\"claims\": [{\"id\": \"state_line2_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line2_post\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"n = _initial_n\"}, {\"id\": \"state_line3_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line3_post\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"formula\": \"q = (div n 11)\"}, {\"id\": \"state_line4_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line4_post\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"r = (mod n 11)\"}, {\"id\": \"assert_line5_pre\", \"span_id\": \"p3\", \"kind\": \"STATE\", \"line\": 5, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"assert_line5_test\", \"span_id\": \"p3\", \"kind\": \"CODE_TEST\", \"line\": 5, \"phase\": \"PRE\", \"formula\": \"(<= r 9)\"}, {\"id\": \"mod_range_p2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"and (>= r 0) (<= r 10)\"}, {\"id\": \"neg12_case_p2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"ite (= n -12) (= r 10) true\"}, {\"id\": \"neg11_case_p2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"ite (= n -11) (= r 0) true\"}, {\"id\": \"fail_cases_p3\", \"span_id\": \"p3\", \"kind\": \"CODE_TEST\", \"line\": 5, \"phase\": \"PRE\", \"formula\": \"ite (or (= n -12) (= n 10)) (= r 10) true\"}, {\"id\": \"success_condition_p4\", \"span_id\": \"p4\", \"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"formula\": \"ite (and (not (= n -12)) (not (= n 10))) true false\"}, {\"id\": \"input_domain\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 1, \"phase\": \"PRE\", \"formula\": \"and (>= _initial_n -12) (<= _initial_n 12)\"}], \"unsupported\": [], \"coverage_complete\": true}",
+  "tokens_in": 3379,
+  "tokens_out": 714,
+  "finish_reason": "stop",
+  "parsed": {
+    "claims": [
+      {
+        "id": "state_line2_pre",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 2,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "state_line2_post",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 2,
+        "phase": "POST",
+        "formula": "n = _initial_n"
+      },
+      {
+        "id": "state_line3_pre",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 3,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "state_line3_post",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 3,
+        "phase": "POST",
+        "formula": "q = (div n 11)"
+      },
+      {
+        "id": "state_line4_pre",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 4,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "state_line4_post",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 4,
+        "phase": "POST",
+        "formula": "r = (mod n 11)"
+      },
+      {
+        "id": "assert_line5_pre",
+        "span_id": "p3",
+        "kind": "STATE",
+        "line": 5,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "assert_line5_test",
+        "span_id": "p3",
+        "kind": "CODE_TEST",
+        "line": 5,
+        "phase": "PRE",
+        "formula": "(<= r 9)"
+      },
+      {
+        "id": "mod_range_p2",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 4,
+        "phase": "POST",
+        "formula": "and (>= r 0) (<= r 10)"
+      },
+      {
+        "id": "neg12_case_p2",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 4,
+        "phase": "POST",
+        "formula": "ite (= n -12) (= r 10) true"
+      },
+      {
+        "id": "neg11_case_p2",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 4,
+        "phase": "POST",
+        "formula": "ite (= n -11) (= r 0) true"
+      },
+      {
+        "id": "fail_cases_p3",
+        "span_id": "p3",
+        "kind": "CODE_TEST",
+        "line": 5,
+        "phase": "PRE",
+        "formula": "ite (or (= n -12) (= n 10)) (= r 10) true"
+      },
+      {
+        "id": "success_condition_p4",
+        "span_id": "p4",
+        "kind": "STATE",
+        "line": 5,
+        "phase": "POST",
+        "formula": "ite (and (not (= n -12)) (not (= n 10))) true false"
+      },
+      {
+        "id": "input_domain",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 1,
+        "phase": "PRE",
+        "formula": "and (>= _initial_n -12) (<= _initial_n 12)"
+      }
+    ],
+    "unsupported": [],
+    "coverage_complete": true
+  },
+  "elapsed_seconds": 20.095663082785904
+}

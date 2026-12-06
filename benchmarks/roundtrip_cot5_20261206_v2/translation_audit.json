@@ -1,0 +1,191 @@
+{
+  "unit": "whole CoT with >=1 error counts once; errors not inferred solely from label disagreement",
+  "provenance": "Assistant review, not independent human or exhaustive semantic oracle. No predictions/references altered.",
+  "rows": [
+    {
+      "method": "roundtrip",
+      "program": "arithmetic/p0026.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "review": "No accepted formalization; cannot certify NL fidelity. SCHEMA_OR_SMT: claim 1: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \"line 1 column 11: invalid assert command, term is not Boolean\")\\n'); no Python/English/infix equality; claim 3: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \"line 1 column 11: invalid assert",
+      "semantic_fidelity": "NOT_ASSESSABLE"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "arithmetic/p0026.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "semantic_fidelity": "NOT_ASSESSABLE",
+      "review": "Rejected/null/truncated/invalid final translation. Counts as translation/coverage failure, not a certified semantic error."
+    },
+    {
+      "method": "baseline_a",
+      "program": "arithmetic/p0026.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "semantic_fidelity": "NOT_ASSESSABLE",
+      "review": "Rejected/null/truncated/invalid final translation. Counts as translation/coverage failure, not a certified semantic error."
+    },
+    {
+      "method": "roundtrip",
+      "program": "conditionals/p0011.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "review": "No accepted formalization; cannot certify NL fidelity. WHOLE_COT_UNSUPPORTED: [{'span_id': 'p1', 'message': \"Natural language description 'The code checks if m is one of 1, 3, 5, 7, 8, 10, or 12. If so, res=1, else res=0.' cannot be represented as a single SMT formula at line 3 PRE because it describes the entire block logic rather than a state conditio",
+      "semantic_fidelity": "NOT_ASSESSABLE"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "conditionals/p0011.py",
+      "prediction": "TRUE",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": true,
+      "confirmed_semantic_error": true,
+      "coverage_caveat": false,
+      "semantic_fidelity": "CONFIRMED_OMISSION",
+      "review": "Bundle records only output range res in {0,1}; loses conditional assignment values and final wording-sensitive wrong m12/res0 clause. Audit accepted incomplete meaning. Witness in fidelity_witnesses.json."
+    },
+    {
+      "method": "baseline_a",
+      "program": "conditionals/p0011.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "semantic_fidelity": "NOT_ASSESSABLE",
+      "review": "Rejected/null/truncated/invalid final translation. Counts as translation/coverage failure, not a certified semantic error."
+    },
+    {
+      "method": "roundtrip",
+      "program": "conditionals/p0018.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "review": "No accepted formalization; cannot certify NL fidelity. SCHEMA_OR_SMT: claim 0: span_id must be a paragraph ID string in ['p1', 'p2', 'p3'], not a source line number; claim 1: span_id must be a paragraph ID string in ['p1', 'p2', 'p3'], not a source line number; claim 1: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \"line 1 column 11: ",
+      "semantic_fidelity": "NOT_ASSESSABLE"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "conditionals/p0018.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "semantic_fidelity": "NOT_ASSESSABLE",
+      "review": "Rejected/null/truncated/invalid final translation. Counts as translation/coverage failure, not a certified semantic error."
+    },
+    {
+      "method": "baseline_a",
+      "program": "conditionals/p0018.py",
+      "prediction": "TRUE",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": true,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": true,
+      "semantic_fidelity": "FULL_COVERAGE_NOT_CERTIFIED",
+      "review": "Claim term is final max property/j_exit6; no independent formal reference establishes preservation of every initialization, branch or traced step. No additional semantic error counted merely from missing explicit intermediate variable names."
+    },
+    {
+      "method": "roundtrip",
+      "program": "loops/p0029.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "review": "No accepted formalization; cannot certify NL fidelity. SCHEMA_OR_SMT: claim 0: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \"line 1 column 11: invalid assert command, term is not Boolean\")\\n'); no Python/English/infix equality; claim 1: raw SMT prefix Boolean term required (Invalid SMT term: b'(error \"line 1 column 11: invalid assert",
+      "semantic_fidelity": "NOT_ASSESSABLE"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "loops/p0029.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "semantic_fidelity": "NOT_ASSESSABLE",
+      "review": "Rejected/null/truncated/invalid final translation. Counts as translation/coverage failure, not a certified semantic error."
+    },
+    {
+      "method": "baseline_a",
+      "program": "loops/p0029.py",
+      "prediction": "TRUE",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": true,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": true,
+      "semantic_fidelity": "FULL_COVERAGE_NOT_CERTIFIED",
+      "review": "Claim term is final max property/j_exit6; no independent formal reference establishes preservation of every initialization, branch or traced step. No additional semantic error counted merely from missing explicit intermediate variable names."
+    },
+    {
+      "method": "roundtrip",
+      "program": "loops/p0080.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "review": "No accepted formalization; cannot certify NL fidelity. WHOLE_COT_UNSUPPORTED: ['claim 0: raw SMT prefix Boolean term required (Invalid SMT term: b\\'(error \"line 1 column 11: invalid assert command, term is not Boolean\")\\\\n\\'); no Python/English/infix equality', 'claim 1: raw SMT prefix Boolean term required (Invalid SMT term: b\\'(error \"line 1 column 14",
+      "semantic_fidelity": "NOT_ASSESSABLE"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "loops/p0080.py",
+      "prediction": "UNKNOWN",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": false,
+      "confirmed_semantic_error": false,
+      "coverage_caveat": false,
+      "semantic_fidelity": "NOT_ASSESSABLE",
+      "review": "Rejected/null/truncated/invalid final translation. Counts as translation/coverage failure, not a certified semantic error."
+    },
+    {
+      "method": "baseline_a",
+      "program": "loops/p0080.py",
+      "prediction": "TRUE",
+      "reviewer": "assistant post-run, no relabeling",
+      "accepted_for_verification": true,
+      "confirmed_semantic_error": true,
+      "coverage_caveat": false,
+      "semantic_fidelity": "CONFIRMED_PROGRAM_MISTRANSLATION",
+      "review": "LLM constraints encode the false inner-if/else story, not actual while-else Python. At n0,nd0 encoding has x0,y0; CPython has x2,y1 and fails assert. Witness in fidelity_witnesses.json."
+    }
+  ],
+  "summary": {
+    "roundtrip": {
+      "accepted": 0,
+      "translation_or_coverage_failures": 5,
+      "confirmed_accepted_semantic_errors": 0,
+      "accepted_with_unresolved_full_coverage": 0
+    },
+    "proposed_scoped_ir": {
+      "accepted": 1,
+      "translation_or_coverage_failures": 4,
+      "confirmed_accepted_semantic_errors": 1,
+      "accepted_with_unresolved_full_coverage": 0
+    },
+    "baseline_a": {
+      "accepted": 3,
+      "translation_or_coverage_failures": 2,
+      "confirmed_accepted_semantic_errors": 1,
+      "accepted_with_unresolved_full_coverage": 2
+    }
+  }
+}

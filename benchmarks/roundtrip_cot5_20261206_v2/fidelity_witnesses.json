@@ -1,0 +1,35 @@
+{
+  "baseline_a_loops0080": {
+    "inputs": {
+      "_initial_n": 0,
+      "_initial_nd_1": 0
+    },
+    "baseline_constraints_model": {
+      "n": "0",
+      "nd_1": "0",
+      "i": "0",
+      "x": "0",
+      "y": "0"
+    },
+    "actual_python_state": {
+      "_initial_n": 0,
+      "_initial_nd_1": 0,
+      "n": 0,
+      "nd_1": 0,
+      "i": 0,
+      "x": 2,
+      "y": 1
+    },
+    "actual_outcome": "AssertionError",
+    "diagnosis": "LLM encoded inner-if else/per-iteration behavior instead of actual while-else; constraints force initial i=0 and exit i=n simultaneously, excluding valid paths."
+  },
+  "proposed_conditionals0011": {
+    "candidate_transition": "res == 1 or res == 0",
+    "quoted_branch_relation": "res = 1 for m in {1,3,5,7,8,10,12}, else0",
+    "counterexample": {
+      "m": 12,
+      "res": 0
+    },
+    "fidelity_mismatch": "SAT: candidate permits branch output contrary to the quoted assignment; structural CONTROL alone does not assert assignment values."
+  }
+}

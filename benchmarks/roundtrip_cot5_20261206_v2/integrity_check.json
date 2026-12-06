@@ -1,0 +1,13 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "original_CoT_and_labels_unchanged": true,
+  "paired_predictions": 15,
+  "source_and_implementation_hashes_match": true,
+  "reference_counts": {
+    "TRUE": 2,
+    "FALSE": 3
+  },
+  "credential_scan": "passed",
+  "tests": "50 passed",
+  "note": "No benchmark250 restart. No real model case reached T2/T3/equivalence; offline fixture verifies that roundtrip pass can still lead to code FALSE."
+}

@@ -1,0 +1,69 @@
+{
+  "roundtrip": {
+    "n": 5,
+    "tp": 0,
+    "fp": 0,
+    "tn": 3,
+    "fn": 2,
+    "accuracy": 0.6,
+    "precision_true": 0.0,
+    "recall_true": 0.0,
+    "f1_true": 0.0,
+    "f1_false": 0.75,
+    "macro_f1": 0.375,
+    "balanced_accuracy": 0.5,
+    "raw_predictions": {
+      "UNKNOWN": 5
+    },
+    "unknown_mapped_to_false": 5,
+    "binary_predictions": {
+      "FALSE": 5
+    }
+  },
+  "proposed_scoped_ir": {
+    "n": 5,
+    "tp": 0,
+    "fp": 1,
+    "tn": 2,
+    "fn": 2,
+    "accuracy": 0.4,
+    "precision_true": 0.0,
+    "recall_true": 0.0,
+    "f1_true": 0.0,
+    "f1_false": 0.5714285714285714,
+    "macro_f1": 0.2857142857142857,
+    "balanced_accuracy": 0.3333333333333333,
+    "raw_predictions": {
+      "UNKNOWN": 4,
+      "TRUE": 1
+    },
+    "unknown_mapped_to_false": 4,
+    "binary_predictions": {
+      "FALSE": 4,
+      "TRUE": 1
+    }
+  },
+  "baseline_a": {
+    "n": 5,
+    "tp": 2,
+    "fp": 1,
+    "tn": 2,
+    "fn": 0,
+    "accuracy": 0.8,
+    "precision_true": 0.6666666666666666,
+    "recall_true": 1.0,
+    "f1_true": 0.8,
+    "f1_false": 0.8,
+    "macro_f1": 0.8,
+    "balanced_accuracy": 0.8333333333333333,
+    "raw_predictions": {
+      "UNKNOWN": 2,
+      "TRUE": 3
+    },
+    "unknown_mapped_to_false": 2,
+    "binary_predictions": {
+      "FALSE": 2,
+      "TRUE": 3
+    }
+  }
+}

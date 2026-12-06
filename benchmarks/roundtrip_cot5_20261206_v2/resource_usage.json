@@ -1,0 +1,28 @@
+{
+  "roundtrip": {
+    "recorded_calls_in_final_protocol_including_reused": 16,
+    "responses": 16,
+    "tokens_in": 53451,
+    "tokens_out": 14715,
+    "request_errors": 0
+  },
+  "proposed_scoped_ir": {
+    "recorded_calls_in_final_protocol_including_reused": 11,
+    "responses": 10,
+    "tokens_in": 32755,
+    "tokens_out": 6948,
+    "request_errors": 2
+  },
+  "baseline_a": {
+    "recorded_calls_in_final_protocol_including_reused": 8,
+    "responses": 8,
+    "tokens_in": 13512,
+    "tokens_out": 1736,
+    "request_errors": 0
+  },
+  "roundtrip_v1_development_overhead": {
+    "calls": 8,
+    "tokens_out": 6679,
+    "note": "Includes 4 successful T1s reused in final protocol; do not add without subtracting copied responses."
+  }
+}
