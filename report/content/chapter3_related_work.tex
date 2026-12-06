@@ -77,7 +77,7 @@ CRUXEval \cite{gu2024cruxeval} chấm dự đoán đầu vào hoặc đầu ra. 
 
 \textbf{ExplainBench} đánh giá lời giải thích do tác tử sinh về hành vi kỳ vọng và hiệu ứng của bản vá. Hệ thống tạo câu hỏi từ bằng chứng thực thi, rồi dùng lời giải thích để trả lời các câu hỏi đó \cite{pan2026explainbench}. Phương pháp cùng hướng đo độ trung thực của mô tả. Đề tài hiện chưa chạy đối chứng hỏi đáp này vì tập câu của benchmark gắn với một chương trình và một dòng, còn bộ câu hỏi gốc dùng các cặp trước và sau bản vá.
 
-\textbf{CES} đánh giá tính đúng và mạch lạc của mô phỏng thực thi, trong đó các trạng thái và nhánh được dự đoán cho đầu vào cụ thể \cite{liu2025coherency}. Đây là tiền lệ cho việc dùng trạng thái thực thi để đánh giá từng bước. NExT dùng vết chạy để hỗ trợ mô hình suy luận về mã \cite{ni2024next}. Benchmark dùng MiniCPM đọc mã và MiniCPM đọc mã kèm vết chạy làm hai đối chứng bổ sung.
+\textbf{CES} đánh giá tính đúng và mạch lạc của mô phỏng thực thi, trong đó các trạng thái và nhánh được dự đoán cho đầu vào cụ thể \cite{liu2025coherency}. Đây là tiền lệ cho việc dùng trạng thái thực thi để đánh giá từng bước. NExT dùng vết chạy để hỗ trợ mô hình suy luận về mã \cite{ni2024next}. Benchmark dùng LLM đọc mã trực tiếp và LLM đọc mã kèm vết chạy làm hai đối chứng bổ sung.
 
 \textbf{G-Eval} dùng LLM để đánh giá văn bản sinh theo tiêu chí và thang điểm định sẵn \cite{liu2023geval}. Bản đối chứng dùng rubric G-Eval từ bản phát hành ReFEree và quy đổi thang điểm thành ba verdict ở cấp câu.
 

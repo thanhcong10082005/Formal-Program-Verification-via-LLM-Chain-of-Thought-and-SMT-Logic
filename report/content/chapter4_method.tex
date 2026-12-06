@@ -90,7 +90,7 @@ Quan hệ $R_\pi(s_0,s)$ kết hợp $PC_\pi$ với các phương trình liên h
 \section{Giai đoạn 3: Chuyển đổi câu CoT có cấu trúc và đối chiếu nghĩa (Tầng 1)}
 \label{sec:llm_structured_cot}
 
-Giai đoạn này là hiện thực bước đầu của Tầng 1, áp dụng cho các câu CoT có cấu trúc độc lập nêu rõ dòng lệnh. MiniCPM nhận mã nguồn đánh số dòng và miền đầu vào rồi sinh ba cặp câu tiếng Anh và biểu thức Python ứng viên trong cùng lượt. Câu mô tả trạng thái ngay trước mọi lần thực thi dòng đã nêu. Ví dụ sau là một cặp thuộc tập benchmark:
+Giai đoạn này là hiện thực bước đầu của Tầng 1, áp dụng cho các câu CoT có cấu trúc độc lập nêu rõ dòng lệnh. LLM nhận mã nguồn đánh số dòng và miền đầu vào rồi sinh ba cặp câu tiếng Anh và biểu thức Python ứng viên trong cùng lượt. Câu mô tả trạng thái ngay trước mọi lần thực thi dòng đã nêu. Ví dụ sau là một cặp thuộc tập benchmark:
 
 \begin{lstlisting}[caption={Cặp câu và biểu thức trong benchmark}]
 {
@@ -99,7 +99,7 @@ Giai đoạn này là hiện thực bước đầu của Tầng 1, áp dụng ch
 }
 \end{lstlisting}
 
-Hệ thống giữ nguyên câu nguồn. Một lượt sửa cú pháp có thể được yêu cầu nếu biểu thức ứng viên không được hỗ trợ. Biểu thức được dịch ngược sang tiếng Anh. MiniCPM kiểm tra hai chiều kéo theo giữa phần thuộc tính của câu nguồn và câu dịch ngược, trên trạng thái số nguyên tùy ý. Bộ kiểm tra yêu cầu giữ biến, phép so sánh, phủ định và các điều kiện. Với mẫu câu phủ định guard mà hệ thống nhận diện được, Z3 kiểm tra thêm tương đương giữa biểu thức và phủ định guard lấy từ AST.
+Hệ thống giữ nguyên câu nguồn. Một lượt sửa cú pháp có thể được yêu cầu nếu biểu thức ứng viên không được hỗ trợ. Biểu thức được dịch ngược sang tiếng Anh. LLM kiểm tra hai chiều kéo theo giữa phần thuộc tính của câu nguồn và câu dịch ngược, trên trạng thái số nguyên tùy ý. Bộ kiểm tra yêu cầu giữ biến, phép so sánh, phủ định và các điều kiện. Với mẫu câu phủ định guard mà hệ thống nhận diện được, Z3 kiểm tra thêm tương đương giữa biểu thức và phủ định guard lấy từ AST.
 
 Nếu ứng viên chưa đạt, hệ thống yêu cầu dịch lại từ câu nguồn mà không cung cấp biểu thức cũ hay trạng thái thực thi, rồi áp dụng lại các phép kiểm tương ứng cho bản dịch thay thế. Nếu vẫn thiếu căn cứ đối chiếu hoặc câu nằm ngoài phạm vi mô tả trạng thái, kết quả ở cấp câu là \texttt{UNKNOWN}. Đối chiếu hai chiều do LLM thực hiện là phép kiểm thực nghiệm về nghĩa.
 
