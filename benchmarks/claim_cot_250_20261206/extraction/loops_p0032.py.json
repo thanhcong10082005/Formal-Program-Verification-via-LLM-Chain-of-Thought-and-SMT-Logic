@@ -1,0 +1,115 @@
+{
+  "program": "loops/p0032.py",
+  "narrative_sha256": "c84da7bdf0ec53488b656ab3490e2e7108471736002e469763349c0766f5d7df",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer `_initial_x` as input.",
+      "normalized_text": "The program defines a function named `main` accepting an integer parameter `_initial_x`.",
+      "source_span": {
+        "start": 0,
+        "end": 83
+      }
+    },
+    "2": {
+      "quote": "Inside the function, the input value is assigned to variable `x` on line 2",
+      "normalized_text": "On line 2, the input value `_initial_x` is assigned to variable `x`.",
+      "source_span": {
+        "start": 84,
+        "end": 158
+      }
+    },
+    "3": {
+      "quote": "and then `y` is initialized to the same value on line 3.",
+      "normalized_text": "On line 3, variable `y` is initialized to the value of `x`.",
+      "source_span": {
+        "start": 160,
+        "end": 216
+      }
+    },
+    "4": {
+      "quote": "This ensures that `x` and `y` start with identical values.",
+      "normalized_text": "At the start of the loop, `x` and `y` have identical values.",
+      "source_span": {
+        "start": 217,
+        "end": 275
+      }
+    },
+    "5": {
+      "quote": "The core logic resides in the `while` loop starting at line 4, which continues executing as long as `x` is less than 1024.",
+      "normalized_text": "A `while` loop starts at line 4 and continues executing while the condition `x < 1024` is true.",
+      "source_span": {
+        "start": 277,
+        "end": 399
+      }
+    },
+    "6": {
+      "quote": "Within the loop body, both `x` and `y` are incremented by 1 on lines 5 and 6, respectively.",
+      "normalized_text": "Inside the loop, `x` is incremented by 1 on line 5 and `y` is incremented by 1 on line 6.",
+      "source_span": {
+        "start": 400,
+        "end": 491
+      }
+    },
+    "7": {
+      "quote": "Since both variables are increased by the same amount in every iteration, they remain equal to each other throughout the loop's execution.",
+      "normalized_text": "Throughout the loop's execution, `x` and `y` remain equal to each other because they are incremented by the same amount in every iteration.",
+      "source_span": {
+        "start": 492,
+        "end": 630
+      }
+    },
+    "8": {
+      "quote": "For any integer input in the range [-12, 12], the loop will run repeatedly until `x` reaches 1024.",
+      "normalized_text": "For any integer input in the range [-12, 12], the loop runs until `x` reaches 1024.",
+      "source_span": {
+        "start": 632,
+        "end": 730
+      }
+    },
+    "9": {
+      "quote": "Because the starting value of `x` is much smaller than 1024, the loop condition `x < 1024` will be true for many iterations.",
+      "normalized_text": "For inputs in [-12, 12], the starting value of `x` is much smaller than 1024, causing the condition `x < 1024` to be true for many iterations.",
+      "source_span": {
+        "start": 731,
+        "end": 855
+      }
+    },
+    "10": {
+      "quote": "Once `x` becomes 1024, the loop terminates.",
+      "normalized_text": "The loop terminates when `x` becomes 1024.",
+      "source_span": {
+        "start": 856,
+        "end": 899
+      }
+    },
+    "11": {
+      "quote": "At this point, since `y` has been incremented in lockstep with `x`, `y` will also equal 1024.",
+      "normalized_text": "When the loop terminates, `y` equals 1024 because it was incremented in lockstep with `x`.",
+      "source_span": {
+        "start": 900,
+        "end": 993
+      }
+    },
+    "12": {
+      "quote": "The final line, an assertion on line 7, checks if `x` equals `y`.",
+      "normalized_text": "On line 7, there is an assertion checking if `x` equals `y`.",
+      "source_span": {
+        "start": 994,
+        "end": 1059
+      }
+    },
+    "13": {
+      "quote": "Given that both variables started equal and were modified identically, this assertion will always hold true for the specified input range, and the program will complete without error.",
+      "normalized_text": "For the specified input range [-12, 12], the assertion on line 7 (`x == y`) always holds true, and the program completes without error.",
+      "source_span": {
+        "start": 1060,
+        "end": 1243
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general flow and logic but omit specific factual details present in the walkthrough: the exact loop condition syntax (`x < 1024`), the specific termination value of `x` (1024), and the existence/nature of the assertion on line 7. These are explicit factual assertions about the code structure and behavior that are not fully captured by the broader summaries in the selected quotes."
+}

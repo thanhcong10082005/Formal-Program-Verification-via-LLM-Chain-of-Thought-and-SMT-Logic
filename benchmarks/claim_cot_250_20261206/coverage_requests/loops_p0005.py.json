@@ -1,0 +1,61 @@
+{
+  "prompt": "Audit ONLY extraction coverage of factual assertions in a frozen walkthrough.\nDo not judge factual correctness, consult code, or generate IR/SMT/labels. Check\nwhether explicit factual meaning is omitted from the selected quotes. Include\nconclusions, loop counts, failure cases, statements later self-corrected, and\nhard-to-formalize facts. Do not add duplicate meanings already covered in context.\nReturn JSON {\"additional_claims\":[{\"source_quote\":\"exact contiguous substring\",\n\"text\":\"brief meaning\"}],\"reason\":\"coverage findings\"}. An empty list is allowed.\n\n{\"frozen_walkthrough\": \"This program defines a function `main` that takes three integer arguments. It begins by copying these inputs into local variables `j`, `n`, and `k` on lines 2 through 4. Line 5 contains a critical validation check: it returns immediately if the initial `j` is not equal to `n`, or if the initial `k` is not equal to `n`, or if `n` is not positive. This means the subsequent logic only executes when `j`, `k`, and `n` all start with the same positive value.\\n\\nIf the validation passes, the program enters a `while` loop on line 7 that continues as long as both `j` and `n` are greater than zero. Inside the loop, lines 8 and 9 decrement both `j` and `k` by 1 in each iteration. Since `j` and `n` start equal and positive, `j` will reach 0 after exactly `n` iterations. At that point, the loop condition `j > 0` becomes false, and the loop terminates. Because `k` was decremented the same number of times as `j` (starting from the same initial value `n`), `k` will also reach 0 exactly when the loop ends. Finally, line 10 asserts that `k` is indeed 0. For any valid input where the three initial values are identical and positive (within the range [-12, 12], this implies inputs from 1 to 12), the assertion will hold true. If the initial values differ or `n` is non-positive, the function returns early without reaching the assertion.\", \"selected_quotes\": [\"This program defines a function `main` that takes three integer arguments.\", \"It begins by copying these inputs into local variables `j`, `n`, and `k` on lines 2 through 4.\", \"Line 5 contains a critical validation check: it returns immediately if the initial `j` is not equal to `n`, or if the initial `k` is not equal to `n`, or if `n` is not positive.\", \"This means the subsequent logic only executes when `j`, `k`, and `n` all start with the same positive value.\", \"If the validation passes, the program enters a `while` loop on line 7 that continues as long as both `j` and `n` are greater than zero.\", \"Inside the loop, lines 8 and 9 decrement both `j` and `k` by 1 in each iteration.\", \"Since `j` and `n` start equal and positive, `j` will reach 0 after exactly `n` iterations.\", \"At that point, the loop condition `j > 0` becomes false, and the loop terminates.\", \"Because `k` was decremented the same number of times as `j` (starting from the same initial value `n`), `k` will also reach 0 exactly when the loop ends.\", \"Finally, line 10 asserts that `k` is indeed 0.\", \"For any valid input where the three initial values are identical and positive (within the range [-12, 12], this implies inputs from 1 to 12), the assertion will hold true.\", \"If the initial values differ or `n` is non-positive, the function returns early without reaching the assertion.\"]}",
+  "prompt_sha256": "e2d3af24eb7903f6f5596d527e821c92457cead7683844f25d82e6b0641e4f08",
+  "raw": "```json\n{\n  \"additional_claims\": [\n    {\n      \"source_quote\": \"This program defines a function `main` that takes three integer arguments.\",\n      \"text\": \"The function `main` is defined with three integer parameters.\"\n    },\n    {\n      \"source_quote\": \"It begins by copying these inputs into local variables `j`, `n`, and `k` on lines 2 through 4.\",\n      \"text\": \"Input arguments are copied to local variables `j`, `n`, and `k`.\"\n    },\n    {\n      \"source_quote\": \"Line 5 contains a critical validation check: it returns immediately if the initial `j` is not equal to `n`, or if the initial `k` is not equal to `n`, or if `n` is not positive.\",\n      \"text\": \"Validation returns early if `j != n` OR `k != n` OR `n <= 0`.\"\n    },\n    {\n      \"source_quote\": \"This means the subsequent logic only executes when `j`, `k`, and `n` all start with the same positive value.\",\n      \"text\": \"Subsequent logic requires initial `j == k == n` and `n > 0`.\"\n    },\n    {\n      \"source_quote\": \"If the validation passes, the program enters a `while` loop on line 7 that continues as long as both `j` and `n` are greater than zero.\",\n      \"text\": \"Loop condition is `j > 0 && n > 0`.\"\n    },\n    {\n      \"source_quote\": \"Inside the loop, lines 8 and 9 decrement both `j` and `k` by 1 in each iteration.\",\n      \"text\": \"Loop body decrements `j` and `k` by 1.\"\n    },\n    {\n      \"source_quote\": \"Since `j` and `n` start equal and positive, `j` will reach 0 after exactly `n` iterations.\",\n      \"text\": \"Loop iterates exactly `n` times.\"\n    },\n    {\n      \"source_quote\": \"At that point, the loop condition `j > 0` becomes false, and the loop terminates.\",\n      \"text\": \"Loop terminates when `j` becomes 0.\"\n    },\n    {\n      \"source_quote\": \"Because `k` was decremented the same number of times as `j` (starting from the same initial value `n`), `k` will also reach 0 exactly when the loop ends.\",\n      \"text\": \"`k` reaches 0 at loop termination.\"\n    },\n    {\n      \"source_quote\": \"Finally, line 10 asserts that `k` is indeed 0.\",\n      \"text\": \"Assertion checks `k == 0`.\"\n    },\n    {\n      \"source_quote\": \"For any valid input where the three initial values are identical and positive (within the range [-12, 12], this implies inputs from 1 to 12), the assertion will hold true.\",\n      \"text\": \"Assertion holds for valid inputs in range [1, 12].\"\n    },\n    {\n      \"source_quote\": \"If the initial values differ or `n` is non-positive, the function returns early without reaching the assertion.\",\n      \"text\": \"Invalid inputs cause early return, skipping assertion.\"\n    }\n  ],\n  \"reason\": \"The selected quotes cover all explicit factual assertions in the frozen walkthrough, including function definition, variable copying, validation logic, loop behavior, iteration count, variable decrements, termination conditions, and final assertion. No explicit factual meaning is omitted from the selected quotes. Conclusions, loop counts, failure cases, and hard-to-formalize facts (like the input range implication) are all represented in the quotes.\"\n}\n```",
+  "finish_reason": "stop",
+  "tokens_in": 854,
+  "tokens_out": 842,
+  "data": {
+    "additional_claims": [
+      {
+        "source_quote": "This program defines a function `main` that takes three integer arguments.",
+        "text": "The function `main` is defined with three integer parameters."
+      },
+      {
+        "source_quote": "It begins by copying these inputs into local variables `j`, `n`, and `k` on lines 2 through 4.",
+        "text": "Input arguments are copied to local variables `j`, `n`, and `k`."
+      },
+      {
+        "source_quote": "Line 5 contains a critical validation check: it returns immediately if the initial `j` is not equal to `n`, or if the initial `k` is not equal to `n`, or if `n` is not positive.",
+        "text": "Validation returns early if `j != n` OR `k != n` OR `n <= 0`."
+      },
+      {
+        "source_quote": "This means the subsequent logic only executes when `j`, `k`, and `n` all start with the same positive value.",
+        "text": "Subsequent logic requires initial `j == k == n` and `n > 0`."
+      },
+      {
+        "source_quote": "If the validation passes, the program enters a `while` loop on line 7 that continues as long as both `j` and `n` are greater than zero.",
+        "text": "Loop condition is `j > 0 && n > 0`."
+      },
+      {
+        "source_quote": "Inside the loop, lines 8 and 9 decrement both `j` and `k` by 1 in each iteration.",
+        "text": "Loop body decrements `j` and `k` by 1."
+      },
+      {
+        "source_quote": "Since `j` and `n` start equal and positive, `j` will reach 0 after exactly `n` iterations.",
+        "text": "Loop iterates exactly `n` times."
+      },
+      {
+        "source_quote": "At that point, the loop condition `j > 0` becomes false, and the loop terminates.",
+        "text": "Loop terminates when `j` becomes 0."
+      },
+      {
+        "source_quote": "Because `k` was decremented the same number of times as `j` (starting from the same initial value `n`), `k` will also reach 0 exactly when the loop ends.",
+        "text": "`k` reaches 0 at loop termination."
+      },
+      {
+        "source_quote": "Finally, line 10 asserts that `k` is indeed 0.",
+        "text": "Assertion checks `k == 0`."
+      },
+      {
+        "source_quote": "For any valid input where the three initial values are identical and positive (within the range [-12, 12], this implies inputs from 1 to 12), the assertion will hold true.",
+        "text": "Assertion holds for valid inputs in range [1, 12]."
+      },
+      {
+        "source_quote": "If the initial values differ or `n` is non-positive, the function returns early without reaching the assertion.",
+        "text": "Invalid inputs cause early return, skipping assertion."
+      }
+    ],
+    "reason": "The selected quotes cover all explicit factual assertions in the frozen walkthrough, including function definition, variable copying, validation logic, loop behavior, iteration count, variable decrements, termination conditions, and final assertion. No explicit factual meaning is omitted from the selected quotes. Conclusions, loop counts, failure cases, and hard-to-formalize facts (like the input range implication) are all represented in the quotes."
+  }
+}

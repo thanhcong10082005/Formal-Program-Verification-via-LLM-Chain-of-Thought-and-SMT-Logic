@@ -1,0 +1,115 @@
+{
+  "program": "loops/p0042.py",
+  "narrative_sha256": "9dee0fdf2dd9d58c6eec5ab213a668ffe7d09197c1e2882a3f35b86a71d1faff",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer arguments, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3.",
+      "normalized_text": "The function `main` takes arguments `_initial_n` and `_initial_nd_1`, assigned to local variables `n` and `nd_1` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 177
+      }
+    },
+    "2": {
+      "quote": "The variables `x` and `m` are initialized to 0 on lines 4 and 5.",
+      "normalized_text": "Variables `x` and `m` are initialized to 0 on lines 4 and 5.",
+      "source_span": {
+        "start": 178,
+        "end": 242
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in a `while` loop (line 6) that continues as long as `x` is less than `n`.",
+      "normalized_text": "A `while` loop on line 6 continues as long as `x` < `n`.",
+      "source_span": {
+        "start": 244,
+        "end": 341
+      }
+    },
+    "4": {
+      "quote": "Inside this loop, there is a conditional check on line 7: if `nd_1` is not equal to 0, the variable `m` is updated to the current value of `x` on line 8.",
+      "normalized_text": "Inside the loop, if `nd_1` != 0, `m` is updated to the current value of `x`.",
+      "source_span": {
+        "start": 342,
+        "end": 495
+      }
+    },
+    "5": {
+      "quote": "Regardless of the condition, `x` is incremented by 1 on line 9.",
+      "normalized_text": "`x` is incremented by 1 on line 9 regardless of the condition on line 7.",
+      "source_span": {
+        "start": 496,
+        "end": 559
+      }
+    },
+    "6": {
+      "quote": "This means that if `nd_1` is non-zero, `m` will eventually take on the value of `n - 1` (the last value `x` holds before the loop terminates).",
+      "normalized_text": "If `nd_1` is non-zero, `m` will take the value `n - 1`.",
+      "source_span": {
+        "start": 560,
+        "end": 702
+      }
+    },
+    "7": {
+      "quote": "If `nd_1` is 0, the condition on line 7 is never met, so `m` remains 0 throughout the loop.",
+      "normalized_text": "If `nd_1` is 0, `m` remains 0 throughout the loop.",
+      "source_span": {
+        "start": 703,
+        "end": 794
+      }
+    },
+    "8": {
+      "quote": "After the loop finishes, the program checks if `n` is greater than 0 on line 10.",
+      "normalized_text": "After the loop, the program checks if `n` > 0 on line 10.",
+      "source_span": {
+        "start": 796,
+        "end": 876
+      }
+    },
+    "9": {
+      "quote": "If this condition is true, it asserts that `m` must be greater than or equal to 0 on line 11.",
+      "normalized_text": "If `n` > 0, it asserts `m` >= 0 on line 11.",
+      "source_span": {
+        "start": 877,
+        "end": 970
+      }
+    },
+    "10": {
+      "quote": "For inputs where `n` is positive and `nd_1` is non-zero, `m` will be `n - 1`, which is non-negative, so the assertion passes.",
+      "normalized_text": "For `n` > 0 and `nd_1` != 0, `m` = `n - 1` >= 0, so the assertion passes.",
+      "source_span": {
+        "start": 971,
+        "end": 1096
+      }
+    },
+    "11": {
+      "quote": "If `n` is positive but `nd_1` is 0, `m` remains 0, and the assertion also passes.",
+      "normalized_text": "For `n` > 0 and `nd_1` = 0, `m` = 0, so the assertion passes.",
+      "source_span": {
+        "start": 1097,
+        "end": 1178
+      }
+    },
+    "12": {
+      "quote": "However, if `n` is 0 or negative, the loop never executes, and the assertion on line 10 is skipped entirely.",
+      "normalized_text": "If `n` <= 0, the loop never executes and the assertion on line 10 is skipped.",
+      "source_span": {
+        "start": 1179,
+        "end": 1287
+      }
+    },
+    "13": {
+      "quote": "Given the input range of [-12, 12], the program effectively tracks the last iteration index if `nd_1` is non-zero, ensuring `m` is non-negative whenever `n` is positive.",
+      "normalized_text": "Given input range [-12, 12], the program tracks the last iteration index if `nd_1` != 0, ensuring `m` >= 0 when `n` > 0.",
+      "source_span": {
+        "start": 1288,
+        "end": 1457
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including variable initialization, loop conditions, conditional logic, final values of variables under different conditions, assertion logic, and the impact of the input range. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted from the selected quotes."
+}

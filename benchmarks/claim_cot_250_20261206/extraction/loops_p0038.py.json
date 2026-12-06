@@ -1,0 +1,144 @@
+{
+  "program": "loops/p0038.py",
+  "narrative_sha256": "cc076f99d2e6b317ae03eefab82996548bd0061bcd94affc58fdfe9bf195a33c",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer arguments, `_initial_bound_1` and `_initial_nd_1`, which are immediately assigned to local variables `bound_1` and `nd_1`.",
+      "normalized_text": "The function `main` accepts two integer arguments `_initial_bound_1` and `_initial_nd_1` and assigns them to local variables `bound_1` and `nd_1`.",
+      "source_span": {
+        "start": 0,
+        "end": 184
+      }
+    },
+    "2": {
+      "quote": "It initializes a counter `c` to 0 and a loop control variable `step_1` to 0.",
+      "normalized_text": "The counter `c` is initialized to 0 and the loop control variable `step_1` is initialized to 0.",
+      "source_span": {
+        "start": 185,
+        "end": 261
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in a `while` loop (line 6) that continues executing as long as `step_1` is strictly less than `bound_1`.",
+      "normalized_text": "A `while` loop executes as long as `step_1` is strictly less than `bound_1`.",
+      "source_span": {
+        "start": 262,
+        "end": 389
+      }
+    },
+    "4": {
+      "quote": "Inside the loop, `step_1` is incremented by 1 (line 7) at the start of each iteration.",
+      "normalized_text": "Inside the loop, `step_1` is incremented by 1 at the start of each iteration.",
+      "source_span": {
+        "start": 390,
+        "end": 476
+      }
+    },
+    "5": {
+      "quote": "The program then checks if `nd_1` is not zero (line 8).",
+      "normalized_text": "The program checks if `nd_1` is not zero.",
+      "source_span": {
+        "start": 478,
+        "end": 533
+      }
+    },
+    "6": {
+      "quote": "If `nd_1` is non-zero, it further checks if `c` is not equal to 40 (line 9).",
+      "normalized_text": "If `nd_1` is non-zero, the program checks if `c` is not equal to 40.",
+      "source_span": {
+        "start": 534,
+        "end": 610
+      }
+    },
+    "7": {
+      "quote": "If both conditions hold, `c` is incremented by 1 (line 10).",
+      "normalized_text": "If `nd_1` is non-zero and `c` is not equal to 40, `c` is incremented by 1.",
+      "source_span": {
+        "start": 611,
+        "end": 670
+      }
+    },
+    "8": {
+      "quote": "This means `c` increases by 1 for every iteration of the loop, provided it hasn't reached 40 yet.",
+      "normalized_text": "`c` increases by 1 for every iteration of the loop, provided it hasn't reached 40 yet (when `nd_1` is non-zero).",
+      "source_span": {
+        "start": 671,
+        "end": 768
+      }
+    },
+    "9": {
+      "quote": "If `nd_1` is zero (the `elif` branch at line 11), the code checks if `c` equals 40.",
+      "normalized_text": "If `nd_1` is zero, the code checks if `c` equals 40.",
+      "source_span": {
+        "start": 769,
+        "end": 852
+      }
+    },
+    "10": {
+      "quote": "If so, `c` is reset to 1 (line 12).",
+      "normalized_text": "If `nd_1` is zero and `c` equals 40, `c` is reset to 1.",
+      "source_span": {
+        "start": 853,
+        "end": 888
+      }
+    },
+    "11": {
+      "quote": "Note that if `nd_1` is 0 and `c` is not 40, nothing happens to `c` in that iteration.",
+      "normalized_text": "If `nd_1` is 0 and `c` is not 40, `c` remains unchanged in that iteration.",
+      "source_span": {
+        "start": 889,
+        "end": 974
+      }
+    },
+    "12": {
+      "quote": "After the loop finishes (when `step_1` reaches `bound_1`), the program checks if `c` is not 40 (line 13).",
+      "normalized_text": "After the loop finishes, the program checks if `c` is not 40.",
+      "source_span": {
+        "start": 976,
+        "end": 1081
+      }
+    },
+    "13": {
+      "quote": "If `c` is less than 40, it asserts that `c` is less than or equal to 40 (line 14), which is logically redundant but harmless.",
+      "normalized_text": "If `c` is less than 40, the program asserts that `c` is less than or equal to 40.",
+      "source_span": {
+        "start": 1082,
+        "end": 1207
+      }
+    },
+    "14": {
+      "quote": "Since `bound_1` is the number of iterations, `c` can increase at most `bound_1` times.",
+      "normalized_text": "`c` can increase at most `bound_1` times.",
+      "source_span": {
+        "start": 1208,
+        "end": 1294
+      }
+    },
+    "15": {
+      "quote": "For inputs in [-12, 12], if `bound_1` is negative or zero, the loop never runs, and `c` remains 0.",
+      "normalized_text": "For inputs in [-12, 12], if `bound_1` is negative or zero, the loop never runs and `c` remains 0.",
+      "source_span": {
+        "start": 1295,
+        "end": 1393
+      }
+    },
+    "16": {
+      "quote": "If `bound_1` is positive, `c` increments up to a maximum of 40, unless `nd_1` is 0 and `c` hits 40, triggering the reset.",
+      "normalized_text": "If `bound_1` is positive, `c` increments up to a maximum of 40, unless `nd_1` is 0 and `c` hits 40, triggering the reset.",
+      "source_span": {
+        "start": 1394,
+        "end": 1515
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "which is logically redundant but harmless",
+      "reason": "Opinion/interpretation rather than a factual assertion about program state or control flow"
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including variable initialization, loop mechanics, conditional logic, counter behavior, post-loop assertions, and specific input range outcomes. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted from the selected quotes."
+}

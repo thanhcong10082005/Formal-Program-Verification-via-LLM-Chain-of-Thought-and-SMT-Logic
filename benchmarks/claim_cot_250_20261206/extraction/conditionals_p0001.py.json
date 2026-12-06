@@ -1,0 +1,113 @@
+{
+  "program": "conditionals/p0001.py",
+  "narrative_sha256": "8572cb4f995a90fcf53c9b0a1a86e990c233cd574900edb30a127a3ea68e0e0b",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial integer input `_initial_x` and computes its absolute value.",
+      "normalized_text": "The program defines a function `main` that takes an initial integer input `_initial_x` and computes its absolute value.",
+      "source_span": {
+        "start": 0,
+        "end": 120
+      }
+    },
+    "2": {
+      "quote": "Starting at line 2, the input is assigned to the variable `x`.",
+      "normalized_text": "Starting at line 2, the input is assigned to the variable `x`.",
+      "source_span": {
+        "start": 121,
+        "end": 183
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in the conditional block spanning lines 3 through 6.",
+      "normalized_text": "The core logic resides in the conditional block spanning lines 3 through 6.",
+      "source_span": {
+        "start": 184,
+        "end": 259
+      }
+    },
+    "4": {
+      "quote": "If `x` is negative (line 3), the code enters the `if` branch at line 4, where `y` is assigned the negation of `x` (making it positive).",
+      "normalized_text": "If `x` is negative (line 3), the code enters the `if` branch at line 4, where `y` is assigned the negation of `x` (making it positive).",
+      "source_span": {
+        "start": 260,
+        "end": 395
+      }
+    },
+    "5": {
+      "quote": "If `x` is zero or positive, the `else` branch at line 6 executes, assigning `y` the value of `x` directly.",
+      "normalized_text": "If `x` is zero or positive, the `else` branch at line 6 executes, assigning `y` the value of `x` directly.",
+      "source_span": {
+        "start": 396,
+        "end": 502
+      }
+    },
+    "6": {
+      "quote": "For any integer input in the range [-12, 12], exactly one of these branches will execute.",
+      "normalized_text": "For any integer input in the range [-12, 12], exactly one of these branches will execute.",
+      "source_span": {
+        "start": 504,
+        "end": 593
+      }
+    },
+    "7": {
+      "quote": "For example, if the input is -5, line 3 evaluates to true, line 4 sets `y` to 5, and line 6 is skipped.",
+      "normalized_text": "For example, if the input is -5, line 3 evaluates to true, line 4 sets `y` to 5, and line 6 is skipped.",
+      "source_span": {
+        "start": 594,
+        "end": 697
+      }
+    },
+    "8": {
+      "quote": "If the input is 7, line 3 is false, so the program skips line 4 and executes line 6, setting `y` to 7.",
+      "normalized_text": "If the input is 7, line 3 is false, so the program skips line 4 and executes line 6, setting `y` to 7.",
+      "source_span": {
+        "start": 698,
+        "end": 800
+      }
+    },
+    "9": {
+      "quote": "Finally, line 7 runs an assertion to verify correctness.",
+      "normalized_text": "Finally, line 7 runs an assertion to verify correctness.",
+      "source_span": {
+        "start": 801,
+        "end": 857
+      }
+    },
+    "10": {
+      "quote": "It checks that `y` is non-negative and that `y` equals either the original `x` or its negation.",
+      "normalized_text": "It checks that `y` is non-negative and that `y` equals either the original `x` or its negation.",
+      "source_span": {
+        "start": 858,
+        "end": 953
+      }
+    },
+    "11": {
+      "quote": "Since the logic strictly computes the absolute value, this assertion will always hold true for the given input range, ensuring the function behaves as intended without raising an error.",
+      "normalized_text": "Since the logic strictly computes the absolute value, this assertion will always hold true for the given input range, ensuring the function behaves as intended without raising an error.",
+      "source_span": {
+        "start": 954,
+        "end": 1139
+      }
+    },
+    "12": {
+      "quote": "This program defines a function `main`",
+      "normalized_text": "The function is explicitly named `main`.",
+      "source_span": {
+        "start": 0,
+        "end": 38
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose/header"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the logic, branches, examples, and assertion details, but they omit the explicit naming of the function as `main`, which is a specific factual assertion present in the first sentence of the walkthrough."
+}

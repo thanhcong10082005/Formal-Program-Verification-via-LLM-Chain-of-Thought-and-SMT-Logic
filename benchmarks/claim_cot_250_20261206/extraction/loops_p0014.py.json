@@ -1,0 +1,185 @@
+{
+  "program": "loops/p0014.py",
+  "narrative_sha256": "0a9d63c4a1500b9fa1a656f5e255a76753ac0944df9b2011879b734c21c087f3",
+  "segments": {
+    "1": {
+      "quote": "`bound_1` controls the loop iterations",
+      "normalized_text": "The variable bound_1 determines the number of loop iterations.",
+      "source_span": {
+        "start": 60,
+        "end": 98
+      }
+    },
+    "2": {
+      "quote": "`x` is the value being modified",
+      "normalized_text": "The variable x is modified within the program.",
+      "source_span": {
+        "start": 100,
+        "end": 131
+      }
+    },
+    "3": {
+      "quote": "`nd_1` influences conditional logic",
+      "normalized_text": "The variable nd_1 is used in conditional checks.",
+      "source_span": {
+        "start": 137,
+        "end": 172
+      }
+    },
+    "4": {
+      "quote": "The variable `y` starts at 1 and acts as a flag",
+      "normalized_text": "The variable y is initialized to 1.",
+      "source_span": {
+        "start": 174,
+        "end": 221
+      }
+    },
+    "5": {
+      "quote": "`step_1` tracks the current iteration count from 0 up to `bound_1 - 1`",
+      "normalized_text": "The variable step_1 counts iterations from 0 to bound_1 - 1.",
+      "source_span": {
+        "start": 229,
+        "end": 299
+      }
+    },
+    "6": {
+      "quote": "The core logic resides in the `while` loop (lines 7-20)",
+      "normalized_text": "The main logic is contained in a while loop spanning lines 7 to 20.",
+      "source_span": {
+        "start": 302,
+        "end": 357
+      }
+    },
+    "7": {
+      "quote": "which executes exactly `bound_1` times",
+      "normalized_text": "The while loop runs exactly bound_1 iterations.",
+      "source_span": {
+        "start": 359,
+        "end": 397
+      }
+    },
+    "8": {
+      "quote": "In each iteration, `step_1` increments",
+      "normalized_text": "The variable step_1 is incremented in every loop iteration.",
+      "source_span": {
+        "start": 399,
+        "end": 437
+      }
+    },
+    "9": {
+      "quote": "the program checks conditions on `x` and `nd_1`",
+      "normalized_text": "The program evaluates conditions involving x and nd_1 inside the loop.",
+      "source_span": {
+        "start": 443,
+        "end": 490
+      }
+    },
+    "10": {
+      "quote": "If `x % 3 == 1`, `x` increases by 2 and `y` becomes 0",
+      "normalized_text": "When x modulo 3 equals 1, x is incremented by 2 and y is set to 0.",
+      "source_span": {
+        "start": 492,
+        "end": 545
+      }
+    },
+    "11": {
+      "quote": "If `x % 3 == 2`, `x` increases by 1 and `y` becomes 0",
+      "normalized_text": "When x modulo 3 equals 2, x is incremented by 1 and y is set to 0.",
+      "source_span": {
+        "start": 547,
+        "end": 600
+      }
+    },
+    "12": {
+      "quote": "These two branches ensure that if `x` is not divisible by 3 initially or after previous modifications, `y` is reset to 0",
+      "normalized_text": "If x is not divisible by 3, y is set to 0.",
+      "source_span": {
+        "start": 602,
+        "end": 722
+      }
+    },
+    "13": {
+      "quote": "If neither of the first two conditions met, the code checks if `nd_1` is non-zero",
+      "normalized_text": "If x % 3 is not 1 or 2, the code checks if nd_1 is non-zero.",
+      "source_span": {
+        "start": 725,
+        "end": 806
+      }
+    },
+    "14": {
+      "quote": "If so, `x` increases by 4 and `y` remains or becomes 1",
+      "normalized_text": "If nd_1 is non-zero, x is incremented by 4 and y is set to or remains 1.",
+      "source_span": {
+        "start": 808,
+        "end": 862
+      }
+    },
+    "15": {
+      "quote": "Otherwise, `x` increases by 5 and `y` stays 1",
+      "normalized_text": "If nd_1 is zero, x is incremented by 5 and y remains 1.",
+      "source_span": {
+        "start": 864,
+        "end": 909
+      }
+    },
+    "16": {
+      "quote": "`y` is only set to 0 when `x % 3` is 1 or 2",
+      "normalized_text": "The variable y is assigned the value 0 exclusively when x modulo 3 is 1 or 2.",
+      "source_span": {
+        "start": 922,
+        "end": 965
+      }
+    },
+    "17": {
+      "quote": "If the loop completes and `y` is still 0, the final assertion (line 22) checks that `x` is now divisible by 3",
+      "normalized_text": "After the loop, if y is 0, an assertion verifies that x is divisible by 3.",
+      "source_span": {
+        "start": 967,
+        "end": 1076
+      }
+    },
+    "18": {
+      "quote": "This implies the loop is designed to transform `x` such that if it ever hit a non-multiple-of-3 state (triggering `y=0`), the subsequent operations or the final state should result in `x % 3 == 0`",
+      "normalized_text": "The loop logic aims to make x divisible by 3 if y was set to 0.",
+      "source_span": {
+        "start": 1078,
+        "end": 1274
+      }
+    },
+    "19": {
+      "quote": "For inputs in [-12, 12], the behavior depends heavily on how `x` modulo 3 evolves over `bound_1` steps",
+      "normalized_text": "For input values between -12 and 12, the program's behavior depends on the evolution of x modulo 3 over the loop steps.",
+      "source_span": {
+        "start": 1276,
+        "end": 1378
+      }
+    },
+    "20": {
+      "quote": "If neither of the first two conditions met, the code checks if `nd_1` is non-zero. If so, `x` increases by 4 and `y` remains or becomes 1. Otherwise, `x` increases by 5 and `y` stays 1.",
+      "normalized_text": "If x % 3 == 0, x is incremented by 4 (if nd_1 != 0) or 5 (if nd_1 == 0), and y remains 1.",
+      "source_span": {
+        "start": 725,
+        "end": 910
+      },
+      "added_by_coverage_audit": true
+    },
+    "21": {
+      "quote": "If the loop completes and `y` is still 0, the final assertion (line 22) checks that `x` is now divisible by 3.",
+      "normalized_text": "The final assertion checks x % 3 == 0 only if y is 0.",
+      "source_span": {
+        "start": 967,
+        "end": 1077
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program initializes several variables based on inputs",
+      "reason": "Meta-prose describing the program structure rather than a specific factual assertion about state or logic."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes describe the logic flow but omit specific factual assertions regarding initialization values (y=1), exact arithmetic operations in each branch (x+2, x+1, x+4, x+5), and the specific condition triggering the final assertion (y==0). These are explicit details in the walkthrough text not fully captured by the selected substrings."
+}

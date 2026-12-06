@@ -1,0 +1,126 @@
+{
+  "program": "loops/p0039.py",
+  "narrative_sha256": "fe1d2d21b79fad4e44a02adedb626ae37fffb7987d5d5244c49d30bdb6f97db2",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs.",
+      "normalized_text": "The program defines a function named `main` accepting three integer inputs.",
+      "source_span": {
+        "start": 0,
+        "end": 71
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning these inputs to local variables `x`, `y`, and `bound_1` (lines 2-4)",
+      "normalized_text": "The three inputs are assigned to local variables `x`, `y`, and `bound_1`.",
+      "source_span": {
+        "start": 72,
+        "end": 162
+      }
+    },
+    "3": {
+      "quote": "and initializing a counter `i` to 0 (line 5).",
+      "normalized_text": "A counter variable `i` is initialized to 0.",
+      "source_span": {
+        "start": 163,
+        "end": 208
+      }
+    },
+    "4": {
+      "quote": "If `x` is negative (line 6), `y` is negative (line 8), or `x` is less than `y` (line 10), the function immediately returns without executing further logic.",
+      "normalized_text": "The function returns immediately if `x` is negative, `y` is negative, or `x` is less than `y`.",
+      "source_span": {
+        "start": 258,
+        "end": 413
+      }
+    },
+    "5": {
+      "quote": "This means the core logic only runs when `0 <= y <= x`.",
+      "normalized_text": "The core logic executes only when `0 <= y <= x`.",
+      "source_span": {
+        "start": 414,
+        "end": 469
+      }
+    },
+    "6": {
+      "quote": "If the guards pass, the program enters a `while` loop (line 13) that iterates `bound_1` times.",
+      "normalized_text": "A `while` loop iterates `bound_1` times.",
+      "source_span": {
+        "start": 471,
+        "end": 565
+      }
+    },
+    "7": {
+      "quote": "Inside the loop, `step_1` increments from 1 up to `bound_1` (line 14).",
+      "normalized_text": "Inside the loop, a variable `step_1` increments from 1 to `bound_1`.",
+      "source_span": {
+        "start": 566,
+        "end": 636
+      }
+    },
+    "8": {
+      "quote": "Crucially, the variable `i` only increases if it is currently less than `y` (line 15).",
+      "normalized_text": "The variable `i` increments only if `i` is currently less than `y`.",
+      "source_span": {
+        "start": 637,
+        "end": 723
+      }
+    },
+    "9": {
+      "quote": "Since `i` starts at 0, the loop effectively counts up to `y`, but it is capped by the number of iterations `bound_1`.",
+      "normalized_text": "The loop counts `i` up to `y`, capped by `bound_1`.",
+      "source_span": {
+        "start": 724,
+        "end": 841
+      }
+    },
+    "10": {
+      "quote": "If `bound_1` is smaller than `y`, `i` will stop increasing once `step_1` reaches `bound_1`, leaving `i` less than `y`.",
+      "normalized_text": "If `bound_1` < `y`, `i` stops increasing when `step_1` reaches `bound_1`, resulting in `i` < `y`.",
+      "source_span": {
+        "start": 842,
+        "end": 960
+      }
+    },
+    "11": {
+      "quote": "If `bound_1` is greater than or equal to `y`, `i` will reach `y` and stop incrementing.",
+      "normalized_text": "If `bound_1` >= `y`, `i` will reach `y` and stop incrementing.",
+      "source_span": {
+        "start": 961,
+        "end": 1048
+      }
+    },
+    "12": {
+      "quote": "After the loop, there is a final check: if `i` is still less than `y` (line 17), the program asserts that `i` is less than `x` (line 18).",
+      "normalized_text": "If `i` < `y` after the loop, the program asserts `i` < `x`.",
+      "source_span": {
+        "start": 1050,
+        "end": 1187
+      }
+    },
+    "13": {
+      "quote": "This assertion will hold true because the initial guard ensured `x >= y`, and if `i < y`, then logically `i < x` must also be true given the constraints.",
+      "normalized_text": "The assertion `i` < `x` holds because the guard ensured `x >= y` and `i` < `y`.",
+      "source_span": {
+        "start": 1188,
+        "end": 1341
+      }
+    },
+    "14": {
+      "quote": "If `i` reached `y` inside the loop, the assertion is skipped entirely.",
+      "normalized_text": "If `i` reached `y` inside the loop, the final assertion is skipped.",
+      "source_span": {
+        "start": 1342,
+        "end": 1412
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose/header"
+    }
+  ],
+  "reused_pilot": false
+}

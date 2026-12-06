@@ -1,0 +1,48 @@
+{
+  "program": "unreachable/p0030.py",
+  "narrative_sha256": "9a64ad026c23d7822d7ee6fd96faa2e1c0bb71819b15ab881ef85bd1fd6b6392",
+  "segments": {
+    "1": {
+      "quote": "Lines 2 through 4 simply assign these inputs to local variables `a`, `b`, and `c`.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 169,
+        "end": 251
+      }
+    },
+    "2": {
+      "quote": "On line 5, the variable `m` is initialized to the value of `a`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 252,
+        "end": 314
+      }
+    },
+    "3": {
+      "quote": "By the end of this sequence, `m` holds the largest value among `a`, `b`, and `c`.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 614,
+        "end": 695
+      }
+    },
+    "4": {
+      "quote": "the condition `m < b` on line 10 will always evaluate to false.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 1379,
+        "end": 1442
+      }
+    },
+    "5": {
+      "quote": "the assertion on line 11 (`assert 0 == 1`) will never be triggered",
+      "normalized_text": null,
+      "source_span": {
+        "start": 1457,
+        "end": 1523
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

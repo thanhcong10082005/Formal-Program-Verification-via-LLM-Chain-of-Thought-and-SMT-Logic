@@ -1,0 +1,120 @@
+{
+  "program": "loops/p0022.py",
+  "narrative_sha256": "3c38ef47c2075704bc3bd042c1d3097e45677ec84ffb7c46fb89cae6b4e2854f",
+  "segments": {
+    "1": {
+      "quote": "This program initializes four variables from its inputs: `y`, `x`, `z`, and `bound_1`.",
+      "normalized_text": "The program initializes four variables: y, x, z, and bound_1 from inputs.",
+      "source_span": {
+        "start": 0,
+        "end": 86
+      }
+    },
+    "2": {
+      "quote": "Immediately after initialization, it checks a condition on line 6: if none of the initial values `_initial_y`, `_initial_x`, or `_initial_z` are greater than zero, the function returns early without executing the loop.",
+      "normalized_text": "On line 6, if _initial_y, _initial_x, and _initial_z are all not greater than zero, the function returns early.",
+      "source_span": {
+        "start": 87,
+        "end": 305
+      }
+    },
+    "3": {
+      "quote": "This means if all three starting integers are less than or equal to zero, the code stops at line 7.",
+      "normalized_text": "If _initial_y, _initial_x, and _initial_z are all <= 0, execution stops at line 7.",
+      "source_span": {
+        "start": 306,
+        "end": 405
+      }
+    },
+    "4": {
+      "quote": "If the early return is skipped, the program enters a `while` loop that runs `bound_1` times.",
+      "normalized_text": "If the early return is not taken, a while loop executes bound_1 times.",
+      "source_span": {
+        "start": 407,
+        "end": 499
+      }
+    },
+    "5": {
+      "quote": "Inside the loop, `step_1` increments from 0 up to `bound_1 - 1`.",
+      "normalized_text": "Inside the loop, step_1 increments from 0 to bound_1 - 1.",
+      "source_span": {
+        "start": 500,
+        "end": 564
+      }
+    },
+    "6": {
+      "quote": "During each iteration, the code checks if `x` is positive; if so, it increments `x`.",
+      "normalized_text": "In each iteration, if x is positive, x is incremented.",
+      "source_span": {
+        "start": 565,
+        "end": 649
+      }
+    },
+    "7": {
+      "quote": "Then, it checks if `y` is positive. If `y` is positive, it increments `y`; otherwise, it increments `z`.",
+      "normalized_text": "In each iteration, if y is positive, y is incremented; otherwise, z is incremented.",
+      "source_span": {
+        "start": 650,
+        "end": 754
+      }
+    },
+    "8": {
+      "quote": "Note that `x` and `y` are checked independently, but the `else` clause for `y` ties the increment of `z` specifically to cases where `y` is not positive.",
+      "normalized_text": "x and y checks are independent; z is incremented only when y is not positive.",
+      "source_span": {
+        "start": 755,
+        "end": 908
+      }
+    },
+    "9": {
+      "quote": "Since the input range is limited to [-12, 12], the values grow slowly.",
+      "normalized_text": "The input range is limited to [-12, 12], causing values to grow slowly.",
+      "source_span": {
+        "start": 910,
+        "end": 980
+      }
+    },
+    "10": {
+      "quote": "The loop ensures that `x`, `y`, or `z` will increase based on their initial signs.",
+      "normalized_text": "The loop causes x, y, or z to increase based on their initial signs.",
+      "source_span": {
+        "start": 981,
+        "end": 1063
+      }
+    },
+    "11": {
+      "quote": "Finally, the assertion on line 17 verifies that at least one of `x`, `y`, or `z` remains positive.",
+      "normalized_text": "On line 17, an assertion checks that at least one of x, y, or z is positive.",
+      "source_span": {
+        "start": 1064,
+        "end": 1162
+      }
+    },
+    "12": {
+      "quote": "Given the logic, if the function doesn't return early, at least one variable started positive or was incremented into positivity, making the assertion hold true for valid inputs where the early return wasn't triggered.",
+      "normalized_text": "If the function does not return early, at least one variable started positive or became positive, so the assertion holds.",
+      "source_span": {
+        "start": 1163,
+        "end": 1381
+      }
+    },
+    "13": {
+      "quote": "if none of the initial values `_initial_y`, `_initial_x`, or `_initial_z` are greater than zero, the function returns early without executing the loop.",
+      "normalized_text": "The early return condition specifically checks that `_initial_y`, `_initial_x`, and `_initial_z` are all <= 0.",
+      "source_span": {
+        "start": 154,
+        "end": 305
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program initializes four variables from its inputs: `y`, `x`, `z`, and `bound_1`.",
+      "reason": "Duplicate of claim 1"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level flow and logic but omit specific details regarding the initialization of `bound_1` as an input, the starting value of the loop counter `step_1` (0), the unconditional nature of the `x` increment relative to `y`, the specific condition for `z` increment (`y <= 0`), the explicit input range constraint `[-12, 12]`, and the exact logical structure of the final assertion. These omissions represent factual assertions present in the walkthrough text that are not fully captured by the contiguous substrings selected."
+}

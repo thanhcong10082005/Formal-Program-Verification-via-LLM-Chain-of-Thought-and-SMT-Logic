@@ -1,0 +1,120 @@
+{
+  "program": "loops/p0027.py",
+  "narrative_sha256": "32121901ace62cf5aab7927a9e2c8f14d06b770306844afa9437af203a194722",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_w` and `_initial_bound_1`, both constrained to the range [-12, 12].",
+      "normalized_text": "The function `main` accepts two integer inputs `_initial_w` and `_initial_bound_1` constrained to [-12, 12].",
+      "source_span": {
+        "start": 0,
+        "end": 147
+      }
+    },
+    "2": {
+      "quote": "It begins by initializing local variables `w` and `bound_1` with these input values (lines 2-3).",
+      "normalized_text": "Local variables `w` and `bound_1` are initialized with the input values `_initial_w` and `_initial_bound_1` respectively.",
+      "source_span": {
+        "start": 148,
+        "end": 244
+      }
+    },
+    "3": {
+      "quote": "Then, it sets `x` equal to `w` (line 4), `y` to `w + 1` (line 5), and `z` to `x + 1` (line 6).",
+      "normalized_text": "Variable `x` is set to `w`, `y` is set to `w + 1`, and `z` is set to `x + 1`.",
+      "source_span": {
+        "start": 245,
+        "end": 339
+      }
+    },
+    "4": {
+      "quote": "Since `x` is just `w`, `z` is effectively also `w + 1`, meaning `y` and `z` start with the same value.",
+      "normalized_text": "`y` and `z` start with the same value because `z` equals `x + 1` and `x` equals `w`, making `z` equal to `w + 1`.",
+      "source_span": {
+        "start": 340,
+        "end": 442
+      }
+    },
+    "5": {
+      "quote": "The core logic resides in a `while` loop (lines 8-11) that iterates as long as `step_1` is less than `bound_1`.",
+      "normalized_text": "A `while` loop iterates while the condition `step_1 < bound_1` is true.",
+      "source_span": {
+        "start": 444,
+        "end": 555
+      }
+    },
+    "6": {
+      "quote": "Inside the loop, `step_1` is incremented by 1 (line 9), and both `y` and `z` are incremented by 1 (lines 10-11).",
+      "normalized_text": "Inside the loop, `step_1`, `y`, and `z` are each incremented by 1.",
+      "source_span": {
+        "start": 556,
+        "end": 668
+      }
+    },
+    "7": {
+      "quote": "Because `y` and `z` start equal and are incremented by the same amount in every iteration, they remain equal throughout the loop's execution.",
+      "normalized_text": "`y` and `z` remain equal throughout the loop's execution because they start equal and are incremented identically.",
+      "source_span": {
+        "start": 669,
+        "end": 810
+      }
+    },
+    "8": {
+      "quote": "The loop runs exactly `bound_1` times if `bound_1` is positive;",
+      "normalized_text": "If `bound_1` is positive, the loop runs exactly `bound_1` times.",
+      "source_span": {
+        "start": 811,
+        "end": 874
+      }
+    },
+    "9": {
+      "quote": "if `bound_1` is zero or negative, the loop body never executes because the condition `step_1 < bound_1` (0 < non-positive) is initially false.",
+      "normalized_text": "If `bound_1` is zero or negative, the loop body never executes because the initial condition `step_1 < bound_1` is false.",
+      "source_span": {
+        "start": 875,
+        "end": 1017
+      }
+    },
+    "10": {
+      "quote": "Finally, the program asserts that `y` equals `z` (line 12).",
+      "normalized_text": "The program asserts that `y` equals `z`.",
+      "source_span": {
+        "start": 1019,
+        "end": 1078
+      }
+    },
+    "11": {
+      "quote": "Since `y` and `z` are always updated identically, this assertion will always hold true for any integer inputs in the specified range, regardless of whether the loop runs or not.",
+      "normalized_text": "The assertion that `y` equals `z` always holds true for any integer inputs in the specified range.",
+      "source_span": {
+        "start": 1079,
+        "end": 1256
+      }
+    },
+    "12": {
+      "quote": "The code essentially demonstrates that two variables initialized to the same value and modified identically in a loop will remain equal.",
+      "normalized_text": "The code demonstrates that two variables initialized to the same value and modified identically in a loop remain equal.",
+      "source_span": {
+        "start": 1257,
+        "end": 1393
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory prose"
+    },
+    {
+      "source_quote": "The core logic resides in a `while` loop",
+      "reason": "Descriptive prose"
+    },
+    {
+      "source_quote": "Finally, the program asserts",
+      "reason": "Transitional prose"
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes omit the explicit initialization value of `step_1`. While the walkthrough implies `step_1` starts at 0 (by stating the condition is `0 < non-positive` for non-positive `bound_1`), the specific line initializing `step_1` (likely line 7 or before the loop) is not quoted. This is a hard-to-formalize fact regarding the initial state required for the loop logic to hold as described. Additionally, the quote about the loop running `bound_1` times assumes `step_1` starts at 0; without quoting its initialization, this count is an inference not fully grounded in the selected text."
+}

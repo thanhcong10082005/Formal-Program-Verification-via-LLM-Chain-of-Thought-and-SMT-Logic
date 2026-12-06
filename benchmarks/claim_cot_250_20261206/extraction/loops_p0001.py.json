@@ -1,0 +1,142 @@
+{
+  "program": "loops/p0001.py",
+  "narrative_sha256": "cefc4366a0e22165b78de50d18866d28fb107f60932cfc22321b334a8a602faa",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer arguments.",
+      "normalized_text": "The program defines a function named `main` accepting three integer arguments.",
+      "source_span": {
+        "start": 0,
+        "end": 74
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning these inputs to local variables `k`, `i`, and `bound_1` on lines 2-4.",
+      "normalized_text": "Inputs are assigned to local variables `k`, `i`, and `bound_1` on lines 2-4.",
+      "source_span": {
+        "start": 75,
+        "end": 167
+      }
+    },
+    "3": {
+      "quote": "Immediately after, on line 5, there is a critical guard clause.",
+      "normalized_text": "A guard clause exists on line 5.",
+      "source_span": {
+        "start": 168,
+        "end": 231
+      }
+    },
+    "4": {
+      "quote": "The condition checks if `_initial_k` is either 0 or 1, AND if `_initial_i` is exactly 1.",
+      "normalized_text": "The guard condition checks if `_initial_k` is 0 or 1 AND `_initial_i` is 1.",
+      "source_span": {
+        "start": 232,
+        "end": 320
+      }
+    },
+    "5": {
+      "quote": "If this condition is not met (i.e., if `k` is not 0 or 1, or `i` is not 1), the function returns immediately on line 6, doing nothing else.",
+      "normalized_text": "If the guard condition is not met, the function returns immediately on line 6.",
+      "source_span": {
+        "start": 321,
+        "end": 460
+      }
+    },
+    "6": {
+      "quote": "This means the rest of the code only executes for specific inputs where `i` starts at 1 and `k` starts at 0 or 1.",
+      "normalized_text": "The code after the guard only executes if `i` starts at 1 and `k` starts at 0 or 1.",
+      "source_span": {
+        "start": 461,
+        "end": 574
+      }
+    },
+    "7": {
+      "quote": "If the guard passes, the program initializes `step_1` to 0 on line 7 and enters a `while` loop on line 8.",
+      "normalized_text": "If the guard passes, `step_1` is initialized to 0 on line 7 and a `while` loop starts on line 8.",
+      "source_span": {
+        "start": 576,
+        "end": 681
+      }
+    },
+    "8": {
+      "quote": "The loop runs as long as `step_1` is less than `bound_1`.",
+      "normalized_text": "The `while` loop condition is `step_1` < `bound_1`.",
+      "source_span": {
+        "start": 682,
+        "end": 739
+      }
+    },
+    "9": {
+      "quote": "Inside the loop, `step_1` increments by 1, `i` increments by 1, and `k` decrements by 1.",
+      "normalized_text": "Inside the loop, `step_1` increases by 1, `i` increases by 1, and `k` decreases by 1.",
+      "source_span": {
+        "start": 740,
+        "end": 828
+      }
+    },
+    "10": {
+      "quote": "This happens repeatedly until `step_1` equals `bound_1`.",
+      "normalized_text": "The loop terminates when `step_1` equals `bound_1`.",
+      "source_span": {
+        "start": 829,
+        "end": 885
+      }
+    },
+    "11": {
+      "quote": "Consequently, after the loop finishes, `i` will have increased by `bound_1` and `k` will have decreased by `bound_1`.",
+      "normalized_text": "After the loop, `i` has increased by `bound_1` and `k` has decreased by `bound_1`.",
+      "source_span": {
+        "start": 886,
+        "end": 1003
+      }
+    },
+    "12": {
+      "quote": "Finally, on line 12, an assertion checks the sum `i + k`.",
+      "normalized_text": "An assertion checking `i + k` is located on line 12.",
+      "source_span": {
+        "start": 1005,
+        "end": 1062
+      }
+    },
+    "13": {
+      "quote": "Since `i` started at 1 and `k` started at 0 or 1, and they change by opposite amounts (+1 and -1) in each iteration, their sum `i + k` remains constant throughout the loop.",
+      "normalized_text": "The sum `i + k` remains constant throughout the loop because `i` increments by 1 and `k` decrements by 1.",
+      "source_span": {
+        "start": 1063,
+        "end": 1235
+      }
+    },
+    "14": {
+      "quote": "It stays equal to the initial sum (`1 + 0 = 1` or `1 + 1 = 2`).",
+      "normalized_text": "The constant sum `i + k` equals either 1 (if `k` started at 0) or 2 (if `k` started at 1).",
+      "source_span": {
+        "start": 1236,
+        "end": 1299
+      }
+    },
+    "15": {
+      "quote": "The assertion verifies that this sum is between 1 and 2 inclusive, and that `i` is at least 1.",
+      "normalized_text": "The assertion verifies `1 <= i + k <= 2` and `i >= 1`.",
+      "source_span": {
+        "start": 1300,
+        "end": 1394
+      }
+    },
+    "16": {
+      "quote": "Given the loop structure and initial constraints, this assertion will always hold true for valid inputs.",
+      "normalized_text": "The assertion on line 12 always holds true for inputs that pass the guard clause.",
+      "source_span": {
+        "start": 1395,
+        "end": 1499
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes three integer arguments. It begins by assigning these inputs to local variables `k`, `i`, and `bound_1` on lines 2-4. Immediately after, on line 5, there is a critical guard clause. The condition checks if `_initial_k` is either 0 or 1, AND if `_initial_i` is exactly 1. If this condition is not met (i.e., if `k` is not 0 or 1, or `i` is not 1), the function returns immediately on line 6, doing nothing else. This means the rest of the code only executes for specific inputs where `i` starts at 1 and `k` starts at 0 or 1.",
+      "reason": "This block contains factual assertions already extracted; the surrounding narrative flow is descriptive but the core claims are captured above. However, per instructions, we list non-factual/meta prose. The text 'critical guard clause' is interpretive but describes a fact. The text 'This means...' is a conclusion derived from facts. Since the instruction says 'Extract every explicit factual assertion... Do not output predicates... or new explanations', and 'nonfactual/meta prose may be listed as nonclaims', we identify purely meta-commentary. The sentence 'This means the rest of the code only executes...' is a logical consequence, effectively a claim. Let's look for purely meta text. 'Finally, on line 12...' is a transition. 'Consequently...' is a logical deduction. The prompt asks to extract factual assertions. The nonclaims should be things that are NOT factual assertions. The entire text is largely factual assertions about the code's behavior. There is very little pure meta-prose like 'This is interesting' or 'We will now show'. The text 'critical guard clause' is a label. Let's re-read carefully: 'Only nonfactual/meta prose may be listed as nonclaims'. The text is dense with facts. I will list the transitional phrases or interpretive labels as nonclaims if they don't add a new factual predicate. Actually, the instruction says 'Deduplicate identical meanings, not distinct conditions.' and 'Keep false statements... as written'. It implies most of the text IS claims. I will look for sentences that are purely structural/meta."
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false
+}

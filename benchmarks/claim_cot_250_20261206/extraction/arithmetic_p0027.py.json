@@ -1,0 +1,147 @@
+{
+  "program": "arithmetic/p0027.py",
+  "narrative_sha256": "b60687054b47eca03ab30765e2609c01bbd8ff83d7f9f7e2213bf4a6ecada857",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer input `_initial_n`.",
+      "normalized_text": "The program defines a function named `main` accepting an integer parameter `_initial_n`.",
+      "source_span": {
+        "start": 0,
+        "end": 80
+      }
+    },
+    "2": {
+      "quote": "It immediately assigns this value to a local variable `n` on line 2.",
+      "normalized_text": "On line 2, the value of `_initial_n` is assigned to a local variable `n`.",
+      "source_span": {
+        "start": 81,
+        "end": 149
+      }
+    },
+    "3": {
+      "quote": "On line 3, the code calculates a preliminary result `res`: it sets `res` to 1 if `n` is even, and 0 if `n` is odd.",
+      "normalized_text": "On line 3, `res` is set to 1 if `n` is even, and 0 if `n` is odd.",
+      "source_span": {
+        "start": 150,
+        "end": 264
+      }
+    },
+    "4": {
+      "quote": "This logic applies to all inputs in the range [-12, 12].",
+      "normalized_text": "The logic for calculating `res` on line 3 applies to all inputs in the range [-12, 12].",
+      "source_span": {
+        "start": 265,
+        "end": 321
+      }
+    },
+    "5": {
+      "quote": "The program then enters a conditional block on line 4, checking if `n` is non-negative.",
+      "normalized_text": "On line 4, the program enters a conditional block checking if `n` is non-negative.",
+      "source_span": {
+        "start": 323,
+        "end": 410
+      }
+    },
+    "6": {
+      "quote": "If `n` is negative (i.e., from -12 to -1), this block is skipped entirely, and the function effectively ends after calculating `res`.",
+      "normalized_text": "If `n` is in the range [-12, -1], the conditional block is skipped and the function ends after calculating `res`.",
+      "source_span": {
+        "start": 411,
+        "end": 544
+      }
+    },
+    "7": {
+      "quote": "However, if `n` is between 0 and 12 inclusive, the code proceeds to line 5.",
+      "normalized_text": "If `n` is in the range [0, 12], the code proceeds to line 5.",
+      "source_span": {
+        "start": 545,
+        "end": 620
+      }
+    },
+    "8": {
+      "quote": "Here, an assertion checks a specific logical equivalence: it verifies that `res` being 1 is true if and only if `n` is even AND `n` is greater than or equal to 8.",
+      "normalized_text": "On line 5, an assertion verifies that (`res` == 1) is equivalent to (`n` is even AND `n` >= 8).",
+      "source_span": {
+        "start": 621,
+        "end": 783
+      }
+    },
+    "9": {
+      "quote": "For negative inputs, the assertion never runs, so no error is raised there.",
+      "normalized_text": "For negative inputs, the assertion is not executed and no error is raised.",
+      "source_span": {
+        "start": 785,
+        "end": 860
+      }
+    },
+    "10": {
+      "quote": "For non-negative inputs, the assertion acts as a validator.",
+      "normalized_text": "For non-negative inputs, the assertion serves as a validator.",
+      "source_span": {
+        "start": 861,
+        "end": 920
+      }
+    },
+    "11": {
+      "quote": "For example, if `n` is 4, `res` becomes 1 (since 4 is even).",
+      "normalized_text": "If `n` is 4, `res` is set to 1 because 4 is even.",
+      "source_span": {
+        "start": 921,
+        "end": 981
+      }
+    },
+    "12": {
+      "quote": "The assertion checks `(1 == 1) == (True and False)`, which simplifies to `True == False`, causing the assertion to fail.",
+      "normalized_text": "For `n`=4, the assertion evaluates to `True == False`, causing it to fail.",
+      "source_span": {
+        "start": 982,
+        "end": 1102
+      }
+    },
+    "13": {
+      "quote": "Thus, for inputs 0, 2, 4, 6, and 8? Wait, if `n` is 8, `res` is 1, and the condition `(n % 2 == 0 and n >= 8)` is true, so the assertion passes.",
+      "normalized_text": "If `n` is 8, `res` is 1 and the condition (`n` is even AND `n` >= 8) is true, so the assertion passes.",
+      "source_span": {
+        "start": 1103,
+        "end": 1247
+      }
+    },
+    "14": {
+      "quote": "If `n` is 10 or 12, it also passes.",
+      "normalized_text": "If `n` is 10 or 12, the assertion passes.",
+      "source_span": {
+        "start": 1248,
+        "end": 1283
+      }
+    },
+    "15": {
+      "quote": "But for even numbers less than 8 (0, 2, 4, 6), the assertion will trigger an `AssertionError` because `res` is 1, but the condition `n >= 8` is false.",
+      "normalized_text": "For even `n` in {0, 2, 4, 6}, the assertion triggers an `AssertionError` because `res` is 1 but `n >= 8` is false.",
+      "source_span": {
+        "start": 1284,
+        "end": 1434
+      }
+    },
+    "16": {
+      "quote": "Odd non-negative numbers (1, 3, 5, 7, 9, 11) have `res` = 0, and the condition `n % 2 == 0` is false, so `False == False` holds, and the assertion passes.",
+      "normalized_text": "For odd non-negative `n` in {1, 3, 5, 7, 9, 11}, `res` is 0, the condition (`n` is even AND `n` >= 8) is false, so `False == False` holds and the assertion passes.",
+      "source_span": {
+        "start": 1435,
+        "end": 1589
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes an integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. On line 3, the code calculates a preliminary result `res`: it sets `res` to 1 if `n` is even, and 0 if `n` is odd. This logic applies to all inputs in the range [-12, 12].",
+      "reason": "This is a contiguous block of factual assertions already extracted individually above; however, as a whole paragraph introduction, it serves as context. The specific claims within are extracted. The phrase 'preliminary result' is descriptive/meta."
+    },
+    {
+      "source_quote": "Wait",
+      "reason": "Meta-prose indicating self-correction/hesitation, not a factual assertion about the code."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general logic and flow but omit specific line numbers associated with the function definition, variable assignment, result calculation, conditional check, and assertion. Additionally, the walkthrough contains a self-correction regarding the input `n=8` which is a specific factual event in the narrative that adds clarity to the failure cases."
+}

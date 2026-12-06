@@ -1,0 +1,25 @@
+{
+  "completed": 70,
+  "total": 250,
+  "errors": {
+    "arithmetic/p0011.py": "ValueError",
+    "arithmetic/p0012.py": "ValueError",
+    "arithmetic/p0020.py": "ValueError",
+    "conditionals/p0001.py": "ValueError",
+    "conditionals/p0006.py": "ValueError",
+    "conditionals/p0030.py": "ValueError",
+    "conditionals/p0032.py": "ValueError",
+    "conditionals/p0036.py": "ValueError",
+    "conditionals/p0035.py": "ValueError",
+    "conditionals/p0038.py": "ValueError",
+    "loops/p0001.py": "RuntimeError",
+    "loops/p0002.py": "ValueError",
+    "loops/p0008.py": "ValueError",
+    "loops/p0011.py": "ValueError",
+    "loops/p0014.py": "ValueError",
+    "loops/p0010.py": "RuntimeError",
+    "loops/p0013.py": "RuntimeError",
+    "loops/p0019.py": "ValueError",
+    "loops/p0020.py": "RuntimeError"
+  }
+}

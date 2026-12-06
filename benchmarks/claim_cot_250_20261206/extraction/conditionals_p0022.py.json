@@ -1,0 +1,119 @@
+{
+  "program": "conditionals/p0022.py",
+  "narrative_sha256": "89f9665e69b709982008b3563cac6d34e5fc9e102c4095a43706007debdbdc1d",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3.",
+      "normalized_text": "The function `main` takes inputs `_initial_x` and `_initial_y`, assigned to local variables `x` and `y` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The core logic begins at line 4 with a conditional check: if `x` is strictly greater than `y`, the variable `z` is assigned the value of `x` (line 5).",
+      "normalized_text": "At line 4, if `x > y`, then `z` is assigned `x` on line 5.",
+      "source_span": {
+        "start": 169,
+        "end": 319
+      }
+    },
+    "3": {
+      "quote": "Otherwise, meaning `x` is less than or equal to `y`, `z` is assigned the value of `y` (line 7).",
+      "normalized_text": "If `x <= y`, then `z` is assigned `y` on line 7.",
+      "source_span": {
+        "start": 320,
+        "end": 415
+      }
+    },
+    "4": {
+      "quote": "Effectively, this block determines the smaller of the two input values.",
+      "normalized_text": "The logic block effectively determines the smaller of the two input values.",
+      "source_span": {
+        "start": 416,
+        "end": 487
+      }
+    },
+    "5": {
+      "quote": "The program concludes with an assertion on line 8 that checks whether `z` is less than or equal to both `x` and `y`.",
+      "normalized_text": "On line 8, an assertion checks if `z <= x` and `z <= y`.",
+      "source_span": {
+        "start": 489,
+        "end": 605
+      }
+    },
+    "6": {
+      "quote": "For any integer inputs within the range [-12, 12], this assertion will always hold true because `z` is explicitly chosen to be the minimum of the two numbers.",
+      "normalized_text": "For integer inputs in [-12, 12], the assertion always holds true because `z` is the minimum.",
+      "source_span": {
+        "start": 606,
+        "end": 764
+      }
+    },
+    "7": {
+      "quote": "If `x > y`, `z` becomes `x`, and since `x` is the larger number, the condition `z <= y` (i.e., `x <= y`) would actually fail the logical intent of finding a minimum, but wait—let's re-read carefully. If `x > y`, `z = x`. Then the assert checks `z <= x` (true, `x <= x`) and `z <= y` (false, `x <= y` is false since `x > y`).",
+      "normalized_text": "If `x > y`, `z` is `x`; the assertion checks `z <= x` (true) and `z <= y` (false).",
+      "source_span": {
+        "start": 765,
+        "end": 1089
+      }
+    },
+    "8": {
+      "quote": "Actually, looking closely at the logic: if `x > y`, `z` is set to `x`. The assertion `z <= y` would then fail because `x` is not less than or equal to `y`.",
+      "normalized_text": "If `x > y`, `z` is set to `x`, causing the assertion `z <= y` to fail.",
+      "source_span": {
+        "start": 1091,
+        "end": 1246
+      }
+    },
+    "9": {
+      "quote": "This suggests the code contains a logical error relative to the assertion's intent, or the assertion is designed to catch this specific bug.",
+      "normalized_text": "The code contains a logical error relative to the assertion's intent, or the assertion is designed to catch this bug.",
+      "source_span": {
+        "start": 1247,
+        "end": 1387
+      }
+    },
+    "10": {
+      "quote": "For inputs where `x > y` (e.g., `x=5, y=3`), `z` becomes 5, and the assertion `5 <= 3` raises an `AssertionError`.",
+      "normalized_text": "For inputs where `x > y` (e.g., `x=5, y=3`), `z` becomes 5, and the assertion `5 <= 3` raises an `AssertionError`.",
+      "source_span": {
+        "start": 1388,
+        "end": 1502
+      }
+    },
+    "11": {
+      "quote": "The code only passes the assertion when `x <= y`, in which case `z` is set to `y`, and `y <= x` and `y <= y` holds true.",
+      "normalized_text": "The code passes the assertion only when `x <= y`, where `z` is `y` and `y <= x` and `y <= y` hold.",
+      "source_span": {
+        "start": 1503,
+        "end": 1623
+      }
+    },
+    "12": {
+      "quote": "Thus, the program crashes for any input where the first argument is larger than the second.",
+      "normalized_text": "The program crashes for any input where the first argument is larger than the second.",
+      "source_span": {
+        "start": 1624,
+        "end": 1715
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Meta-prose introducing the subject"
+    },
+    {
+      "source_quote": "The core logic begins at line 4",
+      "reason": "Meta-prose describing structure"
+    },
+    {
+      "source_quote": "The program concludes with an assertion on line 8",
+      "reason": "Meta-prose describing structure"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the variable assignments, the conditional logic, the assertion check, and the final conclusion about the crash. However, the quote 'Effectively, this block determines the smaller of the two input values' asserts a functional intent (finding the minimum) that is factually incorrect based on the subsequent code logic described in other quotes (where `z` gets the *larger* value when `x > y`). This claim of 'determining the smaller value' is a factual assertion about the code's purpose that is omitted from the corrective quotes which explain the bug. Additionally, the specific range [-12, 12] is mentioned as a condition for the (false) assertion of truth, which is a hard-to-formalize fact about the walkthrough's specific example scope. The quotes also contain a self-correction process ('but wait—let's re-read carefully') which is a factual aspect of the walkthrough's narrative flow that isn't fully captured in the static meaning of the individual quotes."
+}

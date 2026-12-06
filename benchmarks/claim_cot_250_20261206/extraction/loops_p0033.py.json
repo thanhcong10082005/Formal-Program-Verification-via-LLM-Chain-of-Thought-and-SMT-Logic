@@ -1,0 +1,132 @@
+{
+  "program": "loops/p0033.py",
+  "narrative_sha256": "9dd71c476908ba32427a425490fb388307cd729719f1720eba3e510886e7d96d",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer arguments, `_initial_nd_1` and `_initial_LARGE_INT`.",
+      "normalized_text": "The function `main` accepts two integer arguments named `_initial_nd_1` and `_initial_LARGE_INT`.",
+      "source_span": {
+        "start": 0,
+        "end": 114
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning these inputs to local variables `nd_1` (line 2) and `LARGE_INT` (line 3).",
+      "normalized_text": "Input `_initial_nd_1` is assigned to local variable `nd_1` at line 2, and `_initial_LARGE_INT` is assigned to local variable `LARGE_INT` at line 3.",
+      "source_span": {
+        "start": 115,
+        "end": 211
+      }
+    },
+    "3": {
+      "quote": "The variable `x` is initialized to -50 (line 4), and `y` is set to the value of `nd_1` (line 5).",
+      "normalized_text": "Variable `x` is initialized to -50 at line 4, and variable `y` is initialized to the value of `nd_1` at line 5.",
+      "source_span": {
+        "start": 212,
+        "end": 308
+      }
+    },
+    "4": {
+      "quote": "Before entering the main logic, the code checks a condition on line 6: `if not (-1000 < y and y < LARGE_INT)`.",
+      "normalized_text": "At line 6, the code evaluates the condition `if not (-1000 < y and y < LARGE_INT)`.",
+      "source_span": {
+        "start": 310,
+        "end": 420
+      }
+    },
+    "5": {
+      "quote": "If `y` (which is `nd_1`) is less than or equal to -1000 or greater than or equal to `LARGE_INT`, the function returns immediately.",
+      "normalized_text": "If `y <= -1000` or `y >= LARGE_INT`, the function returns immediately.",
+      "source_span": {
+        "start": 421,
+        "end": 551
+      }
+    },
+    "6": {
+      "quote": "Since the problem specifies that inputs are in the range [-12, 12], `y` will always be greater than -1000.",
+      "normalized_text": "Given input constraints of [-12, 12], `y` is always greater than -1000.",
+      "source_span": {
+        "start": 552,
+        "end": 658
+      }
+    },
+    "7": {
+      "quote": "Therefore, the execution only continues if `nd_1` is strictly less than `LARGE_INT`.",
+      "normalized_text": "Execution continues only if `nd_1 < LARGE_INT`.",
+      "source_span": {
+        "start": 659,
+        "end": 743
+      }
+    },
+    "8": {
+      "quote": "If the condition on line 6 is passed, the program enters a `while` loop (line 8) that runs as long as `x` is less than 0.",
+      "normalized_text": "If the line 6 condition is passed, a `while` loop at line 8 executes as long as `x < 0`.",
+      "source_span": {
+        "start": 745,
+        "end": 866
+      }
+    },
+    "9": {
+      "quote": "Inside the loop, `x` is incremented by `y` (line 9), and `y` is incremented by 1 (line 10).",
+      "normalized_text": "Inside the loop, `x` is updated by `x = x + y` at line 9, and `y` is updated by `y = y + 1` at line 10.",
+      "source_span": {
+        "start": 867,
+        "end": 958
+      }
+    },
+    "10": {
+      "quote": "This loop effectively adds successive integers starting from `nd_1` to `x` until `x` becomes non-negative.",
+      "normalized_text": "The loop adds successive integers starting from `nd_1` to `x` until `x` is non-negative.",
+      "source_span": {
+        "start": 959,
+        "end": 1065
+      }
+    },
+    "11": {
+      "quote": "Finally, an assertion on line 11 checks that `y > 0`.",
+      "normalized_text": "At line 11, an assertion checks that `y > 0`.",
+      "source_span": {
+        "start": 1067,
+        "end": 1120
+      }
+    },
+    "12": {
+      "quote": "Given the input constraints and the loop's behavior, `y` starts at `nd_1` (at least -12) and increases by 1 in each iteration.",
+      "normalized_text": "`y` starts at `nd_1` (minimum -12) and increases by 1 in each loop iteration.",
+      "source_span": {
+        "start": 1121,
+        "end": 1247
+      }
+    },
+    "13": {
+      "quote": "Since the loop runs until `x` (starting at -50) becomes non-negative, `y` will have increased enough times to ensure it is positive by the time the loop terminates, satisfying the assertion.",
+      "normalized_text": "The loop runs until `x` (starting at -50) becomes non-negative, ensuring `y` is positive at termination.",
+      "source_span": {
+        "start": 1248,
+        "end": 1438
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes two integer arguments, `_initial_nd_1` and `_initial_LARGE_INT`. It begins by assigning these inputs to local variables `nd_1` (line 2) and `LARGE_INT` (line 3). The variable `x` is initialized to -50 (line 4), and `y` is set to the value of `nd_1` (line 5).",
+      "reason": "Introductory narrative context"
+    },
+    {
+      "source_quote": "Before entering the main logic, the code checks a condition on line 6: `if not (-1000 < y and y < LARGE_INT)`.",
+      "reason": "Introductory narrative context"
+    },
+    {
+      "source_quote": "If the condition on line 6 is passed, the program enters a `while` loop (line 8) that runs as long as `x` is less than 0. Inside the loop, `x` is incremented by `y` (line 9), and `y` is incremented by 1 (line 10). This loop effectively adds successive integers starting from `nd_1` to `x` until `x` becomes non-negative.",
+      "reason": "Introductory narrative context"
+    },
+    {
+      "source_quote": "Finally, an assertion on line 11 checks that `y > 0`. Given the input constraints and the loop's behavior, `y` starts at `nd_1` (at least -12) and increases by 1 in each iteration. Since the loop runs until `x` (starting at -50) becomes non-negative, `y` will have increased enough times to ensure it is positive by the time the loop terminates, satisfying the assertion.",
+      "reason": "Introductory narrative context"
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the main structural and logical flow but omit explicit mention of the specific initial value of x (-50) in the first few sentences, the precise mathematical interpretation of the loop (adding successive integers), and the explicit input range constraint [-12, 12] which justifies the early return condition logic. These are factual assertions present in the walkthrough text that are either partially covered or implied but not explicitly quoted as distinct facts in the selected subset."
+}

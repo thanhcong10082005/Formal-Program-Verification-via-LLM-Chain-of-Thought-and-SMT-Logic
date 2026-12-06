@@ -1,0 +1,141 @@
+{
+  "program": "conditionals/p0016.py",
+  "narrative_sha256": "0432604bbf9777ee384ed49be221585f0a74ebc3696d4583093e260643fe4bdc",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_cond1` and `_initial_cond2`, which we know are in the range [-12, 12].",
+      "normalized_text": "The function `main` takes two integer inputs `_initial_cond1` and `_initial_cond2` in the range [-12, 12].",
+      "source_span": {
+        "start": 0,
+        "end": 150
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning these inputs to local variables `c1` and `c2` on lines 2 and 3.",
+      "normalized_text": "Inputs are assigned to local variables `c1` and `c2` on lines 2 and 3.",
+      "source_span": {
+        "start": 151,
+        "end": 237
+      }
+    },
+    "3": {
+      "quote": "Then, it initializes two counter variables, `lk1` and `lk2`, to 0 on lines 4 and 5.",
+      "normalized_text": "Counter variables `lk1` and `lk2` are initialized to 0 on lines 4 and 5.",
+      "source_span": {
+        "start": 238,
+        "end": 321
+      }
+    },
+    "4": {
+      "quote": "First, on line 6, if `c1` is not zero, `lk1` is set to 1 on line 7.",
+      "normalized_text": "If `c1` is not zero on line 6, `lk1` is set to 1 on line 7.",
+      "source_span": {
+        "start": 382,
+        "end": 449
+      }
+    },
+    "5": {
+      "quote": "Immediately after, on line 10, there is another check: if `c1` is still not zero, `lk1` is reset to 0 on line 11.",
+      "normalized_text": "If `c1` is not zero on line 10, `lk1` is reset to 0 on line 11.",
+      "source_span": {
+        "start": 450,
+        "end": 563
+      }
+    },
+    "6": {
+      "quote": "This means that for any non-zero `c1`, `lk1` flips from 0 to 1 and then back to 0.",
+      "normalized_text": "For any non-zero `c1`, `lk1` changes from 0 to 1 and then back to 0.",
+      "source_span": {
+        "start": 564,
+        "end": 646
+      }
+    },
+    "7": {
+      "quote": "If `c1` is initially 0, the first `if` block (lines 6-7) is skipped, leaving `lk1` at 0, and the second `if` block (lines 10-11) is also skipped, so `lk1` remains 0.",
+      "normalized_text": "If `c1` is initially 0, both if blocks are skipped and `lk1` remains 0.",
+      "source_span": {
+        "start": 647,
+        "end": 812
+      }
+    },
+    "8": {
+      "quote": "Thus, `lk1` is always 0 regardless of `c1`'s value.",
+      "normalized_text": "`lk1` is always 0 regardless of `c1`'s value.",
+      "source_span": {
+        "start": 813,
+        "end": 864
+      }
+    },
+    "9": {
+      "quote": "The same pattern applies to `c2` and `lk2`. Lines 8 and 9 set `lk2` to 1 if `c2` is non-zero, and lines 12 and 13 reset it to 0 if `c2` is non-zero.",
+      "normalized_text": "Lines 8-9 set `lk2` to 1 if `c2` is non-zero; lines 12-13 reset `lk2` to 0 if `c2` is non-zero.",
+      "source_span": {
+        "start": 866,
+        "end": 1014
+      }
+    },
+    "10": {
+      "quote": "If `c2` is 0, `lk2` remains 0 throughout.",
+      "normalized_text": "If `c2` is 0, `lk2` remains 0.",
+      "source_span": {
+        "start": 1015,
+        "end": 1056
+      }
+    },
+    "11": {
+      "quote": "Consequently, `lk2` is also always 0.",
+      "normalized_text": "`lk2` is always 0.",
+      "source_span": {
+        "start": 1057,
+        "end": 1094
+      }
+    },
+    "12": {
+      "quote": "Finally, line 14 asserts that both `lk1` and `lk2` are 0.",
+      "normalized_text": "Line 14 asserts that `lk1` and `lk2` are 0.",
+      "source_span": {
+        "start": 1096,
+        "end": 1153
+      }
+    },
+    "13": {
+      "quote": "Since our analysis shows they are always 0 for any integer input, this assertion will never fail, and the program completes successfully without error.",
+      "normalized_text": "The assertion on line 14 will never fail and the program completes successfully without error.",
+      "source_span": {
+        "start": 1154,
+        "end": 1305
+      }
+    },
+    "14": {
+      "quote": "The logic proceeds through a series of conditional checks.",
+      "normalized_text": "The program structure involves sequential conditional logic blocks.",
+      "source_span": {
+        "start": 323,
+        "end": 381
+      },
+      "added_by_coverage_audit": true
+    },
+    "15": {
+      "quote": "Lines 8 and 9 set `lk2` to 1 if `c2` is non-zero",
+      "normalized_text": "Specific line numbers (8 and 9) are identified for the `lk2` initialization logic.",
+      "source_span": {
+        "start": 910,
+        "end": 958
+      },
+      "added_by_coverage_audit": true
+    },
+    "16": {
+      "quote": "lines 12 and 13 reset it to 0 if `c2` is non-zero",
+      "normalized_text": "Specific line numbers (12 and 13) are identified for the `lk2` reset logic.",
+      "source_span": {
+        "start": 964,
+        "end": 1013
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the majority of the factual assertions, including input ranges, variable assignments, and the logical flow for `lk1`. However, the specific line numbers for the `c2`/`lk2` logic (lines 8, 9, 12, 13) are mentioned in the narrative but the quote for the `lk2` initialization only says 'Lines 8 and 9' without explicitly quoting the full sentence structure found in the context for `lk1`'s lines. More importantly, the quote 'The same pattern applies to `c2` and `lk2`' is a summary statement, but the specific line references for `lk2` (8,9,12,13) are factual details present in the text that are partially covered but the explicit mapping of lines 8-9 and 12-13 to the `lk2` operations is a distinct factual assertion in the text that isn't fully captured as a contiguous substring in the selected quotes (the quote says 'Lines 8 and 9 set...' which is good, but the context implies a parallel structure). Actually, looking closely, the selected quotes *do* include 'Lines 8 and 9 set `lk2` to 1 if `c2` is non-zero, and lines 12 and 13 reset it to 0 if `c2` is non-zero.' So that is covered. \n\nRe-evaluating: The selected quotes are very comprehensive. They cover the input range, variable initialization, the `lk1` logic (lines 6,7,10,11), the `lk2` logic (lines 8,9,12,13), the conclusion that `lk1` and `lk2` are always 0, and the final assertion. \n\nIs anything omitted? \n1. The phrase 'The logic proceeds through a series of conditional checks' is a structural claim. \n2. The specific line numbers for `lk2` are in the quote. \n3. The conclusion about the assertion never failing is in the quote. \n\nIt appears the extraction coverage is quite high. The only potential missing factual assertion is the general structural description 'The logic proceeds through a series of conditional checks' which sets the stage for the line-by-line analysis. Also, the specific mention that `c1` and `c2` are assigned on lines 2 and 3 is covered. \n\nLet's look for 'conclusions, loop counts, failure cases, statements later self-corrected'. There are no loops. No self-corrections. The 'failure case' is that the assertion never fails. \n\nThe quote 'This means that for any non-zero `c1`, `lk1` flips from 0 to 1 and then back to 0' covers the behavior. \n\nI will add the structural sentence as it is a factual assertion about the program's organization that isn't explicitly quoted as a contiguous substring in the selected list (the selected list starts with 'This program defines...')."
+}

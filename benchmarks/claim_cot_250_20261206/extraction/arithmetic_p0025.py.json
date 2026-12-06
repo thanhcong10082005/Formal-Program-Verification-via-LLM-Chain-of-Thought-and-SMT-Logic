@@ -1,0 +1,119 @@
+{
+  "program": "arithmetic/p0025.py",
+  "narrative_sha256": "76ef4a28e9713f8ab12d0c75a1f9e5db0191e934290d72c2633ebe4394712f40",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial integer input `_initial_n`.",
+      "normalized_text": "The program defines a function named `main` which accepts an input parameter `_initial_n`.",
+      "source_span": {
+        "start": 0,
+        "end": 88
+      }
+    },
+    "2": {
+      "quote": "It immediately assigns this value to a local variable `n` on line 2.",
+      "normalized_text": "On line 2, the value of `_initial_n` is assigned to a local variable `n`.",
+      "source_span": {
+        "start": 89,
+        "end": 157
+      }
+    },
+    "3": {
+      "quote": "On line 3, it calculates `m` as `n - 1`.",
+      "normalized_text": "On line 3, the variable `m` is calculated as `n - 1`.",
+      "source_span": {
+        "start": 158,
+        "end": 198
+      }
+    },
+    "4": {
+      "quote": "The core logic resides in the conditional statement on line 4, which checks if `n` is greater than or equal to zero.",
+      "normalized_text": "On line 4, there is a conditional statement that checks if `n >= 0`.",
+      "source_span": {
+        "start": 199,
+        "end": 315
+      }
+    },
+    "5": {
+      "quote": "If `n` is non-negative (i.e., 0 through 12), the code enters the `if` block.",
+      "normalized_text": "If `n` is in the range [0, 12], the code enters the `if` block.",
+      "source_span": {
+        "start": 317,
+        "end": 393
+      }
+    },
+    "6": {
+      "quote": "Here, on line 5, it asserts that `m` must also be greater than or equal to zero.",
+      "normalized_text": "On line 5, inside the `if` block, there is an assertion that `m >= 0`.",
+      "source_span": {
+        "start": 394,
+        "end": 474
+      }
+    },
+    "7": {
+      "quote": "Since `m` is `n - 1`, this assertion will hold true for all `n` from 1 to 12.",
+      "normalized_text": "The assertion `m >= 0` holds true for all `n` in the range [1, 12].",
+      "source_span": {
+        "start": 475,
+        "end": 552
+      }
+    },
+    "8": {
+      "quote": "However, if `n` is exactly 0, `m` becomes -1, causing the assertion on line 5 to fail and raising an `AssertionError`.",
+      "normalized_text": "If `n` is 0, `m` becomes -1, causing the assertion on line 5 to fail and raising an `AssertionError`.",
+      "source_span": {
+        "start": 553,
+        "end": 671
+      }
+    },
+    "9": {
+      "quote": "Thus, for non-negative inputs, the program only succeeds for `n` in [1, 12].",
+      "normalized_text": "For non-negative inputs, the program succeeds only if `n` is in the range [1, 12].",
+      "source_span": {
+        "start": 672,
+        "end": 748
+      }
+    },
+    "10": {
+      "quote": "If `n` is negative (i.e., -12 through -1), the condition on line 4 is false, so the code skips the `if` block and the assertion entirely.",
+      "normalized_text": "If `n` is in the range [-12, -1], the condition on line 4 is false, causing the code to skip the `if` block and the assertion.",
+      "source_span": {
+        "start": 750,
+        "end": 887
+      }
+    },
+    "11": {
+      "quote": "The function then implicitly returns `None` without error.",
+      "normalized_text": "The function implicitly returns `None` without error when `n` is negative.",
+      "source_span": {
+        "start": 888,
+        "end": 946
+      }
+    },
+    "12": {
+      "quote": "Consequently, for negative inputs in the range [-12, -1], the program executes successfully without triggering any assertions",
+      "normalized_text": "For negative inputs in the range [-12, -1], the program executes successfully without triggering assertions.",
+      "source_span": {
+        "start": 947,
+        "end": 1072
+      }
+    },
+    "13": {
+      "quote": "while `n=0` is the specific boundary case that causes a failure within the positive branch.",
+      "normalized_text": "`n=0` is the specific boundary case that causes a failure within the positive branch.",
+      "source_span": {
+        "start": 1074,
+        "end": 1165
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. On line 3, it calculates `m` as `n - 1`. The core logic resides in the conditional statement on line 4, which checks if `n` is greater than or equal to zero.",
+      "reason": "Introductory narrative context"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignments, conditional logic, assertion behavior, specific failure cases (n=0), success ranges (n in [1, 12] and n in [-12, -1]), and the implicit return for negative inputs. No explicit factual meaning, conclusions, or boundary conditions described in the text are omitted from the selected quotes."
+}

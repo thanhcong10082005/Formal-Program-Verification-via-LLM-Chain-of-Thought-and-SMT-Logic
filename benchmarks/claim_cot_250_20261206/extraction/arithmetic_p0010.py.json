@@ -1,0 +1,106 @@
+{
+  "program": "arithmetic/p0010.py",
+  "narrative_sha256": "9aec07e45dccc66f505e540d900fe00b6cf5cae59fa435ce4b705b6aec3409af",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial side length as input.",
+      "normalized_text": "The program defines a function named `main` which accepts an initial side length as input.",
+      "source_span": {
+        "start": 0,
+        "end": 82
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning the input `_initial_side` to a local variable `side` on line 2.",
+      "normalized_text": "On line 2, the input `_initial_side` is assigned to a local variable `side`.",
+      "source_span": {
+        "start": 83,
+        "end": 169
+      }
+    },
+    "3": {
+      "quote": "Immediately after, on line 3, it calculates the `perimeter` by multiplying `side` by 4.",
+      "normalized_text": "On line 3, the variable `perimeter` is calculated by multiplying `side` by 4.",
+      "source_span": {
+        "start": 170,
+        "end": 257
+      }
+    },
+    "4": {
+      "quote": "The core logic resides in the conditional statement on line 4, which checks if `side` is strictly greater than 0.",
+      "normalized_text": "On line 4, a conditional statement checks if `side` is strictly greater than 0.",
+      "source_span": {
+        "start": 259,
+        "end": 372
+      }
+    },
+    "5": {
+      "quote": "For integer inputs in the range [-12, 12], this condition is true for values 1 through 12.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the condition `side > 0` is true for values 1 through 12.",
+      "source_span": {
+        "start": 373,
+        "end": 463
+      }
+    },
+    "6": {
+      "quote": "If the input is positive, the code enters the block on line 5, where an `assert` statement verifies two conditions: that the calculated `perimeter` equals `4 * side` (which is tautologically true given line 3) and that `perimeter` is at least 4.",
+      "normalized_text": "If the input is positive, the code enters the block on line 5 where an `assert` statement verifies that `perimeter` equals `4 * side` and that `perimeter` is at least 4.",
+      "source_span": {
+        "start": 464,
+        "end": 709
+      }
+    },
+    "7": {
+      "quote": "Since the smallest positive integer is 1, the smallest perimeter is 4, so this assertion will always hold for positive inputs.",
+      "normalized_text": "For positive inputs, the assertion that `perimeter` is at least 4 will always hold because the smallest positive integer is 1, resulting in a smallest perimeter of 4.",
+      "source_span": {
+        "start": 710,
+        "end": 836
+      }
+    },
+    "8": {
+      "quote": "However, if the input `side` is 0 or any negative integer from -12 to -1, the condition on line 4 fails.",
+      "normalized_text": "If the input `side` is 0 or any negative integer from -12 to -1, the condition on line 4 fails.",
+      "source_span": {
+        "start": 838,
+        "end": 942
+      }
+    },
+    "9": {
+      "quote": "In these cases, the code inside the `if` block (line 5) is skipped entirely.",
+      "normalized_text": "If the condition on line 4 fails, the code inside the `if` block (line 5) is skipped entirely.",
+      "source_span": {
+        "start": 943,
+        "end": 1019
+      }
+    },
+    "10": {
+      "quote": "The function then implicitly returns `None` because there is no explicit return statement.",
+      "normalized_text": "The function implicitly returns `None` because there is no explicit return statement.",
+      "source_span": {
+        "start": 1020,
+        "end": 1110
+      }
+    },
+    "11": {
+      "quote": "Notably, the `assert` statement never executes for non-positive inputs, meaning no error is raised for negative numbers or zero; the program simply finishes without validation.",
+      "normalized_text": "The `assert` statement never executes for non-positive inputs, so no error is raised for negative numbers or zero, and the program finishes without validation.",
+      "source_span": {
+        "start": 1111,
+        "end": 1287
+      }
+    },
+    "12": {
+      "quote": "This behavior implies the function is designed to only validate or process positive side lengths, ignoring invalid or zero/negative inputs silently.",
+      "normalized_text": "The behavior implies the function is designed to only validate or process positive side lengths, ignoring invalid or zero/negative inputs silently.",
+      "source_span": {
+        "start": 1288,
+        "end": 1436
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignment, perimeter calculation, conditional logic, assertion details, behavior for positive/negative/zero inputs, implicit return value, and the overall design implication. No factual meaning, conclusions, or specific cases (such as loop counts or self-corrections, which are absent in this linear walkthrough) are omitted from the selected quotes."
+}

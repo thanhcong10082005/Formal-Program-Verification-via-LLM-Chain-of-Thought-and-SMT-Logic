@@ -1,0 +1,116 @@
+{
+  "program": "conditionals/p0029.py",
+  "narrative_sha256": "88ed1eb12b65263c7baf3a731e31e0d653cca57808b5e922e75cc2a27185d7aa",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_a` and `_initial_b`, assigned to local variables `a` and `b` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The core logic begins on line 4, where a conditional statement checks if `a` and `b` have opposite signs or if one of them is zero.",
+      "normalized_text": "Line 4 contains a conditional statement checking if `a` and `b` have opposite signs or if one is zero.",
+      "source_span": {
+        "start": 169,
+        "end": 300
+      }
+    },
+    "3": {
+      "quote": "Specifically, it evaluates whether (`a` is non-positive AND `b` is non-negative) OR (`a` is non-negative AND `b` is non-positive).",
+      "normalized_text": "The condition on line 4 evaluates (`a` <= 0 AND `b` >= 0) OR (`a` >= 0 AND `b` <= 0).",
+      "source_span": {
+        "start": 301,
+        "end": 431
+      }
+    },
+    "4": {
+      "quote": "If this condition is true, the variable `opp` is set to 1 on line 5; otherwise, it is set to 0 on line 7.",
+      "normalized_text": "If the line 4 condition is true, `opp` is set to 1 on line 5; otherwise, `opp` is set to 0 on line 7.",
+      "source_span": {
+        "start": 432,
+        "end": 537
+      }
+    },
+    "5": {
+      "quote": "The final line, line 8, contains an assertion that acts as a sanity check. It asserts that it is NOT the case that both `a` and `b` are zero, UNLESS `opp` is 0.",
+      "normalized_text": "Line 8 contains an assertion: NOT (both `a` and `b` are zero) UNLESS `opp` is 0.",
+      "source_span": {
+        "start": 539,
+        "end": 699
+      }
+    },
+    "6": {
+      "quote": "If both inputs are 0, the condition on line 4 is true (since 0 <= 0 and 0 >= 0), so `opp` becomes 1.",
+      "normalized_text": "If inputs are both 0, the line 4 condition is true, so `opp` becomes 1.",
+      "source_span": {
+        "start": 758,
+        "end": 858
+      }
+    },
+    "7": {
+      "quote": "The assertion then checks `not (True) or (1 == 0)`, which simplifies to `False or False`, resulting in `False`. This causes the assertion to fail, meaning the program will crash if both inputs are zero.",
+      "normalized_text": "If both inputs are 0, the assertion evaluates to False, causing the program to crash.",
+      "source_span": {
+        "start": 859,
+        "end": 1061
+      }
+    },
+    "8": {
+      "quote": "For any other input combination, if one or both numbers are non-zero, the logic holds.",
+      "normalized_text": "For input combinations where one or both numbers are non-zero, the logic holds.",
+      "source_span": {
+        "start": 1063,
+        "end": 1149
+      }
+    },
+    "9": {
+      "quote": "For example, if `a = -5` and `b = 3`, line 4 is true, `opp = 1`, and the assertion `not (False) or True` passes.",
+      "normalized_text": "If `a = -5` and `b = 3`, line 4 is true, `opp = 1`, and the assertion passes.",
+      "source_span": {
+        "start": 1150,
+        "end": 1262
+      }
+    },
+    "10": {
+      "quote": "If `a = -5` and `b = -3`, line 4 is false, `opp = 0`, and the assertion `not (False) or True` also passes.",
+      "normalized_text": "If `a = -5` and `b = -3`, line 4 is false, `opp = 0`, and the assertion passes.",
+      "source_span": {
+        "start": 1263,
+        "end": 1369
+      }
+    },
+    "11": {
+      "quote": "Thus, the program effectively flags opposite signs with `opp=1` and same signs (non-zero) with `opp=0`, while explicitly forbidding the case where both inputs are zero.",
+      "normalized_text": "The program flags opposite signs with `opp=1`, same non-zero signs with `opp=0`, and forbids both inputs being zero.",
+      "source_span": {
+        "start": 1370,
+        "end": 1538
+      }
+    },
+    "12": {
+      "quote": "Let's trace the values for inputs in the range [-12, 12].",
+      "normalized_text": "The walkthrough explicitly limits the manual trace/verification of the program's behavior to inputs within the integer range [-12, 12].",
+      "source_span": {
+        "start": 700,
+        "end": 757
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "Let's trace the values for inputs in the range [-12, 12].",
+      "reason": "Meta-prose / instructional context"
+    },
+    {
+      "source_quote": "The final line, line 8, contains an assertion that acts as a sanity check.",
+      "reason": "Interpretive description ('sanity check') rather than a factual assertion of code behavior"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the function definition, logic conditions, variable assignments, assertion logic, and specific trace examples. However, the quote 'Let's trace the values for inputs in the range [-12, 12]' establishes a specific scope for the verification/tracing performed in the text. This constraint on the input domain is a factual assertion about the extent of the analysis that is present in the full walkthrough but not fully captured in meaning by the other selected quotes, which focus on the logic itself rather than the scope of the trace."
+}

@@ -1,0 +1,48 @@
+{
+  "program": "arithmetic/p0026.py",
+  "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+  "segments": {
+    "1": {
+      "quote": "It immediately assigns this value to a local variable `n` on line 2.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 89,
+        "end": 157
+      }
+    },
+    "2": {
+      "quote": "on line 3, where `q` is calculated as the integer division of `n` by 11",
+      "normalized_text": null,
+      "source_span": {
+        "start": 180,
+        "end": 251
+      }
+    },
+    "3": {
+      "quote": "on line 4, where `r` is calculated as the remainder of `n` divided by 11.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 257,
+        "end": 330
+      }
+    },
+    "4": {
+      "quote": "The critical constraint is the assertion on line 5: `assert r <= 9`.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 787,
+        "end": 855
+      }
+    },
+    "5": {
+      "quote": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+      "normalized_text": null,
+      "source_span": {
+        "start": 432,
+        "end": 560
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

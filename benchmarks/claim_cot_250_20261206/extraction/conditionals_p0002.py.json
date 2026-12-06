@@ -1,0 +1,126 @@
+{
+  "program": "conditionals/p0002.py",
+  "narrative_sha256": "94be28db2e3f9b1a195f086e3dc8001b8e15b8aa9a4c946360f6b26d69ac0756",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, and determines the smaller of the two values.",
+      "normalized_text": "The program defines a function `main` taking two integer inputs `_initial_x` and `_initial_y` to determine the smaller value.",
+      "source_span": {
+        "start": 0,
+        "end": 146
+      }
+    },
+    "2": {
+      "quote": "lines 2 and 3 simply assign these input parameters to local variables `x` and `y` for easier manipulation.",
+      "normalized_text": "Lines 2 and 3 assign input parameters `_initial_x` and `_initial_y` to local variables `x` and `y`.",
+      "source_span": {
+        "start": 159,
+        "end": 265
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in the conditional block spanning lines 4 through 7.",
+      "normalized_text": "The core logic is in a conditional block spanning lines 4 through 7.",
+      "source_span": {
+        "start": 267,
+        "end": 342
+      }
+    },
+    "4": {
+      "quote": "If `x` is strictly less than `y` (line 4), the code enters the `if` branch at line 5, assigning the value of `x` to variable `z`.",
+      "normalized_text": "If `x` is strictly less than `y`, the code enters the `if` branch at line 5 and assigns `x` to `z`.",
+      "source_span": {
+        "start": 343,
+        "end": 472
+      }
+    },
+    "5": {
+      "quote": "Conversely, if `x` is greater than or equal to `y`, the `else` branch at line 7 executes, assigning the value of `y` to `z`.",
+      "normalized_text": "If `x` is greater than or equal to `y`, the `else` branch at line 7 executes and assigns `y` to `z`.",
+      "source_span": {
+        "start": 473,
+        "end": 597
+      }
+    },
+    "6": {
+      "quote": "In either case, `z` effectively becomes the minimum of the two inputs.",
+      "normalized_text": "In either case, `z` becomes the minimum of the two inputs.",
+      "source_span": {
+        "start": 598,
+        "end": 668
+      }
+    },
+    "7": {
+      "quote": "line 8 contains an assertion that verifies the correctness of this logic.",
+      "normalized_text": "Line 8 contains an assertion verifying the logic.",
+      "source_span": {
+        "start": 679,
+        "end": 752
+      }
+    },
+    "8": {
+      "quote": "It checks three conditions: that `z` is less than or equal to `x`, that `z` is less than or equal to `y`, and that `z` is equal to either `x` or `y`.",
+      "normalized_text": "The assertion checks that `z <= x`, `z <= y`, and `z == x` or `z == y`.",
+      "source_span": {
+        "start": 753,
+        "end": 902
+      }
+    },
+    "9": {
+      "quote": "For any integer inputs within the specified range of [-12, 12], this assertion will always hold true because the preceding `if-else` structure guarantees that `z` captures the smaller value (or either value if they are equal).",
+      "normalized_text": "For integer inputs in [-12, 12], the assertion always holds true because the `if-else` structure guarantees `z` captures the smaller value (or either if equal).",
+      "source_span": {
+        "start": 903,
+        "end": 1129
+      }
+    },
+    "10": {
+      "quote": "There are no loops or complex branches that could fail to execute; the flow is linear and deterministic based solely on the comparison of `x` and `y`.",
+      "normalized_text": "There are no loops or complex branches that could fail to execute; the flow is linear and deterministic based on the comparison of `x` and `y`.",
+      "source_span": {
+        "start": 1130,
+        "end": 1280
+      }
+    },
+    "11": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`",
+      "normalized_text": "The function `main` specifically accepts two integer inputs named `_initial_x` and `_initial_y`.",
+      "source_span": {
+        "start": 0,
+        "end": 99
+      },
+      "added_by_coverage_audit": true
+    },
+    "12": {
+      "quote": "lines 2 and 3 simply assign these input parameters to local variables `x` and `y`",
+      "normalized_text": "Input parameters are mapped to local variables `x` and `y` on specific lines 2 and 3.",
+      "source_span": {
+        "start": 159,
+        "end": 240
+      },
+      "added_by_coverage_audit": true
+    },
+    "13": {
+      "quote": "For any integer inputs within the specified range of [-12, 12], this assertion will always hold true",
+      "normalized_text": "The assertion's validity is guaranteed specifically for integer inputs in the range [-12, 12].",
+      "source_span": {
+        "start": 903,
+        "end": 1003
+      },
+      "added_by_coverage_audit": true
+    },
+    "14": {
+      "quote": "There are no loops or complex branches that could fail to execute; the flow is linear and deterministic",
+      "normalized_text": "The program execution flow is linear, deterministic, and contains no loops.",
+      "source_span": {
+        "start": 1130,
+        "end": 1233
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level structure and logic but omit specific factual details regarding line numbers for assignments (2, 3, 5, 7, 8), the specific variable names for inputs (`_initial_x`, `_initial_y`), the exact conditions (`x < y`, `x >= y`), the specific conditions in the assertion (`z <= x`, `z <= y`, `z == x or z == y`), the input range constraint `[-12, 12]`, and the characterization of the flow as linear and deterministic without loops."
+}

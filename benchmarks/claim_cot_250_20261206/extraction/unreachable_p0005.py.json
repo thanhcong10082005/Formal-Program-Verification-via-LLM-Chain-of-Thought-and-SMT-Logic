@@ -1,0 +1,32 @@
+{
+  "program": "unreachable/p0005.py",
+  "narrative_sha256": "61e64b1bcc7aa1a88752af195d2feb36043bf78c55a69b1596f371fdd63893ae",
+  "segments": {
+    "1": {
+      "quote": "Line 3 calculates `even_v` by multiplying `k` by 2",
+      "normalized_text": null,
+      "source_span": {
+        "start": 144,
+        "end": 194
+      }
+    },
+    "2": {
+      "quote": "the condition `even_v % 2 == 1` will always evaluate to `False` for all valid integer inputs",
+      "normalized_text": null,
+      "source_span": {
+        "start": 572,
+        "end": 664
+      }
+    },
+    "3": {
+      "quote": "the `assert 0 == 1` on line 5—will never execute",
+      "normalized_text": null,
+      "source_span": {
+        "start": 757,
+        "end": 805
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

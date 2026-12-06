@@ -1,0 +1,29 @@
+{
+  "prompt": "Audit ONLY extraction coverage of factual assertions in a frozen walkthrough.\nDo not judge factual correctness, consult code, or generate IR/SMT/labels. Check\nwhether explicit factual meaning is omitted from the selected quotes. Include\nconclusions, loop counts, failure cases, statements later self-corrected, and\nhard-to-formalize facts. Do not add duplicate meanings already covered in context.\nReturn JSON {\"additional_claims\":[{\"source_quote\":\"exact contiguous substring\",\n\"text\":\"brief meaning\"}],\"reason\":\"coverage findings\"}. An empty list is allowed.\n\n{\"frozen_walkthrough\": \"This program defines a function `main` that takes an integer input `_initial_side`. Inside the function, the input is assigned to the variable `side` on line 2. On line 3, the program calculates `perimeter` by multiplying `side` by 5. Finally, line 4 contains an assertion that checks if `perimeter` is strictly greater than `side`.\\n\\nFor integer inputs in the range [-12, 12], the behavior depends on the value of `side`. If `side` is positive (1 to 12), `perimeter` will be 5 times that value, which is always greater than `side` itself (e.g., if `side` is 2, `perimeter` is 10, and 10 > 2 holds true). The assertion passes, and the function completes successfully.\\n\\nIf `side` is 0, `perimeter` becomes 0. The assertion `0 > 0` evaluates to False, causing an `AssertionError` to be raised. If `side` is negative (from -12 to -1), `perimeter` will be a negative number five times smaller than `side` (e.g., if `side` is -2, `perimeter` is -10). Since -10 is not greater than -2, the assertion `perimeter > side` fails, also triggering an `AssertionError`.\\n\\nTherefore, the code only executes without error for positive integer inputs. For zero or negative inputs, the program terminates abruptly due to the failed assertion. There are no loops or complex branches; the flow is linear until the assertion check determines success or failure.\", \"selected_quotes\": [\"This program defines a function `main` that takes an integer input `_initial_side`.\", \"Inside the function, the input is assigned to the variable `side` on line 2.\", \"On line 3, the program calculates `perimeter` by multiplying `side` by 5.\", \"Finally, line 4 contains an assertion that checks if `perimeter` is strictly greater than `side`.\", \"For integer inputs in the range [-12, 12], the behavior depends on the value of `side`.\", \"If `side` is positive (1 to 12), `perimeter` will be 5 times that value, which is always greater than `side` itself\", \"The assertion passes, and the function completes successfully.\", \"If `side` is 0, `perimeter` becomes 0.\", \"The assertion `0 > 0` evaluates to False, causing an `AssertionError` to be raised.\", \"If `side` is negative (from -12 to -1), `perimeter` will be a negative number five times smaller than `side` (e.g., if `side` is -2, `perimeter` is -10).\", \"Since -10 is not greater than -2, the assertion `perimeter > side` fails, also triggering an `AssertionError`.\", \"Therefore, the code only executes without error for positive integer inputs.\", \"For zero or negative inputs, the program terminates abruptly due to the failed assertion.\", \"There are no loops or complex branches; the flow is linear until the assertion check determines success or failure.\"]}",
+  "prompt_sha256": "47b7ed12384d7d384aa13048d9603eb85d7f4acd278ba7113be47c23380c10ea",
+  "raw": "```json\n{\n  \"additional_claims\": [\n    {\n      \"source_quote\": \"This program defines a function `main` that takes an integer input `_initial_side`.\",\n      \"text\": \"The function name is explicitly `main`.\"\n    },\n    {\n      \"source_quote\": \"Inside the function, the input is assigned to the variable `side` on line 2.\",\n      \"text\": \"The assignment of the input to the variable `side` occurs specifically on line 2.\"\n    },\n    {\n      \"source_quote\": \"On line 3, the program calculates `perimeter` by multiplying `side` by 5.\",\n      \"text\": \"The calculation of `perimeter` occurs specifically on line 3.\"\n    },\n    {\n      \"source_quote\": \"Finally, line 4 contains an assertion that checks if `perimeter` is strictly greater than `side`.\",\n      \"text\": \"The assertion check occurs specifically on line 4.\"\n    }\n  ],\n  \"reason\": \"The selected quotes cover the general logic and outcomes but omit the specific line numbers (2, 3, and 4) associated with the assignment, calculation, and assertion steps, which are explicitly stated in the full walkthrough text. These line numbers are factual assertions about the code structure.\"\n}\n```",
+  "finish_reason": "stop",
+  "tokens_in": 839,
+  "tokens_out": 291,
+  "data": {
+    "additional_claims": [
+      {
+        "source_quote": "This program defines a function `main` that takes an integer input `_initial_side`.",
+        "text": "The function name is explicitly `main`."
+      },
+      {
+        "source_quote": "Inside the function, the input is assigned to the variable `side` on line 2.",
+        "text": "The assignment of the input to the variable `side` occurs specifically on line 2."
+      },
+      {
+        "source_quote": "On line 3, the program calculates `perimeter` by multiplying `side` by 5.",
+        "text": "The calculation of `perimeter` occurs specifically on line 3."
+      },
+      {
+        "source_quote": "Finally, line 4 contains an assertion that checks if `perimeter` is strictly greater than `side`.",
+        "text": "The assertion check occurs specifically on line 4."
+      }
+    ],
+    "reason": "The selected quotes cover the general logic and outcomes but omit the specific line numbers (2, 3, and 4) associated with the assignment, calculation, and assertion steps, which are explicitly stated in the full walkthrough text. These line numbers are factual assertions about the code structure."
+  }
+}

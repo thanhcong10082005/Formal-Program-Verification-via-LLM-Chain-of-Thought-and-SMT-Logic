@@ -1,0 +1,90 @@
+{
+  "program": "arithmetic/p0019.py",
+  "narrative_sha256": "b5eac8ae1c723b0ba816122d5f8a57224e8504400da6a0d0f266e0e0981ffbe1",
+  "segments": {
+    "1": {
+      "quote": "This Python program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_x` and `_initial_y`, assigned to local variables `x` and `y` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 175
+      }
+    },
+    "2": {
+      "quote": "The core logic begins on line 4, where `more` is calculated as the sum of `x` and `y`.",
+      "normalized_text": "On line 4, `more` is calculated as `x + y`.",
+      "source_span": {
+        "start": 176,
+        "end": 262
+      }
+    },
+    "3": {
+      "quote": "Immediately after, on line 5, `less` is computed as the difference `y - x`.",
+      "normalized_text": "On line 5, `less` is computed as `y - x`.",
+      "source_span": {
+        "start": 263,
+        "end": 338
+      }
+    },
+    "4": {
+      "quote": "The program then executes an assertion on line 6: `assert more + less == 2 * x`.",
+      "normalized_text": "On line 6, the program executes the assertion `more + less == 2 * x`.",
+      "source_span": {
+        "start": 340,
+        "end": 420
+      }
+    },
+    "5": {
+      "quote": "The left side becomes `(x + y) + (y - x)`. Simplifying this algebraically, the `x` and `-x` cancel out, leaving `2 * y`.",
+      "normalized_text": "Substituting the expressions for `more` and `less` into the assertion left side yields `(x + y) + (y - x)`, which simplifies to `2 * y`.",
+      "source_span": {
+        "start": 504,
+        "end": 624
+      }
+    },
+    "6": {
+      "quote": "Therefore, the assertion effectively checks if `2 * y == 2 * x`, which implies it only passes if `x` equals `y`.",
+      "normalized_text": "The assertion effectively checks if `2 * y == 2 * x`, implying it only passes if `x` equals `y`.",
+      "source_span": {
+        "start": 625,
+        "end": 737
+      }
+    },
+    "7": {
+      "quote": "For integer inputs in the range [-12, 12], the code will run without error only when the two input values are identical.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the code runs without error only when the input values are identical.",
+      "source_span": {
+        "start": 739,
+        "end": 859
+      }
+    },
+    "8": {
+      "quote": "If `x` and `y` are different, the assertion fails, raising an `AssertionError` and terminating the program.",
+      "normalized_text": "If `x` and `y` are different, the assertion fails, raising an `AssertionError` and terminating the program.",
+      "source_span": {
+        "start": 860,
+        "end": 967
+      }
+    },
+    "9": {
+      "quote": "There are no loops or complex branches; the execution flow is linear from input assignment through calculation to the final validation check.",
+      "normalized_text": "There are no loops or complex branches; the execution flow is linear.",
+      "source_span": {
+        "start": 968,
+        "end": 1109
+      }
+    },
+    "10": {
+      "quote": "Consequently, for any pair of distinct integers within the specified range, the program crashes at line 6, while it completes successfully only for pairs like `(5, 5)` or `(-3, -3)`.",
+      "normalized_text": "For any pair of distinct integers within the specified range, the program crashes at line 6, while it completes successfully only for pairs where inputs are identical.",
+      "source_span": {
+        "start": 1110,
+        "end": 1292
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes summarize the narrative but omit the explicit code-level assignments and parameter names that constitute the factual basis of the walkthrough. Specifically, the quotes describe 'more is calculated as the sum' and 'less is computed as the difference' without quoting the actual assignment statements (`more = x + y`, `less = y - x`) or the function signature (`def main(_initial_x, _initial_y)`). These explicit factual assertions about the code structure are missing from the selected substrings."
+}

@@ -1,0 +1,48 @@
+{
+  "program": "unreachable/p0009.py",
+  "narrative_sha256": "3d741947e7f3384f572655a83012132704063c1386c1d94c2dc9ef8b06bc2809",
+  "segments": {
+    "1": {
+      "quote": "It begins by assigning this input to a local variable `x` on line 2.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 89,
+        "end": 157
+      }
+    },
+    "2": {
+      "quote": "If `x` is less than zero, it calculates the absolute value by negating `x` and storing it in `ax` on line 4.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 209,
+        "end": 317
+      }
+    },
+    "3": {
+      "quote": "Otherwise, if `x` is zero or positive, it simply assigns `x` to `ax` on line 6.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 318,
+        "end": 397
+      }
+    },
+    "4": {
+      "quote": "At this point, `ax` holds the non-negative absolute value of the input.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 398,
+        "end": 469
+      }
+    },
+    "5": {
+      "quote": "the code block inside this `if` statement, specifically the assertion on line 8, is unreachable and will never execute.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 743,
+        "end": 862
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

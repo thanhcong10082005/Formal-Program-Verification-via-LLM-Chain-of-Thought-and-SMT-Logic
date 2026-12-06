@@ -1,0 +1,45 @@
+{
+  "prompt": "Audit ONLY extraction coverage of factual assertions in a frozen walkthrough.\nDo not judge factual correctness, consult code, or generate IR/SMT/labels. Check\nwhether explicit factual meaning is omitted from the selected quotes. Include\nconclusions, loop counts, failure cases, statements later self-corrected, and\nhard-to-formalize facts. Do not add duplicate meanings already covered in context.\nReturn JSON {\"additional_claims\":[{\"source_quote\":\"exact contiguous substring\",\n\"text\":\"brief meaning\"}],\"reason\":\"coverage findings\"}. An empty list is allowed.\n\n{\"frozen_walkthrough\": \"This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic evaluates the relationships between these three values to determine a count, `cnt`, representing how many of the inputs are identical.\\n\\nOn line 5, the code checks if all three values are equal (`a == b and b == c`). If this condition is true, `cnt` is set to 3 on line 6. If the first condition fails, the program moves to the `elif` statement on line 7, which checks if any pair of values is equal (`a == b or b == c or a == c`). If this is true, `cnt` is set to 2 on line 8. If neither condition is met, meaning all three values are distinct, the `else` block on line 9 executes, setting `cnt` to 1 on line 10.\\n\\nFinally, line 11 contains an assertion that verifies the logic. It ensures `cnt` is either 1, 2, or 3, and specifically checks that `cnt` equals 3 if and only if all three inputs are equal. For any integer inputs in the range [-12, 12], this program will always execute one of the three branches (line 6, 8, or 10) exactly once, as the conditions cover all possible equality scenarios mutually exclusively. The assertion will always hold true because the logic correctly maps the number of unique values to the count of duplicates.\", \"selected_quotes\": [\"This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.\", \"The core logic evaluates the relationships between these three values to determine a count, `cnt`, representing how many of the inputs are identical.\", \"On line 5, the code checks if all three values are equal (`a == b and b == c`).\", \"If this condition is true, `cnt` is set to 3 on line 6.\", \"If the first condition fails, the program moves to the `elif` statement on line 7, which checks if any pair of values is equal (`a == b or b == c or a == c`).\", \"If this is true, `cnt` is set to 2 on line 8.\", \"If neither condition is met, meaning all three values are distinct, the `else` block on line 9 executes, setting `cnt` to 1 on line 10.\", \"Finally, line 11 contains an assertion that verifies the logic. It ensures `cnt` is either 1, 2, or 3, and specifically checks that `cnt` equals 3 if and only if all three inputs are equal.\", \"For any integer inputs in the range [-12, 12], this program will always execute one of the three branches (line 6, 8, or 10) exactly once, as the conditions cover all possible equality scenarios mutually exclusively.\", \"The assertion will always hold true because the logic correctly maps the number of unique values to the count of duplicates.\"]}",
+  "prompt_sha256": "845d7a6edd46047edcfa98c50fe0519fb5097c62c0837235c13867ec05f6645d",
+  "raw": "```json\n{\n  \"additional_claims\": [\n    {\n      \"source_quote\": \"which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4\",\n      \"text\": \"Explicitly maps input parameters `_initial_a`, `_initial_b`, `_initial_c` to local variables `a`, `b`, `c` via assignment statements on specific lines.\"\n    },\n    {\n      \"source_quote\": \"determine a count, `cnt`, representing how many of the inputs are identical\",\n      \"text\": \"Defines the semantic meaning of `cnt` as the count of identical inputs (duplicates), distinct from the count of unique values.\"\n    },\n    {\n      \"source_quote\": \"checks if all three values are equal (`a == b and b == c`)\",\n      \"text\": \"Specifies the exact logical condition for the first branch: transitive equality of all three variables.\"\n    },\n    {\n      \"source_quote\": \"checks if any pair of values is equal (`a == b or b == c or a == c`)\",\n      \"text\": \"Specifies the exact logical condition for the second branch: disjunctive equality of any pair.\"\n    },\n    {\n      \"source_quote\": \"setting `cnt` to 1 on line 10\",\n      \"text\": \"Assigns the value 1 to `cnt` in the else block, corresponding to the case where all three values are distinct.\"\n    },\n    {\n      \"source_quote\": \"specifically checks that `cnt` equals 3 if and only if all three inputs are equal\",\n      \"text\": \"The assertion includes a biconditional check (`iff`) linking `cnt == 3` directly to the state where all inputs are equal.\"\n    },\n    {\n      \"source_quote\": \"For any integer inputs in the range [-12, 12]\",\n      \"text\": \"Constrains the domain of validity for the program's behavior and assertion to integers within [-12, 12].\"\n    },\n    {\n      \"source_quote\": \"execute one of the three branches (line 6, 8, or 10) exactly once\",\n      \"text\": \"Guarantees single-execution of exactly one branch per run, implying mutual exclusivity and exhaustiveness of the if/elif/else structure.\"\n    }\n  ],\n  \"reason\": \"The selected quotes cover the high-level structure and logic flow but omit specific implementation details present in the frozen walkthrough. Specifically, the mapping of input parameters to local variables, the exact logical expressions used in the conditions, the specific line numbers for assignments, the biconditional nature of the assertion, the input range constraint, and the guarantee of exactly one branch execution are explicit factual assertions in the walkthrough that are either summarized or implied in the quotes but not explicitly stated in the selected substrings. These details constitute hard-to-formalize facts and specific constraints that add precision to the description.\"\n}\n```",
+  "finish_reason": "stop",
+  "tokens_in": 850,
+  "tokens_out": 653,
+  "data": {
+    "additional_claims": [
+      {
+        "source_quote": "which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4",
+        "text": "Explicitly maps input parameters `_initial_a`, `_initial_b`, `_initial_c` to local variables `a`, `b`, `c` via assignment statements on specific lines."
+      },
+      {
+        "source_quote": "determine a count, `cnt`, representing how many of the inputs are identical",
+        "text": "Defines the semantic meaning of `cnt` as the count of identical inputs (duplicates), distinct from the count of unique values."
+      },
+      {
+        "source_quote": "checks if all three values are equal (`a == b and b == c`)",
+        "text": "Specifies the exact logical condition for the first branch: transitive equality of all three variables."
+      },
+      {
+        "source_quote": "checks if any pair of values is equal (`a == b or b == c or a == c`)",
+        "text": "Specifies the exact logical condition for the second branch: disjunctive equality of any pair."
+      },
+      {
+        "source_quote": "setting `cnt` to 1 on line 10",
+        "text": "Assigns the value 1 to `cnt` in the else block, corresponding to the case where all three values are distinct."
+      },
+      {
+        "source_quote": "specifically checks that `cnt` equals 3 if and only if all three inputs are equal",
+        "text": "The assertion includes a biconditional check (`iff`) linking `cnt == 3` directly to the state where all inputs are equal."
+      },
+      {
+        "source_quote": "For any integer inputs in the range [-12, 12]",
+        "text": "Constrains the domain of validity for the program's behavior and assertion to integers within [-12, 12]."
+      },
+      {
+        "source_quote": "execute one of the three branches (line 6, 8, or 10) exactly once",
+        "text": "Guarantees single-execution of exactly one branch per run, implying mutual exclusivity and exhaustiveness of the if/elif/else structure."
+      }
+    ],
+    "reason": "The selected quotes cover the high-level structure and logic flow but omit specific implementation details present in the frozen walkthrough. Specifically, the mapping of input parameters to local variables, the exact logical expressions used in the conditions, the specific line numbers for assignments, the biconditional nature of the assertion, the input range constraint, and the guarantee of exactly one branch execution are explicit factual assertions in the walkthrough that are either summarized or implied in the quotes but not explicitly stated in the selected substrings. These details constitute hard-to-formalize facts and specific constraints that add precision to the description."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "program": "conditionals/p0011.py",
+  "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+  "segments": {
+    "1": {
+      "quote": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 0,
+        "end": 135
+      }
+    },
+    "2": {
+      "quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 255,
+        "end": 376
+      }
+    },
+    "3": {
+      "quote": "If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 255,
+        "end": 376
+      }
+    },
+    "4": {
+      "quote": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 498,
+        "end": 667
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

@@ -1,0 +1,191 @@
+{
+  "program": "loops/p0041.py",
+  "narrative_sha256": "ff371c2b035cf70e85396b187214afc3c4926e426895b43b5df328a45cf73b64",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that initializes two integer variables, `i` to 1 and `j` to 20.",
+      "normalized_text": "The function `main` initializes integer variable `i` to 1 and integer variable `j` to 20.",
+      "source_span": {
+        "start": 0,
+        "end": 102
+      }
+    },
+    "2": {
+      "quote": "The core logic resides in a `while` loop (line 4) that continues executing as long as `j` is greater than or equal to `i`.",
+      "normalized_text": "A `while` loop at line 4 executes continuously while the condition `j >= i` holds true.",
+      "source_span": {
+        "start": 103,
+        "end": 225
+      }
+    },
+    "3": {
+      "quote": "Inside the loop, `i` is incremented by 2 (line 5) and `j` is decremented by 1 (line 6) during each iteration.",
+      "normalized_text": "In each iteration of the loop, `i` increases by 2 and `j` decreases by 1.",
+      "source_span": {
+        "start": 226,
+        "end": 335
+      }
+    },
+    "4": {
+      "quote": "Initially, `i=1` and `j=20`.",
+      "normalized_text": "The initial state before the loop starts is `i=1` and `j=20`.",
+      "source_span": {
+        "start": 398,
+        "end": 426
+      }
+    },
+    "5": {
+      "quote": "Since 20 >= 1, the loop enters.",
+      "normalized_text": "The loop body executes at least once because the initial condition `20 >= 1` is true.",
+      "source_span": {
+        "start": 427,
+        "end": 458
+      }
+    },
+    "6": {
+      "quote": "After the first iteration, `i` becomes 3 and `j` becomes 19.",
+      "normalized_text": "Following the first iteration, the value of `i` is 3 and the value of `j` is 19.",
+      "source_span": {
+        "start": 459,
+        "end": 519
+      }
+    },
+    "7": {
+      "quote": "In the second iteration, `i` becomes 5 and `j` becomes 18.",
+      "normalized_text": "Following the second iteration, the value of `i` is 5 and the value of `j` is 18.",
+      "source_span": {
+        "start": 520,
+        "end": 578
+      }
+    },
+    "8": {
+      "quote": "This pattern continues: `i` increases by 2 and `j` decreases by 1 each time.",
+      "normalized_text": "The pattern of `i` increasing by 2 and `j` decreasing by 1 persists for each iteration.",
+      "source_span": {
+        "start": 579,
+        "end": 655
+      }
+    },
+    "9": {
+      "quote": "We can observe that the difference between `j` and `i` shrinks by 3 in every step (since `j` goes down by 1 and `i` goes up by 2).",
+      "normalized_text": "The difference `j - i` decreases by 3 in every loop iteration.",
+      "source_span": {
+        "start": 656,
+        "end": 786
+      }
+    },
+    "10": {
+      "quote": "The loop condition `j >= i` will eventually fail.",
+      "normalized_text": "The loop termination condition `j >= i` will eventually evaluate to false.",
+      "source_span": {
+        "start": 788,
+        "end": 837
+      }
+    },
+    "11": {
+      "quote": "Specifically, after 6 iterations, `i` becomes 1 + 2*6 = 13, and `j` becomes 20 - 6 = 14.",
+      "normalized_text": "After 6 iterations, `i` equals 13 and `j` equals 14.",
+      "source_span": {
+        "start": 1005,
+        "end": 1093
+      }
+    },
+    "12": {
+      "quote": "Since 14 >= 13, the loop runs one more time.",
+      "normalized_text": "The loop executes a 7th iteration because the condition `14 >= 13` is true.",
+      "source_span": {
+        "start": 1094,
+        "end": 1138
+      }
+    },
+    "13": {
+      "quote": "In this 7th iteration, `i` becomes 15 and `j` becomes 13.",
+      "normalized_text": "During the 7th iteration, `i` is updated to 15 and `j` is updated to 13.",
+      "source_span": {
+        "start": 1139,
+        "end": 1196
+      }
+    },
+    "14": {
+      "quote": "Now, the condition `j >= i` (13 >= 15) is false, so the loop exits.",
+      "normalized_text": "The loop terminates because the condition `13 >= 15` is false.",
+      "source_span": {
+        "start": 1197,
+        "end": 1264
+      }
+    },
+    "15": {
+      "quote": "After the loop, the program executes an assertion (line 7) checking if `j == 13`.",
+      "normalized_text": "Line 7 contains an assertion that checks whether `j` is equal to 13.",
+      "source_span": {
+        "start": 1266,
+        "end": 1347
+      }
+    },
+    "16": {
+      "quote": "Based on our trace, `j` is indeed 13 when the loop terminates.",
+      "normalized_text": "The value of `j` at the moment the loop terminates is 13.",
+      "source_span": {
+        "start": 1348,
+        "end": 1410
+      }
+    },
+    "17": {
+      "quote": "Therefore, the assertion passes, and the program completes successfully without error.",
+      "normalized_text": "The assertion succeeds, and the program finishes without errors.",
+      "source_span": {
+        "start": 1411,
+        "end": 1497
+      }
+    },
+    "18": {
+      "quote": "The input range mentioned [-12, 12] is irrelevant here as there are no external inputs; the variables are hardcoded.",
+      "normalized_text": "The input range [-12, 12] is irrelevant because the program has no external inputs and uses hardcoded variables.",
+      "source_span": {
+        "start": 1498,
+        "end": 1614
+      }
+    },
+    "19": {
+      "quote": "The core logic resides in a `while` loop (line 4)",
+      "normalized_text": "The while loop is located at line 4.",
+      "source_span": {
+        "start": 103,
+        "end": 152
+      },
+      "added_by_coverage_audit": true
+    },
+    "20": {
+      "quote": "Inside the loop, `i` is incremented by 2 (line 5) and `j` is decremented by 1 (line 6)",
+      "normalized_text": "The increment of `i` occurs at line 5 and the decrement of `j` occurs at line 6.",
+      "source_span": {
+        "start": 226,
+        "end": 312
+      },
+      "added_by_coverage_audit": true
+    },
+    "21": {
+      "quote": "After the loop, the program executes an assertion (line 7)",
+      "normalized_text": "The assertion check is located at line 7.",
+      "source_span": {
+        "start": 1266,
+        "end": 1324
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "Let's trace the variable values through the loop iterations.",
+      "reason": "Meta-prose / instructional transition"
+    },
+    {
+      "source_quote": "Let's look at the state just before the loop terminates.",
+      "reason": "Meta-prose / instructional transition"
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes omit the specific line numbers associated with the code structure (loop at line 4, increments/decrements at lines 5/6, and assertion at line 7). While the walkthrough text mentions these line numbers, the selected quotes themselves do not capture the full factual assertion of *where* these operations occur in the code, which is a hard-to-formalize factual detail about the program's structure."
+}

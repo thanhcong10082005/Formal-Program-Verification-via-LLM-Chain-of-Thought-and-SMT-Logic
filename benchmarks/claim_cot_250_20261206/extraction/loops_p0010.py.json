@@ -1,0 +1,130 @@
+{
+  "program": "loops/p0010.py",
+  "narrative_sha256": "aafb91a9d40cc3c2dde9404380ba64a1ba5590d6ab39353f1a91e5f522cd3c2e",
+  "segments": {
+    "1": {
+      "quote": "This function `main` takes three integer inputs `_initial_r`, `_initial_i`, and `_initial_j`, which are assigned to local variables `r`, `i`, and `j` on lines 2-4.",
+      "normalized_text": "The function main accepts three integer inputs _initial_r, _initial_i, and _initial_j, assigned to local variables r, i, and j on lines 2-4.",
+      "source_span": {
+        "start": 0,
+        "end": 163
+      }
+    },
+    "2": {
+      "quote": "The program first checks a condition on line 5: `if not r > _initial_i + _initial_j`.",
+      "normalized_text": "The program checks the condition if not r > _initial_i + _initial_j on line 5.",
+      "source_span": {
+        "start": 164,
+        "end": 249
+      }
+    },
+    "3": {
+      "quote": "If `r` is less than or equal to the sum of the initial `i` and `j`, the function immediately returns without executing the rest of the code.",
+      "normalized_text": "If r <= _initial_i + _initial_j, the function returns immediately.",
+      "source_span": {
+        "start": 250,
+        "end": 390
+      }
+    },
+    "4": {
+      "quote": "This means the subsequent loop and assertion only run if the initial `r` is strictly greater than the sum of the initial `i` and `j`.",
+      "normalized_text": "The loop and assertion only execute if r > _initial_i + _initial_j.",
+      "source_span": {
+        "start": 391,
+        "end": 524
+      }
+    },
+    "5": {
+      "quote": "If the condition on line 5 is false (meaning `r` is indeed greater than `_initial_i + _initial_j`), the program enters a `while` loop on line 7 that continues as long as `i` is greater than 0.",
+      "normalized_text": "If r > _initial_i + _initial_j, the program enters a while loop on line 7 that continues while i > 0.",
+      "source_span": {
+        "start": 526,
+        "end": 718
+      }
+    },
+    "6": {
+      "quote": "Inside the loop, `i` is decremented by 1 (line 8) and `j` is incremented by 1 (line 9).",
+      "normalized_text": "Inside the loop, i is decremented by 1 on line 8 and j is incremented by 1 on line 9.",
+      "source_span": {
+        "start": 719,
+        "end": 806
+      }
+    },
+    "7": {
+      "quote": "This loop effectively transfers value from `i` to `j` until `i` becomes 0.",
+      "normalized_text": "The loop transfers value from i to j until i becomes 0.",
+      "source_span": {
+        "start": 807,
+        "end": 881
+      }
+    },
+    "8": {
+      "quote": "Since `i` starts as `_initial_i`, the loop runs exactly `_initial_i` times if `_initial_i` is positive.",
+      "normalized_text": "If _initial_i is positive, the loop runs exactly _initial_i times.",
+      "source_span": {
+        "start": 882,
+        "end": 985
+      }
+    },
+    "9": {
+      "quote": "If `_initial_i` is zero or negative, the loop body never executes.",
+      "normalized_text": "If _initial_i is zero or negative, the loop body never executes.",
+      "source_span": {
+        "start": 986,
+        "end": 1052
+      }
+    },
+    "10": {
+      "quote": "Finally, on line 10, an assertion checks if `r > i + j`.",
+      "normalized_text": "On line 10, an assertion checks if r > i + j.",
+      "source_span": {
+        "start": 1054,
+        "end": 1110
+      }
+    },
+    "11": {
+      "quote": "At this point, `i` is 0 (if the loop ran) or unchanged (if it didn't run because `i` was initially <= 0).",
+      "normalized_text": "At line 10, i is 0 if the loop ran, or unchanged if it didn't run because i was initially <= 0.",
+      "source_span": {
+        "start": 1111,
+        "end": 1216
+      }
+    },
+    "12": {
+      "quote": "However, because the loop increments `j` by 1 for every decrement of `i`, the sum `i + j` remains constant throughout the loop.",
+      "normalized_text": "Because j is incremented by 1 for every decrement of i, the sum i + j remains constant throughout the loop.",
+      "source_span": {
+        "start": 1217,
+        "end": 1344
+      }
+    },
+    "13": {
+      "quote": "Specifically, `i + j` at the end equals `_initial_i + _initial_j`.",
+      "normalized_text": "i + j at the end equals _initial_i + _initial_j.",
+      "source_span": {
+        "start": 1345,
+        "end": 1411
+      }
+    },
+    "14": {
+      "quote": "Therefore, the assertion `r > i + j` is logically equivalent to the condition checked on line 5.",
+      "normalized_text": "The assertion r > i + j is logically equivalent to the condition checked on line 5.",
+      "source_span": {
+        "start": 1412,
+        "end": 1508
+      }
+    },
+    "15": {
+      "quote": "If the function hasn't returned yet, this assertion is guaranteed to hold true for any integer inputs.",
+      "normalized_text": "If the function hasn't returned, the assertion r > i + j is guaranteed to hold true for any integer inputs.",
+      "source_span": {
+        "start": 1509,
+        "end": 1611
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general flow and the positive loop case well, but omit specific details on the behavior when `_initial_i` is non-positive. Specifically, it is not explicitly stated in the quotes that `i` remains unchanged (negative/zero) if the loop doesn't run, nor is it explicitly confirmed that the sum invariant holds in that non-execution case. Additionally, the logical negation of the condition on line 5 is described but the explicit inequality `r <= ...` triggering the return is only implied in one quote."
+}

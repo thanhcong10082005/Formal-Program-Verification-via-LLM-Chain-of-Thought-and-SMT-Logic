@@ -1,0 +1,108 @@
+{
+  "program": "arithmetic/p0007.py",
+  "narrative_sha256": "02ed0d2a66dd319ce3455423c1d204fbe1d51a7c131a0f3c0401b4e700bd99e4",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, stored in variables `x0` and `y0` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_x` and `_initial_y`, stored in `x0` and `y0` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 160
+      }
+    },
+    "2": {
+      "quote": "Lines 4 and 5 initialize working variables `x` and `y` with these initial values, so initially `x` equals `_initial_x` and `y` equals `_initial_y`.",
+      "normalized_text": "Lines 4 and 5 initialize `x` to `_initial_x` and `y` to `_initial_y`.",
+      "source_span": {
+        "start": 161,
+        "end": 308
+      }
+    },
+    "3": {
+      "quote": "The core logic occurs in lines 6 through 8, which perform a sequence of arithmetic operations to swap the values of `x` and `y` without using a temporary variable.",
+      "normalized_text": "Lines 6 through 8 perform arithmetic operations to swap `x` and `y` without a temporary variable.",
+      "source_span": {
+        "start": 310,
+        "end": 473
+      }
+    },
+    "4": {
+      "quote": "On line 6, `x` is updated to `y - x` (which is `_initial_y - _initial_x`).",
+      "normalized_text": "On line 6, `x` is updated to `y - x`, resulting in `_initial_y - _initial_x`.",
+      "source_span": {
+        "start": 474,
+        "end": 548
+      }
+    },
+    "5": {
+      "quote": "On line 7, `y` is updated to `y - x`; since `y` is still `_initial_y` and `x` is now `_initial_y - _initial_x`, this results in `_initial_y - (_initial_y - _initial_x)`, which simplifies to `_initial_x`.",
+      "normalized_text": "On line 7, `y` is updated to `y - x`, resulting in `_initial_x`.",
+      "source_span": {
+        "start": 549,
+        "end": 752
+      }
+    },
+    "6": {
+      "quote": "Finally, on line 8, `x` is updated to `y + x`; here `y` is `_initial_x` and `x` is `_initial_y - _initial_x`, so the sum is `_initial_x + (_initial_y - _initial_x)`, which equals `_initial_y`.",
+      "normalized_text": "On line 8, `x` is updated to `y + x`, resulting in `_initial_y`.",
+      "source_span": {
+        "start": 753,
+        "end": 945
+      }
+    },
+    "7": {
+      "quote": "By the end of these operations, `x` holds the original value of `y0` and `y` holds the original value of `x0`.",
+      "normalized_text": "After lines 6-8, `x` holds the original value of `y0` and `y` holds the original value of `x0`.",
+      "source_span": {
+        "start": 947,
+        "end": 1057
+      }
+    },
+    "8": {
+      "quote": "Line 9 asserts that this swap was successful.",
+      "normalized_text": "Line 9 contains an assertion that the swap was successful.",
+      "source_span": {
+        "start": 1058,
+        "end": 1103
+      }
+    },
+    "9": {
+      "quote": "Since the operations rely only on basic addition and subtraction, they work correctly for all integer inputs in the range [-12, 12] (and indeed for any integers that do not cause overflow, which Python handles automatically).",
+      "normalized_text": "The operations work correctly for all integer inputs in the range [-12, 12] and for any integers that do not cause overflow.",
+      "source_span": {
+        "start": 1104,
+        "end": 1329
+      }
+    },
+    "10": {
+      "quote": "The assert statement will always pass for valid integer inputs because the logic correctly swaps the values.",
+      "normalized_text": "The assert statement will always pass for valid integer inputs.",
+      "source_span": {
+        "start": 1330,
+        "end": 1438
+      }
+    },
+    "11": {
+      "quote": "This program defines a function `main`",
+      "normalized_text": "The code defines a function named `main`.",
+      "source_span": {
+        "start": 0,
+        "end": 38
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, stored in variables `x0` and `y0` on lines 2 and 3. Lines 4 and 5 initialize working variables `x` and `y` with these initial values, so initially `x` equals `_initial_x` and `y` equals `_initial_y`.",
+      "reason": "This is a contiguous narrative block describing the setup, but the specific claims extracted above cover the factual assertions within it. The introductory phrasing is meta-prose."
+    },
+    {
+      "source_quote": "The core logic occurs in lines 6 through 8, which perform a sequence of arithmetic operations to swap the values of `x` and `y` without using a temporary variable.",
+      "reason": "This is a summary statement; the specific operations are detailed in subsequent claims."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the variable initialization, the step-by-step arithmetic swap logic, the final state of variables, the assertion, and the input range/overflow considerations. However, the quote describing the function definition is present in the context but the specific fact that the function is named `main` is only explicitly stated in the first sentence of the walkthrough and not fully captured as a distinct factual assertion in the selected quotes (which focus on inputs and lines 2-3). More importantly, the walkthrough mentions 'lines 2 and 3' and 'lines 4 and 5' and 'lines 6 through 8' and 'Line 9', but the selected quotes do not explicitly confirm the *structure* of the code as a function definition in a way that separates the function name from the input storage description. Actually, looking closer, the first selected quote is: 'This program defines a function `main` that takes two initial integer inputs...'. This *does* cover the function name. \n\nLet's re-evaluate. The walkthrough contains specific details about the *mechanism* (swap without temp variable) and the *range* [-12, 12]. The selected quotes cover these. \n\nIs there anything omitted? \n1. 'frozen_walkthrough' mentions 'stored in variables `x0` and `y0` on lines 2 and 3'. Selected quote 1 covers this. \n2. 'Lines 4 and 5 initialize...'. Selected quote 2 covers this. \n3. 'core logic... lines 6 through 8'. Selected quote 3 covers this. \n4. Line 6, 7, 8 details. Selected quotes 4, 5, 6 cover this. \n5. End state. Selected quote 7 covers this. \n6. Line 9 assert. Selected quote 8 covers this. \n7. Range [-12, 12] and overflow. Selected quote 9 covers this. \n8. Assert always passes. Selected quote 10 covers this. \n\nIt appears the selected quotes cover all explicit factual assertions in the text. The only potential missing piece is if 'conclusions, loop counts, failure cases, statements later self-corrected' are present in the text but not quoted. \n- Loop counts: None (it's a sequence, not a loop). \n- Failure cases: None mentioned (it says 'always pass'). \n- Self-corrected statements: None. \n- Hard-to-formalize facts: The specific arithmetic simplification steps are covered. \n\nWait, the first selected quote is: \"This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, stored in variables `x0` and `y0` on lines 2 and 3.\". \n\nThe walkthrough says: \"This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`, stored in variables `x0` and `y0` on lines 2 and 3.\". \n\nThis matches. \n\nHowever, the walkthrough *also* says: \"The assert statement will always pass for valid integer inputs because the logic correctly swaps the values.\". This is covered. \n\nIs there a claim about the *type* of inputs? 'integer inputs'. Covered. \n\nIt seems the extraction is complete. But let's look for 'conclusions'. The conclusion is that the swap is successful. Covered. \n\nLet's look for 'hard-to-formalize facts'. The fact that Python handles overflow automatically is covered. \n\nI will return an empty list as the coverage appears complete based on the instructions to not add duplicate meanings and to check for omissions."
+}

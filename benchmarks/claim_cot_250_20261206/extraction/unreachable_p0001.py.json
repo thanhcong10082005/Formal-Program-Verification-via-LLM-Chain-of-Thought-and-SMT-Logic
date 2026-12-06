@@ -1,0 +1,40 @@
+{
+  "program": "unreachable/p0001.py",
+  "narrative_sha256": "ec3d434710d3e7e456eb84b3d465fdfe78608a37ccab817b54bf5bb83a72cd81",
+  "segments": {
+    "1": {
+      "quote": "The condition `a > 10 and a < 5` requires the input integer `a` to be simultaneously greater than 10 and less than 5.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 144,
+        "end": 261
+      }
+    },
+    "2": {
+      "quote": "this boolean expression will always evaluate to `False`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 368,
+        "end": 423
+      }
+    },
+    "3": {
+      "quote": "the code block indented beneath it—containing the assertion `assert 1 == 0` at line 4—will never execute",
+      "normalized_text": null,
+      "source_span": {
+        "start": 473,
+        "end": 577
+      }
+    },
+    "4": {
+      "quote": "The variable `a` is simply assigned the value of `_initial_a` at line 2",
+      "normalized_text": null,
+      "source_span": {
+        "start": 703,
+        "end": 774
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

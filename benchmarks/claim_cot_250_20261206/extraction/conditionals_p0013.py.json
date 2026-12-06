@@ -1,0 +1,119 @@
+{
+  "program": "conditionals/p0013.py",
+  "narrative_sha256": "707262e55ae9f90a6c943a331da234dab508b2c708a8ed056bdb7814ddd35136",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer arguments, `_initial_cost` and `_initial_sell`",
+      "normalized_text": "The program defines a function named `main` accepting two integer arguments `_initial_cost` and `_initial_sell`.",
+      "source_span": {
+        "start": 0,
+        "end": 108
+      }
+    },
+    "2": {
+      "quote": "which are expected to be within the range [-12, 12]",
+      "normalized_text": "The arguments `_initial_cost` and `_initial_sell` are expected to be within the range [-12, 12].",
+      "source_span": {
+        "start": 110,
+        "end": 161
+      }
+    },
+    "3": {
+      "quote": "Inside the function, these inputs are assigned to local variables `cost` and `sell` on lines 2 and 3.",
+      "normalized_text": "Inputs `_initial_cost` and `_initial_sell` are assigned to local variables `cost` and `sell` on lines 2 and 3 respectively.",
+      "source_span": {
+        "start": 163,
+        "end": 264
+      }
+    },
+    "4": {
+      "quote": "Line 4 calculates the difference between the sell price and the cost, storing it in `diff`.",
+      "normalized_text": "Line 4 calculates `sell` minus `cost` and stores the result in variable `diff`.",
+      "source_span": {
+        "start": 265,
+        "end": 356
+      }
+    },
+    "5": {
+      "quote": "The core logic resides in the conditional block starting at line 5.",
+      "normalized_text": "The core logic is contained in a conditional block beginning at line 5.",
+      "source_span": {
+        "start": 358,
+        "end": 425
+      }
+    },
+    "6": {
+      "quote": "If `diff` equals zero (meaning the cost and sell prices are identical), the variable `be` is set to 1 on line 6.",
+      "normalized_text": "If `diff` equals 0, variable `be` is assigned the value 1 on line 6.",
+      "source_span": {
+        "start": 426,
+        "end": 538
+      }
+    },
+    "7": {
+      "quote": "Otherwise, if there is any non-zero difference, `be` is set to 0 on line 8.",
+      "normalized_text": "If `diff` is not zero, variable `be` is assigned the value 0 on line 8.",
+      "source_span": {
+        "start": 539,
+        "end": 614
+      }
+    },
+    "8": {
+      "quote": "This creates a binary flag where `be` is 1 only when the prices match.",
+      "normalized_text": "Variable `be` acts as a binary flag that is 1 if and only if the cost and sell prices are identical.",
+      "source_span": {
+        "start": 615,
+        "end": 685
+      }
+    },
+    "9": {
+      "quote": "Finally, line 9 contains an assertion that checks the logical consistency of this flag.",
+      "normalized_text": "Line 9 contains an assertion checking the logical consistency of flag `be`.",
+      "source_span": {
+        "start": 687,
+        "end": 774
+      }
+    },
+    "10": {
+      "quote": "It asserts that `(be == 1)` is equivalent to `(cost == sell)`.",
+      "normalized_text": "The assertion on line 9 checks that `(be == 1)` is logically equivalent to `(cost == sell)`.",
+      "source_span": {
+        "start": 775,
+        "end": 837
+      }
+    },
+    "11": {
+      "quote": "Since `be` is explicitly set to 1 when `cost` equals `sell` and 0 otherwise, this assertion will always hold true for any valid integer input.",
+      "normalized_text": "The assertion on line 9 will always hold true for any valid integer input because `be` is set to 1 when `cost` equals `sell` and 0 otherwise.",
+      "source_span": {
+        "start": 838,
+        "end": 980
+      }
+    },
+    "12": {
+      "quote": "The code effectively verifies that the flag `be` correctly represents whether the cost and sell values are equal, serving as a simple consistency check for the logic implemented in lines 5 through 8.",
+      "normalized_text": "The code verifies that flag `be` correctly represents the equality of cost and sell values, serving as a consistency check for lines 5 through 8.",
+      "source_span": {
+        "start": 981,
+        "end": 1180
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes two integer arguments, `_initial_cost` and `_initial_sell`, which are expected to be within the range [-12, 12]. Inside the function, these inputs are assigned to local variables `cost` and `sell` on lines 2 and 3. Line 4 calculates the difference between the sell price and the cost, storing it in `diff`.",
+      "reason": "Introductory narrative context describing the setup, partially overlapping with factual claims but serving as general description."
+    },
+    {
+      "source_quote": "The core logic resides in the conditional block starting at line 5. If `diff` equals zero (meaning the cost and sell prices are identical), the variable `be` is set to 1 on line 6. Otherwise, if there is any non-zero difference, `be` is set to 0 on line 8. This creates a binary flag where `be` is 1 only when the prices match.",
+      "reason": "Narrative explanation of the logic flow, partially overlapping with specific conditional claims."
+    },
+    {
+      "source_quote": "Finally, line 9 contains an assertion that checks the logical consistency of this flag. It asserts that `(be == 1)` is equivalent to `(cost == sell)`. Since `be` is explicitly set to 1 when `cost` equals `sell` and 0 otherwise, this assertion will always hold true for any valid integer input. The code effectively verifies that the flag `be` correctly represents whether the cost and sell values are equal, serving as a simple consistency check for the logic implemented in lines 5 through 8.",
+      "reason": "Concluding narrative summary and interpretation of the assertion's purpose."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including function definition, argument ranges, variable assignments, logic flow, conditional outcomes, and the final assertion's validity. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted."
+}

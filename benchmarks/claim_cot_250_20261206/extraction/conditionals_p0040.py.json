@@ -1,0 +1,114 @@
+{
+  "program": "conditionals/p0040.py",
+  "narrative_sha256": "f4d896da147b848e3738949a5dfb0fe5c2cc678b7a4269569f3fe8105b3f7e43",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3.",
+      "normalized_text": "The function `main` takes inputs `_initial_x` and `_initial_y`, assigned to local variables `x` and `y` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The core logic resides in the conditional block spanning lines 4 through 11, which determines the value of `q` based on the signs of `x` and `y`.",
+      "normalized_text": "The conditional block spanning lines 4 through 11 determines the value of `q` based on the signs of `x` and `y`.",
+      "source_span": {
+        "start": 169,
+        "end": 314
+      }
+    },
+    "3": {
+      "quote": "If both `x` and `y` are non-negative (line 4), `q` is set to 1.",
+      "normalized_text": "If both `x` and `y` are non-negative, `q` is set to 1.",
+      "source_span": {
+        "start": 316,
+        "end": 379
+      }
+    },
+    "4": {
+      "quote": "If `x` is negative and `y` is non-negative (line 6), `q` becomes 2.",
+      "normalized_text": "If `x` is negative and `y` is non-negative, `q` becomes 2.",
+      "source_span": {
+        "start": 380,
+        "end": 447
+      }
+    },
+    "5": {
+      "quote": "If both are negative (line 8), `q` is 3.",
+      "normalized_text": "If both `x` and `y` are negative, `q` is 3.",
+      "source_span": {
+        "start": 448,
+        "end": 488
+      }
+    },
+    "6": {
+      "quote": "The final `else` block (line 10) catches the remaining case where `x` is non-negative and `y` is negative, setting `q` to 4.",
+      "normalized_text": "If `x` is non-negative and `y` is negative, `q` is set to 4.",
+      "source_span": {
+        "start": 489,
+        "end": 613
+      }
+    },
+    "7": {
+      "quote": "Since the input range is limited to [-12, 12], all four branches are potentially executable depending on the specific input values provided.",
+      "normalized_text": "All four branches of the conditional logic are potentially executable given the input range [-12, 12].",
+      "source_span": {
+        "start": 614,
+        "end": 754
+      }
+    },
+    "8": {
+      "quote": "Finally, line 12 contains an assertion: `assert not (x == 0 or y == 0) or q == 0`.",
+      "normalized_text": "Line 12 contains the assertion `assert not (x == 0 or y == 0) or q == 0`.",
+      "source_span": {
+        "start": 756,
+        "end": 838
+      }
+    },
+    "9": {
+      "quote": "This statement checks a logical condition. It asserts that either neither `x` nor `y` is zero, or that `q` equals 0.",
+      "normalized_text": "The assertion checks that either neither `x` nor `y` is zero, or that `q` equals 0.",
+      "source_span": {
+        "start": 839,
+        "end": 955
+      }
+    },
+    "10": {
+      "quote": "However, looking at the previous logic, `q` is always assigned a value of 1, 2, 3, or 4. It is never 0.",
+      "normalized_text": "`q` is always assigned a value of 1, 2, 3, or 4, and is never 0.",
+      "source_span": {
+        "start": 956,
+        "end": 1059
+      }
+    },
+    "11": {
+      "quote": "Therefore, for the assertion to pass, the first part of the condition `not (x == 0 or y == 0)` must be true.",
+      "normalized_text": "For the assertion to pass, `not (x == 0 or y == 0)` must be true.",
+      "source_span": {
+        "start": 1060,
+        "end": 1168
+      }
+    },
+    "12": {
+      "quote": "This means the program will crash with an AssertionError if either `x` or `y` is 0, because `q` will never be 0 to satisfy the alternative condition.",
+      "normalized_text": "The program will crash with an AssertionError if either `x` or `y` is 0.",
+      "source_span": {
+        "start": 1169,
+        "end": 1318
+      }
+    },
+    "13": {
+      "quote": "For any non-zero inputs in the specified range, the assertion holds true.",
+      "normalized_text": "For any non-zero inputs in the range [-12, 12], the assertion holds true.",
+      "source_span": {
+        "start": 1319,
+        "end": 1392
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all factual assertions in the frozen walkthrough, including the function definition, variable assignments, conditional logic for `q`, input range constraints, the assertion statement, the logical deduction regarding `q`'s values, and the resulting behavior (crash on zero inputs, success on non-zero inputs). No explicit factual meaning, conclusions, or failure cases are omitted from the selected quotes."
+}

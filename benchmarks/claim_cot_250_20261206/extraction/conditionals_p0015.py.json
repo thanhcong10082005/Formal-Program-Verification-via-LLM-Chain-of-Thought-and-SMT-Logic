@@ -1,0 +1,199 @@
+{
+  "program": "conditionals/p0015.py",
+  "narrative_sha256": "2dba4d6e17882b3d93d044dc8dfb05bc3255359ba704180717e226f3b6c1e258",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "normalized_text": "The function `main` takes three integer inputs `_initial_a`, `_initial_b`, and `_initial_c` and assigns them to local variables `a`, `b`, and `c` on lines 2-4.",
+      "source_span": {
+        "start": 0,
+        "end": 195
+      }
+    },
+    "2": {
+      "quote": "The core logic evaluates the relationships between these three values to determine a count, `cnt`, representing how many of the inputs are identical.",
+      "normalized_text": "The core logic determines a count `cnt` representing how many of the inputs are identical.",
+      "source_span": {
+        "start": 196,
+        "end": 345
+      }
+    },
+    "3": {
+      "quote": "On line 5, the code checks if all three values are equal (`a == b and b == c`).",
+      "normalized_text": "On line 5, the code checks if `a == b and b == c`.",
+      "source_span": {
+        "start": 347,
+        "end": 426
+      }
+    },
+    "4": {
+      "quote": "If this condition is true, `cnt` is set to 3 on line 6.",
+      "normalized_text": "If `a == b and b == c` is true, `cnt` is set to 3 on line 6.",
+      "source_span": {
+        "start": 427,
+        "end": 482
+      }
+    },
+    "5": {
+      "quote": "If the first condition fails, the program moves to the `elif` statement on line 7, which checks if any pair of values is equal (`a == b or b == c or a == c`).",
+      "normalized_text": "If the first condition fails, the program checks `a == b or b == c or a == c` on line 7.",
+      "source_span": {
+        "start": 483,
+        "end": 641
+      }
+    },
+    "6": {
+      "quote": "If this is true, `cnt` is set to 2 on line 8.",
+      "normalized_text": "If `a == b or b == c or a == c` is true, `cnt` is set to 2 on line 8.",
+      "source_span": {
+        "start": 642,
+        "end": 687
+      }
+    },
+    "7": {
+      "quote": "If neither condition is met, meaning all three values are distinct, the `else` block on line 9 executes, setting `cnt` to 1 on line 10.",
+      "normalized_text": "If neither condition is met (all three values are distinct), the `else` block on line 9 executes and sets `cnt` to 1 on line 10.",
+      "source_span": {
+        "start": 688,
+        "end": 823
+      }
+    },
+    "8": {
+      "quote": "Finally, line 11 contains an assertion that verifies the logic. It ensures `cnt` is either 1, 2, or 3, and specifically checks that `cnt` equals 3 if and only if all three inputs are equal.",
+      "normalized_text": "Line 11 contains an assertion that `cnt` is 1, 2, or 3, and that `cnt` equals 3 if and only if all three inputs are equal.",
+      "source_span": {
+        "start": 825,
+        "end": 1014
+      }
+    },
+    "9": {
+      "quote": "For any integer inputs in the range [-12, 12], this program will always execute one of the three branches (line 6, 8, or 10) exactly once, as the conditions cover all possible equality scenarios mutually exclusively.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the program executes exactly one of the branches on lines 6, 8, or 10.",
+      "source_span": {
+        "start": 1015,
+        "end": 1231
+      }
+    },
+    "10": {
+      "quote": "The assertion will always hold true because the logic correctly maps the number of unique values to the count of duplicates.",
+      "normalized_text": "The assertion always holds true because the logic correctly maps the number of unique values to the count of duplicates.",
+      "source_span": {
+        "start": 1232,
+        "end": 1356
+      }
+    },
+    "11": {
+      "quote": "which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4",
+      "normalized_text": "Explicitly maps input parameters `_initial_a`, `_initial_b`, `_initial_c` to local variables `a`, `b`, `c` via assignment statements on specific lines.",
+      "source_span": {
+        "start": 118,
+        "end": 194
+      },
+      "added_by_coverage_audit": true
+    },
+    "12": {
+      "quote": "determine a count, `cnt`, representing how many of the inputs are identical",
+      "normalized_text": "Defines the semantic meaning of `cnt` as the count of identical inputs (duplicates), distinct from the count of unique values.",
+      "source_span": {
+        "start": 269,
+        "end": 344
+      },
+      "added_by_coverage_audit": true
+    },
+    "13": {
+      "quote": "checks if all three values are equal (`a == b and b == c`)",
+      "normalized_text": "Specifies the exact logical condition for the first branch: transitive equality of all three variables.",
+      "source_span": {
+        "start": 367,
+        "end": 425
+      },
+      "added_by_coverage_audit": true
+    },
+    "14": {
+      "quote": "checks if any pair of values is equal (`a == b or b == c or a == c`)",
+      "normalized_text": "Specifies the exact logical condition for the second branch: disjunctive equality of any pair.",
+      "source_span": {
+        "start": 572,
+        "end": 640
+      },
+      "added_by_coverage_audit": true
+    },
+    "15": {
+      "quote": "setting `cnt` to 1 on line 10",
+      "normalized_text": "Assigns the value 1 to `cnt` in the else block, corresponding to the case where all three values are distinct.",
+      "source_span": {
+        "start": 793,
+        "end": 822
+      },
+      "added_by_coverage_audit": true
+    },
+    "16": {
+      "quote": "specifically checks that `cnt` equals 3 if and only if all three inputs are equal",
+      "normalized_text": "The assertion includes a biconditional check (`iff`) linking `cnt == 3` directly to the state where all inputs are equal.",
+      "source_span": {
+        "start": 932,
+        "end": 1013
+      },
+      "added_by_coverage_audit": true
+    },
+    "17": {
+      "quote": "For any integer inputs in the range [-12, 12]",
+      "normalized_text": "Constrains the domain of validity for the program's behavior and assertion to integers within [-12, 12].",
+      "source_span": {
+        "start": 1015,
+        "end": 1060
+      },
+      "added_by_coverage_audit": true
+    },
+    "18": {
+      "quote": "execute one of the three branches (line 6, 8, or 10) exactly once",
+      "normalized_text": "Guarantees single-execution of exactly one branch per run, implying mutual exclusivity and exhaustiveness of the if/elif/else structure.",
+      "source_span": {
+        "start": 1087,
+        "end": 1152
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Meta-prose introducing the subject"
+    },
+    {
+      "source_quote": "which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "reason": "Part of the previous claim's context, already captured"
+    },
+    {
+      "source_quote": "The core logic evaluates the relationships between these three values",
+      "reason": "Descriptive preamble to the factual claim about `cnt`"
+    },
+    {
+      "source_quote": "representing how many of the inputs are identical.",
+      "reason": "Part of the previous claim's definition"
+    },
+    {
+      "source_quote": "If the first condition fails, the program moves to the `elif` statement on line 7",
+      "reason": "Control flow description overlapping with the condition check claim"
+    },
+    {
+      "source_quote": "If neither condition is met, meaning all three values are distinct",
+      "reason": "Explanatory clause for the else block"
+    },
+    {
+      "source_quote": "Finally, line 11 contains an assertion that verifies the logic.",
+      "reason": "Meta-prose introducing the assertion claim"
+    },
+    {
+      "source_quote": "as the conditions cover all possible equality scenarios mutually exclusively.",
+      "reason": "Explanation for why the branch execution claim holds"
+    },
+    {
+      "source_quote": "because the logic correctly maps the number of unique values to the count of duplicates.",
+      "reason": "Explanation for why the assertion holds"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level structure and logic flow but omit specific implementation details present in the frozen walkthrough. Specifically, the mapping of input parameters to local variables, the exact logical expressions used in the conditions, the specific line numbers for assignments, the biconditional nature of the assertion, the input range constraint, and the guarantee of exactly one branch execution are explicit factual assertions in the walkthrough that are either summarized or implied in the quotes but not explicitly stated in the selected substrings. These details constitute hard-to-formalize facts and specific constraints that add precision to the description."
+}

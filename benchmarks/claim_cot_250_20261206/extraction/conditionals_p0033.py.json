@@ -1,0 +1,173 @@
+{
+  "program": "conditionals/p0033.py",
+  "narrative_sha256": "d516369ec34de582760c27dfe0c5ec19fa0144a32529232661dc6c75abcce5bf",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, and determines the maximum value among them.",
+      "normalized_text": "The program defines a function `main` taking three integer inputs `_initial_a`, `_initial_b`, `_initial_c` to determine the maximum value.",
+      "source_span": {
+        "start": 0,
+        "end": 162
+      }
+    },
+    "2": {
+      "quote": "Lines 2 through 4 simply assign these input parameters to local variables `a`, `b`, and `c` for easier reference.",
+      "normalized_text": "Lines 2-4 assign input parameters `_initial_a`, `_initial_b`, `_initial_c` to local variables `a`, `b`, `c`.",
+      "source_span": {
+        "start": 163,
+        "end": 276
+      }
+    },
+    "3": {
+      "quote": "The core logic begins at line 5, where the variable `m` is initialized to the value of `a`.",
+      "normalized_text": "At line 5, variable `m` is initialized to the value of `a`.",
+      "source_span": {
+        "start": 278,
+        "end": 369
+      }
+    },
+    "4": {
+      "quote": "This sets `m` as the current candidate for the maximum value.",
+      "normalized_text": "Initializing `m` to `a` sets `m` as the current candidate for the maximum value.",
+      "source_span": {
+        "start": 370,
+        "end": 431
+      }
+    },
+    "5": {
+      "quote": "The program then enters a conditional structure starting at line 6.",
+      "normalized_text": "The program enters a conditional structure starting at line 6.",
+      "source_span": {
+        "start": 432,
+        "end": 499
+      }
+    },
+    "6": {
+      "quote": "If `b` is greater than `m` (which is currently `a`), line 7 executes, updating `m` to hold the value of `b`.",
+      "normalized_text": "If `b` > `m` (where `m` is `a`), line 7 executes, updating `m` to `b`.",
+      "source_span": {
+        "start": 500,
+        "end": 608
+      }
+    },
+    "7": {
+      "quote": "This branch handles cases where `b` is the largest or larger than `a`.",
+      "normalized_text": "The branch at line 7 handles cases where `b` is larger than `a`.",
+      "source_span": {
+        "start": 609,
+        "end": 679
+      }
+    },
+    "8": {
+      "quote": "Crucially, the code uses an `elif` statement at line 8.",
+      "normalized_text": "The code uses an `elif` statement at line 8.",
+      "source_span": {
+        "start": 681,
+        "end": 736
+      }
+    },
+    "9": {
+      "quote": "This means the block at line 9 only executes if the condition at line 6 (`b > m`) is false.",
+      "normalized_text": "The block at line 9 executes only if the condition `b > m` at line 6 is false.",
+      "source_span": {
+        "start": 737,
+        "end": 828
+      }
+    },
+    "10": {
+      "quote": "If `b` is not greater than `m`, the program checks if `c` is greater than `m`.",
+      "normalized_text": "If `b` is not greater than `m`, the program checks if `c` > `m`.",
+      "source_span": {
+        "start": 829,
+        "end": 907
+      }
+    },
+    "11": {
+      "quote": "If so, line 9 updates `m` to `c`.",
+      "normalized_text": "If `c` > `m`, line 9 updates `m` to `c`.",
+      "source_span": {
+        "start": 908,
+        "end": 941
+      }
+    },
+    "12": {
+      "quote": "If neither `b` nor `c` is greater than the current `m`, `m` remains unchanged.",
+      "normalized_text": "If neither `b` nor `c` is greater than `m`, `m` remains unchanged.",
+      "source_span": {
+        "start": 942,
+        "end": 1020
+      }
+    },
+    "13": {
+      "quote": "Finally, line 10 contains an assertion that verifies `m` is greater than or equal to `a`, `b`, and `c`.",
+      "normalized_text": "Line 10 contains an assertion verifying `m` >= `a`, `b`, and `c`.",
+      "source_span": {
+        "start": 1022,
+        "end": 1125
+      }
+    },
+    "14": {
+      "quote": "For any integer inputs in the range [-12, 12], this logic correctly identifies the maximum value.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the logic correctly identifies the maximum value.",
+      "source_span": {
+        "start": 1126,
+        "end": 1223
+      }
+    },
+    "15": {
+      "quote": "The assertion will always pass because the conditional logic systematically compares all three values to ensure `m` holds the largest one.",
+      "normalized_text": "The assertion at line 10 will always pass because the conditional logic ensures `m` holds the largest value.",
+      "source_span": {
+        "start": 1224,
+        "end": 1362
+      }
+    },
+    "16": {
+      "quote": "The `elif` structure ensures that we don't unnecessarily re-evaluate `c` if `b` was already found to be larger than `a`, optimizing the comparison flow slightly while maintaining correctness.",
+      "normalized_text": "The `elif` structure prevents re-evaluating `c` if `b` > `a`, optimizing the comparison flow.",
+      "source_span": {
+        "start": 1363,
+        "end": 1554
+      }
+    },
+    "17": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`",
+      "normalized_text": "The function `main` accepts exactly three specific input parameters named `_initial_a`, `_initial_b`, and `_initial_c`.",
+      "source_span": {
+        "start": 0,
+        "end": 116
+      },
+      "added_by_coverage_audit": true
+    },
+    "18": {
+      "quote": "Lines 2 through 4 simply assign these input parameters to local variables `a`, `b`, and `c`",
+      "normalized_text": "The input parameters are mapped to local variables `a`, `b`, and `c` via assignments in lines 2, 3, and 4 respectively.",
+      "source_span": {
+        "start": 163,
+        "end": 254
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, and determines the maximum value among them. Lines 2 through 4 simply assign these input parameters to local variables `a`, `b`, and `c` for easier reference.",
+      "reason": "Introductory prose describing the code structure without specific factual claims about execution flow or logic conditions beyond assignment."
+    },
+    {
+      "source_quote": "The core logic begins at line 5, where the variable `m` is initialized to the value of `a`. This sets `m` as the current candidate for the maximum value.",
+      "reason": "Descriptive prose explaining the purpose of the initialization."
+    },
+    {
+      "source_quote": "The program then enters a conditional structure starting at line 6. If `b` is greater than `m` (which is currently `a`), line 7 executes, updating `m` to hold the value of `b`. This branch handles cases where `b` is the largest or larger than `a`.",
+      "reason": "Partially overlaps with factual claims; the descriptive sentence 'This branch handles cases...' is explanatory."
+    },
+    {
+      "source_quote": "Crucially, the code uses an `elif` statement at line 8. This means the block at line 9 only executes if the condition at line 6 (`b > m`) is false.",
+      "reason": "The word 'Crucially' is meta-prose; the rest is captured in claims."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level structure, variable assignments, initialization, conditional logic flow, and the final assertion. However, the extraction misses the explicit mapping of specific input parameters to specific local variables (e.g., `_initial_a` to `a`) which is implied but not explicitly stated in the quotes as a direct assignment relationship. Additionally, the specific line numbers for the assignments (2, 3, 4) and the update (7, 9) are mentioned but the precise one-to-one mapping in the text is slightly abstracted. The range constraint [-12, 12] is a specific factual claim about the domain of correctness that is present in the text but might be considered a boundary condition detail. The quotes cover the 'what' and 'how' but the 'specific parameter names' to 'local variable' mapping is a factual assertion that is partially covered but could be more explicit. Given the instruction to check for omitted explicit factual meaning, the mapping of `_initial_a`->`a`, `_initial_b`->`b`, `_initial_c`->`c` is the most distinct factual detail that is described but not quoted as a direct fact in the selected snippets (the quote says 'assign these input parameters' but doesn't list the pairs). Also, the specific line numbers for the `if` (6), `elif` (8), and assertion (10) are mentioned in the text but the quotes only mention 'line 6', 'line 8', 'line 10' in isolation without the full context of the line numbers being part of the factual assertion of the code structure in the quotes. Actually, looking closely, the quotes do mention line numbers. The main omission is the explicit pairing of input names to local variable names."
+}

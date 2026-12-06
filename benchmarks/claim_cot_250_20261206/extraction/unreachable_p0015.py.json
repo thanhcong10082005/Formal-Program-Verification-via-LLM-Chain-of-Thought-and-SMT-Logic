@@ -1,0 +1,24 @@
+{
+  "program": "unreachable/p0015.py",
+  "narrative_sha256": "77527699d6973a74b585f2ef0d4c9feeb31255cc6867819c12e6aa3db95ee3ae",
+  "segments": {
+    "3": {
+      "quote": "the condition on line 4 can never evaluate to true for any valid inputs in the specified range",
+      "normalized_text": null,
+      "source_span": {
+        "start": 655,
+        "end": 749
+      }
+    },
+    "4": {
+      "quote": "the `assert x > 100` on line 5, is unreachable and will never execute",
+      "normalized_text": null,
+      "source_span": {
+        "start": 820,
+        "end": 889
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

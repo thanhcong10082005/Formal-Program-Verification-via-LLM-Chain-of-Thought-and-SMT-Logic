@@ -1,0 +1,90 @@
+{
+  "program": "arithmetic/p0015.py",
+  "narrative_sha256": "1437b4c99a14f7ca5f45eb01c3977d0e0fc75df4dd8e5a112e93ecbf77b32cb6",
+  "segments": {
+    "1": {
+      "quote": "The program defines a function `main` that takes an initial integer input `_initial_n`.",
+      "normalized_text": "The program defines a function named `main` which accepts an initial integer input parameter `_initial_n`.",
+      "source_span": {
+        "start": 0,
+        "end": 87
+      }
+    },
+    "2": {
+      "quote": "It immediately assigns this value to a local variable `n` on line 2.",
+      "normalized_text": "On line 2, the value of `_initial_n` is assigned to a local variable `n`.",
+      "source_span": {
+        "start": 88,
+        "end": 156
+      }
+    },
+    "3": {
+      "quote": "On line 3, it calculates `d` as the remainder of `n` divided by 10 using the modulo operator.",
+      "normalized_text": "On line 3, the variable `d` is calculated as `n % 10`.",
+      "source_span": {
+        "start": 157,
+        "end": 250
+      }
+    },
+    "4": {
+      "quote": "For any integer input in the range [-12, 12], `d` will hold the last digit of `n`, respecting Python's modulo behavior where the result takes the sign of the divisor (positive 10), so negative inputs like -12 yield `d = 8` (since -12 = -2*10 + 8).",
+      "normalized_text": "For integer inputs in the range [-12, 12], `d` holds the last digit of `n` following Python's modulo behavior where the result takes the sign of the divisor (10), specifically yielding `d = 8` for input `-12`.",
+      "source_span": {
+        "start": 251,
+        "end": 498
+      }
+    },
+    "5": {
+      "quote": "Line 4 introduces a conditional branch: the code inside the `if` block only executes if `n` is non-negative.",
+      "normalized_text": "Line 4 contains a conditional branch where the `if` block executes only if `n` is non-negative.",
+      "source_span": {
+        "start": 500,
+        "end": 608
+      }
+    },
+    "6": {
+      "quote": "If the input `n` is negative (e.g., -5), the condition `n >= 0` fails, and the program skips the assertion entirely, completing without error.",
+      "normalized_text": "If `n` is negative, the condition `n >= 0` fails, causing the program to skip the assertion and complete without error.",
+      "source_span": {
+        "start": 609,
+        "end": 751
+      }
+    },
+    "7": {
+      "quote": "However, if `n` is zero or positive (0 to 12), the code proceeds to line 5.",
+      "normalized_text": "If `n` is zero or positive (specifically in the range 0 to 12), the code execution proceeds to line 5.",
+      "source_span": {
+        "start": 752,
+        "end": 827
+      }
+    },
+    "8": {
+      "quote": "Here, an `assert` statement checks three conditions: that `d` is between 0 and 9, and that `(n - d)` is divisible by 10.",
+      "normalized_text": "On line 5, an `assert` statement checks that `d` is between 0 and 9 and that `(n - d)` is divisible by 10.",
+      "source_span": {
+        "start": 828,
+        "end": 948
+      }
+    },
+    "9": {
+      "quote": "Given how `d` is calculated on line 3, these conditions are mathematically guaranteed to be true for non-negative integers.",
+      "normalized_text": "The conditions checked in the assertion are mathematically guaranteed to be true for non-negative integers given the calculation of `d` on line 3.",
+      "source_span": {
+        "start": 949,
+        "end": 1072
+      }
+    },
+    "10": {
+      "quote": "Thus, for inputs 0 through 12, the assertion passes silently, while for inputs -12 through -1, the assertion is never reached, allowing the function to finish without triggering an error.",
+      "normalized_text": "For inputs 0 through 12, the assertion passes; for inputs -12 through -1, the assertion is never reached, and the function finishes without error.",
+      "source_span": {
+        "start": 1073,
+        "end": 1260
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including variable assignments, modulo behavior with negative numbers, conditional branching logic, assertion conditions, and the resulting execution paths for positive and negative inputs. No conclusions, loop counts, failure cases, or self-corrected statements are omitted."
+}

@@ -1,0 +1,90 @@
+{
+  "program": "conditionals/p0005.py",
+  "narrative_sha256": "6f40cd5ec1452df452a08a4cc6c1f0a2431ee13ea0c4034f6981b0271abc4047",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial integer input `_initial_x`.",
+      "normalized_text": "The program defines a function named `main` which accepts an integer input `_initial_x`.",
+      "source_span": {
+        "start": 0,
+        "end": 88
+      }
+    },
+    "2": {
+      "quote": "It immediately assigns this value to a local variable `x` on line 2.",
+      "normalized_text": "On line 2, the value of `_initial_x` is assigned to a local variable `x`.",
+      "source_span": {
+        "start": 89,
+        "end": 157
+      }
+    },
+    "3": {
+      "quote": "The core logic relies on a conditional branch starting at line 3, which checks if `x` is less than 18.",
+      "normalized_text": "A conditional branch starts at line 3 that tests the condition `x < 18`.",
+      "source_span": {
+        "start": 158,
+        "end": 260
+      }
+    },
+    "4": {
+      "quote": "Since the problem restricts inputs to the range [-12, 12], the condition `x < 18` is always true for every valid input.",
+      "normalized_text": "For inputs restricted to the range [-12, 12], the condition `x < 18` evaluates to true for all valid inputs.",
+      "source_span": {
+        "start": 262,
+        "end": 381
+      }
+    },
+    "5": {
+      "quote": "Consequently, the code block inside the `if` statement (lines 4 through 6) will always execute, while the `else` block (lines 8 and 9) is unreachable for these specific inputs.",
+      "normalized_text": "For inputs in [-12, 12], the `if` block (lines 4-6) always executes and the `else` block (lines 8-9) is unreachable.",
+      "source_span": {
+        "start": 382,
+        "end": 558
+      }
+    },
+    "6": {
+      "quote": "Inside the `if` block, the program calculates `a` as twice `x` and `b` as four times `x`.",
+      "normalized_text": "Inside the `if` block, variable `a` is assigned the value `2 * x` and variable `b` is assigned the value `4 * x`.",
+      "source_span": {
+        "start": 560,
+        "end": 649
+      }
+    },
+    "7": {
+      "quote": "It then computes `r` as the integer average of `a` and `b` using floor division.",
+      "normalized_text": "Variable `r` is computed as the integer average of `a` and `b` using floor division.",
+      "source_span": {
+        "start": 650,
+        "end": 730
+      }
+    },
+    "8": {
+      "quote": "Mathematically, `(2x + 4x) // 2` simplifies to `6x // 2`, which equals `3x`.",
+      "normalized_text": "The expression `(2x + 4x) // 2` simplifies to `3x`.",
+      "source_span": {
+        "start": 731,
+        "end": 807
+      }
+    },
+    "9": {
+      "quote": "Finally, line 10 asserts that `r` is equal to `3 * x`.",
+      "normalized_text": "On line 10, an assertion checks that `r` equals `3 * x`.",
+      "source_span": {
+        "start": 808,
+        "end": 862
+      }
+    },
+    "10": {
+      "quote": "Because the logic in the `if` branch consistently produces `3x`, and the `else` branch is never taken for inputs in [-12, 12], the assertion will always hold true without raising an error.",
+      "normalized_text": "For inputs in [-12, 12], the assertion on line 10 always holds true because the `if` branch produces `3x` and the `else` branch is never taken.",
+      "source_span": {
+        "start": 863,
+        "end": 1051
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes omit specific structural details present in the walkthrough text, such as the function name `main`, the specific variable assignments for `a` and `b`, the explicit floor division formula for `r`, and the line number of the assertion. These are explicit factual assertions in the source text that are not fully captured by the selected quotes."
+}

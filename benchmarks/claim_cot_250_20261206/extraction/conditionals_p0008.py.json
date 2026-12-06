@@ -1,0 +1,98 @@
+{
+  "program": "conditionals/p0008.py",
+  "narrative_sha256": "2df965f89f10b67ef147b8ec0f08711aa1c100f31e4acd56727b0b1ca5cf9ef3",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, and determines the larger of the two.",
+      "normalized_text": "The program defines a function `main` taking two integer inputs `_initial_a` and `_initial_b` to determine the larger value.",
+      "source_span": {
+        "start": 0,
+        "end": 138
+      }
+    },
+    "2": {
+      "quote": "lines 2 and 3 simply assign these input values to local variables `a` and `b` for easier manipulation.",
+      "normalized_text": "Lines 2 and 3 assign input values `_initial_a` and `_initial_b` to local variables `a` and `b`.",
+      "source_span": {
+        "start": 151,
+        "end": 253
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in the conditional block spanning lines 4 through 7.",
+      "normalized_text": "The core logic is in a conditional block spanning lines 4 through 7.",
+      "source_span": {
+        "start": 255,
+        "end": 330
+      }
+    },
+    "4": {
+      "quote": "The program checks if `a` is greater than or equal to `b`.",
+      "normalized_text": "The program checks if `a` >= `b`.",
+      "source_span": {
+        "start": 331,
+        "end": 389
+      }
+    },
+    "5": {
+      "quote": "If this condition on line 4 is true, the code executes line 5, setting variable `m` equal to `a`.",
+      "normalized_text": "If `a` >= `b` (line 4), line 5 executes, setting `m` = `a`.",
+      "source_span": {
+        "start": 390,
+        "end": 487
+      }
+    },
+    "6": {
+      "quote": "Conversely, if `a` is less than `b`, the `else` block on line 6 triggers, executing line 7 to set `m` equal to `b`.",
+      "normalized_text": "If `a` < `b`, the else block (line 6) triggers, executing line 7 to set `m` = `b`.",
+      "source_span": {
+        "start": 488,
+        "end": 603
+      }
+    },
+    "7": {
+      "quote": "Because the input range is limited to integers between -12 and 12, this comparison always yields a definitive result, ensuring that exactly one of these branches executes.",
+      "normalized_text": "The input range is limited to integers between -12 and 12, ensuring the comparison yields a definitive result and exactly one branch executes.",
+      "source_span": {
+        "start": 604,
+        "end": 775
+      }
+    },
+    "8": {
+      "quote": "line 8 contains an assertion that validates the logic.",
+      "normalized_text": "Line 8 contains an assertion validating the logic.",
+      "source_span": {
+        "start": 786,
+        "end": 840
+      }
+    },
+    "9": {
+      "quote": "It checks three conditions: that `m` is greater than or equal to `a`, that `m` is greater than or equal to `b`, and that `m` is equal to either `a` or `b`.",
+      "normalized_text": "The assertion checks three conditions: `m` >= `a`, `m` >= `b`, and (`m` == `a` or `m` == `b`).",
+      "source_span": {
+        "start": 841,
+        "end": 996
+      }
+    },
+    "10": {
+      "quote": "Given the structure of the `if-else` statement, `m` is guaranteed to hold the maximum value of the two inputs.",
+      "normalized_text": "Given the `if-else` structure, `m` is guaranteed to hold the maximum value of the two inputs.",
+      "source_span": {
+        "start": 997,
+        "end": 1107
+      }
+    },
+    "11": {
+      "quote": "Therefore, for any valid integer inputs in the specified range, the assertion will always pass, confirming that `m` correctly represents the maximum of `a` and `b`.",
+      "normalized_text": "For any valid integer inputs in the specified range, the assertion will always pass, confirming `m` correctly represents the maximum of `a` and `b`.",
+      "source_span": {
+        "start": 1108,
+        "end": 1272
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level structure and logic flow but omit specific contextual details present in the frozen walkthrough. Specifically, the quote about lines 2 and 3 omits the stated purpose ('for easier manipulation'). The quote about the input range omits the specific consequence that this range ensures 'exactly one of these branches executes' (though it mentions the definitive result, the exclusivity of branch execution is a distinct factual claim tied to the range constraint in the source text). No conclusions, loop counts, or self-corrected statements are present in the text to add."
+}

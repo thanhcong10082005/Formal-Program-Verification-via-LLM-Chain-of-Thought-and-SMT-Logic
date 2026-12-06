@@ -1,0 +1,71 @@
+{
+  "claim_benchmark": {
+    "state": "PAUSED_AT_USER_REQUEST",
+    "programs_with_extraction_files": 115,
+    "programs_coverage_audited": 111,
+    "candidate_claims": 1428,
+    "eligible_claims_so_far": 1383,
+    "reviewed_claims_so_far": 1277,
+    "reference_labels_so_far": {
+      "TRUE": 1229,
+      "FALSE": 48
+    },
+    "reference_locked": false,
+    "methods_started": false,
+    "note": "Partial extraction/reference preparation only; no claim-level predictions or metrics. Cached work is retained; no model requests should be started while paused."
+  },
+  "deprecated_whole_cot_partial": {
+    "note": "Previous incorrect whole-CoT adaptation; not claim-level metrics, not a final250-program comparison. UNKNOWN maps to FALSE. Only paired evaluation programs are included.",
+    "n": 46,
+    "methods": {
+      "proposed_scoped_ir": {
+        "n": 46,
+        "tp": 1,
+        "fp": 0,
+        "tn": 15,
+        "fn": 30,
+        "accuracy": 0.34782608695652173,
+        "precision_true": 1.0,
+        "recall_true": 0.03225806451612903,
+        "f1_true": 0.0625,
+        "f1_false": 0.5,
+        "macro_f1": 0.28125,
+        "balanced_accuracy": 0.5161290322580645,
+        "raw_predictions": {
+          "UNKNOWN": 44,
+          "TRUE": 1,
+          "FALSE": 1
+        },
+        "unknown_mapped_to_false": 44,
+        "binary_predictions": {
+          "FALSE": 45,
+          "TRUE": 1
+        }
+      },
+      "baseline_a": {
+        "n": 46,
+        "tp": 12,
+        "fp": 1,
+        "tn": 14,
+        "fn": 19,
+        "accuracy": 0.5652173913043478,
+        "precision_true": 0.9230769230769231,
+        "recall_true": 0.3870967741935484,
+        "f1_true": 0.5454545454545454,
+        "f1_false": 0.5833333333333334,
+        "macro_f1": 0.5643939393939394,
+        "balanced_accuracy": 0.6602150537634408,
+        "raw_predictions": {
+          "TRUE": 13,
+          "FALSE": 18,
+          "UNKNOWN": 15
+        },
+        "unknown_mapped_to_false": 15,
+        "binary_predictions": {
+          "TRUE": 13,
+          "FALSE": 33
+        }
+      }
+    }
+  }
+}

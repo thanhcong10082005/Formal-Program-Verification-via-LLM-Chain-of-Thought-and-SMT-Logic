@@ -1,0 +1,127 @@
+{
+  "program": "conditionals/p0014.py",
+  "narrative_sha256": "8f7365d7a65b11a4d59f29e235467c05ad8f7b9517bc516e610021b9b419d03e",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer input `_initial_m` and assigns it to the local variable `m`.",
+      "normalized_text": "The program defines a function `main` taking integer input `_initial_m` assigned to local variable `m`.",
+      "source_span": {
+        "start": 0,
+        "end": 121
+      }
+    },
+    "2": {
+      "quote": "The core logic begins at line 3, where the code checks if `m` is equal to 4, 6, 9, or 11.",
+      "normalized_text": "At line 3, the code checks if `m` equals 4, 6, 9, or 11.",
+      "source_span": {
+        "start": 122,
+        "end": 211
+      }
+    },
+    "3": {
+      "quote": "If any of these conditions are true, the variable `res` is set to 1; otherwise, `res` is set to 0.",
+      "normalized_text": "If `m` is 4, 6, 9, or 11, `res` is set to 1; otherwise `res` is set to 0.",
+      "source_span": {
+        "start": 212,
+        "end": 310
+      }
+    },
+    "4": {
+      "quote": "This means `res` acts as a flag indicating whether `m` is one of those specific \"special\" numbers.",
+      "normalized_text": "`res` acts as a flag indicating whether `m` is one of 4, 6, 9, or 11.",
+      "source_span": {
+        "start": 311,
+        "end": 409
+      }
+    },
+    "5": {
+      "quote": "Following this assignment, line 7 introduces a conditional check to see if `m` falls within the range of 1 to 12 inclusive.",
+      "normalized_text": "At line 7, the code checks if `m` is in the range [1, 12] inclusive.",
+      "source_span": {
+        "start": 411,
+        "end": 534
+      }
+    },
+    "6": {
+      "quote": "If this condition is met, the program executes the assertion on line 8.",
+      "normalized_text": "If `m` is in [1, 12], the assertion on line 8 is executed.",
+      "source_span": {
+        "start": 535,
+        "end": 606
+      }
+    },
+    "7": {
+      "quote": "This assertion states that it is not the case that `res` equals 1 unless `m` is between 4 and 11.",
+      "normalized_text": "The assertion states that `res` does not equal 1 unless `m` is between 4 and 11.",
+      "source_span": {
+        "start": 607,
+        "end": 704
+      }
+    },
+    "8": {
+      "quote": "In logical terms, if `res` is 1, `m` must be in the range [4, 11].",
+      "normalized_text": "Logically, if `res` is 1, then `m` is in the range [4, 11].",
+      "source_span": {
+        "start": 705,
+        "end": 771
+      }
+    },
+    "9": {
+      "quote": "If `m` is 6, line 3 is true, so `res` becomes 1.",
+      "normalized_text": "If `m` is 6, the condition at line 3 is true and `res` becomes 1.",
+      "source_span": {
+        "start": 844,
+        "end": 892
+      }
+    },
+    "10": {
+      "quote": "Since 6 is between 1 and 12, the assertion runs.",
+      "normalized_text": "If `m` is 6, the assertion runs because 6 is in [1, 12].",
+      "source_span": {
+        "start": 893,
+        "end": 941
+      }
+    },
+    "11": {
+      "quote": "It checks if `res == 1` implies `6 >= 4 and 6 <= 11`, which is true, so the assertion passes.",
+      "normalized_text": "For `m`=6, the assertion checks if `res==1` implies `6>=4 and 6<=11`, which is true, so the assertion passes.",
+      "source_span": {
+        "start": 942,
+        "end": 1035
+      }
+    },
+    "12": {
+      "quote": "However, if `m` is 13 (outside the prompt's range but relevant for logic), the assertion wouldn't run.",
+      "normalized_text": "If `m` is 13, the assertion does not run.",
+      "source_span": {
+        "start": 1036,
+        "end": 1138
+      }
+    },
+    "13": {
+      "quote": "If `m` is 0, `res` is 0, and the assertion is skipped because 0 is not in [1, 12].",
+      "normalized_text": "If `m` is 0, `res` is 0 and the assertion is skipped because 0 is not in [1, 12].",
+      "source_span": {
+        "start": 1139,
+        "end": 1221
+      }
+    },
+    "14": {
+      "quote": "The assertion effectively verifies that whenever `res` is 1 (meaning `m` is 4, 6, 9, or 11), `m` is indeed within the bounds of 4 to 11, which holds true for all valid inputs.",
+      "normalized_text": "The assertion verifies that whenever `res` is 1 (meaning `m` is 4, 6, 9, or 11), `m` is within [4, 11].",
+      "source_span": {
+        "start": 1222,
+        "end": 1397
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "For inputs in the specified range [-12, 12], let's trace a few values.",
+      "reason": "Meta-prose introducing a trace example, not a factual assertion about the code logic itself."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the majority of the factual assertions in the frozen walkthrough, including the function definition, logic flow, variable assignments, conditional checks, assertion logic, and specific trace examples. However, the extraction misses the explicit mention of the input range constraint '[-12, 12]' mentioned in the walkthrough's trace section introduction, and the specific logical structure of the assertion ('not the case that res equals 1 unless...') is partially covered but the exact phrasing 'not the case that' is omitted in the summary claims. Additionally, the walkthrough mentions 'loop counts' and 'failure cases' in the audit instructions, but the text itself does not contain loops or explicit failure cases (other than the assertion passing/failing logic). The quotes cover the explicit factual meaning well, but the specific range '[-12, 12]' for inputs is a hard-to-formalize fact mentioned in the text that is not explicitly quoted or summarized in the selected quotes' meanings."
+}

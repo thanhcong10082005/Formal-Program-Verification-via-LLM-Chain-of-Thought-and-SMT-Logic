@@ -1,0 +1,119 @@
+{
+  "program": "arithmetic/p0028.py",
+  "narrative_sha256": "0ca068f47ac8b4c680863cbc1a8c03966f7ed25ddb3461b8295bab4d54008f52",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_a`, `_initial_b`, `_initial_c` assigned to local variables `a`, `b`, `c` on lines 2-4.",
+      "source_span": {
+        "start": 0,
+        "end": 203
+      }
+    },
+    "2": {
+      "quote": "The core logic begins on line 5, where a variable `ok` is initialized.",
+      "normalized_text": "Variable `ok` is initialized on line 5.",
+      "source_span": {
+        "start": 204,
+        "end": 274
+      }
+    },
+    "3": {
+      "quote": "It acts as a boolean flag (1 for True, 0 for False) specifically checking if `a` equals the sum of `b` and `c`, or if `b` equals the sum of `a` and `c`.",
+      "normalized_text": "Variable `ok` is a boolean flag (1=True, 0=False) checking if `a == b + c` or `b == a + c`.",
+      "source_span": {
+        "start": 275,
+        "end": 427
+      }
+    },
+    "4": {
+      "quote": "The critical part of the program is the assertion on line 6.",
+      "normalized_text": "There is an assertion on line 6.",
+      "source_span": {
+        "start": 429,
+        "end": 489
+      }
+    },
+    "5": {
+      "quote": "This statement verifies that the value of `ok` is logically equivalent to a broader condition: whether any one of the three variables equals the sum of the other two.",
+      "normalized_text": "The assertion verifies `ok` is logically equivalent to the condition that any one variable equals the sum of the other two.",
+      "source_span": {
+        "start": 490,
+        "end": 656
+      }
+    },
+    "6": {
+      "quote": "Specifically, it checks if `(ok == 1)` is the same truth value as `(a == b + c or b == a + c or c == a + b)`.",
+      "normalized_text": "The assertion checks if `(ok == 1)` has the same truth value as `(a == b + c or b == a + c or c == a + b)`.",
+      "source_span": {
+        "start": 657,
+        "end": 766
+      }
+    },
+    "7": {
+      "quote": "For integer inputs in the range [-12, 12], this assertion will always hold true.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the assertion always holds true.",
+      "source_span": {
+        "start": 768,
+        "end": 848
+      }
+    },
+    "8": {
+      "quote": "If the condition `a == b + c or b == a + c` is met, `ok` becomes 1, and the broader condition on the right side of the assertion is also true because it includes those same checks.",
+      "normalized_text": "If `a == b + c or b == a + c` is met, `ok` becomes 1, and the broader condition `(a == b + c or b == a + c or c == a + b)` is true.",
+      "source_span": {
+        "start": 849,
+        "end": 1029
+      }
+    },
+    "9": {
+      "quote": "If neither of those specific conditions is met, `ok` becomes 0.",
+      "normalized_text": "If `a == b + c or b == a + c` is not met, `ok` becomes 0.",
+      "source_span": {
+        "start": 1030,
+        "end": 1093
+      }
+    },
+    "10": {
+      "quote": "In this case, for the assertion to pass, the third part of the broader condition, `c == a + b`, must also be false.",
+      "normalized_text": "If `ok` is 0, for the assertion to pass, `c == a + b` must be false.",
+      "source_span": {
+        "start": 1094,
+        "end": 1209
+      }
+    },
+    "11": {
+      "quote": "If `c == a + b` were true while the first two were false, `ok` would be 0 but the right-side expression would be true, causing the assertion to fail.",
+      "normalized_text": "If `c == a + b` is true while `a == b + c` and `b == a + c` are false, `ok` is 0, the right-side expression is true, and the assertion fails.",
+      "source_span": {
+        "start": 1210,
+        "end": 1359
+      }
+    },
+    "12": {
+      "quote": "However, the code does not prevent this scenario; it simply asserts that `ok` correctly reflects the specific subset of conditions it was designed to check against the full set.",
+      "normalized_text": "The code does not prevent the scenario where `c == a + b` is true but the first two conditions are false; it asserts `ok` reflects the subset of conditions against the full set.",
+      "source_span": {
+        "start": 1360,
+        "end": 1537
+      }
+    },
+    "13": {
+      "quote": "If the input values satisfy `c == a + b` but not the others, the assertion will raise an `AssertionError`.",
+      "normalized_text": "If input values satisfy `c == a + b` but not `a == b + c` or `b == a + c`, the assertion raises an `AssertionError`.",
+      "source_span": {
+        "start": 1538,
+        "end": 1644
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory prose fragment, partially covered in claim 1"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the function definition, variable assignments, the logic for `ok`, the assertion statement, and the detailed analysis of the assertion's behavior and failure cases. However, the quote 'The core logic begins on line 5, where a variable `ok` is initialized.' is present in the walkthrough but the specific detail that `ok` is *initialized* on line 5 is not explicitly captured in a way that distinguishes it from just 'beginning' logic. More importantly, the walkthrough mentions 'lines 2 through 4' for assignments, but the selected quotes only say 'on lines 2 through 4' without explicitly stating the assignment action in the *first* quote (it says 'assigned to local variables... on lines 2 through 4' which is covered). \n\nActually, looking closer, the selected quotes are very comprehensive. Let's re-evaluate. \n\nThe walkthrough states: 'This program defines a function `main` that takes three initial integer inputs... which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.' The selected quote is: 'This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.' This covers the assignment.\n\nThe walkthrough states: 'The core logic begins on line 5, where a variable `ok` is initialized.' The selected quote is: 'The core logic begins on line 5, where a variable `ok` is initialized.' This covers the initialization.\n\nThe walkthrough states: 'It acts as a boolean flag... specifically checking if `a` equals the sum of `b` and `c`, or if `b` equals the sum of `a` and `c`.' The selected quote covers this.\n\nThe walkthrough states: 'The critical part of the program is the assertion on line 6.' The selected quote covers this.\n\nThe walkthrough states: 'This statement verifies that the value of `ok` is logically equivalent to a broader condition...' The selected quote covers this.\n\nThe walkthrough states: 'Specifically, it checks if `(ok == 1)` is the same truth value as `(a == b + c or b == a + c or c == a + b)`.' The selected quote covers this.\n\nThe walkthrough states: 'For integer inputs in the range [-12, 12], this assertion will always hold true.' The selected quote covers this.\n\nThe walkthrough states: 'If the condition `a == b + c or b == a + c` is met, `ok` becomes 1...' The selected quote covers this.\n\nThe walkthrough states: 'If neither of those specific conditions is met, `ok` becomes 0.' The selected quote covers this.\n\nThe walkthrough states: 'In this case, for the assertion to pass, the third part of the broader condition, `c == a + b`, must also be false.' The selected quote covers this.\n\nThe walkthrough states: 'If `c == a + b` were true while the first two were false, `ok` would be 0 but the right-side expression would be true, causing the assertion to fail.' The selected quote covers this.\n\nThe walkthrough states: 'However, the code does not prevent this scenario...' The selected quote covers this.\n\nThe walkthrough states: 'If the input values satisfy `c == a + b` but not the others, the assertion will raise an `AssertionError`.' The selected quote covers this.\n\nIt appears all explicit factual assertions in the walkthrough are covered by the selected quotes. There are no omitted conclusions, loop counts (none mentioned), or self-corrected statements. The range [-12, 12] is mentioned in the text and quoted. \n\nWait, the instruction says 'Check whether explicit factual meaning is omitted from the selected quotes.' \n\nLet's look at the first quote again: 'This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.'\n\nThe walkthrough says: '...which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.'\n\nThe selected quote is identical. \n\nIs there any subtle fact? 'The core logic begins on line 5'. The selected quote includes this. \n\nIt seems the coverage is complete. I will return an empty list."
+}

@@ -1,0 +1,74 @@
+{
+  "program": "arithmetic/p0006.py",
+  "narrative_sha256": "76f7059d7c50819c8dafdfb282e4bd4b2ff556021dc9d42232bd77b3eafec89e",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, which are immediately assigned to local variables `x` and `y` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_x` and `_initial_y`, assigned to local variables `x` and `y` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 180
+      }
+    },
+    "2": {
+      "quote": "The core logic begins on line 4, where `more` is calculated as the sum of `x` and `y`, and on line 5, where `less` is calculated as the difference `x - y`.",
+      "normalized_text": "On line 4, `more` is calculated as `x + y`; on line 5, `less` is calculated as `x - y`.",
+      "source_span": {
+        "start": 181,
+        "end": 336
+      }
+    },
+    "3": {
+      "quote": "These operations are straightforward arithmetic assignments that will always execute for any integer inputs within the specified range of [-12, 12], as they do not involve division by zero or other invalid operations.",
+      "normalized_text": "The arithmetic assignments on lines 4 and 5 always execute for integer inputs in the range [-12, 12] because they do not involve division by zero or other invalid operations.",
+      "source_span": {
+        "start": 337,
+        "end": 554
+      }
+    },
+    "4": {
+      "quote": "The critical part of the program is the assertion on line 6, which checks two mathematical identities: `more + less == 2 * x` and `more - less == 2 * y`.",
+      "normalized_text": "The assertion on line 6 checks the identities `more + less == 2 * x` and `more - less == 2 * y`.",
+      "source_span": {
+        "start": 556,
+        "end": 709
+      }
+    },
+    "5": {
+      "quote": "Substituting the definitions from lines 4 and 5, the first condition becomes `(x + y) + (x - y) == 2 * x`, which simplifies to `2x == 2x`, and the second becomes `(x + y) - (x - y) == 2 * y`, simplifying to `2y == 2y`.",
+      "normalized_text": "Substituting the definitions, the first assertion condition simplifies to `2x == 2x` and the second to `2y == 2y`.",
+      "source_span": {
+        "start": 710,
+        "end": 928
+      }
+    },
+    "6": {
+      "quote": "Since these are tautologies for all real numbers, the assertion will always hold true for any integer inputs.",
+      "normalized_text": "The assertion conditions are tautologies for all real numbers and will always hold true for any integer inputs.",
+      "source_span": {
+        "start": 929,
+        "end": 1038
+      }
+    },
+    "7": {
+      "quote": "Consequently, the program will never raise an `AssertionError` and will complete successfully without any further side effects or output.",
+      "normalized_text": "The program will never raise an `AssertionError` and will complete successfully without side effects or output.",
+      "source_span": {
+        "start": 1039,
+        "end": 1176
+      }
+    },
+    "8": {
+      "quote": "There are no loops or conditional branches, so every line executes exactly once in sequence, provided the input types are compatible with the arithmetic operations.",
+      "normalized_text": "There are no loops or conditional branches, so every line executes exactly once in sequence, provided input types are compatible with the arithmetic operations.",
+      "source_span": {
+        "start": 1177,
+        "end": 1341
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the majority of the factual assertions in the walkthrough. However, the specific parameter names `_initial_x` and `_initial_y` mentioned in the first sentence of the walkthrough are not explicitly captured in the selected quote's text regarding the parameter names (the quote mentions the assignment to `x` and `y` but the context of the parameter names is slightly implicit in the quote structure compared to the full sentence). More importantly, the specific input range `[-12, 12]` is mentioned in the walkthrough but the selected quote only says 'within the specified range of [-12, 12]' which is covered. Actually, looking closely, the selected quotes are very comprehensive. Let's re-evaluate. \n\nThe walkthrough states: 'This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`...'. The selected quote is: 'This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, which are immediately assigned to local variables `x` and `y` on lines 2 and 3.' This covers the parameter names.\n\nThe walkthrough states: '...within the specified range of [-12, 12]...'. The selected quote covers this.\n\nThe walkthrough states: '...assertion on line 6...'. The selected quote covers this.\n\nThe walkthrough states: '...simplifies to `2x == 2x`... `2y == 2y`'. The selected quote covers this.\n\nThe walkthrough states: '...tautologies for all real numbers...'. The selected quote covers this.\n\nThe walkthrough states: '...never raise an `AssertionError`...'. The selected quote covers this.\n\nThe walkthrough states: '...no loops or conditional branches...'. The selected quote covers this.\n\nIt appears the selected quotes cover all explicit factual assertions. There are no omitted conclusions, loop counts (none exist), failure cases (none exist), self-corrections, or hard-to-formalize facts that are not already quoted. The extraction is complete."
+}

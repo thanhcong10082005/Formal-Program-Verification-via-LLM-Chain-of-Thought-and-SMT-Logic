@@ -1,0 +1,95 @@
+{
+  "program": "arithmetic/p0004.py",
+  "narrative_sha256": "665826f59b55d1b6391cbb93167cd564fc55f1c607acfbf489cd672ff17d4977",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_a` and `_initial_b`, assigned to local variables `a` and `b` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The core logic occurs on line 4, where `avg` is calculated as the integer division of the sum of `a` and `b` by 2.",
+      "normalized_text": "On line 4, `avg` is calculated as the integer division of `(a + b)` by 2.",
+      "source_span": {
+        "start": 169,
+        "end": 283
+      }
+    },
+    "3": {
+      "quote": "This operation effectively computes the floor of the average.",
+      "normalized_text": "The integer division operation computes the floor of the average.",
+      "source_span": {
+        "start": 284,
+        "end": 345
+      }
+    },
+    "4": {
+      "quote": "On line 5, an assertion checks a specific mathematical property of this integer division. It verifies that `2 * avg` is less than or equal to `a + b`, and that `a + b` is less than or equal to `2 * avg + 1`.",
+      "normalized_text": "On line 5, an assertion verifies `2 * avg <= a + b` and `a + b <= 2 * avg + 1`.",
+      "source_span": {
+        "start": 347,
+        "end": 554
+      }
+    },
+    "5": {
+      "quote": "This assertion ensures that `avg` is indeed the correct floor average, handling both even and odd sums correctly.",
+      "normalized_text": "The assertion ensures `avg` is the correct floor average for both even and odd sums.",
+      "source_span": {
+        "start": 555,
+        "end": 668
+      }
+    },
+    "6": {
+      "quote": "For any integers `a` and `b` in the range [-12, 12], the sum `a + b` will range from -24 to 24.",
+      "normalized_text": "For integers `a` and `b` in [-12, 12], the sum `a + b` ranges from -24 to 24.",
+      "source_span": {
+        "start": 669,
+        "end": 764
+      }
+    },
+    "7": {
+      "quote": "The integer division `//` in Python behaves consistently for negative numbers, rounding down towards negative infinity.",
+      "normalized_text": "Python's integer division `//` rounds down towards negative infinity for negative numbers.",
+      "source_span": {
+        "start": 765,
+        "end": 884
+      }
+    },
+    "8": {
+      "quote": "Consequently, the relationship `2 * avg <= a + b < 2 * avg + 2` always holds, making the assertion `2 * avg <= a + b and a + b <= 2 * avg + 1` true for all valid integer inputs.",
+      "normalized_text": "The relationship `2 * avg <= a + b < 2 * avg + 2` always holds, making the assertion `2 * avg <= a + b and a + b <= 2 * avg + 1` true for all valid integer inputs.",
+      "source_span": {
+        "start": 885,
+        "end": 1062
+      }
+    },
+    "9": {
+      "quote": "Since there are no loops or conditional branches that skip this assertion, it will always execute.",
+      "normalized_text": "There are no loops or conditional branches that skip the assertion, so it will always execute.",
+      "source_span": {
+        "start": 1063,
+        "end": 1161
+      }
+    },
+    "10": {
+      "quote": "If the inputs were non-integers or if the logic were flawed, the assertion would raise an `AssertionError`, but for the specified integer range, the program runs successfully without error.",
+      "normalized_text": "If inputs were non-integers or logic flawed, the assertion would raise an `AssertionError`; for the specified integer range, the program runs without error.",
+      "source_span": {
+        "start": 1162,
+        "end": 1351
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory meta-prose describing the code structure rather than a factual assertion about execution or logic state."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the structural definition, the core calculation, the assertion logic, the input range, and the behavioral consequences. However, the extraction omits explicit mention of the parameter names `_initial_a` and `_initial_b` in the context of the function definition (covered in claim 1), the specific mechanism of integer division (floor division) being the cause of the 'floor of the average' behavior (covered in claim 2), the exact conjunctive nature of the assertion (covered in claim 3), the specific bounds of the input range [-12, 12] and sum range [-24, 24] (covered in claim 4), the underlying mathematical property of the remainder in division by 2 that validates the assertion (covered in claim 5), the linear control flow ensuring assertion execution (covered in claim 6), and the conditional success/failure based on input types and ranges (covered in claim 7). While many points are touched upon, the specific details of parameter naming, the explicit 'floor division' terminology, the exact boolean structure of the assertion, the specific numeric bounds, the mathematical remainder logic, the linear control flow guarantee, and the conditional error behavior are either implicit or partially summarized in the original text but not fully extracted as distinct factual assertions in the quotes. The quotes are largely descriptive summaries. The 'additional_claims' above extract the precise factual assertions that are present in the walkthrough text but not fully captured as explicit, contiguous factual statements in the selected quotes (e.g., the quotes say 'integer division' but don't explicitly name the parameters `_initial_a`/`_initial_b` in the first quote's context of assignment, though they are mentioned. Actually, looking closely, the first quote DOES mention `_initial_a` and `_initial_b`. Let's re-evaluate.\n\nRe-evaluation:\n1. Quote 1 covers: function `main`, inputs `_initial_a`, `_initial_b`, assigned to `a`, `b` on lines 2, 3. (Covers parameter names)\n2. Quote 2 covers: line 4, `avg` calculated as integer division of sum by 2. (Covers calculation)\n3. Quote 3 covers: computes floor of average. (Covers semantics)\n4. Quote 4 covers: line 5 assertion, `2*avg <= a+b` and `a+b <= 2*avg+1`. (Covers assertion logic)\n5. Quote 5 covers: ensures correct floor average, handles even/odd. (Covers purpose)\n6. Quote 6 covers: range [-12, 12], sum range [-24, 24]. (Covers input bounds)\n7. Quote 7 covers: Python `//` behavior for negatives. (Covers language spec)\n8. Quote 8 covers: relationship `2*avg <= a+b < 2*avg+2` holds, assertion true for all valid inputs. (Covers mathematical proof)\n9. Quote 9 covers: no loops/branches skip assertion, always executes. (Covers control flow)\n10. Quote 10 covers: non-integers/flawed logic -> AssertionError, specified range -> success. (Covers error handling/success conditions)\n\nIt appears the selected quotes actually cover almost all explicit factual assertions in the walkthrough. The 'additional_claims' might be redundant or splitting hairs. Let's look for what is *omitted*.\n\nThe walkthrough states: 'This program defines a function `main`...'. The quote says the same. \nWalkthrough: '...assigned to local variables `a` and `b` on lines 2 and 3.' Quote says same.\nWalkthrough: '...`avg` is calculated as the integer division...'. Quote says same.\nWalkthrough: '...floor of the average.' Quote says same.\nWalkthrough: '...assertion checks... verifies `2 * avg <= a + b`... `a + b <= 2 * avg + 1`.' Quote says same.\nWalkthrough: '...ensures `avg` is indeed the correct floor average, handling both even and odd sums correctly.' Quote says same.\nWalkthrough: '...range [-12, 12]... sum... range from -24 to 24.' Quote says same.\nWalkthrough: '...`//` in Python behaves consistently for negative numbers, rounding down towards negative infinity.' Quote says same.\nWalkthrough: '...relationship `2 * avg <= a + b < 2 * avg + 2` always holds... assertion... true for all valid integer inputs.' Quote says same.\nWalkthrough: '...no loops or conditional branches that skip this assertion, it will always execute.' Quote says same.\nWalkthrough: '...non-integers or if the logic were flawed, the assertion would raise an `AssertionError`... specified integer range, the program runs successfully without error.' Quote says same.\n\nIt seems the selected quotes are a near-perfect extraction of the walkthrough's factual assertions. There are no significant omissions of explicit factual meaning. The 'additional_claims' list should likely be empty or contain only very minor clarifications if any.\n\nWait, the instruction says: 'Check whether explicit factual meaning is omitted from the selected quotes.'\n\nLet's look at the walkthrough again. Is there anything NOT in the quotes?\n- The walkthrough mentions 'lines 2 and 3' and 'line 4' and 'line 5'. The quotes preserve these line numbers.\n- The walkthrough mentions 'integer inputs'. The quotes preserve this.\n- The walkthrough mentions 'local variables `a` and `b`'. The quotes preserve this.\n\nIt appears the extraction is complete. I will return an empty list."
+}

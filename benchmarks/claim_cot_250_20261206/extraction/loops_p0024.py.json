@@ -1,0 +1,120 @@
+{
+  "program": "loops/p0024.py",
+  "narrative_sha256": "b1cbf69d9f2f898c8a05f93a0b47099e51820b0664e7be6c4f4bbf16120533e8",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer `_initial_x` as input.",
+      "normalized_text": "The program defines a function named `main` accepting an integer parameter `_initial_x`.",
+      "source_span": {
+        "start": 0,
+        "end": 83
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning this input value to a local variable `x` on line 2.",
+      "normalized_text": "On line 2, the input `_initial_x` is assigned to a local variable `x`.",
+      "source_span": {
+        "start": 84,
+        "end": 158
+      }
+    },
+    "3": {
+      "quote": "Immediately after, on line 3, the code checks if `_initial_x` is not greater than or equal to zero.",
+      "normalized_text": "On line 3, the condition `not _initial_x >= 0` is evaluated.",
+      "source_span": {
+        "start": 159,
+        "end": 258
+      }
+    },
+    "4": {
+      "quote": "If the input is negative (which covers the range [-12, -1] for your specified inputs), the condition `not _initial_x >= 0` evaluates to true, causing the function to return immediately on line 4.",
+      "normalized_text": "If `_initial_x` is in the range [-12, -1], the condition `not _initial_x >= 0` is true, and the function returns on line 4.",
+      "source_span": {
+        "start": 259,
+        "end": 454
+      }
+    },
+    "5": {
+      "quote": "In this scenario, the rest of the function, including the loop and the assertion, is skipped entirely.",
+      "normalized_text": "When the function returns on line 4, the loop and assertion are not executed.",
+      "source_span": {
+        "start": 455,
+        "end": 557
+      }
+    },
+    "6": {
+      "quote": "If the input is non-negative (covering [0, 12]), the function proceeds past the initial check.",
+      "normalized_text": "If `_initial_x` is in the range [0, 12], the function continues past the initial check.",
+      "source_span": {
+        "start": 559,
+        "end": 653
+      }
+    },
+    "7": {
+      "quote": "It enters a `while` loop on line 5 that continues running as long as `x` is less than 100 and greater than or equal to 0.",
+      "normalized_text": "On line 5, a `while` loop runs while `x < 100` and `x >= 0`.",
+      "source_span": {
+        "start": 654,
+        "end": 775
+      }
+    },
+    "8": {
+      "quote": "Inside the loop, on line 6, `x` is incremented by 1 in each iteration.",
+      "normalized_text": "On line 6, `x` is incremented by 1 in each loop iteration.",
+      "source_span": {
+        "start": 776,
+        "end": 846
+      }
+    },
+    "9": {
+      "quote": "Since the starting value of `x` is at most 12, the loop will execute repeatedly, adding 1 to `x` until it reaches 100.",
+      "normalized_text": "Given the starting value of `x` is at most 12, the loop increments `x` until it reaches 100.",
+      "source_span": {
+        "start": 847,
+        "end": 965
+      }
+    },
+    "10": {
+      "quote": "Once `x` becomes 100, the condition `x < 100` becomes false, terminating the loop.",
+      "normalized_text": "When `x` equals 100, the condition `x < 100` is false, causing the loop to terminate.",
+      "source_span": {
+        "start": 966,
+        "end": 1048
+      }
+    },
+    "11": {
+      "quote": "Finally, on line 7, the program asserts that `x` is greater than or equal to 100.",
+      "normalized_text": "On line 7, an assertion checks that `x >= 100`.",
+      "source_span": {
+        "start": 1049,
+        "end": 1130
+      }
+    },
+    "12": {
+      "quote": "For any non-negative input, `x` will exactly equal 100 when the loop finishes, so the assertion holds true.",
+      "normalized_text": "For non-negative inputs, `x` equals 100 upon loop termination, making the assertion true.",
+      "source_span": {
+        "start": 1131,
+        "end": 1238
+      }
+    },
+    "13": {
+      "quote": "For negative inputs, the function returns early, so the assertion is never reached.",
+      "normalized_text": "For negative inputs, the function returns before reaching the assertion.",
+      "source_span": {
+        "start": 1239,
+        "end": 1322
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose/header"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all factual assertions in the frozen walkthrough, including the function definition, variable assignment, conditional logic for negative inputs (range [-12, -1]), early return behavior, loop conditions and mechanics for non-negative inputs (range [0, 12]), loop termination at x=100, and the final assertion outcome. No explicit factual meaning, conclusions, or specific details (such as loop counts or failure cases) are omitted from the selected quotes."
+}

@@ -1,0 +1,32 @@
+{
+  "program": "loops/p0029.py",
+  "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+  "segments": {
+    "1": {
+      "quote": "initializes two integer variables, `i` to 1 and `j` to 10",
+      "normalized_text": null,
+      "source_span": {
+        "start": 44,
+        "end": 101
+      }
+    },
+    "3": {
+      "quote": "`i` is incremented by 2 in each iteration",
+      "normalized_text": null,
+      "source_span": {
+        "start": 223,
+        "end": 264
+      }
+    },
+    "4": {
+      "quote": "`j` is decremented by 1",
+      "normalized_text": null,
+      "source_span": {
+        "start": 272,
+        "end": 295
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

@@ -1,0 +1,115 @@
+{
+  "program": "arithmetic/p0024.py",
+  "narrative_sha256": "b68ff520b44a389524f4e5aafa4d3b91db8d88510af558056973a495fc03fec9",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer input `_initial_n`.",
+      "normalized_text": "The program defines a function named `main` which accepts an integer parameter `_initial_n`.",
+      "source_span": {
+        "start": 0,
+        "end": 80
+      }
+    },
+    "2": {
+      "quote": "It immediately assigns this value to a local variable `n` on line 2.",
+      "normalized_text": "On line 2, the value of `_initial_n` is assigned to a local variable `n`.",
+      "source_span": {
+        "start": 81,
+        "end": 149
+      }
+    },
+    "3": {
+      "quote": "On line 3, the code calculates `d` using the expression `n - 10 * (n // 10)`.",
+      "normalized_text": "On line 3, the variable `d` is calculated using the expression `n - 10 * (n // 10)`.",
+      "source_span": {
+        "start": 150,
+        "end": 227
+      }
+    },
+    "4": {
+      "quote": "In Python, the `//` operator performs floor division.",
+      "normalized_text": "The `//` operator in Python performs floor division.",
+      "source_span": {
+        "start": 228,
+        "end": 281
+      }
+    },
+    "5": {
+      "quote": "For positive integers, this effectively extracts the last digit of `n` (e.g., if `n` is 12, `12 // 10` is 1, so `d` becomes `12 - 10*1 = 2`).",
+      "normalized_text": "For positive integers, the expression `n - 10 * (n // 10)` extracts the last digit of `n`.",
+      "source_span": {
+        "start": 282,
+        "end": 423
+      }
+    },
+    "6": {
+      "quote": "However, for negative integers, floor division behaves differently; for example, if `n` is -12, `-12 // 10` is -2, making `d` equal to `-12 - 10*(-2) = 8`.",
+      "normalized_text": "For negative integers, floor division behaves differently; specifically, if `n` is -12, `d` becomes 8.",
+      "source_span": {
+        "start": 424,
+        "end": 579
+      }
+    },
+    "7": {
+      "quote": "The program then checks if `n` is less than 0 on line 4.",
+      "normalized_text": "On line 4, the program checks if `n` is less than 0.",
+      "source_span": {
+        "start": 581,
+        "end": 637
+      }
+    },
+    "8": {
+      "quote": "If `n` is negative, the code enters the conditional block and executes the assertion on line 5: `assert d > 0`.",
+      "normalized_text": "If `n` is negative, the code executes the assertion `assert d > 0` on line 5.",
+      "source_span": {
+        "start": 638,
+        "end": 749
+      }
+    },
+    "9": {
+      "quote": "Based on the calculation in line 3, `d` represents the remainder of `n` divided by 10, adjusted to be positive due to Python's floor division behavior with negative numbers.",
+      "normalized_text": "`d` represents the remainder of `n` divided by 10, adjusted to be positive due to Python's floor division behavior with negative numbers.",
+      "source_span": {
+        "start": 750,
+        "end": 923
+      }
+    },
+    "10": {
+      "quote": "For any integer `n` in the range [-12, -1], `d` will indeed be a positive integer between 1 and 9.",
+      "normalized_text": "For any integer `n` in the range [-12, -1], `d` is a positive integer between 1 and 9.",
+      "source_span": {
+        "start": 924,
+        "end": 1022
+      }
+    },
+    "11": {
+      "quote": "Therefore, the assertion will always hold true for negative inputs in this range, and the program will not crash.",
+      "normalized_text": "The assertion `assert d > 0` always holds true for negative inputs in the range [-12, -1], and the program will not crash.",
+      "source_span": {
+        "start": 1023,
+        "end": 1136
+      }
+    },
+    "12": {
+      "quote": "If `n` is non-negative (0 to 12), the `if` block is skipped entirely, and the function completes without further action or output.",
+      "normalized_text": "If `n` is non-negative (0 to 12), the `if` block is skipped, and the function completes without further action or output.",
+      "source_span": {
+        "start": 1137,
+        "end": 1267
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes an integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. On line 3, the code calculates `d` using the expression `n - 10 * (n // 10)`. In Python, the `//` operator performs floor division. For positive integers, this effectively extracts the last digit of `n` (e.g., if `n` is 12, `12 // 10` is 1, so `d` becomes `12 - 10*1 = 2`). However, for negative integers, floor division behaves differently; for example, if `n` is -12, `-12 // 10` is -2, making `d` equal to `-12 - 10*(-2) = 8`.",
+      "reason": "This is a contiguous block of factual assertions already extracted individually above. The narrative flow connecting them is meta-prose."
+    },
+    {
+      "source_quote": "The program then checks if `n` is less than 0 on line 4. If `n` is negative, the code enters the conditional block and executes the assertion on line 5: `assert d > 0`. Based on the calculation in line 3, `d` represents the remainder of `n` divided by 10, adjusted to be positive due to Python's floor division behavior with negative numbers. For any integer `n` in the range [-12, -1], `d` will indeed be a positive integer between 1 and 9. Therefore, the assertion will always hold true for negative inputs in this range, and the program will not crash. If `n` is non-negative (0 to 12), the `if` block is skipped entirely, and the function completes without further action or output.",
+      "reason": "This is a contiguous block of factual assertions already extracted individually above. The narrative flow connecting them is meta-prose."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes omit several explicit factual assertions present in the frozen walkthrough, specifically: the function name (`main`), the variable name for the calculation (`d`), the specific line numbers for the check (line 4) and assertion (line 5), the exact text of the assertion (`assert d > 0`), and the specific numerical ranges used in the analysis ([-12, -1] and [0, 12])."
+}

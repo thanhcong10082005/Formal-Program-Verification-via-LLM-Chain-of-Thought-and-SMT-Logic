@@ -1,0 +1,180 @@
+{
+  "program": "loops/p0012.py",
+  "narrative_sha256": "e09c1880eb44851cdc9fe4940c8c584db7e859d7c50943a79a5684637e0aa0de",
+  "segments": {
+    "1": {
+      "quote": "`w` starts as `_initial_w`",
+      "normalized_text": "The variable w is initialized to the value _initial_w.",
+      "source_span": {
+        "start": 57,
+        "end": 83
+      }
+    },
+    "2": {
+      "quote": "`y` as `_initial_y`",
+      "normalized_text": "The variable y is initialized to the value _initial_y.",
+      "source_span": {
+        "start": 85,
+        "end": 104
+      }
+    },
+    "3": {
+      "quote": "`bound_1` determines the loop count",
+      "normalized_text": "The variable bound_1 determines the number of iterations for the loop.",
+      "source_span": {
+        "start": 106,
+        "end": 141
+      }
+    },
+    "4": {
+      "quote": "`nd_1` controls the branch logic",
+      "normalized_text": "The variable nd_1 controls the execution of branch logic.",
+      "source_span": {
+        "start": 147,
+        "end": 179
+      }
+    },
+    "5": {
+      "quote": "Lines 6 and 7 create copies of the initial values, storing them in `x` and `z` respectively",
+      "normalized_text": "Variable x is assigned a copy of the initial value, and variable z is assigned a copy of the initial value.",
+      "source_span": {
+        "start": 181,
+        "end": 272
+      }
+    },
+    "6": {
+      "quote": "`x` and `z` respectively, which serve as reference points for the final assertion",
+      "normalized_text": "Variables x and z serve as reference points for the final assertion.",
+      "source_span": {
+        "start": 248,
+        "end": 329
+      }
+    },
+    "7": {
+      "quote": "The core logic resides in the `while` loop (lines 9–16), which iterates exactly `bound_1` times.",
+      "normalized_text": "The while loop iterates exactly bound_1 times.",
+      "source_span": {
+        "start": 332,
+        "end": 428
+      }
+    },
+    "8": {
+      "quote": "In each iteration, `step_1` increments by 1.",
+      "normalized_text": "In each iteration of the loop, step_1 is incremented by 1.",
+      "source_span": {
+        "start": 429,
+        "end": 473
+      }
+    },
+    "9": {
+      "quote": "The program then checks if `nd_1` is non-zero.",
+      "normalized_text": "The program checks if nd_1 is non-zero.",
+      "source_span": {
+        "start": 474,
+        "end": 520
+      }
+    },
+    "10": {
+      "quote": "If `nd_1` is not 0, both `w` and `x` are incremented by 1 (lines 12–13).",
+      "normalized_text": "If nd_1 is not 0, w is incremented by 1 and x is incremented by 1.",
+      "source_span": {
+        "start": 521,
+        "end": 593
+      }
+    },
+    "11": {
+      "quote": "If `nd_1` is 0, both `y` and `z` are decremented by 1 (lines 15–16).",
+      "normalized_text": "If nd_1 is 0, y is decremented by 1 and z is decremented by 1.",
+      "source_span": {
+        "start": 594,
+        "end": 662
+      }
+    },
+    "12": {
+      "quote": "`w` and `x` are always modified together in the same branch",
+      "normalized_text": "w and x are always modified together in the same branch.",
+      "source_span": {
+        "start": 672,
+        "end": 731
+      }
+    },
+    "13": {
+      "quote": "`y` and `z` are always modified together in the other branch",
+      "normalized_text": "y and z are always modified together in the other branch.",
+      "source_span": {
+        "start": 737,
+        "end": 797
+      }
+    },
+    "14": {
+      "quote": "their relative differences from the initial values remain identical throughout the loop",
+      "normalized_text": "The relative differences from the initial values for w, x, y, and z remain identical throughout the loop.",
+      "source_span": {
+        "start": 799,
+        "end": 886
+      }
+    },
+    "15": {
+      "quote": "`w` and `x` change by the same amount, and `y` and `z` change by the same amount.",
+      "normalized_text": "w and x change by the same amount, and y and z change by the same amount.",
+      "source_span": {
+        "start": 902,
+        "end": 983
+      }
+    },
+    "16": {
+      "quote": "when the loop terminates, `w` will equal `x` and `y` will equal `z`",
+      "normalized_text": "When the loop terminates, w will equal x and y will equal z.",
+      "source_span": {
+        "start": 998,
+        "end": 1065
+      }
+    },
+    "17": {
+      "quote": "satisfying the assertion on line 17",
+      "normalized_text": "The assertion on line 17 is satisfied when the loop terminates.",
+      "source_span": {
+        "start": 1067,
+        "end": 1102
+      }
+    },
+    "18": {
+      "quote": "The input range [-12, 12] ensures no integer overflow occurs in standard Python handling",
+      "normalized_text": "The input range [-12, 12] ensures no integer overflow occurs in standard Python handling.",
+      "source_span": {
+        "start": 1104,
+        "end": 1192
+      }
+    },
+    "19": {
+      "quote": "the logic holds regardless of whether `bound_1` is zero (skipping the loop) or positive.",
+      "normalized_text": "The logic holds regardless of whether bound_1 is zero or positive.",
+      "source_span": {
+        "start": 1198,
+        "end": 1286
+      }
+    },
+    "20": {
+      "quote": "`w` starts as `_initial_w`, `y` as `_initial_y`",
+      "normalized_text": "The variables `w` and `y` are initialized with specific input-derived values `_initial_w` and `_initial_y`.",
+      "source_span": {
+        "start": 57,
+        "end": 104
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program initializes four variables from its inputs",
+      "reason": "Meta-prose introduction."
+    },
+    {
+      "source_quote": "Because `w` and `x` are always modified together in the same branch, and `y` and `z` are always modified together in the other branch, their relative differences from the initial values remain identical throughout the loop.",
+      "reason": "Reasoning/argument structure connecting facts, rather than a single atomic factual assertion."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the initialization of `w` and `y` and the creation of copies in `x` and `z`, but they omit the explicit factual assertion that `x` and `z` are copies of the *initial values* of `w` and `y` (specifically linking `x` to `w`'s initial state and `z` to `y`'s initial state). The quote about `x` and `z` serving as reference points implies this but does not explicitly state the copying mechanism from the initial `w`/`y` values. Additionally, the quote about `w` starting as `_initial_w` and `y` as `_initial_y` is split in the context but combined in the claim to ensure the initialization fact is fully captured as a single assertion."
+}

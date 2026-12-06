@@ -1,0 +1,135 @@
+{
+  "program": "loops/p0006.py",
+  "narrative_sha256": "0d89a640200a1b1241c1747fea2152c9a43c999bbda0f8fc735ba8108df944e2",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs: `_initial_i`, `_initial_j`, and `_initial_k`.",
+      "normalized_text": "The function `main` accepts three integer parameters named `_initial_i`, `_initial_j`, and `_initial_k`.",
+      "source_span": {
+        "start": 0,
+        "end": 117
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning these inputs to local variables `i`, `j`, and `k` on lines 2-4.",
+      "normalized_text": "Lines 2-4 assign the input values `_initial_i`, `_initial_j`, and `_initial_k` to local variables `i`, `j`, and `k` respectively.",
+      "source_span": {
+        "start": 118,
+        "end": 204
+      }
+    },
+    "3": {
+      "quote": "On line 5, the code checks a conditional guard: `if not (_initial_i < j and _initial_k > 0)`.",
+      "normalized_text": "Line 5 evaluates the condition `not (_initial_i < j and _initial_k > 0)`.",
+      "source_span": {
+        "start": 206,
+        "end": 299
+      }
+    },
+    "4": {
+      "quote": "If this condition is true—meaning either `_initial_i` is not less than `j`, or `_initial_k` is not greater than 0—the function immediately returns on line 6, terminating execution without running the rest of the code.",
+      "normalized_text": "If `_initial_i >= j` or `_initial_k <= 0`, the function returns on line 6 and terminates.",
+      "source_span": {
+        "start": 300,
+        "end": 517
+      }
+    },
+    "5": {
+      "quote": "For the subsequent logic to execute, we must have `_initial_i < j` and `_initial_k > 0`.",
+      "normalized_text": "Execution of the code after line 6 requires `_initial_i < j` and `_initial_k > 0` to be true.",
+      "source_span": {
+        "start": 518,
+        "end": 606
+      }
+    },
+    "6": {
+      "quote": "If the guard passes, the program enters a `while` loop on line 7, which continues as long as `i < j`.",
+      "normalized_text": "If the guard condition is false, a `while` loop starting on line 7 executes as long as `i < j`.",
+      "source_span": {
+        "start": 608,
+        "end": 709
+      }
+    },
+    "7": {
+      "quote": "Inside the loop (lines 8-9), both `k` and `i` are incremented by 1 in each iteration.",
+      "normalized_text": "In each iteration of the loop, variables `k` and `i` are increased by 1.",
+      "source_span": {
+        "start": 710,
+        "end": 795
+      }
+    },
+    "8": {
+      "quote": "Since `i` starts at `_initial_i` and increases until it equals `j`, the loop runs exactly `j - _initial_i` times.",
+      "normalized_text": "The `while` loop iterates exactly `j - _initial_i` times.",
+      "source_span": {
+        "start": 796,
+        "end": 909
+      }
+    },
+    "9": {
+      "quote": "Consequently, `k` increases by the same amount.",
+      "normalized_text": "The variable `k` is incremented by `j - _initial_i` during the loop execution.",
+      "source_span": {
+        "start": 910,
+        "end": 957
+      }
+    },
+    "10": {
+      "quote": "After the loop terminates, `i` equals `j`.",
+      "normalized_text": "Upon termination of the `while` loop, the value of `i` is equal to `j`.",
+      "source_span": {
+        "start": 959,
+        "end": 1001
+      }
+    },
+    "11": {
+      "quote": "The final line (10) asserts that `k > j - i`.",
+      "normalized_text": "Line 10 contains an assertion checking if `k > j - i`.",
+      "source_span": {
+        "start": 1002,
+        "end": 1047
+      }
+    },
+    "12": {
+      "quote": "Since `i` is now equal to `j`, the expression `j - i` evaluates to 0.",
+      "normalized_text": "At line 10, the expression `j - i` evaluates to 0 because `i` equals `j`.",
+      "source_span": {
+        "start": 1048,
+        "end": 1117
+      }
+    },
+    "13": {
+      "quote": "The assertion checks if `k > 0`.",
+      "normalized_text": "The assertion on line 10 is equivalent to checking if `k > 0`.",
+      "source_span": {
+        "start": 1118,
+        "end": 1150
+      }
+    },
+    "14": {
+      "quote": "Given that `_initial_k` was required to be greater than 0 and `k` only increases, `k` will always be positive, so the assertion holds true for all valid inputs that pass the initial guard.",
+      "normalized_text": "For all inputs passing the initial guard, the assertion `k > 0` holds true because `_initial_k > 0` and `k` only increases.",
+      "source_span": {
+        "start": 1151,
+        "end": 1339
+      }
+    },
+    "15": {
+      "quote": "If the guard fails, the assertion is never reached.",
+      "normalized_text": "If the initial guard condition on line 5 is true, the assertion on line 10 is not executed.",
+      "source_span": {
+        "start": 1340,
+        "end": 1391
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory prose describing the code structure rather than a specific factual assertion about execution flow or state."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all factual assertions in the frozen walkthrough, including the function signature, variable assignments, conditional guard logic, loop behavior and iteration count, post-loop state, and the final assertion validation. No explicit factual meaning, conclusions, or failure cases are omitted from the selected quotes."
+}

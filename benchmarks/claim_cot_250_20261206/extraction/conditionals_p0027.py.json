@@ -1,0 +1,185 @@
+{
+  "program": "conditionals/p0027.py",
+  "narrative_sha256": "f0b39843671e215befa1d711b00f2a936cdbff289d28558aff72a25c946109c1",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that calculates a financial loss based on initial cost and sell prices.",
+      "normalized_text": "The program defines a function named `main` which calculates a financial loss using initial cost and sell prices.",
+      "source_span": {
+        "start": 0,
+        "end": 110
+      }
+    },
+    "2": {
+      "quote": "When called with integer inputs in the range [-12, 12], the logic proceeds as follows:",
+      "normalized_text": "The described logic applies when the program is called with integer inputs within the range [-12, 12].",
+      "source_span": {
+        "start": 111,
+        "end": 197
+      }
+    },
+    "3": {
+      "quote": "First, the input parameters `_initial_cost` and `_initial_sell` are assigned to local variables `cost` and `sell` (lines 2-3).",
+      "normalized_text": "Input parameters `_initial_cost` and `_initial_sell` are assigned to local variables `cost` and `sell` respectively at lines 2-3.",
+      "source_span": {
+        "start": 199,
+        "end": 325
+      }
+    },
+    "4": {
+      "quote": "The core logic begins at line 4, where the program checks if `cost` is greater than or equal to `sell`.",
+      "normalized_text": "At line 4, the program checks the condition `cost >= sell`.",
+      "source_span": {
+        "start": 326,
+        "end": 429
+      }
+    },
+    "5": {
+      "quote": "If this condition is true, the `loss` variable is calculated as `sell - cost` (line 5), which will be zero or negative.",
+      "normalized_text": "If `cost >= sell` is true, `loss` is calculated as `sell - cost` at line 5, resulting in a value that is zero or negative.",
+      "source_span": {
+        "start": 430,
+        "end": 549
+      }
+    },
+    "6": {
+      "quote": "If the condition is false (meaning `sell` is greater than `cost`), the `else` block at line 7 executes, setting `loss` to 0.",
+      "normalized_text": "If `cost >= sell` is false (implying `sell > cost`), the else block at line 7 executes and sets `loss` to 0.",
+      "source_span": {
+        "start": 550,
+        "end": 674
+      }
+    },
+    "7": {
+      "quote": "Finally, lines 8-9 introduce a conditional assertion.",
+      "normalized_text": "Lines 8-9 introduce a conditional assertion.",
+      "source_span": {
+        "start": 676,
+        "end": 729
+      }
+    },
+    "8": {
+      "quote": "If both `cost` and `sell` are non-negative, the program asserts that `loss` must be greater than or equal to 0.",
+      "normalized_text": "If `cost` and `sell` are both non-negative, the program asserts `loss >= 0`.",
+      "source_span": {
+        "start": 730,
+        "end": 841
+      }
+    },
+    "9": {
+      "quote": "This assertion is critical for understanding the program's behavior.",
+      "normalized_text": "The assertion is critical for understanding the program's behavior.",
+      "source_span": {
+        "start": 842,
+        "end": 910
+      }
+    },
+    "10": {
+      "quote": "If `cost` and `sell` are both positive, and `cost >= sell`, then `loss` (calculated as `sell - cost`) is indeed non-negative.",
+      "normalized_text": "If `cost` and `sell` are both positive and `cost >= sell`, then `loss` (calculated as `sell - cost`) is non-negative.",
+      "source_span": {
+        "start": 911,
+        "end": 1036
+      }
+    },
+    "11": {
+      "quote": "However, if `cost` or `sell` is negative, the assertion is skipped entirely.",
+      "normalized_text": "If `cost` or `sell` is negative, the assertion is skipped.",
+      "source_span": {
+        "start": 1037,
+        "end": 1113
+      }
+    },
+    "12": {
+      "quote": "For example, if inputs are -5 and -10, `cost` (-5) is not >= `sell` (-10), so `loss` becomes 0, and since `cost` is negative, the assertion is bypassed.",
+      "normalized_text": "For inputs -5 and -10, `cost` (-5) is not >= `sell` (-10), so `loss` becomes 0, and the assertion is bypassed because `cost` is negative.",
+      "source_span": {
+        "start": 1114,
+        "end": 1266
+      }
+    },
+    "13": {
+      "quote": "The program effectively ensures that for non-negative inputs, the calculated loss never implies a profit when the cost exceeds the sell price",
+      "normalized_text": "For non-negative inputs, the program ensures the calculated loss does not imply a profit when cost exceeds sell price.",
+      "source_span": {
+        "start": 1267,
+        "end": 1408
+      }
+    },
+    "14": {
+      "quote": "though the logic for negative inputs is less constrained due to the skipped assertion.",
+      "normalized_text": "The logic for negative inputs is less constrained because the assertion is skipped.",
+      "source_span": {
+        "start": 1410,
+        "end": 1496
+      }
+    },
+    "15": {
+      "quote": "When called with integer inputs in the range [-12, 12]",
+      "normalized_text": "The program's logic description is specifically bounded to integer inputs within the range [-12, 12].",
+      "source_span": {
+        "start": 111,
+        "end": 165
+      },
+      "added_by_coverage_audit": true
+    },
+    "16": {
+      "quote": "lines 2-3",
+      "normalized_text": "The assignment of input parameters to local variables occurs at specific lines 2 and 3.",
+      "source_span": {
+        "start": 314,
+        "end": 323
+      },
+      "added_by_coverage_audit": true
+    },
+    "17": {
+      "quote": "line 4",
+      "normalized_text": "The core conditional check comparing cost and sell begins at line 4.",
+      "source_span": {
+        "start": 351,
+        "end": 357
+      },
+      "added_by_coverage_audit": true
+    },
+    "18": {
+      "quote": "line 5",
+      "normalized_text": "The calculation of loss as sell - cost occurs at line 5.",
+      "source_span": {
+        "start": 509,
+        "end": 515
+      },
+      "added_by_coverage_audit": true
+    },
+    "19": {
+      "quote": "line 7",
+      "normalized_text": "The else block setting loss to 0 executes at line 7.",
+      "source_span": {
+        "start": 637,
+        "end": 643
+      },
+      "added_by_coverage_audit": true
+    },
+    "20": {
+      "quote": "lines 8-9",
+      "normalized_text": "The conditional assertion is introduced at lines 8 and 9.",
+      "source_span": {
+        "start": 685,
+        "end": 694
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that calculates a financial loss based on initial cost and sell prices.",
+      "reason": "Duplicate of claim 1"
+    },
+    {
+      "source_quote": "The core logic begins at line 4, where the program checks if `cost` is greater than or equal to `sell`.",
+      "reason": "Duplicate of claim 4"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level logic and flow but omit specific line number references (2-3, 4, 5, 7, 8-9) and the specific input range constraint [-12, 12] which are present in the frozen walkthrough text. These are factual assertions about the code structure and input constraints."
+}

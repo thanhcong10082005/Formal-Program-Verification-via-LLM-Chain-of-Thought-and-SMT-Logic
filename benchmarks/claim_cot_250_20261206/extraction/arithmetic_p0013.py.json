@@ -1,0 +1,98 @@
+{
+  "program": "arithmetic/p0013.py",
+  "narrative_sha256": "b93cc2416ee6f6d0d0ffb2db39abf241803931327cce8e4b7efa0d3687628d93",
+  "segments": {
+    "1": {
+      "quote": "The program begins by defining a function `main` that accepts an initial integer input, `_initial_n`, which is immediately assigned to the local variable `n` on line 2.",
+      "normalized_text": "The function `main` accepts an input `_initial_n` and assigns it to local variable `n` on line 2.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "On line 3, the code calculates the remainder of `n` divided by 2, storing this result in the variable `r`.",
+      "normalized_text": "On line 3, `r` is assigned the value of `n` modulo 2.",
+      "source_span": {
+        "start": 169,
+        "end": 275
+      }
+    },
+    "3": {
+      "quote": "This operation effectively determines the parity of the input number.",
+      "normalized_text": "Calculating `n % 2` determines the parity of `n`.",
+      "source_span": {
+        "start": 276,
+        "end": 345
+      }
+    },
+    "4": {
+      "quote": "Line 4 contains an assertion that checks whether `r` is equal to either 0 or 1.",
+      "normalized_text": "Line 4 contains an assertion checking if `r` equals 0 or 1.",
+      "source_span": {
+        "start": 347,
+        "end": 426
+      }
+    },
+    "5": {
+      "quote": "For any integer input within the specified range of [-12, 12], this condition will always hold true because the modulo operator `%` in Python returns a remainder between 0 and `abs(divisor) - 1`.",
+      "normalized_text": "For integer inputs in [-12, 12], the assertion `r == 0 or r == 1` always holds true because Python's `%` operator returns a remainder in [0, abs(divisor)-1].",
+      "source_span": {
+        "start": 427,
+        "end": 622
+      }
+    },
+    "6": {
+      "quote": "Specifically, if `n` is even, `r` becomes 0; if `n` is odd, `r` becomes 1.",
+      "normalized_text": "If `n` is even, `r` is 0; if `n` is odd, `r` is 1.",
+      "source_span": {
+        "start": 623,
+        "end": 697
+      }
+    },
+    "7": {
+      "quote": "Since the input is guaranteed to be an integer, the assertion will never fail for valid integer inputs, and the program will proceed without raising an `AssertionError`.",
+      "normalized_text": "For valid integer inputs, the assertion never fails and no `AssertionError` is raised.",
+      "source_span": {
+        "start": 698,
+        "end": 867
+      }
+    },
+    "8": {
+      "quote": "Although the provided code snippet ends at line 4, the logic so far serves as a validation step.",
+      "normalized_text": "The code snippet ends at line 4, and the logic serves as a validation step.",
+      "source_span": {
+        "start": 869,
+        "end": 965
+      }
+    },
+    "9": {
+      "quote": "It confirms that the input behaves as a standard integer regarding modulo arithmetic.",
+      "normalized_text": "The logic confirms the input behaves as a standard integer regarding modulo arithmetic.",
+      "source_span": {
+        "start": 966,
+        "end": 1051
+      }
+    },
+    "10": {
+      "quote": "If the input were somehow not an integer or if the language behavior differed, this check would catch it.",
+      "normalized_text": "If the input is not an integer or language behavior differs, the check would catch it.",
+      "source_span": {
+        "start": 1052,
+        "end": 1157
+      }
+    },
+    "11": {
+      "quote": "In the context of the given range, every integer from -12 to 12 will pass this check smoothly, with `r` taking on only the values 0 or 1 depending on the evenness or oddness of `n`.",
+      "normalized_text": "Every integer from -12 to 12 passes the check, with `r` taking only values 0 or 1 based on `n`'s evenness or oddness.",
+      "source_span": {
+        "start": 1158,
+        "end": 1339
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignments, modulo operation, parity determination, assertion logic, range validity, and the behavior of the code within the specified constraints. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted from the selected quotes."
+}

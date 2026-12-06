@@ -1,0 +1,107 @@
+{
+  "program": "loops/p0021.py",
+  "narrative_sha256": "46a18e12dd9a955270d766fc5eb2f494d665b3e66be5b7f972984a95e584845d",
+  "segments": {
+    "1": {
+      "quote": "This program initializes three variables, `y`, `x`, and `bound_1`, from the input arguments.",
+      "normalized_text": "The program initializes three variables y, x, and bound_1 from input arguments.",
+      "source_span": {
+        "start": 0,
+        "end": 92
+      }
+    },
+    "2": {
+      "quote": "Immediately after initialization, it checks a condition on line 5: `if not (_initial_y > 0 or _initial_x > 0)`.",
+      "normalized_text": "The program checks a condition on line 5: if not (_initial_y > 0 or _initial_x > 0).",
+      "source_span": {
+        "start": 93,
+        "end": 204
+      }
+    },
+    "3": {
+      "quote": "This condition evaluates to true if both `_initial_y` and `_initial_x` are less than or equal to zero.",
+      "normalized_text": "The condition on line 5 evaluates to true if both _initial_y and _initial_x are <= 0.",
+      "source_span": {
+        "start": 205,
+        "end": 307
+      }
+    },
+    "4": {
+      "quote": "If this is the case, the function returns immediately without executing the loop, ensuring that the final assertion is never reached in this specific scenario.",
+      "normalized_text": "If the condition on line 5 is true, the function returns immediately without executing the loop, and the final assertion is never reached.",
+      "source_span": {
+        "start": 308,
+        "end": 467
+      }
+    },
+    "5": {
+      "quote": "If the initial values include at least one positive number, the program proceeds to line 7, setting `step_1` to 0.",
+      "normalized_text": "If at least one of the initial values is positive, the program proceeds to line 7 and sets step_1 to 0.",
+      "source_span": {
+        "start": 469,
+        "end": 583
+      }
+    },
+    "6": {
+      "quote": "It then enters a `while` loop on line 8 that runs as long as `step_1` is less than `bound_1`.",
+      "normalized_text": "The program enters a while loop on line 8 that runs while step_1 < bound_1.",
+      "source_span": {
+        "start": 584,
+        "end": 677
+      }
+    },
+    "7": {
+      "quote": "Inside the loop, `step_1` is incremented by 1 on line 9.",
+      "normalized_text": "Inside the loop, step_1 is incremented by 1 on line 9.",
+      "source_span": {
+        "start": 678,
+        "end": 734
+      }
+    },
+    "8": {
+      "quote": "The core logic depends on the value of `x`: if `x` is positive, it is incremented on line 11; otherwise, `y` is incremented on line 13.",
+      "normalized_text": "Inside the loop, if x is positive, x is incremented on line 11; otherwise, y is incremented on line 13.",
+      "source_span": {
+        "start": 735,
+        "end": 870
+      }
+    },
+    "9": {
+      "quote": "Given the input range of [-12, 12], if the loop executes, `x` and `y` will only increase.",
+      "normalized_text": "Given the input range of [-12, 12], if the loop executes, x and y will only increase.",
+      "source_span": {
+        "start": 872,
+        "end": 961
+      }
+    },
+    "10": {
+      "quote": "Since the loop only starts if at least one of the initial values is positive, and the loop body only adds to these values, `x` or `y` (or both) will remain positive throughout the execution.",
+      "normalized_text": "Since the loop only starts if at least one initial value is positive, and the loop body only adds to these values, x or y (or both) will remain positive throughout the execution.",
+      "source_span": {
+        "start": 962,
+        "end": 1152
+      }
+    },
+    "11": {
+      "quote": "Consequently, the `assert` statement on line 14, which checks if `x > 0 or y > 0`, will always hold true provided the function did not return early.",
+      "normalized_text": "The assert statement on line 14, which checks if x > 0 or y > 0, will always hold true provided the function did not return early.",
+      "source_span": {
+        "start": 1153,
+        "end": 1301
+      }
+    },
+    "12": {
+      "quote": "The loop effectively distributes increments between `x` and `y` based on `x`'s current state, but since `x` only grows when positive, the invariant that at least one variable is positive is maintained.",
+      "normalized_text": "The loop distributes increments between x and y based on x's current state, and since x only grows when positive, the invariant that at least one variable is positive is maintained.",
+      "source_span": {
+        "start": 1302,
+        "end": 1503
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the control flow, loop mechanics, and the final assertion logic. However, they omit specific factual details present in the walkthrough: 1) The explicit initialization of `step_1` to 0 (covered in the text but the quote only mentions proceeding to line 7); 2) The specific input range constraint [-12, 12] which contextualizes the 'only increase' claim; 3) The direct mapping of variables to input arguments. These are hard-to-formalize facts or specific initial conditions omitted from the exact contiguous substrings selected."
+}

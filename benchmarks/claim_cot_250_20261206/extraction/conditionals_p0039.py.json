@@ -1,0 +1,127 @@
+{
+  "program": "conditionals/p0039.py",
+  "narrative_sha256": "e988c3a9414a999cf4bee78c38f545dc4352981e23d36e897800b3caa57b3983",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_cap`, which are assigned to local variables `x` and `cap` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_x` and `_initial_cap`, assigned to local variables `x` and `cap` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 172
+      }
+    },
+    "2": {
+      "quote": "The logic then branches based on the comparison between `x` and `cap` on line 4.",
+      "normalized_text": "The logic branches based on the comparison between `x` and `cap` on line 4.",
+      "source_span": {
+        "start": 173,
+        "end": 253
+      }
+    },
+    "3": {
+      "quote": "If `x` is strictly less than `cap`, the code executes line 5, setting `nx` to `x + 2`.",
+      "normalized_text": "If `x` is strictly less than `cap`, line 5 executes, setting `nx` to `x + 2`.",
+      "source_span": {
+        "start": 254,
+        "end": 340
+      }
+    },
+    "4": {
+      "quote": "Otherwise, if `x` is greater than or equal to `cap`, line 7 executes, setting `nx` equal to `cap`.",
+      "normalized_text": "If `x` is greater than or equal to `cap`, line 7 executes, setting `nx` equal to `cap`.",
+      "source_span": {
+        "start": 341,
+        "end": 439
+      }
+    },
+    "5": {
+      "quote": "Following this, line 8 checks if `x` is less than or equal to `cap`.",
+      "normalized_text": "Line 8 checks if `x` is less than or equal to `cap`.",
+      "source_span": {
+        "start": 441,
+        "end": 509
+      }
+    },
+    "6": {
+      "quote": "If this condition holds, the assertion on line 9 verifies that `nx` is less than or equal to `cap`.",
+      "normalized_text": "If `x <= cap`, the assertion on line 9 verifies that `nx <= cap`.",
+      "source_span": {
+        "start": 510,
+        "end": 609
+      }
+    },
+    "7": {
+      "quote": "For inputs in the range [-12, 12], let's trace the values.",
+      "normalized_text": "The trace considers inputs in the range [-12, 12].",
+      "source_span": {
+        "start": 610,
+        "end": 668
+      }
+    },
+    "8": {
+      "quote": "If `x < cap`, then `nx = x + 2`.",
+      "normalized_text": "If `x < cap`, then `nx = x + 2`.",
+      "source_span": {
+        "start": 669,
+        "end": 701
+      }
+    },
+    "9": {
+      "quote": "Since `x` and `cap` are integers, if `x` is at most `cap - 1`, then `nx` is at most `cap + 1`.",
+      "normalized_text": "Since `x` and `cap` are integers, if `x` is at most `cap - 1`, then `nx` is at most `cap + 1`.",
+      "source_span": {
+        "start": 702,
+        "end": 796
+      }
+    },
+    "10": {
+      "quote": "However, the assertion `nx <= cap` only runs if `x <= cap`.",
+      "normalized_text": "The assertion `nx <= cap` only runs if `x <= cap`.",
+      "source_span": {
+        "start": 797,
+        "end": 856
+      }
+    },
+    "11": {
+      "quote": "If `x < cap`, the assertion checks if `x + 2 <= cap`.",
+      "normalized_text": "If `x < cap`, the assertion checks if `x + 2 <= cap`.",
+      "source_span": {
+        "start": 857,
+        "end": 910
+      }
+    },
+    "12": {
+      "quote": "This will fail (raising an AssertionError) if `x` is exactly `cap - 1`, because `nx` becomes `cap + 1`, which is greater than `cap`.",
+      "normalized_text": "The assertion fails (raises AssertionError) if `x` is exactly `cap - 1`, because `nx` becomes `cap + 1`, which is greater than `cap`.",
+      "source_span": {
+        "start": 911,
+        "end": 1043
+      }
+    },
+    "13": {
+      "quote": "If `x >= cap`, then `nx = cap`, and since `x <= cap` implies `x == cap` in this branch, the assertion checks `cap <= cap`, which is always true.",
+      "normalized_text": "If `x >= cap`, then `nx = cap`; since `x <= cap` implies `x == cap` in this branch, the assertion checks `cap <= cap`, which is always true.",
+      "source_span": {
+        "start": 1044,
+        "end": 1188
+      }
+    },
+    "14": {
+      "quote": "Thus, the program crashes for cases where `x = cap - 1` within the valid input range.",
+      "normalized_text": "The program crashes for cases where `x = cap - 1` within the valid input range.",
+      "source_span": {
+        "start": 1189,
+        "end": 1274
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_cap`, which are assigned to local variables `x` and `cap` on lines 2 and 3. The logic then branches based on the comparison between `x` and `cap` on line 4. If `x` is strictly less than `cap`, the code executes line 5, setting `nx` to `x + 2`. Otherwise, if `x` is greater than or equal to `cap`, line 7 executes, setting `nx` equal to `cap`.",
+      "reason": "This is a contiguous block of factual assertions already extracted individually above; listed here as non-claim to avoid duplication of the full block while retaining the instruction to split independent assertions."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the majority of the factual assertions, including variable assignments, branching logic, the assertion condition, and the specific failure case. However, the quote list omits the explicit statement that the function is named `main` (covered in the first quote's context but the quote itself focuses on inputs/variables) and the specific line numbers for the branches (line 4, 5, 7, 8, 9) are mentioned in the text but the quotes only partially capture the line number references (e.g., 'line 4', 'line 5', 'line 7', 'line 8', 'line 9' are in the text, but the quotes pick up 'line 5', 'line 7', 'line 8', 'line 9' implicitly or explicitly). More importantly, the quote list misses the explicit conclusion that the program 'crashes' or 'raises an AssertionError' as a direct consequence, although it is implied in 'This will fail'. The most significant omission is the explicit mention of the function name `main` in the quotes, which is a key factual assertion in the first sentence. Also, the quote 'The logic then branches based on the comparison between `x` and `cap` on line 4.' does not specify the direction of the comparison (less than) which is crucial for the logic flow, though it is covered in the next quote. The coverage is high but not complete regarding the function definition and the specific line number references for all branches."
+}

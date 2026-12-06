@@ -1,0 +1,131 @@
+{
+  "program": "arithmetic/p0021.py",
+  "narrative_sha256": "528275cec635db55246def9cd03fc85b9ee0b5a82373a0ff769b76e2cb6c8b4a",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer input `_initial_side`.",
+      "normalized_text": "The program defines a function named `main` which accepts an integer parameter `_initial_side`.",
+      "source_span": {
+        "start": 0,
+        "end": 83
+      }
+    },
+    "2": {
+      "quote": "Inside the function, the input is assigned to the variable `side` on line 2.",
+      "normalized_text": "On line 2, the input `_initial_side` is assigned to the variable `side`.",
+      "source_span": {
+        "start": 84,
+        "end": 160
+      }
+    },
+    "3": {
+      "quote": "On line 3, the program calculates `perimeter` by multiplying `side` by 5.",
+      "normalized_text": "On line 3, the variable `perimeter` is calculated as `side` multiplied by 5.",
+      "source_span": {
+        "start": 161,
+        "end": 234
+      }
+    },
+    "4": {
+      "quote": "Finally, line 4 contains an assertion that checks if `perimeter` is strictly greater than `side`.",
+      "normalized_text": "On line 4, an assertion checks the condition `perimeter > side`.",
+      "source_span": {
+        "start": 235,
+        "end": 332
+      }
+    },
+    "5": {
+      "quote": "For integer inputs in the range [-12, 12], the behavior depends on the value of `side`.",
+      "normalized_text": "The behavior of the program for integer inputs in the range [-12, 12] is dependent on the value of `side`.",
+      "source_span": {
+        "start": 334,
+        "end": 421
+      }
+    },
+    "6": {
+      "quote": "If `side` is positive (1 to 12), `perimeter` will be 5 times that value, which is always greater than `side` itself",
+      "normalized_text": "If `side` is in the range 1 to 12, `perimeter` equals 5 * `side`, and `perimeter` is strictly greater than `side`.",
+      "source_span": {
+        "start": 422,
+        "end": 537
+      }
+    },
+    "7": {
+      "quote": "The assertion passes, and the function completes successfully.",
+      "normalized_text": "For positive `side` (1 to 12), the assertion passes and the function completes without error.",
+      "source_span": {
+        "start": 604,
+        "end": 666
+      }
+    },
+    "8": {
+      "quote": "If `side` is 0, `perimeter` becomes 0.",
+      "normalized_text": "If `side` is 0, `perimeter` is calculated as 0.",
+      "source_span": {
+        "start": 668,
+        "end": 706
+      }
+    },
+    "9": {
+      "quote": "The assertion `0 > 0` evaluates to False, causing an `AssertionError` to be raised.",
+      "normalized_text": "If `side` is 0, the assertion `0 > 0` evaluates to False, raising an `AssertionError`.",
+      "source_span": {
+        "start": 707,
+        "end": 790
+      }
+    },
+    "10": {
+      "quote": "If `side` is negative (from -12 to -1), `perimeter` will be a negative number five times smaller than `side` (e.g., if `side` is -2, `perimeter` is -10).",
+      "normalized_text": "If `side` is in the range -12 to -1, `perimeter` is calculated as 5 * `side` (e.g., if `side` is -2, `perimeter` is -10).",
+      "source_span": {
+        "start": 791,
+        "end": 944
+      }
+    },
+    "11": {
+      "quote": "Since -10 is not greater than -2, the assertion `perimeter > side` fails, also triggering an `AssertionError`.",
+      "normalized_text": "For negative `side`, the condition `perimeter > side` is false, triggering an `AssertionError`.",
+      "source_span": {
+        "start": 945,
+        "end": 1055
+      }
+    },
+    "12": {
+      "quote": "Therefore, the code only executes without error for positive integer inputs.",
+      "normalized_text": "The code executes without error only for positive integer inputs.",
+      "source_span": {
+        "start": 1057,
+        "end": 1133
+      }
+    },
+    "13": {
+      "quote": "For zero or negative inputs, the program terminates abruptly due to the failed assertion.",
+      "normalized_text": "For zero or negative inputs, the program terminates abruptly due to a failed assertion.",
+      "source_span": {
+        "start": 1134,
+        "end": 1223
+      }
+    },
+    "14": {
+      "quote": "There are no loops or complex branches; the flow is linear until the assertion check determines success or failure.",
+      "normalized_text": "The program flow is linear with no loops or complex branches, ending at the assertion check.",
+      "source_span": {
+        "start": 1224,
+        "end": 1339
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "e.g., if `side` is 2, `perimeter` is 10, and 10 > 2 holds true",
+      "reason": "Example illustration supporting a factual claim, not an independent assertion of program structure or logic."
+    },
+    {
+      "source_quote": "e.g., if `side` is -2, `perimeter` is -10",
+      "reason": "Example illustration supporting a factual claim, not an independent assertion of program structure or logic."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general logic and outcomes but omit the specific line numbers (2, 3, and 4) associated with the assignment, calculation, and assertion steps, which are explicitly stated in the full walkthrough text. These line numbers are factual assertions about the code structure."
+}

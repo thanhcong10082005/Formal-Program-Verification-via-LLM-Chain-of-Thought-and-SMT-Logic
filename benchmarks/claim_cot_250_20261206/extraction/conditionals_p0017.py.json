@@ -1,0 +1,131 @@
+{
+  "program": "conditionals/p0017.py",
+  "narrative_sha256": "c71d2c229bf3378dea50d50c56f7ee729d4297cd22826259c521532eb282645d",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer arguments: `_initial_x`, `_initial_lo`, and `_initial_hi`.",
+      "normalized_text": "The function `main` accepts three integer arguments named `_initial_x`, `_initial_lo`, and `_initial_hi`.",
+      "source_span": {
+        "start": 0,
+        "end": 122
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning these inputs to local variables `x`, `lo`, and `hi` on lines 2 through 4.",
+      "normalized_text": "Inputs `_initial_x`, `_initial_lo`, and `_initial_hi` are assigned to local variables `x`, `lo`, and `hi` respectively on lines 2-4.",
+      "source_span": {
+        "start": 123,
+        "end": 219
+      }
+    },
+    "3": {
+      "quote": "The core logic starts at line 5, where it checks if `x` is less than `lo`.",
+      "normalized_text": "Line 5 checks the condition `x < lo`.",
+      "source_span": {
+        "start": 220,
+        "end": 294
+      }
+    },
+    "4": {
+      "quote": "If this condition is true, the variable `r` is set to `lo` (line 6).",
+      "normalized_text": "If `x < lo` is true, `r` is assigned the value `lo` on line 6.",
+      "source_span": {
+        "start": 295,
+        "end": 363
+      }
+    },
+    "5": {
+      "quote": "If not, it checks if `x` is greater than `hi` on line 7; if true, `r` is set to `hi` (line 8).",
+      "normalized_text": "If `x < lo` is false, line 7 checks if `x > hi`; if true, `r` is assigned `hi` on line 8.",
+      "source_span": {
+        "start": 364,
+        "end": 458
+      }
+    },
+    "6": {
+      "quote": "Otherwise, meaning `x` is within the range `[lo, hi]`, `r` is assigned the value of `x` (line 10).",
+      "normalized_text": "If `x < lo` is false and `x > hi` is false, `r` is assigned `x` on line 10.",
+      "source_span": {
+        "start": 459,
+        "end": 557
+      }
+    },
+    "7": {
+      "quote": "This structure effectively clamps `x` to the bounds defined by `lo` and `hi`.",
+      "normalized_text": "The logic in lines 5-10 clamps `x` to the range `[lo, hi]`.",
+      "source_span": {
+        "start": 558,
+        "end": 635
+      }
+    },
+    "8": {
+      "quote": "Following this conditional block, line 11 checks if `lo` is less than or equal to `hi`.",
+      "normalized_text": "Line 11 checks the condition `lo <= hi`.",
+      "source_span": {
+        "start": 637,
+        "end": 724
+      }
+    },
+    "9": {
+      "quote": "If this inequality holds, the assertion on line 12 verifies that `r` lies within the inclusive range `[lo, hi]`.",
+      "normalized_text": "If `lo <= hi` is true, line 12 asserts that `r` is in `[lo, hi]`.",
+      "source_span": {
+        "start": 725,
+        "end": 837
+      }
+    },
+    "10": {
+      "quote": "For inputs in the range `[-12, 12]`, the behavior depends on the relationship between `lo` and `hi`.",
+      "normalized_text": "For inputs in `[-12, 12]`, behavior depends on whether `lo <= hi` or `lo > hi`.",
+      "source_span": {
+        "start": 838,
+        "end": 938
+      }
+    },
+    "11": {
+      "quote": "If `lo > hi`, the assertion is skipped entirely because the condition on line 11 fails.",
+      "normalized_text": "If `lo > hi`, the condition on line 11 fails, and the assertion on line 12 is skipped.",
+      "source_span": {
+        "start": 939,
+        "end": 1026
+      }
+    },
+    "12": {
+      "quote": "However, if `lo <= hi`, the assertion must hold.",
+      "normalized_text": "If `lo <= hi`, the assertion on line 12 must hold.",
+      "source_span": {
+        "start": 1027,
+        "end": 1075
+      }
+    },
+    "13": {
+      "quote": "Given the logic in lines 5-10, `r` is always forced into the interval defined by `lo` and `hi` (or equals `x` if it's already inside), so the assertion will successfully pass whenever `lo <= hi`.",
+      "normalized_text": "Given lines 5-10, `r` is always in `[lo, hi]` when `lo <= hi`, so the assertion passes.",
+      "source_span": {
+        "start": 1076,
+        "end": 1271
+      }
+    },
+    "14": {
+      "quote": "The code essentially implements a clamping mechanism with a safety check for valid ranges.",
+      "normalized_text": "The code implements a clamping mechanism with a safety check for valid ranges.",
+      "source_span": {
+        "start": 1272,
+        "end": 1362
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes three integer arguments: `_initial_x`, `_initial_lo`, and `_initial_hi`. It begins by assigning these inputs to local variables `x`, `lo`, and `hi` on lines 2 through 4. The core logic starts at line 5, where it checks if `x` is less than `lo`. If this condition is true, the variable `r` is set to `lo` (line 6). If not, it checks if `x` is greater than `hi` on line 7; if true, `r` is set to `hi` (line 8). Otherwise, meaning `x` is within the range `[lo, hi]`, `r` is assigned the value of `x` (line 10). This structure effectively clamps `x` to the bounds defined by `lo` and `hi`.",
+      "reason": "This is a contiguous narrative block where every sentence contains a factual assertion extracted above. No purely meta/prose text exists in this substring without factual content."
+    },
+    {
+      "source_quote": "Following this conditional block, line 11 checks if `lo` is less than or equal to `hi`. If this inequality holds, the assertion on line 12 verifies that `r` lies within the inclusive range `[lo, hi]`. For inputs in the range `[-12, 12]`, the behavior depends on the relationship between `lo` and `hi`. If `lo > hi`, the assertion is skipped entirely because the condition on line 11 fails. However, if `lo <= hi`, the assertion must hold. Given the logic in lines 5-10, `r` is always forced into the interval defined by `lo` and `hi` (or equals `x` if it's already inside), so the assertion will successfully pass whenever `lo <= hi`. The code essentially implements a clamping mechanism with a safety check for valid ranges.",
+      "reason": "This is a contiguous narrative block where every sentence contains a factual assertion extracted above. No purely meta/prose text exists in this substring without factual content."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the majority of the factual assertions in the walkthrough, including the function signature, variable assignments, conditional logic structure, clamping behavior, and the assertion condition. However, the quote 'This program defines a function `main` that takes three integer arguments...' does not explicitly state that these are the *only* arguments or that they are *integer* types in the quote itself (though implied by context, the text says 'integer arguments'). More importantly, the walkthrough mentions 'lines 2 through 4' for assignments, but the quotes separate this into a general statement. The most significant omission in terms of 'hard-to-formalize' or specific structural facts is the explicit mapping of which input goes to which variable ( `_initial_x` to `x`, etc.) which is stated in the text but the quote only says 'assigning these inputs to local variables `x`, `lo`, and `hi`' without explicitly linking `_initial_x` to `x` in the quoted substring, although it is heavily implied. Also, the specific line numbers for the assignment (2, 3, 4) are mentioned in the text but the quote says 'lines 2 through 4'. The coverage is quite high, but the explicit mapping of parameter names to local variable names is a factual detail present in the text that is slightly abstracted in the quotes. Additionally, the conclusion that the code 'essentially implements a clamping mechanism' is a high-level summary, while the step-by-step logic is well-covered. No major factual assertions are completely omitted, but the precise parameter-to-variable mapping is a detail that could be considered 'omitted' from the *exact* contiguous substring if strictness is applied to the quote 'assigning these inputs...'. However, given the instruction to not add duplicate meanings, and the quotes are very comprehensive, the additional claims are minor refinements."
+}

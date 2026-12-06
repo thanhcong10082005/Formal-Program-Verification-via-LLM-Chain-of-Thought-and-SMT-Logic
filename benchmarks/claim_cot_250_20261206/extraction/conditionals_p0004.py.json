@@ -1,0 +1,82 @@
+{
+  "program": "conditionals/p0004.py",
+  "narrative_sha256": "7ecd79db894bfed4a6f00aa737a21231bddc6612eadfd8b935999b3afddd5d30",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_a` and `_initial_b`, assigned to local variables `a` and `b` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The core logic begins at line 4, where the program checks if `a` is equal to `b`.",
+      "normalized_text": "At line 4, the program checks if `a` is equal to `b`.",
+      "source_span": {
+        "start": 169,
+        "end": 250
+      }
+    },
+    "3": {
+      "quote": "If they are equal, the variable `eq` is set to 1 on line 5; otherwise, `eq` is set to 0 on line 7.",
+      "normalized_text": "If `a` equals `b`, `eq` is set to 1 on line 5; otherwise, `eq` is set to 0 on line 7.",
+      "source_span": {
+        "start": 251,
+        "end": 349
+      }
+    },
+    "4": {
+      "quote": "This creates a binary flag indicating equality.",
+      "normalized_text": "The variable `eq` acts as a binary flag indicating equality.",
+      "source_span": {
+        "start": 350,
+        "end": 397
+      }
+    },
+    "5": {
+      "quote": "Finally, line 8 contains an assertion that verifies the consistency of this flag.",
+      "normalized_text": "Line 8 contains an assertion verifying the consistency of the `eq` flag.",
+      "source_span": {
+        "start": 399,
+        "end": 480
+      }
+    },
+    "6": {
+      "quote": "It checks that either `eq` is 1 and `a` equals `b`, or `eq` is 0 and `a` does not equal `b`.",
+      "normalized_text": "The assertion checks that (`eq` is 1 and `a` equals `b`) or (`eq` is 0 and `a` does not equal `b`).",
+      "source_span": {
+        "start": 481,
+        "end": 573
+      }
+    },
+    "7": {
+      "quote": "Since the logic on lines 4–7 strictly determines `eq` based on the comparison of `a` and `b`, this assertion will always hold true for any integer inputs, including those in the range [-12, 12].",
+      "normalized_text": "The assertion always holds true for any integer inputs, including those in the range [-12, 12], because lines 4–7 strictly determine `eq` based on the comparison of `a` and `b`.",
+      "source_span": {
+        "start": 574,
+        "end": 768
+      }
+    },
+    "8": {
+      "quote": "There are no loops or complex branches that could lead to unreachable code or inconsistent states; the flow is linear and deterministic.",
+      "normalized_text": "The program flow is linear and deterministic with no loops or complex branches leading to unreachable code or inconsistent states.",
+      "source_span": {
+        "start": 769,
+        "end": 905
+      }
+    },
+    "9": {
+      "quote": "The assertion essentially acts as a self-check to ensure the `eq` variable correctly reflects the relationship between `a` and `b`.",
+      "normalized_text": "The assertion acts as a self-check to ensure `eq` correctly reflects the relationship between `a` and `b`.",
+      "source_span": {
+        "start": 906,
+        "end": 1037
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all factual assertions in the frozen walkthrough, including the function definition, variable assignments, conditional logic, assertion details, the conclusion that the assertion always holds, the absence of loops/complex branches, and the purpose of the assertion. No explicit factual meaning, conclusions, or specific details (such as the input range [-12, 12] or the linear/deterministic flow) are omitted from the selected quotes."
+}

@@ -1,0 +1,140 @@
+{
+  "program": "loops/p0030.py",
+  "narrative_sha256": "2e979d7f0013f4c85cd33d78f3ce9c9d14c96c16e01e87299690785d3a9294ac",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer `_initial_N` and assigns it to `N`.",
+      "normalized_text": "The program defines a function `main` taking an integer `_initial_N` which is assigned to `N`.",
+      "source_span": {
+        "start": 0,
+        "end": 96
+      }
+    },
+    "2": {
+      "quote": "It initializes a counter `x` to 0.",
+      "normalized_text": "The counter `x` is initialized to 0.",
+      "source_span": {
+        "start": 97,
+        "end": 131
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in a `while` loop (line 4) that continues executing as long as `x` is strictly less than `N`.",
+      "normalized_text": "A `while` loop at line 4 executes as long as `x < N`.",
+      "source_span": {
+        "start": 132,
+        "end": 248
+      }
+    },
+    "4": {
+      "quote": "Inside the loop, `x` is incremented by 2 in each iteration (line 5).",
+      "normalized_text": "Inside the loop, `x` is incremented by 2 in each iteration.",
+      "source_span": {
+        "start": 249,
+        "end": 317
+      }
+    },
+    "5": {
+      "quote": "For inputs in the range [-12, 12], the behavior depends on the sign of `N`.",
+      "normalized_text": "For inputs in the range [-12, 12], behavior depends on the sign of `N`.",
+      "source_span": {
+        "start": 319,
+        "end": 394
+      }
+    },
+    "6": {
+      "quote": "If `N` is negative or zero, the condition `x < N` (0 < N) is initially false.",
+      "normalized_text": "If `N` is negative or zero, the condition `x < N` is initially false.",
+      "source_span": {
+        "start": 395,
+        "end": 472
+      }
+    },
+    "7": {
+      "quote": "Consequently, the loop body never executes, and `x` remains 0.",
+      "normalized_text": "If `N` is negative or zero, the loop body never executes and `x` remains 0.",
+      "source_span": {
+        "start": 473,
+        "end": 535
+      }
+    },
+    "8": {
+      "quote": "If `N` is positive, the loop runs, adding 2 to `x` repeatedly until `x` is no longer less than `N`.",
+      "normalized_text": "If `N` is positive, the loop runs, adding 2 to `x` repeatedly until `x` is no longer less than `N`.",
+      "source_span": {
+        "start": 536,
+        "end": 635
+      }
+    },
+    "9": {
+      "quote": "Since `x` starts at 0 and increases by 2, it always remains an even number.",
+      "normalized_text": "Since `x` starts at 0 and increases by 2, it always remains an even number.",
+      "source_span": {
+        "start": 636,
+        "end": 711
+      }
+    },
+    "10": {
+      "quote": "Finally, the program reaches an assertion (line 6): `assert not x % 2 != 0`.",
+      "normalized_text": "The program reaches an assertion at line 6: `assert not x % 2 != 0`.",
+      "source_span": {
+        "start": 713,
+        "end": 789
+      }
+    },
+    "11": {
+      "quote": "This expression checks if `x` is even.",
+      "normalized_text": "The expression `not x % 2 != 0` checks if `x` is even.",
+      "source_span": {
+        "start": 790,
+        "end": 828
+      }
+    },
+    "12": {
+      "quote": "The term `x % 2 != 0` evaluates to `True` if `x` is odd.",
+      "normalized_text": "The term `x % 2 != 0` evaluates to `True` if `x` is odd.",
+      "source_span": {
+        "start": 829,
+        "end": 885
+      }
+    },
+    "13": {
+      "quote": "The `not` operator inverts this, so the assertion passes if `x` is even.",
+      "normalized_text": "The `not` operator inverts the result, so the assertion passes if `x` is even.",
+      "source_span": {
+        "start": 886,
+        "end": 958
+      }
+    },
+    "14": {
+      "quote": "Since `x` is initialized to 0 and only incremented by 2, it is guaranteed to be even regardless of whether the loop ran or not.",
+      "normalized_text": "`x` is guaranteed to be even regardless of whether the loop ran or not.",
+      "source_span": {
+        "start": 959,
+        "end": 1086
+      }
+    },
+    "15": {
+      "quote": "Therefore, for all integer inputs in the specified range, the assertion will hold true, and the program will complete without error.",
+      "normalized_text": "For all integer inputs in the specified range, the assertion will hold true and the program will complete without error.",
+      "source_span": {
+        "start": 1087,
+        "end": 1219
+      }
+    },
+    "16": {
+      "quote": "The core logic resides in a `while` loop (line 4)",
+      "normalized_text": "The while loop is located at line 4.",
+      "source_span": {
+        "start": 132,
+        "end": 181
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes omit the specific line numbers (4, 5, and 6) associated with the loop, the increment operation, and the assertion, which are explicitly stated in the frozen walkthrough text. These are hard-to-formalize factual details regarding the code structure."
+}

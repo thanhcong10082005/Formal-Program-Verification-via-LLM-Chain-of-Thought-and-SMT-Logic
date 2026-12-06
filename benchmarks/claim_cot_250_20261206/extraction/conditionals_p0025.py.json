@@ -1,0 +1,147 @@
+{
+  "program": "conditionals/p0025.py",
+  "narrative_sha256": "52deb6e471dec9b45e8c68883c4080a3ca6bb13dbf16b3d88fa897a267d5bca8",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, and determines the minimum value among them.",
+      "normalized_text": "The program defines a function `main` taking three integer inputs `_initial_a`, `_initial_b`, `_initial_c` to determine the minimum value.",
+      "source_span": {
+        "start": 0,
+        "end": 162
+      }
+    },
+    "2": {
+      "quote": "The function begins by assigning these inputs to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "normalized_text": "Inputs are assigned to local variables `a`, `b`, `c` on lines 2-4.",
+      "source_span": {
+        "start": 163,
+        "end": 267
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in the conditional structure spanning lines 5 to 10.",
+      "normalized_text": "The core logic is in the conditional structure on lines 5-10.",
+      "source_span": {
+        "start": 269,
+        "end": 344
+      }
+    },
+    "4": {
+      "quote": "On line 5, the code checks if `a` is strictly less than both `b` and `c`.",
+      "normalized_text": "Line 5 checks if `a < b` and `a < c`.",
+      "source_span": {
+        "start": 345,
+        "end": 418
+      }
+    },
+    "5": {
+      "quote": "If this condition holds, line 6 executes, setting `m` to `a`.",
+      "normalized_text": "If `a < b` and `a < c`, line 6 sets `m = a`.",
+      "source_span": {
+        "start": 419,
+        "end": 480
+      }
+    },
+    "6": {
+      "quote": "If the first condition fails, the program evaluates the `elif` statement on line 7, checking if `b` is strictly less than both `a` and `c`.",
+      "normalized_text": "If the line 5 condition fails, line 7 checks if `b < a` and `b < c`.",
+      "source_span": {
+        "start": 481,
+        "end": 620
+      }
+    },
+    "7": {
+      "quote": "If true, line 8 executes, assigning `m` to `b`.",
+      "normalized_text": "If `b < a` and `b < c`, line 8 sets `m = b`.",
+      "source_span": {
+        "start": 621,
+        "end": 668
+      }
+    },
+    "8": {
+      "quote": "If neither of these specific \"strictly smallest\" conditions is met, the `else` block on line 9 executes, assigning `m` to `c`.",
+      "normalized_text": "If neither line 5 nor line 7 conditions are met, line 9 sets `m = c`.",
+      "source_span": {
+        "start": 669,
+        "end": 795
+      }
+    },
+    "9": {
+      "quote": "If `a` and `b` are equal and both are smaller than `c`, the first two conditions fail (since `a` is not strictly less than `b`), so the code falls through to the `else` block, setting `m = c`.",
+      "normalized_text": "If `a == b` and `a < c`, lines 5 and 7 fail, causing `m = c`.",
+      "source_span": {
+        "start": 852,
+        "end": 1044
+      }
+    },
+    "10": {
+      "quote": "However, this would violate the final assertion if `c` is larger. Wait, let's re-read carefully. If `a=1, b=1, c=2`, line 5 is false (`1<1` is false). Line 7 is false (`1<1` is false). Line 9 executes, `m=2`. The assertion `m <= a` becomes `2 <= 1`, which is False.",
+      "normalized_text": "For inputs `a=1, b=1, c=2`, the assertion `m <= a` evaluates to `2 <= 1`, which is False.",
+      "source_span": {
+        "start": 1045,
+        "end": 1310
+      }
+    },
+    "11": {
+      "quote": "Thus, for inputs where the minimum is not *strictly* less than the others (i.e., ties for the minimum), this logic is flawed and the assertion will fail.",
+      "normalized_text": "The logic is flawed and the assertion fails for inputs with ties for the minimum.",
+      "source_span": {
+        "start": 1311,
+        "end": 1464
+      }
+    },
+    "12": {
+      "quote": "However, assuming distinct integers or cases where one is strictly smallest, `m` correctly holds the minimum.",
+      "normalized_text": "For distinct integers or cases with a unique strictly smallest value, `m` correctly holds the minimum.",
+      "source_span": {
+        "start": 1466,
+        "end": 1575
+      }
+    },
+    "13": {
+      "quote": "The final line 11 asserts that `m` is less than or equal to all three variables.",
+      "normalized_text": "Line 11 asserts `m <= a`, `m <= b`, and `m <= c`.",
+      "source_span": {
+        "start": 1576,
+        "end": 1656
+      }
+    },
+    "14": {
+      "quote": "For distinct inputs where one is strictly the minimum, this assertion passes.",
+      "normalized_text": "The assertion passes for distinct inputs where one value is strictly the minimum.",
+      "source_span": {
+        "start": 1657,
+        "end": 1734
+      }
+    },
+    "15": {
+      "quote": "For inputs with tied minimums (e.g., `a=1, b=1, c=3`), the logic incorrectly picks `c` as `m` in the `else` block, causing the assertion to fail.",
+      "normalized_text": "For inputs with tied minimums like `a=1, b=1, c=3`, the logic sets `m=c`, causing the assertion to fail.",
+      "source_span": {
+        "start": 1735,
+        "end": 1880
+      }
+    },
+    "16": {
+      "quote": "Therefore, the program only correctly identifies the minimum and passes the assertion when there is a unique, strictly smallest value among the three inputs.",
+      "normalized_text": "The program correctly identifies the minimum and passes the assertion only when there is a unique, strictly smallest value.",
+      "source_span": {
+        "start": 1881,
+        "end": 2038
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "It is important to note how the `else` branch behaves.",
+      "reason": "Nonfactual meta-prose/introductory phrase"
+    },
+    {
+      "source_quote": "Wait, let's re-read carefully.",
+      "reason": "Nonfactual meta-prose/thought process"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the logical flow and the bug analysis but omit specific line numbers mentioned in the frozen walkthrough (lines 2, 3, 4, 5, 7, 9, 10, 11). These line numbers provide precise structural context for the code execution described."
+}

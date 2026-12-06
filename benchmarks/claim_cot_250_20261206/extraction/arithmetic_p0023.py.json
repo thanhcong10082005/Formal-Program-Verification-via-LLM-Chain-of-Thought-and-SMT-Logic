@@ -1,0 +1,141 @@
+{
+  "program": "arithmetic/p0023.py",
+  "narrative_sha256": "0d6b99e2fd25ae7849c5f15d7d27c9834afe94a9a8756dab495c8bd3c01e0b4c",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3.",
+      "normalized_text": "The function `main` takes inputs `_initial_a` and `_initial_b`, assigned to local variables `a` and `b` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "On line 4, the variable `med` is calculated using the expression `a + b // 2`.",
+      "normalized_text": "On line 4, `med` is calculated as `a + b // 2`.",
+      "source_span": {
+        "start": 169,
+        "end": 247
+      }
+    },
+    "3": {
+      "quote": "Due to Python's operator precedence, integer division `//` happens before addition, so this computes `a + (b // 2)`, not the average of `a` and `b`.",
+      "normalized_text": "Python's operator precedence causes `a + b // 2` to compute `a + (b // 2)`.",
+      "source_span": {
+        "start": 248,
+        "end": 396
+      }
+    },
+    "4": {
+      "quote": "The program then enters a conditional block on line 5 that checks if both `a` and `b` are strictly greater than zero.",
+      "normalized_text": "On line 5, a conditional block checks if `a > 0` and `b > 0`.",
+      "source_span": {
+        "start": 398,
+        "end": 515
+      }
+    },
+    "5": {
+      "quote": "If this condition is true, the code executes the assertion on line 6: `assert 2 * med <= a + b + 1`.",
+      "normalized_text": "If `a > 0` and `b > 0`, the assertion `2 * med <= a + b + 1` is executed on line 6.",
+      "source_span": {
+        "start": 516,
+        "end": 616
+      }
+    },
+    "6": {
+      "quote": "Substituting the value of `med` from line 4, this assertion checks if `2 * (a + b // 2) <= a + b + 1`.",
+      "normalized_text": "The assertion on line 6 is equivalent to checking `2 * (a + b // 2) <= a + b + 1`.",
+      "source_span": {
+        "start": 617,
+        "end": 719
+      }
+    },
+    "7": {
+      "quote": "For integer inputs in the range [-12, 12], the behavior depends entirely on the signs of `a` and `b`.",
+      "normalized_text": "For inputs in [-12, 12], behavior depends on the signs of `a` and `b`.",
+      "source_span": {
+        "start": 721,
+        "end": 822
+      }
+    },
+    "8": {
+      "quote": "If either `a` or `b` is less than or equal to zero, the condition on line 5 fails, and the assertion is skipped entirely; the function simply completes without error.",
+      "normalized_text": "If `a <= 0` or `b <= 0`, the line 5 condition fails, the assertion is skipped, and the function completes without error.",
+      "source_span": {
+        "start": 823,
+        "end": 989
+      }
+    },
+    "9": {
+      "quote": "However, if both `a` and `b` are positive, the assertion must hold.",
+      "normalized_text": "If `a > 0` and `b > 0`, the assertion must hold.",
+      "source_span": {
+        "start": 990,
+        "end": 1057
+      }
+    },
+    "10": {
+      "quote": "Let's trace a positive case, say `a=3, b=3`. Here `med = 3 + 3//2 = 3 + 1 = 4`.",
+      "normalized_text": "For `a=3, b=3`, `med` calculates to 4.",
+      "source_span": {
+        "start": 1058,
+        "end": 1137
+      }
+    },
+    "11": {
+      "quote": "The assertion checks `2*4 <= 3+3+1`, which is `8 <= 7`.",
+      "normalized_text": "For `a=3, b=3`, the assertion checks `8 <= 7`.",
+      "source_span": {
+        "start": 1138,
+        "end": 1193
+      }
+    },
+    "12": {
+      "quote": "This is false, so the program would raise an `AssertionError`.",
+      "normalized_text": "For `a=3, b=3`, the program raises an `AssertionError`.",
+      "source_span": {
+        "start": 1194,
+        "end": 1256
+      }
+    },
+    "13": {
+      "quote": "Thus, for many positive integer inputs, this program will crash due to the failing assertion, revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.",
+      "normalized_text": "For many positive integer inputs, the program crashes due to the failing assertion.",
+      "source_span": {
+        "start": 1257,
+        "end": 1447
+      }
+    },
+    "14": {
+      "quote": "This program defines a function `main`",
+      "normalized_text": "The function is named `main`",
+      "source_span": {
+        "start": 0,
+        "end": 38
+      },
+      "added_by_coverage_audit": true
+    },
+    "15": {
+      "quote": "For integer inputs in the range [-12, 12]",
+      "normalized_text": "The analysis is restricted to integer inputs within the specific range of -12 to 12",
+      "source_span": {
+        "start": 721,
+        "end": 762
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory meta-prose"
+    },
+    {
+      "source_quote": "revealing that the logic on line 4 does not satisfy the mathematical property claimed on line 6.",
+      "reason": "Interpretive conclusion rather than a direct factual assertion of code state/behavior"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes omit the specific name of the function (`main`) and the specific input range (`[-12, 12]`) mentioned in the walkthrough. These are factual assertions about the code's structure and the scope of the analysis that are not fully captured by the selected substrings which focus on the logic flow and variable assignments."
+}

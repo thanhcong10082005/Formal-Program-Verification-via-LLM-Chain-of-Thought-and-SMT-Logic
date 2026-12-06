@@ -1,0 +1,15 @@
+{
+  "state": "PAUSED_AT_USER_REQUEST",
+  "programs_with_extraction_files": 115,
+  "programs_coverage_audited": 111,
+  "candidate_claims": 1428,
+  "eligible_claims_so_far": 1383,
+  "reviewed_claims_so_far": 1277,
+  "reference_labels_so_far": {
+    "TRUE": 1229,
+    "FALSE": 48
+  },
+  "reference_locked": false,
+  "methods_started": false,
+  "note": "Partial extraction/reference preparation only; no claim-level predictions or metrics. Cached work is retained; no model requests should be started while paused."
+}

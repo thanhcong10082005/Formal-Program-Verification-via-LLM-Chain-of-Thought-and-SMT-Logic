@@ -1,0 +1,18 @@
+{
+  "completed": 99,
+  "total": 250,
+  "errors": {
+    "conditionals/p0030.py": "RuntimeError",
+    "loops/p0001.py": "RuntimeError",
+    "conditionals/p0006.py": "RuntimeError",
+    "loops/p0011.py": "ValueError",
+    "loops/p0013.py": "ValueError",
+    "loops/p0018.py": "RuntimeError",
+    "loops/p0023.py": "RuntimeError",
+    "loops/p0026.py": "RuntimeError",
+    "loops/p0020.py": "RuntimeError",
+    "loops/p0031.py": "RuntimeError",
+    "loops/p0035.py": "RuntimeError",
+    "loops/p0036.py": "RuntimeError"
+  }
+}

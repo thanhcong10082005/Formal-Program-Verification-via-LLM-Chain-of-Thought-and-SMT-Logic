@@ -1,0 +1,48 @@
+{
+  "program": "unreachable/p0018.py",
+  "narrative_sha256": "2d94bffcc97f29e721e697fd30e37c537a2892f831be0d38d6d629a83804c109",
+  "segments": {
+    "1": {
+      "quote": "On line 4, `s1` is calculated as the sum of `a` and `b`.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 288,
+        "end": 344
+      }
+    },
+    "2": {
+      "quote": "lines 5 through 7 simply copy the values of `a` and `b` into temporary variables `t`, `u`, and `v`; specifically, `t` becomes `a`, `u` becomes `b`, and `v` becomes the value of `t` (which is `a`)",
+      "normalized_text": null,
+      "source_span": {
+        "start": 359,
+        "end": 554
+      }
+    },
+    "3": {
+      "quote": "On line 8, `s2` is computed as the sum of `u` and `v`.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 557,
+        "end": 611
+      }
+    },
+    "4": {
+      "quote": "the condition `if s1 != s2` on line 9 will always evaluate to false for any standard integer inputs",
+      "normalized_text": null,
+      "source_span": {
+        "start": 794,
+        "end": 893
+      }
+    },
+    "5": {
+      "quote": "the code block inside the `if` statement—specifically the `assert` on line 10—will never execute",
+      "normalized_text": null,
+      "source_span": {
+        "start": 972,
+        "end": 1068
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

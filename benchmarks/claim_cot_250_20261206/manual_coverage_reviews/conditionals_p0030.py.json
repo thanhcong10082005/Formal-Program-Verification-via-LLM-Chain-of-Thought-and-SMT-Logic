@@ -1,0 +1,21 @@
+{
+  "program": "conditionals/p0030.py",
+  "narrative_sha256": "89b6a8f66493e4bb19c9923569e7c253fecd63a3225123bff06c5bdf2166df2f",
+  "reviewer": "assistant",
+  "reason": "After the API coverage stage exhausted retries, independently compared the entire original CoT against all13 exact quotes: input copies, cnt1 initialization, each equality/increment, independent-if control, all-equal trace/count4, maximum3pairs, assertion<=3, failure condition, explicit erroneous other-case count, and final count+1 summary are all represented. No new nonduplicate factual assertion remains. No method verdict/IR used.",
+  "claim_ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+  ]
+}

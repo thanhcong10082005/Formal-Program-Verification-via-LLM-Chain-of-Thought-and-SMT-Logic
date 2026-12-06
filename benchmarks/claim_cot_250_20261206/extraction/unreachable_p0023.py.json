@@ -1,0 +1,56 @@
+{
+  "program": "unreachable/p0023.py",
+  "narrative_sha256": "7b2a9f35e4bf2fa4f825c4e17b8ca2d563859bcd59479ebdbfcc2a64e7c7cf37",
+  "segments": {
+    "1": {
+      "quote": "it first assigns the input value to the local variable `n` on line 2",
+      "normalized_text": null,
+      "source_span": {
+        "start": 86,
+        "end": 154
+      }
+    },
+    "2": {
+      "quote": "If `n` is non-negative (0 to 12), the condition `n >= 0` is true, so the program executes line 4, setting `ok` to 1",
+      "normalized_text": null,
+      "source_span": {
+        "start": 237,
+        "end": 352
+      }
+    },
+    "3": {
+      "quote": "If `n` is negative (-12 to -1), the condition is false, and the program jumps to the `else` block on line 5, executing line 6, which also sets `ok` to 1",
+      "normalized_text": null,
+      "source_span": {
+        "start": 354,
+        "end": 506
+      }
+    },
+    "4": {
+      "quote": "Consequently, regardless of whether the input is positive, negative, or zero, the variable `ok` is always assigned the value 1",
+      "normalized_text": null,
+      "source_span": {
+        "start": 509,
+        "end": 635
+      }
+    },
+    "5": {
+      "quote": "The program then proceeds to the second conditional statement on line 7, which checks if `ok == 0`. Since `ok` is invariably 1, this condition is always false",
+      "normalized_text": null,
+      "source_span": {
+        "start": 637,
+        "end": 795
+      }
+    },
+    "6": {
+      "quote": "the body of this `if` statement on line 8, containing the assertion `assert 0 == 1`, is never executed",
+      "normalized_text": null,
+      "source_span": {
+        "start": 851,
+        "end": 953
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

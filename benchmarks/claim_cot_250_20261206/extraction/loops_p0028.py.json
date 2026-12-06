@@ -1,0 +1,128 @@
+{
+  "program": "loops/p0028.py",
+  "narrative_sha256": "3ff27a4c73c2e31dc98ca2248f5b55d30ef9b4a8fa4be1796f49dd7dc135f010",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer arguments.",
+      "normalized_text": "The program defines a function named `main` which accepts three integer parameters.",
+      "source_span": {
+        "start": 0,
+        "end": 74
+      }
+    },
+    "2": {
+      "quote": "It begins by assigning these inputs to local variables `x`, `y`, and `bound_1` on lines 2 through 4.",
+      "normalized_text": "The input arguments are assigned to local variables `x`, `y`, and `bound_1` on lines 2, 3, and 4 respectively.",
+      "source_span": {
+        "start": 75,
+        "end": 175
+      }
+    },
+    "3": {
+      "quote": "The critical control flow happens on line 5, where the code checks if the initial inputs are *not* both equal to 1.",
+      "normalized_text": "On line 5, the code evaluates a condition checking if the initial inputs are not both equal to 1.",
+      "source_span": {
+        "start": 176,
+        "end": 291
+      }
+    },
+    "4": {
+      "quote": "If `_initial_x` and `_initial_y` are anything other than 1, the function immediately returns on line 6, skipping all subsequent logic.",
+      "normalized_text": "If the initial values `_initial_x` and `_initial_y` are not both 1, the function returns on line 6, bypassing the rest of the code.",
+      "source_span": {
+        "start": 292,
+        "end": 426
+      }
+    },
+    "5": {
+      "quote": "This means the loop and assertion only execute when the function is called specifically with `main(1, 1, _initial_bound_1)`.",
+      "normalized_text": "The loop and assertion logic are only reached if the function is invoked with arguments `1, 1, _initial_bound_1`.",
+      "source_span": {
+        "start": 427,
+        "end": 551
+      }
+    },
+    "6": {
+      "quote": "Assuming the inputs are `1, 1, bound_1`, the program initializes `step_1` to 0 on line 7.",
+      "normalized_text": "When inputs are `1, 1, bound_1`, the variable `step_1` is initialized to 0 on line 7.",
+      "source_span": {
+        "start": 553,
+        "end": 642
+      }
+    },
+    "7": {
+      "quote": "It then enters a `while` loop on line 8 that runs as long as `step_1` is less than `bound_1`.",
+      "normalized_text": "A `while` loop starting on line 8 continues execution as long as the condition `step_1 < bound_1` is true.",
+      "source_span": {
+        "start": 643,
+        "end": 736
+      }
+    },
+    "8": {
+      "quote": "Inside the loop, `step_1` increments by 1 on line 9.",
+      "normalized_text": "Within the loop body, `step_1` is incremented by 1 on line 9.",
+      "source_span": {
+        "start": 737,
+        "end": 789
+      }
+    },
+    "9": {
+      "quote": "Then, `x` is updated to `x + y` on line 10, and `y` is updated to the new value of `x` on line 11.",
+      "normalized_text": "On line 10, `x` is set to `x + y`, and on line 11, `y` is set to the updated value of `x`.",
+      "source_span": {
+        "start": 790,
+        "end": 888
+      }
+    },
+    "10": {
+      "quote": "Essentially, this loop performs a sequence of additions where `y` tracks the cumulative sum.",
+      "normalized_text": "The loop logic performs sequential additions such that `y` represents a cumulative sum.",
+      "source_span": {
+        "start": 889,
+        "end": 981
+      }
+    },
+    "11": {
+      "quote": "Since `x` and `y` start at 1 and only increase, `y` will always be positive.",
+      "normalized_text": "Given that `x` and `y` start at 1 and only increase, `y` remains positive throughout execution.",
+      "source_span": {
+        "start": 982,
+        "end": 1058
+      }
+    },
+    "12": {
+      "quote": "Finally, on line 12, the program asserts that `y` is greater than or equal to 1.",
+      "normalized_text": "On line 12, an assertion checks that `y >= 1`.",
+      "source_span": {
+        "start": 1059,
+        "end": 1139
+      }
+    },
+    "13": {
+      "quote": "Given the starting values and the additive nature of the loop, this assertion will always hold true for any non-negative `bound_1`.",
+      "normalized_text": "The assertion `y >= 1` is guaranteed to be true for any non-negative value of `bound_1`.",
+      "source_span": {
+        "start": 1140,
+        "end": 1271
+      }
+    },
+    "14": {
+      "quote": "If `bound_1` is 0 or negative, the loop never runs, and `y` remains 1, satisfying the assertion.",
+      "normalized_text": "If `bound_1` is 0 or negative, the loop body is skipped, `y` retains its initial value of 1, and the assertion holds.",
+      "source_span": {
+        "start": 1272,
+        "end": 1368
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "This program defines a function `main` that takes three integer arguments. It begins by assigning these inputs to local variables `x`, `y`, and `bound_1` on lines 2 through 4. The critical control flow happens on line 5, where the code checks if the initial inputs are *not* both equal to 1. If `_initial_x` and `_initial_y` are anything other than 1, the function immediately returns on line 6, skipping all subsequent logic. This means the loop and assertion only execute when the function is called specifically with `main(1, 1, _initial_bound_1)`. Assuming the inputs are `1, 1, bound_1`, the program initializes `step_1` to 0 on line 7. It then enters a `while` loop on line 8 that runs as long as `step_1` is less than `bound_1`. Inside the loop, `step_1` increments by 1 on line 9. Then, `x` is updated to `x + y` on line 10, and `y` is updated to the new value of `x` on line 11. Essentially, this loop performs a sequence of additions where `y` tracks the cumulative sum. Since `x` and `y` start at 1 and only increase, `y` will always be positive. Finally, on line 12, the program asserts that `y` is greater than or equal to 1. Given the starting values and the additive nature of the loop, this assertion will always hold true for any non-negative `bound_1`. If `bound_1` is 0 or negative, the loop never runs, and `y` remains 1, satisfying the assertion.",
+      "reason": "This is the full source text containing the claims; individual sentences have been extracted as claims above."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general flow and variable assignments well. However, the quote regarding line 5 ('checks if the initial inputs are *not* both equal to 1') is slightly ambiguous regarding the exact logical operator (AND vs OR in the negation). While the subsequent quote clarifies the result ('If _initial_x and _initial_y are anything other than 1...'), the specific factual assertion about the *condition* itself being a check for 'not both equal to 1' is a distinct logical fact that is partially covered but could be more explicitly tied to the 'not both' phrasing. More importantly, the walkthrough mentions 'lines 2 through 4' for assignments, but the quotes only list the variables. A minor omission is the explicit mapping of which input goes to which variable (x, y, bound_1), though this is implied. The most significant omission is the explicit statement that the loop performs a Fibonacci-like sequence or specific additive pattern beyond 'cumulative sum', but the text says 'y tracks the cumulative sum' which is covered. Actually, looking closer, the quote 'If `_initial_x` and `_initial_y` are anything other than 1' is logically imprecise (it should be 'if they are not both 1'). The walkthrough text says 'not *both* equal to 1'. The selected quote omits the word 'both' in the explanation of the consequence, potentially altering the factual meaning of the condition's scope. I will flag the omission of the specific 'both' nuance in the consequence description."
+}

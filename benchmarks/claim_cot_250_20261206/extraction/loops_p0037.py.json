@@ -1,0 +1,136 @@
+{
+  "program": "loops/p0037.py",
+  "narrative_sha256": "2d1c2864cab7297fe25a12838c32727e937ec746f526ccb97381e9a7fe540cd8",
+  "segments": {
+    "1": {
+      "quote": "This program initializes a counter `c` to 0 and a loop step `step_1` to 0, iterating up to `bound_1` (derived from `_initial_bound_1`).",
+      "normalized_text": "The program initializes counter c to 0 and loop step step_1 to 0, with a loop iterating up to bound_1.",
+      "source_span": {
+        "start": 0,
+        "end": 135
+      }
+    },
+    "2": {
+      "quote": "Inside the loop, `step_1` increments by 1 each iteration.",
+      "normalized_text": "Inside the loop, step_1 increments by 1 each iteration.",
+      "source_span": {
+        "start": 136,
+        "end": 193
+      }
+    },
+    "3": {
+      "quote": "The core logic depends on `nd_1` (derived from `_initial_nd_1`).",
+      "normalized_text": "The core logic depends on nd_1.",
+      "source_span": {
+        "start": 194,
+        "end": 258
+      }
+    },
+    "4": {
+      "quote": "If `nd_1` is not zero, the code checks if `c` is not equal to 4; if true, `c` increments by 1.",
+      "normalized_text": "If nd_1 is not zero, the code checks if c is not equal to 4; if true, c increments by 1.",
+      "source_span": {
+        "start": 259,
+        "end": 353
+      }
+    },
+    "5": {
+      "quote": "This means `c` increases by 1 for every iteration, but stops increasing once it reaches 4, effectively capping `c` at 4 as long as `nd_1` remains non-zero.",
+      "normalized_text": "c increases by 1 for every iteration but stops increasing once it reaches 4, effectively capping c at 4 as long as nd_1 remains non-zero.",
+      "source_span": {
+        "start": 354,
+        "end": 509
+      }
+    },
+    "6": {
+      "quote": "If `nd_1` is zero, the first inner `if` is skipped, and the `elif c == 4` block executes.",
+      "normalized_text": "If nd_1 is zero, the first inner if is skipped, and the elif c == 4 block executes.",
+      "source_span": {
+        "start": 511,
+        "end": 600
+      }
+    },
+    "7": {
+      "quote": "If `c` is exactly 4, it resets `c` to 1. Otherwise, nothing happens.",
+      "normalized_text": "If c is exactly 4, it resets c to 1. Otherwise, nothing happens.",
+      "source_span": {
+        "start": 601,
+        "end": 669
+      }
+    },
+    "8": {
+      "quote": "After the loop finishes, the program asserts that `c` is less than or equal to 4, provided `c` is not 4.",
+      "normalized_text": "After the loop finishes, the program asserts that c is less than or equal to 4, provided c is not 4.",
+      "source_span": {
+        "start": 670,
+        "end": 774
+      }
+    },
+    "9": {
+      "quote": "For inputs in [-12, 12], the behavior is straightforward.",
+      "normalized_text": "For inputs in [-12, 12], the behavior is straightforward.",
+      "source_span": {
+        "start": 776,
+        "end": 833
+      }
+    },
+    "10": {
+      "quote": "If `nd_1` is non-zero, `c` will increment up to `bound_1` times, but never exceed 4.",
+      "normalized_text": "If nd_1 is non-zero, c will increment up to bound_1 times, but never exceed 4.",
+      "source_span": {
+        "start": 834,
+        "end": 918
+      }
+    },
+    "11": {
+      "quote": "If `bound_1` is large enough (>=4), `c` becomes 4 and stays there.",
+      "normalized_text": "If bound_1 is large enough (>=4), c becomes 4 and stays there.",
+      "source_span": {
+        "start": 919,
+        "end": 985
+      }
+    },
+    "12": {
+      "quote": "If `nd_1` is 0, `c` only changes if it hits 4, resetting to 1.",
+      "normalized_text": "If nd_1 is 0, c only changes if it hits 4, resetting to 1.",
+      "source_span": {
+        "start": 986,
+        "end": 1048
+      }
+    },
+    "13": {
+      "quote": "The assertion at line 14 will always hold because `c` is either capped at 4 or reset to 1, ensuring it never exceeds 4.",
+      "normalized_text": "The assertion at line 14 will always hold because c is either capped at 4 or reset to 1, ensuring it never exceeds 4.",
+      "source_span": {
+        "start": 1049,
+        "end": 1168
+      }
+    },
+    "14": {
+      "quote": "The loop always executes `bound_1` times if `bound_1` is positive; if `bound_1` is 0 or negative, the loop body never runs, leaving `c` at 0.",
+      "normalized_text": "The loop always executes bound_1 times if bound_1 is positive; if bound_1 is 0 or negative, the loop body never runs, leaving c at 0.",
+      "source_span": {
+        "start": 1169,
+        "end": 1310
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program initializes a counter `c` to 0 and a loop step `step_1` to 0, iterating up to `bound_1` (derived from `_initial_bound_1`). Inside the loop, `step_1` increments by 1 each iteration. The core logic depends on `nd_1` (derived from `_initial_nd_1`). If `nd_1` is not zero, the code checks if `c` is not equal to 4; if true, `c` increments by 1. This means `c` increases by 1 for every iteration, but stops increasing once it reaches 4, effectively capping `c` at 4 as long as `nd_1` remains non-zero.",
+      "reason": "This is a contiguous block of factual assertions already extracted individually or in smaller chunks. The phrase 'This means' introduces an interpretation/conclusion rather than a new distinct factual assertion about code state."
+    },
+    {
+      "source_quote": "If `nd_1` is zero, the first inner `if` is skipped, and the `elif c == 4` block executes. If `c` is exactly 4, it resets `c` to 1. Otherwise, nothing happens. After the loop finishes, the program asserts that `c` is less than or equal to 4, provided `c` is not 4.",
+      "reason": "This is a contiguous block of factual assertions already extracted individually."
+    },
+    {
+      "source_quote": "For inputs in [-12, 12], the behavior is straightforward. If `nd_1` is non-zero, `c` will increment up to `bound_1` times, but never exceed 4. If `bound_1` is large enough (>=4), `c` becomes 4 and stays there. If `nd_1` is 0, `c` only changes if it hits 4, resetting to 1. The assertion at line 14 will always hold because `c` is either capped at 4 or reset to 1, ensuring it never exceeds 4. The loop always executes `bound_1` times if `bound_1` is positive; if `bound_1` is 0 or negative, the loop body never runs, leaving `c` at 0.",
+      "reason": "This is a contiguous block of factual assertions already extracted individually."
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the initialization, loop mechanics, core conditional logic, and final assertions. However, they omit the explicit statement that `step_1` is initialized to 0 (covered in the first quote's context but not the specific value) and the explicit skipping of the first inner `if` when `nd_1` is zero. Additionally, the assertion condition 'provided `c` is not 4' is a specific logical constraint that is worth noting as a distinct factual claim about the assertion's guard condition."
+}

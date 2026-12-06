@@ -1,0 +1,111 @@
+{
+  "program": "arithmetic/p0009.py",
+  "narrative_sha256": "3f5c37f6bc57fca558a85515f01cd45c6231fb3654dddf970bb80f15a37e27c9",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial integer input, `_initial_x`, and performs a series of arithmetic operations to verify a mathematical property.",
+      "normalized_text": "The program defines a function `main` taking an integer input `_initial_x` to verify a mathematical property.",
+      "source_span": {
+        "start": 0,
+        "end": 171
+      }
+    },
+    "2": {
+      "quote": "When the function is called, line 2 assigns the input value to the variable `x`.",
+      "normalized_text": "Line 2 assigns the input value to variable `x`.",
+      "source_span": {
+        "start": 172,
+        "end": 252
+      }
+    },
+    "3": {
+      "quote": "For any integer input in the range [-12, 12], `x` holds that specific value.",
+      "normalized_text": "For integer inputs in [-12, 12], `x` holds that specific value.",
+      "source_span": {
+        "start": 253,
+        "end": 329
+      }
+    },
+    "4": {
+      "quote": "Next, line 3 calculates `y` as twice the value of `x`.",
+      "normalized_text": "Line 3 calculates `y` as `2 * x`.",
+      "source_span": {
+        "start": 331,
+        "end": 385
+      }
+    },
+    "5": {
+      "quote": "For example, if the input is 5, `y` becomes 10.",
+      "normalized_text": "If input is 5, `y` becomes 10.",
+      "source_span": {
+        "start": 386,
+        "end": 433
+      }
+    },
+    "6": {
+      "quote": "Then, line 4 computes `r` by adding `y` and `x` together.",
+      "normalized_text": "Line 4 computes `r` as `y + x`.",
+      "source_span": {
+        "start": 434,
+        "end": 491
+      }
+    },
+    "7": {
+      "quote": "Since `y` is `2 * x`, this operation effectively calculates `2 * x + x`, which simplifies to `3 * x`.",
+      "normalized_text": "The operation `y + x` where `y = 2 * x` simplifies to `3 * x`.",
+      "source_span": {
+        "start": 492,
+        "end": 593
+      }
+    },
+    "8": {
+      "quote": "Finally, line 5 contains an assertion that checks whether `r` is equal to `3 * x`.",
+      "normalized_text": "Line 5 contains an assertion checking if `r == 3 * x`.",
+      "source_span": {
+        "start": 595,
+        "end": 677
+      }
+    },
+    "9": {
+      "quote": "Given the previous calculations, this condition is mathematically always true for any integer input.",
+      "normalized_text": "The condition `r == 3 * x` is mathematically always true for any integer input.",
+      "source_span": {
+        "start": 678,
+        "end": 778
+      }
+    },
+    "10": {
+      "quote": "Therefore, the assertion will never fail for inputs in the specified range [-12, 12], or indeed for any integer.",
+      "normalized_text": "The assertion will never fail for inputs in [-12, 12] or any integer.",
+      "source_span": {
+        "start": 779,
+        "end": 891
+      }
+    },
+    "11": {
+      "quote": "The program executes linearly from top to bottom without any loops or conditional branches, so all lines are guaranteed to run.",
+      "normalized_text": "The program executes linearly without loops or conditional branches, guaranteeing all lines run.",
+      "source_span": {
+        "start": 892,
+        "end": 1019
+      }
+    },
+    "12": {
+      "quote": "If the assertion were to fail (which it won't for valid integer arithmetic), the program would terminate with an `AssertionError`.",
+      "normalized_text": "If the assertion fails, the program terminates with an `AssertionError`.",
+      "source_span": {
+        "start": 1020,
+        "end": 1150
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes an initial integer input, `_initial_x`, and performs a series of arithmetic operations to verify a mathematical property.",
+      "reason": "Introductory context setting, partially overlapping with factual claim but serves as general description."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignments, arithmetic operations, the mathematical simplification, the assertion logic, the range of validity, the linear execution flow, and the error handling behavior. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted from the selected quotes."
+}

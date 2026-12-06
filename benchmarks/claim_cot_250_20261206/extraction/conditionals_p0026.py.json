@@ -1,0 +1,115 @@
+{
+  "program": "conditionals/p0026.py",
+  "narrative_sha256": "eda08719d2233f2f185ce5e9d364ba19b264ff0254242abecda168dde7de5cae",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "normalized_text": "The program defines a function `main` with three integer inputs `_initial_a`, `_initial_b`, `_initial_c` assigned to local variables `a`, `b`, `c` on lines 2-4.",
+      "source_span": {
+        "start": 0,
+        "end": 195
+      }
+    },
+    "2": {
+      "quote": "The core logic, spanning lines 5 to 10, determines the median value among the three inputs.",
+      "normalized_text": "Lines 5 to 10 contain the core logic that determines the median value among the three inputs.",
+      "source_span": {
+        "start": 196,
+        "end": 287
+      }
+    },
+    "3": {
+      "quote": "On line 5, it checks if `a` is less than or equal to `b` and `b` is less than or equal to `c`.",
+      "normalized_text": "Line 5 checks the condition `a <= b` and `b <= c`.",
+      "source_span": {
+        "start": 351,
+        "end": 445
+      }
+    },
+    "4": {
+      "quote": "If this condition holds, `b` is the middle value, so `med` is set to `b` on line 6.",
+      "normalized_text": "If the condition on line 5 holds, `b` is the middle value and `med` is set to `b` on line 6.",
+      "source_span": {
+        "start": 446,
+        "end": 529
+      }
+    },
+    "5": {
+      "quote": "If the first condition fails, the `elif` on line 7 checks if `b` is less than or equal to `a` and `a` is less than or equal to `c`.",
+      "normalized_text": "If the first condition fails, line 7 checks the condition `b <= a` and `a <= c`.",
+      "source_span": {
+        "start": 530,
+        "end": 661
+      }
+    },
+    "6": {
+      "quote": "If true, `a` is the median, assigned on line 8.",
+      "normalized_text": "If the condition on line 7 is true, `a` is the median and is assigned on line 8.",
+      "source_span": {
+        "start": 662,
+        "end": 709
+      }
+    },
+    "7": {
+      "quote": "If neither of these specific ordered conditions is met, the `else` block on line 9 executes, assigning `c` to `med` on line 10.",
+      "normalized_text": "If neither of the previous conditions is met, the `else` block on line 9 executes and assigns `c` to `med` on line 10.",
+      "source_span": {
+        "start": 710,
+        "end": 837
+      }
+    },
+    "8": {
+      "quote": "This logic effectively covers all permutations of three numbers to find the one that lies in the middle.",
+      "normalized_text": "The logic covers all permutations of three numbers to find the middle value.",
+      "source_span": {
+        "start": 838,
+        "end": 942
+      }
+    },
+    "9": {
+      "quote": "Finally, line 11 contains an `assert` statement.",
+      "normalized_text": "Line 11 contains an `assert` statement.",
+      "source_span": {
+        "start": 944,
+        "end": 992
+      }
+    },
+    "10": {
+      "quote": "This acts as a verification check to ensure the calculated `med` is indeed the median.",
+      "normalized_text": "The assert statement acts as a verification check to ensure `med` is the median.",
+      "source_span": {
+        "start": 993,
+        "end": 1079
+      }
+    },
+    "11": {
+      "quote": "It checks complex logical conditions corresponding to each possible ordering of `a`, `b`, and `c`.",
+      "normalized_text": "The assert statement checks complex logical conditions corresponding to each possible ordering of `a`, `b`, and `c`.",
+      "source_span": {
+        "start": 1080,
+        "end": 1178
+      }
+    },
+    "12": {
+      "quote": "For any integer inputs in the range [-12, 12], the logic on lines 5-10 will correctly identify the median, so the assertion on line 11 will always pass, confirming the program's correctness for the given input domain.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the logic on lines 5-10 correctly identifies the median, causing the assertion on line 11 to always pass.",
+      "source_span": {
+        "start": 1179,
+        "end": 1396
+      }
+    },
+    "13": {
+      "quote": "The code uses a conditional structure to identify the median.",
+      "normalized_text": "The implementation relies on a conditional structure (if/elif/else) to determine the median.",
+      "source_span": {
+        "start": 289,
+        "end": 350
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the variable assignments, the specific conditions for each branch, and the final assertion. However, they omit the explicit statement that the code uses a 'conditional structure' to identify the median (which frames the logic type) and the explicit claim that this logic 'covers all permutations' (which asserts the completeness/correctness of the branching logic). These are factual assertions about the code's structure and coverage that are present in the walkthrough but not fully captured in the specific line-by-line quotes selected."
+}

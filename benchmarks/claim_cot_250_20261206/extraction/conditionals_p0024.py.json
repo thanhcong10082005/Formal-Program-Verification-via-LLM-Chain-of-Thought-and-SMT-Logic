@@ -1,0 +1,127 @@
+{
+  "program": "conditionals/p0024.py",
+  "narrative_sha256": "de1548c29903902fc837f923fb27a2ec5563958ab241369f8b674b801a87749d",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial integer input `_initial_x`.",
+      "normalized_text": "The program defines a function named `main` which accepts an integer input `_initial_x`.",
+      "source_span": {
+        "start": 0,
+        "end": 88
+      }
+    },
+    "2": {
+      "quote": "It immediately assigns this value to a local variable `x` on line 2.",
+      "normalized_text": "On line 2, the value of `_initial_x` is assigned to a local variable `x`.",
+      "source_span": {
+        "start": 89,
+        "end": 157
+      }
+    },
+    "3": {
+      "quote": "The core logic relies on a conditional branch starting at line 3, which checks if `x` is less than or equal to 1.",
+      "normalized_text": "A conditional branch at line 3 tests the condition `x <= 1`.",
+      "source_span": {
+        "start": 158,
+        "end": 271
+      }
+    },
+    "4": {
+      "quote": "If the input `x` is in the range [-12, 1], the condition on line 3 is true, and the code executes line 4, setting `r` to 0.",
+      "normalized_text": "If `x` is in the range [-12, 1], the condition `x <= 1` is true, causing execution of line 4 which sets `r = 0`.",
+      "source_span": {
+        "start": 273,
+        "end": 396
+      }
+    },
+    "5": {
+      "quote": "In this branch, the `else` block (lines 5-6) is skipped entirely.",
+      "normalized_text": "When the condition `x <= 1` is true, the else block containing lines 5-6 is not executed.",
+      "source_span": {
+        "start": 397,
+        "end": 462
+      }
+    },
+    "6": {
+      "quote": "Conversely, if `x` is greater than 1 (i.e., in the range [2, 12]), the condition fails, and the program executes line 6, setting `r` to `3 * x`.",
+      "normalized_text": "If `x` is in the range [2, 12], the condition `x <= 1` is false, causing execution of line 6 which sets `r = 3 * x`.",
+      "source_span": {
+        "start": 463,
+        "end": 607
+      }
+    },
+    "7": {
+      "quote": "Here, line 4 is skipped.",
+      "normalized_text": "When the condition `x <= 1` is false, line 4 is not executed.",
+      "source_span": {
+        "start": 608,
+        "end": 632
+      }
+    },
+    "8": {
+      "quote": "Finally, line 7 contains an assertion that checks if `r` equals `3 * x`.",
+      "normalized_text": "Line 7 contains an assertion checking if `r == 3 * x`.",
+      "source_span": {
+        "start": 634,
+        "end": 706
+      }
+    },
+    "9": {
+      "quote": "If `x` is 2 or greater, `r` is correctly set to `3 * x`, so the assertion passes.",
+      "normalized_text": "For `x >= 2`, `r` is set to `3 * x`, so the assertion `r == 3 * x` evaluates to true.",
+      "source_span": {
+        "start": 777,
+        "end": 858
+      }
+    },
+    "10": {
+      "quote": "However, if `x` is 1 or less, `r` is set to 0.",
+      "normalized_text": "For `x <= 1`, `r` is set to 0.",
+      "source_span": {
+        "start": 859,
+        "end": 905
+      }
+    },
+    "11": {
+      "quote": "The assertion then checks if `0 == 3 * x`.",
+      "normalized_text": "When `x <= 1`, the assertion checks if `0 == 3 * x`.",
+      "source_span": {
+        "start": 906,
+        "end": 948
+      }
+    },
+    "12": {
+      "quote": "This will only hold true if `x` is 0.",
+      "normalized_text": "The equation `0 == 3 * x` is true only when `x = 0`.",
+      "source_span": {
+        "start": 949,
+        "end": 986
+      }
+    },
+    "13": {
+      "quote": "For any negative input (e.g., -12 to -1) or for `x = 1`, the assertion `r == 3 * x` will fail because `0` does not equal `3 * x` (which would be -3, -6, etc., or 3).",
+      "normalized_text": "For `x` in [-12, -1] or `x = 1`, the assertion `r == 3 * x` fails because `0` is not equal to `3 * x`.",
+      "source_span": {
+        "start": 987,
+        "end": 1152
+      }
+    },
+    "14": {
+      "quote": "Thus, while the code runs without syntax errors, it will raise an `AssertionError` for all inputs in [-12, 1] except for 0.",
+      "normalized_text": "The code raises an `AssertionError` for all inputs in the range [-12, 1] excluding 0.",
+      "source_span": {
+        "start": 1153,
+        "end": 1276
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This is where the logic reveals a potential issue for certain inputs.",
+      "reason": "Interpretive commentary rather than a factual assertion about code state or behavior."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all factual assertions in the frozen walkthrough, including the function definition, variable assignment, conditional logic, branch outcomes, assertion checks, specific input ranges, failure cases, and the final conclusion regarding the AssertionError. No explicit factual meaning is omitted."
+}

@@ -1,0 +1,119 @@
+{
+  "program": "conditionals/p0021.py",
+  "narrative_sha256": "226df30cee89211425c58da0feedc8ce82866103436ac06b35cfb52a872046f0",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial integer input `_initial_x`.",
+      "normalized_text": "The program defines a function named `main` which accepts an integer input parameter `_initial_x`.",
+      "source_span": {
+        "start": 0,
+        "end": 88
+      }
+    },
+    "2": {
+      "quote": "On line 2, this input is assigned to the variable `x`.",
+      "normalized_text": "The input `_initial_x` is assigned to the variable `x` on line 2.",
+      "source_span": {
+        "start": 89,
+        "end": 143
+      }
+    },
+    "3": {
+      "quote": "The core logic begins on line 3 with a conditional check: if `x` is less than or equal to zero, the code enters the first branch on line 4, where `y` is assigned the value `-x`.",
+      "normalized_text": "On line 3, there is a conditional check: if `x` <= 0, the code executes line 4 where `y` is assigned `-x`.",
+      "source_span": {
+        "start": 144,
+        "end": 321
+      }
+    },
+    "4": {
+      "quote": "Since the input range is [-12, 12], if `x` is negative (e.g., -5), `y` becomes positive (5).",
+      "normalized_text": "For the input range [-12, 12], if `x` is negative, `y` becomes the positive counterpart of `x`.",
+      "source_span": {
+        "start": 322,
+        "end": 414
+      }
+    },
+    "5": {
+      "quote": "If `x` is exactly 0, `y` becomes 0.",
+      "normalized_text": "If `x` is 0, `y` is assigned the value 0.",
+      "source_span": {
+        "start": 415,
+        "end": 450
+      }
+    },
+    "6": {
+      "quote": "If `x` is greater than 0, the program skips the first branch and executes line 6, assigning `y = x`.",
+      "normalized_text": "If `x` > 0, the program executes line 6 where `y` is assigned the value of `x`.",
+      "source_span": {
+        "start": 452,
+        "end": 552
+      }
+    },
+    "7": {
+      "quote": "In this case, `y` retains the positive value of `x`.",
+      "normalized_text": "When `x` > 0, `y` holds the same positive value as `x`.",
+      "source_span": {
+        "start": 553,
+        "end": 605
+      }
+    },
+    "8": {
+      "quote": "Finally, line 7 contains an assertion that `y` must be strictly greater than 0.",
+      "normalized_text": "Line 7 contains an assertion checking that `y` > 0.",
+      "source_span": {
+        "start": 606,
+        "end": 685
+      }
+    },
+    "9": {
+      "quote": "For any integer input in the range [-12, 12] except 0, the program works as intended: negative inputs are flipped to positive, and positive inputs remain positive, satisfying the assertion.",
+      "normalized_text": "For all integer inputs in [-12, 12] where `x` != 0, the assertion `y > 0` is satisfied.",
+      "source_span": {
+        "start": 687,
+        "end": 876
+      }
+    },
+    "10": {
+      "quote": "However, if the input `_initial_x` is 0, line 4 sets `y` to 0.",
+      "normalized_text": "If the input `_initial_x` is 0, line 4 sets `y` to 0.",
+      "source_span": {
+        "start": 877,
+        "end": 939
+      }
+    },
+    "11": {
+      "quote": "Consequently, the assertion on line 7 (`assert y > 0`) will fail because 0 is not greater than 0.",
+      "normalized_text": "If `y` is 0, the assertion `assert y > 0` on line 7 fails.",
+      "source_span": {
+        "start": 940,
+        "end": 1037
+      }
+    },
+    "12": {
+      "quote": "Thus, the program successfully processes all non-zero integers in the specified range but crashes with an AssertionError when the input is 0.",
+      "normalized_text": "The program crashes with an AssertionError specifically when the input is 0, but succeeds for all other integers in the range [-12, 12].",
+      "source_span": {
+        "start": 1038,
+        "end": 1179
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes an initial integer input `_initial_x`. On line 2, this input is assigned to the variable `x`. The core logic begins on line 3 with a conditional check: if `x` is less than or equal to zero, the code enters the first branch on line 4, where `y` is assigned the value `-x`. Since the input range is [-12, 12], if `x` is negative (e.g., -5), `y` becomes positive (5). If `x` is exactly 0, `y` becomes 0.",
+      "reason": "This block contains factual assertions already extracted; the surrounding narrative flow is descriptive context."
+    },
+    {
+      "source_quote": "If `x` is greater than 0, the program skips the first branch and executes line 6, assigning `y = x`. In this case, `y` retains the positive value of `x`. Finally, line 7 contains an assertion that `y` must be strictly greater than 0.",
+      "reason": "This block contains factual assertions already extracted; the surrounding narrative flow is descriptive context."
+    },
+    {
+      "source_quote": "For any integer input in the range [-12, 12] except 0, the program works as intended: negative inputs are flipped to positive, and positive inputs remain positive, satisfying the assertion. However, if the input `_initial_x` is 0, line 4 sets `y` to 0. Consequently, the assertion on line 7 (`assert y > 0`) will fail because 0 is not greater than 0. Thus, the program successfully processes all non-zero integers in the specified range but crashes with an AssertionError when the input is 0.",
+      "reason": "This block contains factual assertions already extracted; the surrounding narrative flow is descriptive context."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes describe the logic flow and conditions but omit the specific line numbers where the assignments occur within the branches (line 4 for the negative/zero case and line 6 for the positive case). While the text mentions 'line 4' and 'line 6' in the narrative, the specific quotes selected for those branches do not explicitly link the action to the line number in the same contiguous substring as the initial setup. More importantly, the quote about the `x <= 0` condition mentions line 4, but the quote about the `x > 0` condition mentions line 6. These are covered. However, looking closer, the quote 'The core logic begins on line 3... enters the first branch on line 4' covers the first branch. The quote 'executes line 6' covers the second. \n\nActually, re-reading the constraint: 'Check whether explicit factual meaning is omitted from the selected quotes.'\n\nThe selected quotes cover:\n1. Function definition and input.\n2. Assignment to `x`.\n3. Conditional check `x <= 0` and assignment `y = -x` on line 4.\n4. Example of negative input.\n5. Case of `x = 0`.\n6. Conditional check `x > 0` and assignment `y = x` on line 6.\n7. Result of positive input.\n8. Assertion `y > 0`.\n9. Success for non-zero inputs.\n10. Failure case for `x = 0`.\n11. Conclusion about AssertionError.\n\nThe text mentions 'line 3' as the start of the core logic/conditional. The selected quote says 'The core logic begins on line 3 with a conditional check...'. This is covered.\n\nIs there anything omitted? The text says 'if `x` is less than or equal to zero... enters the first branch on line 4'. The quote includes this. The text says 'executes line 6'. The quote includes this.\n\nThe prompt asks to include 'conclusions, loop counts, failure cases, statements later self-corrected, and hard-to-formalize facts'.\n- Conclusions: Covered in the last quote.\n- Loop counts: None.\n- Failure cases: Covered (input 0).\n- Self-corrected: None.\n- Hard-to-formalize: None obvious.\n\nLet's look at the 'input range [-12, 12]'. The quote 'Since the input range is [-12, 12]...' covers this. \n\nIt seems the extraction is quite comprehensive. However, the quote 'The core logic begins on line 3 with a conditional check: if `x` is less than or equal to zero, the code enters the first branch on line 4, where `y` is assigned the value `-x`.' is a long contiguous substring. \n\nOne subtle point: The text says 'On line 2, this input is assigned to the variable `x`.' The quote covers this. \n\nIs the specific value of the assertion `y > 0` fully captured? Yes, 'assertion that `y` must be strictly greater than 0'.\n\nI will check if the specific line number for the *positive* branch assignment is explicitly in the quote. 'executes line 6, assigning `y = x`'. Yes.\n\nI will check if the specific line number for the *negative/zero* branch assignment is explicitly in the quote. 'enters the first branch on line 4, where `y` is assigned the value `-x`'. Yes.\n\nIt appears the selected quotes cover all explicit factual assertions in the text. I will return an empty list if I find no omissions.\n\nWait, let's look at the structure. The text explains the behavior for negative numbers (e.g., -5 -> 5). The quote 'Since the input range is [-12, 12], if `x` is negative (e.g., -5), `y` becomes positive (5).' covers this.\n\nThe text explains the behavior for 0. The quote 'If `x` is exactly 0, `y` becomes 0.' covers this.\n\nThe text explains the behavior for positive numbers. The quote 'In this case, `y` retains the positive value of `x`.' covers this.\n\nThe text concludes the program crashes with AssertionError. The quote 'crashes with an AssertionError when the input is 0' covers this.\n\nI don't see any omitted factual assertions."
+}

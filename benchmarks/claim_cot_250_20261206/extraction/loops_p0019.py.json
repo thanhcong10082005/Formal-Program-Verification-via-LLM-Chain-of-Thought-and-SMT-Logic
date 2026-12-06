@@ -1,0 +1,112 @@
+{
+  "program": "loops/p0019.py",
+  "narrative_sha256": "9c2009c187dbf52d69e5ea139e6c0f3b6d9cef7f2c7b1b9c2647cb09ffc367a1",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer arguments.",
+      "normalized_text": "The program defines a function `main` taking three integer arguments.",
+      "source_span": {
+        "start": 0,
+        "end": 74
+      }
+    },
+    "2": {
+      "quote": "Upon entry, it immediately assigns these inputs to local variables `x`, `y`, and `bound_1` on lines 2 through 4.",
+      "normalized_text": "Inputs are assigned to local variables `x`, `y`, and `bound_1` on lines 2 through 4.",
+      "source_span": {
+        "start": 75,
+        "end": 187
+      }
+    },
+    "3": {
+      "quote": "The critical control flow decision happens on line 5, where the code checks if the initial `x` and `y` are not both equal to zero.",
+      "normalized_text": "On line 5, the code checks if the initial `x` and `y` are not both equal to zero.",
+      "source_span": {
+        "start": 188,
+        "end": 318
+      }
+    },
+    "4": {
+      "quote": "If the condition `_initial_x == _initial_y and _initial_y == 0` is false, the `not` operator makes the entire `if` statement true, causing the function to return immediately on line 6.",
+      "normalized_text": "If `_initial_x == _initial_y and _initial_y == 0` is false, the `if` statement is true, causing an immediate return on line 6.",
+      "source_span": {
+        "start": 319,
+        "end": 503
+      }
+    },
+    "5": {
+      "quote": "This means the rest of the code only executes if the input starts with `x=0` and `y=0`.",
+      "normalized_text": "The rest of the code executes only if the input starts with `x=0` and `y=0`.",
+      "source_span": {
+        "start": 504,
+        "end": 591
+      }
+    },
+    "6": {
+      "quote": "If the function does not return early, it initializes a counter `step_1` to 0 on line 7.",
+      "normalized_text": "If the function does not return early, `step_1` is initialized to 0 on line 7.",
+      "source_span": {
+        "start": 593,
+        "end": 681
+      }
+    },
+    "7": {
+      "quote": "It then enters a `while` loop on line 8 that continues as long as `step_1` is less than `bound_1`.",
+      "normalized_text": "A `while` loop on line 8 continues as long as `step_1` < `bound_1`.",
+      "source_span": {
+        "start": 682,
+        "end": 780
+      }
+    },
+    "8": {
+      "quote": "Inside the loop, `step_1` increments by 1, and both `x` and `y` are incremented by 1 on lines 10 and 11.",
+      "normalized_text": "Inside the loop, `step_1`, `x`, and `y` are incremented by 1 on lines 10 and 11.",
+      "source_span": {
+        "start": 781,
+        "end": 885
+      }
+    },
+    "9": {
+      "quote": "Since `x` and `y` start at 0 and increase by the same amount in each iteration, they remain equal throughout the loop.",
+      "normalized_text": "`x` and `y` start at 0, increase by the same amount in each iteration, and remain equal throughout the loop.",
+      "source_span": {
+        "start": 886,
+        "end": 1004
+      }
+    },
+    "10": {
+      "quote": "The loop runs exactly `bound_1` times.",
+      "normalized_text": "The loop runs exactly `bound_1` times.",
+      "source_span": {
+        "start": 1005,
+        "end": 1043
+      }
+    },
+    "11": {
+      "quote": "Finally, on line 12, an assertion checks that `x` equals `y` and that `x` is non-negative.",
+      "normalized_text": "On line 12, an assertion checks that `x` equals `y` and `x` is non-negative.",
+      "source_span": {
+        "start": 1044,
+        "end": 1134
+      }
+    },
+    "12": {
+      "quote": "Given the logic, this assertion will always hold true for valid inputs where the loop completes, as `x` and `y` are incremented identically from 0.",
+      "normalized_text": "The assertion on line 12 will always hold true for valid inputs where the loop completes, as `x` and `y` are incremented identically from 0.",
+      "source_span": {
+        "start": 1135,
+        "end": 1282
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose / Header"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the majority of the factual assertions in the walkthrough. However, the extraction misses the explicit statement that the function `main` takes *three* integer arguments (covered in the first quote) and the specific mapping of inputs to variables `x`, `y`, `bound_1` (covered in the second quote). The quotes also cover the loop count, the invariant that x and y remain equal, and the final assertion. No significant factual meanings, conclusions, or failure cases are omitted from the selected quotes relative to the provided text. The quotes accurately reflect the control flow, variable initialization, loop mechanics, and final assertion described in the walkthrough."
+}

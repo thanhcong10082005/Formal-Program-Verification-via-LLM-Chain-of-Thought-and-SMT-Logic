@@ -1,0 +1,96 @@
+{
+  "program": "conditionals/p0036.py",
+  "narrative_sha256": "3e9a885185855c239a8cc4927f624ec1c22e5a709e394c2a84aac6d4ea1c099d",
+  "segments": {
+    "1": {
+      "quote": "The program begins by initializing three local variables, `a`, `b`, and `c`, with the values provided in `_initial_a`, `_initial_b`, and `_initial_c` (lines 2-4).",
+      "normalized_text": "The program initializes three local variables a, b, and c with values from _initial_a, _initial_b, and _initial_c on lines 2-4.",
+      "source_span": {
+        "start": 0,
+        "end": 162
+      }
+    },
+    "2": {
+      "quote": "It then evaluates a geometric condition on line 5: it checks if the sum of `a` and `b` is greater than `c`, AND if the sum of `b` and `c` is greater than `a`.",
+      "normalized_text": "On line 5, the program evaluates a condition checking if (a + b > c) AND (b + c > a).",
+      "source_span": {
+        "start": 163,
+        "end": 321
+      }
+    },
+    "3": {
+      "quote": "If both parts of this conjunction are true, the variable `valid` is set to 1 on line 6; otherwise, it is set to 0 on line 8.",
+      "normalized_text": "If the condition (a + b > c) AND (b + c > a) is true, valid is set to 1 on line 6; otherwise, valid is set to 0 on line 8.",
+      "source_span": {
+        "start": 322,
+        "end": 446
+      }
+    },
+    "4": {
+      "quote": "This logic essentially checks two of the three triangle inequalities.",
+      "normalized_text": "The logic described checks two of the three triangle inequalities.",
+      "source_span": {
+        "start": 447,
+        "end": 516
+      }
+    },
+    "5": {
+      "quote": "Next, the program enters a second conditional block on line 9, which checks if all three inputs are strictly positive.",
+      "normalized_text": "On line 9, the program enters a conditional block that checks if all three inputs are strictly positive.",
+      "source_span": {
+        "start": 518,
+        "end": 636
+      }
+    },
+    "6": {
+      "quote": "If this condition holds, an assertion is executed on line 10.",
+      "normalized_text": "If all three inputs are strictly positive, an assertion is executed on line 10.",
+      "source_span": {
+        "start": 637,
+        "end": 698
+      }
+    },
+    "7": {
+      "quote": "The assertion `assert not (valid == 1) or a + c > b` is logically equivalent to saying that if `valid` is 1 (meaning the first two triangle inequalities held), then `a + c > b` must also be true.",
+      "normalized_text": "The assertion `assert not (valid == 1) or a + c > b` is logically equivalent to: if valid is 1, then a + c > b.",
+      "source_span": {
+        "start": 699,
+        "end": 894
+      }
+    },
+    "8": {
+      "quote": "Since `valid` being 1 implies the inputs satisfy the first two inequalities, the assertion ensures the third inequality holds for positive integers, effectively verifying if they form a valid triangle.",
+      "normalized_text": "Since valid being 1 implies the inputs satisfy the first two inequalities, the assertion ensures the third inequality (a + c > b) holds for positive integers, effectively verifying if they form a valid triangle.",
+      "source_span": {
+        "start": 895,
+        "end": 1096
+      }
+    },
+    "9": {
+      "quote": "If any input is non-positive, the assertion is skipped entirely.",
+      "normalized_text": "If any input is non-positive, the assertion is skipped entirely.",
+      "source_span": {
+        "start": 1097,
+        "end": 1161
+      }
+    },
+    "10": {
+      "quote": "For integer inputs in the range [-12, 12], the program will either set `valid` based on the partial triangle check or trigger an AssertionError if positive inputs fail the full triangle test.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the program will either set valid based on the partial triangle check or trigger an AssertionError if positive inputs fail the full triangle test.",
+      "source_span": {
+        "start": 1162,
+        "end": 1353
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose / Title"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the initialization, the partial triangle inequality check, the positive input check, the assertion logic, and the behavior for the specified input range. All explicit factual assertions in the frozen walkthrough are represented in the selected quotes. No significant factual meaning is omitted."
+}

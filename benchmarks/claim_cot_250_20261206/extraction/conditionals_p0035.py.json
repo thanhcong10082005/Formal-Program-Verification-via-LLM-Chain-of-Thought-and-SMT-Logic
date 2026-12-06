@@ -1,0 +1,137 @@
+{
+  "program": "conditionals/p0035.py",
+  "narrative_sha256": "0a706bebf059898bfc0fbe1dec4beddc5a91d5dbc2a10055e3698bb36bcd1517",
+  "segments": {
+    "1": {
+      "quote": "The program defines a function `main` that takes an initial increment value, `_initial_inc`, and assigns it to the local variable `inc`.",
+      "normalized_text": "The function `main` takes `_initial_inc` and assigns it to `inc`.",
+      "source_span": {
+        "start": 0,
+        "end": 136
+      }
+    },
+    "2": {
+      "quote": "The logic first checks if `inc` is less than or equal to 100.",
+      "normalized_text": "The code checks if `inc` <= 100.",
+      "source_span": {
+        "start": 137,
+        "end": 198
+      }
+    },
+    "3": {
+      "quote": "For all integer inputs in the range [-12, 12], this condition is always true",
+      "normalized_text": "For all integer inputs in [-12, 12], `inc` <= 100 is true.",
+      "source_span": {
+        "start": 199,
+        "end": 275
+      }
+    },
+    "4": {
+      "quote": "so the code executes line 4, setting `net` equal to `inc`.",
+      "normalized_text": "Line 4 sets `net` equal to `inc`.",
+      "source_span": {
+        "start": 277,
+        "end": 335
+      }
+    },
+    "5": {
+      "quote": "The `else` block on line 6, which subtracts 20 from `inc`, is unreachable for this specific input range.",
+      "normalized_text": "The else block on line 6 (subtracting 20 from `inc`) is unreachable for inputs in [-12, 12].",
+      "source_span": {
+        "start": 336,
+        "end": 440
+      }
+    },
+    "6": {
+      "quote": "Next, the program checks if `inc` is greater than or equal to 0.",
+      "normalized_text": "The code checks if `inc` >= 0.",
+      "source_span": {
+        "start": 442,
+        "end": 506
+      }
+    },
+    "7": {
+      "quote": "If `inc` is negative (i.e., between -12 and -1), this condition fails, and the assertion on line 8 is skipped entirely.",
+      "normalized_text": "If `inc` is in [-12, -1], the condition `inc` >= 0 fails, and the assertion on line 8 is skipped.",
+      "source_span": {
+        "start": 507,
+        "end": 626
+      }
+    },
+    "8": {
+      "quote": "However, if `inc` is non-negative (0 to 12), the assertion `assert not (inc > 100) or net >= 100` is evaluated.",
+      "normalized_text": "If `inc` is in [0, 12], the assertion `assert not (inc > 100) or net >= 100` is evaluated.",
+      "source_span": {
+        "start": 627,
+        "end": 738
+      }
+    },
+    "9": {
+      "quote": "Since `inc` is at most 12, the expression `inc > 100` is false.",
+      "normalized_text": "For `inc` in [0, 12], `inc > 100` is false.",
+      "source_span": {
+        "start": 739,
+        "end": 802
+      }
+    },
+    "10": {
+      "quote": "In logic, `not False` is true, making the first part of the `or` statement true.",
+      "normalized_text": "`not (inc > 100)` is true because `inc > 100` is false.",
+      "source_span": {
+        "start": 803,
+        "end": 883
+      }
+    },
+    "11": {
+      "quote": "Because the first operand of the `or` is true, the entire assertion passes regardless of the value of `net`.",
+      "normalized_text": "The assertion passes regardless of `net` because the first operand of the `or` is true.",
+      "source_span": {
+        "start": 884,
+        "end": 992
+      }
+    },
+    "12": {
+      "quote": "Thus, for all valid inputs in [-12, 12], the program runs without errors",
+      "normalized_text": "For all inputs in [-12, 12], the program runs without errors.",
+      "source_span": {
+        "start": 993,
+        "end": 1065
+      }
+    },
+    "13": {
+      "quote": "with `net` simply mirroring the input value for non-negative inputs",
+      "normalized_text": "For non-negative inputs in [-12, 12], `net` equals the input value.",
+      "source_span": {
+        "start": 1067,
+        "end": 1134
+      }
+    },
+    "14": {
+      "quote": "and the assertion only engaging for non-negative values where it naturally holds true.",
+      "normalized_text": "The assertion is only evaluated for non-negative values.",
+      "source_span": {
+        "start": 1136,
+        "end": 1222
+      }
+    },
+    "15": {
+      "quote": "The logic first checks if `inc` is less than or equal to 100. For all integer inputs in the range [-12, 12], this condition is always true, so the code executes line 4, setting `net` equal to `inc`.",
+      "normalized_text": "For the input range [-12, 12], the condition `inc <= 100` is universally true, causing the assignment `net = inc` to execute for all inputs in this range, including negative ones.",
+      "source_span": {
+        "start": 137,
+        "end": 335
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose / Title"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general flow and the logic for non-negative inputs, but they omit the explicit factual assertion that the `net = inc` assignment (line 4) executes for *all* inputs in the range [-12, 12], including the negative ones. Additionally, the quotes state the assertion is 'skipped' for negative inputs but do not explicitly link this to the fact that the assertion is never evaluated for negative values, whereas the text explains the consequence of the `inc >= 0` check failing. The conclusion that `net` mirrors the input is present, but the coverage of the negative input path's effect on `net` (which is set before the negative check) is implicit rather than explicit in the quotes."
+}

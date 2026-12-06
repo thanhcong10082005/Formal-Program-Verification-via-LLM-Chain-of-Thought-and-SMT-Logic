@@ -1,0 +1,127 @@
+{
+  "program": "conditionals/p0038.py",
+  "narrative_sha256": "9a0d1bb3c0101b7394eb19c65f9e73927fef49a8dc67ce93d057853e2e93a319",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes four integer arguments, representing two intervals `[l1, r1]` and `[l2, r2]`.",
+      "normalized_text": "The program defines a function `main` taking four integer arguments representing two intervals [l1, r1] and [l2, r2].",
+      "source_span": {
+        "start": 0,
+        "end": 127
+      }
+    },
+    "2": {
+      "quote": "Lines 2 through 5 simply assign these input values to local variables `l1`, `r1`, `l2`, and `r2`.",
+      "normalized_text": "Lines 2 through 5 assign input values to local variables l1, r1, l2, and r2.",
+      "source_span": {
+        "start": 128,
+        "end": 225
+      }
+    },
+    "3": {
+      "quote": "The core logic begins at line 6, where the program checks if the start of the first interval (`l1`) is less than or equal to the end of the second interval (`r2`).",
+      "normalized_text": "At line 6, the program checks if l1 <= r2.",
+      "source_span": {
+        "start": 227,
+        "end": 390
+      }
+    },
+    "4": {
+      "quote": "If this condition is true, the variable `ov` is set to 1 (line 7); otherwise, it is set to 0 (line 9).",
+      "normalized_text": "If l1 <= r2 is true, ov is set to 1 at line 7; otherwise, ov is set to 0 at line 9.",
+      "source_span": {
+        "start": 391,
+        "end": 493
+      }
+    },
+    "5": {
+      "quote": "This `ov` variable essentially acts as a flag indicating whether the intervals might overlap or are at least adjacent in a specific way.",
+      "normalized_text": "The variable ov acts as a flag indicating whether the intervals might overlap or are adjacent in a specific way.",
+      "source_span": {
+        "start": 494,
+        "end": 630
+      }
+    },
+    "6": {
+      "quote": "Next, line 10 checks if both intervals are valid (i.e., the start is less than or equal to the end for both: `l1 <= r1` and `l2 <= r2`).",
+      "normalized_text": "At line 10, the program checks if l1 <= r1 and l2 <= r2.",
+      "source_span": {
+        "start": 632,
+        "end": 768
+      }
+    },
+    "7": {
+      "quote": "If both intervals are valid, the program executes an assertion on line 11.",
+      "normalized_text": "If l1 <= r1 and l2 <= r2 are both true, the program executes an assertion at line 11.",
+      "source_span": {
+        "start": 769,
+        "end": 843
+      }
+    },
+    "8": {
+      "quote": "This assertion states that it is not the case that `r1 < l2` (the first interval ends before the second begins) OR that `ov` must be 0.",
+      "normalized_text": "The assertion at line 11 states that not (r1 < l2) or ov == 0.",
+      "source_span": {
+        "start": 844,
+        "end": 979
+      }
+    },
+    "9": {
+      "quote": "In logical terms, if the first interval does not end before the second starts (`not (r1 < l2)`), the assertion passes regardless of `ov`.",
+      "normalized_text": "If not (r1 < l2) is true, the assertion passes regardless of the value of ov.",
+      "source_span": {
+        "start": 980,
+        "end": 1117
+      }
+    },
+    "10": {
+      "quote": "However, if the first interval *does* end before the second starts (`r1 < l2`), then `ov` *must* be 0 for the assertion to hold.",
+      "normalized_text": "If r1 < l2 is true, then ov must be 0 for the assertion to hold.",
+      "source_span": {
+        "start": 1118,
+        "end": 1246
+      }
+    },
+    "11": {
+      "quote": "Given the input range [-12, 12], the program will always execute these linear steps without loops.",
+      "normalized_text": "For input range [-12, 12], the program executes linear steps without loops.",
+      "source_span": {
+        "start": 1248,
+        "end": 1346
+      }
+    },
+    "12": {
+      "quote": "The assertion ensures a logical consistency between the overlap flag `ov` and the relative positioning of the intervals.",
+      "normalized_text": "The assertion ensures logical consistency between ov and the relative positioning of the intervals.",
+      "source_span": {
+        "start": 1347,
+        "end": 1467
+      }
+    },
+    "13": {
+      "quote": "If the inputs violate this logical constraint (e.g., `r1 < l2` is true but `ov` is 1), the program will crash with an AssertionError.",
+      "normalized_text": "If r1 < l2 is true and ov is 1, the program crashes with an AssertionError.",
+      "source_span": {
+        "start": 1468,
+        "end": 1601
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes four integer arguments, representing two intervals `[l1, r1]` and `[l2, r2]`. Lines 2 through 5 simply assign these input values to local variables `l1`, `r1`, `l2`, and `r2`.",
+      "reason": "Nonfactual/meta prose describing the code structure rather than asserting a specific runtime fact or condition."
+    },
+    {
+      "source_quote": "This `ov` variable essentially acts as a flag indicating whether the intervals might overlap or are at least adjacent in a specific way.",
+      "reason": "Interpretive description of the variable's purpose rather than a factual assertion about code behavior."
+    },
+    {
+      "source_quote": "Given the input range [-12, 12], the program will always execute these linear steps without loops. The assertion ensures a logical consistency between the overlap flag `ov` and the relative positioning of the intervals.",
+      "reason": "General summary and interpretation of the program's behavior and purpose."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes in the input already cover all the explicit factual assertions present in the frozen walkthrough text. Each sentence in the walkthrough is represented by at least one selected quote that captures its factual meaning. Therefore, no additional claims are needed to cover omitted factual assertions."
+}

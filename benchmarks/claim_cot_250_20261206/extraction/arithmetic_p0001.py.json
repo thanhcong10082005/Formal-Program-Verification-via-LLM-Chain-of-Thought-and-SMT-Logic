@@ -1,0 +1,127 @@
+{
+  "program": "arithmetic/p0001.py",
+  "narrative_sha256": "ef42b556991c60ca56cdecdcae471d0f58b11383b9a228d85655b2ba070d20f4",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two initial integer inputs, `_initial_x` and `_initial_y`",
+      "normalized_text": "The program defines a function named `main` accepting two inputs named `_initial_x` and `_initial_y`.",
+      "source_span": {
+        "start": 0,
+        "end": 107
+      }
+    },
+    "2": {
+      "quote": "which are expected to be within the range [-12, 12]",
+      "normalized_text": "The inputs `_initial_x` and `_initial_y` are expected to be in the range [-12, 12].",
+      "source_span": {
+        "start": 109,
+        "end": 160
+      }
+    },
+    "3": {
+      "quote": "lines 2 and 3 simply assign these input values to local variables `x` and `y`",
+      "normalized_text": "Lines 2 and 3 assign the input values to local variables `x` and `y`.",
+      "source_span": {
+        "start": 174,
+        "end": 251
+      }
+    },
+    "4": {
+      "quote": "preserving the original data for subsequent operations",
+      "normalized_text": "The assignment preserves the original input data for later use.",
+      "source_span": {
+        "start": 253,
+        "end": 307
+      }
+    },
+    "5": {
+      "quote": "On line 4, the program calculates the sum of `x` and `y` and stores the result in the variable `res`",
+      "normalized_text": "Line 4 calculates `x + y` and stores the result in `res`.",
+      "source_span": {
+        "start": 310,
+        "end": 410
+      }
+    },
+    "6": {
+      "quote": "Given the input constraints, this addition will always produce a valid integer result between -24 and 24",
+      "normalized_text": "With inputs in [-12, 12], the sum `x + y` is always between -24 and 24.",
+      "source_span": {
+        "start": 412,
+        "end": 516
+      }
+    },
+    "7": {
+      "quote": "with no risk of overflow in standard Python integer handling",
+      "normalized_text": "There is no risk of overflow for this addition in standard Python.",
+      "source_span": {
+        "start": 518,
+        "end": 578
+      }
+    },
+    "8": {
+      "quote": "Line 5 contains an assertion statement: `assert res == x + y`",
+      "normalized_text": "Line 5 contains the assertion `assert res == x + y`.",
+      "source_span": {
+        "start": 581,
+        "end": 642
+      }
+    },
+    "9": {
+      "quote": "This line checks whether the value stored in `res` is equal to the sum of `x` and `y` computed at that moment",
+      "normalized_text": "The assertion checks if `res` equals the current sum of `x` and `y`.",
+      "source_span": {
+        "start": 644,
+        "end": 753
+      }
+    },
+    "10": {
+      "quote": "Since `res` was explicitly defined as `x + y` on the previous line, this condition is tautologically true for all valid integer inputs",
+      "normalized_text": "The condition `res == x + y` is tautologically true because `res` was assigned `x + y` on the previous line.",
+      "source_span": {
+        "start": 755,
+        "end": 889
+      }
+    },
+    "11": {
+      "quote": "Consequently, the assertion will never fail, and the program will not terminate with an error due to this check",
+      "normalized_text": "The assertion will never fail, and the program will not error due to this check.",
+      "source_span": {
+        "start": 891,
+        "end": 1002
+      }
+    },
+    "12": {
+      "quote": "There are no loops or conditional branches in this snippet",
+      "normalized_text": "The snippet contains no loops or conditional branches.",
+      "source_span": {
+        "start": 1004,
+        "end": 1062
+      }
+    },
+    "13": {
+      "quote": "execution flows linearly from line 1 through line 5",
+      "normalized_text": "Execution flows linearly from line 1 to line 5.",
+      "source_span": {
+        "start": 1067,
+        "end": 1118
+      }
+    },
+    "14": {
+      "quote": "The function effectively computes a sum and verifies its own correctness before implicitly returning `None` (since there is no explicit return statement)",
+      "normalized_text": "The function computes a sum, verifies it, and implicitly returns `None` due to the lack of an explicit return statement.",
+      "source_span": {
+        "start": 1120,
+        "end": 1273
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory meta-prose describing the code structure without asserting a specific runtime fact or condition distinct from the function definition claim."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including input constraints, variable assignments, arithmetic results, assertion logic, tautological truth, lack of loops/branches, linear execution flow, and implicit return value. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted."
+}

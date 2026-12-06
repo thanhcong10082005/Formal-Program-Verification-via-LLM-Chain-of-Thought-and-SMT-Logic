@@ -1,0 +1,98 @@
+{
+  "program": "arithmetic/p0016.py",
+  "narrative_sha256": "6b230c27ce2e39663f8cbd1617e66ae1ac74f3587242de92014d29493ed881e7",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_a` and `_initial_b`, assigned to local variables `a` and `b` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The core logic occurs on line 4, where the variable `avg` is calculated as the integer division of the sum of `a` and `b` by 2.",
+      "normalized_text": "On line 4, `avg` is calculated as the integer division of `(a + b)` by 2.",
+      "source_span": {
+        "start": 169,
+        "end": 296
+      }
+    },
+    "3": {
+      "quote": "This operation effectively computes the floor of the average.",
+      "normalized_text": "The integer division operation computes the floor of the average.",
+      "source_span": {
+        "start": 297,
+        "end": 358
+      }
+    },
+    "4": {
+      "quote": "The critical part of the code is the assertion on line 5, which checks if `2 * avg` equals `a + b`.",
+      "normalized_text": "On line 5, an assertion checks if `2 * avg` equals `a + b`.",
+      "source_span": {
+        "start": 360,
+        "end": 459
+      }
+    },
+    "5": {
+      "quote": "For this assertion to hold true, the sum `a + b` must be an even number, because integer division `//` truncates any remainder.",
+      "normalized_text": "For the assertion `2 * avg == a + b` to hold, `a + b` must be even.",
+      "source_span": {
+        "start": 460,
+        "end": 587
+      }
+    },
+    "6": {
+      "quote": "If `a + b` is odd, `avg` will be the floor of the actual average, meaning `2 * avg` will be one less than `a + b`, causing the assertion to fail.",
+      "normalized_text": "If `a + b` is odd, `2 * avg` will be one less than `a + b`, causing the assertion to fail.",
+      "source_span": {
+        "start": 588,
+        "end": 733
+      }
+    },
+    "7": {
+      "quote": "Given the input range of [-12, 12], the sum `a + b` ranges from -24 to 24.",
+      "normalized_text": "With inputs in [-12, 12], the sum `a + b` ranges from -24 to 24.",
+      "source_span": {
+        "start": 735,
+        "end": 809
+      }
+    },
+    "8": {
+      "quote": "The program will execute successfully only when the sum of the two inputs is even.",
+      "normalized_text": "The program executes successfully only when the sum of the inputs is even.",
+      "source_span": {
+        "start": 810,
+        "end": 892
+      }
+    },
+    "9": {
+      "quote": "For example, if inputs are 4 and 6, `avg` becomes 5, and `2 * 5` equals 10, which matches `4 + 6`.",
+      "normalized_text": "If inputs are 4 and 6, `avg` is 5, and `2 * 5` equals 10, matching `4 + 6`.",
+      "source_span": {
+        "start": 893,
+        "end": 991
+      }
+    },
+    "10": {
+      "quote": "However, if inputs are 4 and 5, `avg` becomes 4 (since 9 // 2 is 4), and `2 * 4` equals 8, which does not match `4 + 5` (9), triggering an AssertionError.",
+      "normalized_text": "If inputs are 4 and 5, `avg` is 4, `2 * 4` is 8, which does not match `4 + 5` (9), triggering an AssertionError.",
+      "source_span": {
+        "start": 992,
+        "end": 1146
+      }
+    },
+    "11": {
+      "quote": "Thus, the program acts as a validator for pairs of integers that sum to an even number.",
+      "normalized_text": "The program acts as a validator for pairs of integers that sum to an even number.",
+      "source_span": {
+        "start": 1147,
+        "end": 1234
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignments, core logic (integer division), the assertion condition, the parity requirement for success, the input range implications, specific success/failure examples, and the final conclusion. No explicit factual meaning, conclusions, or failure cases are omitted from the selected quotes."
+}

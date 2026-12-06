@@ -1,0 +1,127 @@
+{
+  "program": "loops/p0017.py",
+  "narrative_sha256": "96a8c895c4f804c9798ca09bb7bc25862600c8ecf15777b1ac50793ea712f0ce",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, which are assigned to local variables `x` and `y` on lines 2 and 3.",
+      "normalized_text": "The function `main` takes inputs `_initial_x` and `_initial_y`, assigned to local variables `x` and `y` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The code first checks a guard condition on line 4: if either input is greater than or equal to 100, the function immediately returns without executing the rest of the logic.",
+      "normalized_text": "On line 4, a guard condition checks if either input is >= 100; if true, the function returns immediately.",
+      "source_span": {
+        "start": 169,
+        "end": 342
+      }
+    },
+    "3": {
+      "quote": "Since your inputs are restricted to the range [-12, 12], this condition is always false, so the function proceeds to the `while` loop on line 6.",
+      "normalized_text": "For inputs in [-12, 12], the line 4 guard condition is always false, causing execution to proceed to the while loop on line 6.",
+      "source_span": {
+        "start": 343,
+        "end": 487
+      }
+    },
+    "4": {
+      "quote": "The loop continues as long as both `x` and `y` are strictly less than 100.",
+      "normalized_text": "The while loop condition is that both `x` and `y` are strictly less than 100.",
+      "source_span": {
+        "start": 489,
+        "end": 563
+      }
+    },
+    "5": {
+      "quote": "Inside the loop (lines 7-8), both variables are incremented by 1 in each iteration.",
+      "normalized_text": "In each iteration of the loop (lines 7-8), both `x` and `y` are incremented by 1.",
+      "source_span": {
+        "start": 564,
+        "end": 647
+      }
+    },
+    "6": {
+      "quote": "Because `x` and `y` start at the same value (or different values within the small negative/positive range) and are incremented by the same amount, they remain close to each other.",
+      "normalized_text": "Since `x` and `y` are incremented by the same amount, they remain close to each other.",
+      "source_span": {
+        "start": 648,
+        "end": 827
+      }
+    },
+    "7": {
+      "quote": "The loop terminates when at least one of them reaches 100.",
+      "normalized_text": "The loop terminates when at least one of `x` or `y` reaches 100.",
+      "source_span": {
+        "start": 828,
+        "end": 886
+      }
+    },
+    "8": {
+      "quote": "Given that the inputs are much smaller than 100, the loop will run many times, incrementing both variables until the stopping condition is met.",
+      "normalized_text": "For inputs much smaller than 100, the loop runs many times until the stopping condition is met.",
+      "source_span": {
+        "start": 887,
+        "end": 1030
+      }
+    },
+    "9": {
+      "quote": "Finally, line 9 asserts that either `x` equals 100 or `y` equals 100.",
+      "normalized_text": "Line 9 asserts that either `x` equals 100 or `y` equals 100.",
+      "source_span": {
+        "start": 1032,
+        "end": 1101
+      }
+    },
+    "10": {
+      "quote": "This assertion is guaranteed to hold because the `while` loop condition `x < 100 and y < 100` becomes false only when `x >= 100` or `y >= 100`.",
+      "normalized_text": "The assertion on line 9 holds because the loop condition `x < 100 and y < 100` becomes false only when `x >= 100` or `y >= 100`.",
+      "source_span": {
+        "start": 1102,
+        "end": 1245
+      }
+    },
+    "11": {
+      "quote": "Since the loop increments by 1, the first variable to hit the boundary will equal 100 exactly (unless it started above 100, which is blocked by the initial check).",
+      "normalized_text": "Since the loop increments by 1, the first variable to hit the boundary will equal 100 exactly, unless it started above 100 (which is blocked by the initial check).",
+      "source_span": {
+        "start": 1246,
+        "end": 1409
+      }
+    },
+    "12": {
+      "quote": "Thus, for any input in [-12, 12], the program executes the loop fully and satisfies the final assertion.",
+      "normalized_text": "For any input in [-12, 12], the program executes the loop fully and satisfies the final assertion.",
+      "source_span": {
+        "start": 1410,
+        "end": 1514
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory prose / meta-commentary"
+    },
+    {
+      "source_quote": "The code first checks a guard condition on line 4",
+      "reason": "Descriptive prose about code structure"
+    },
+    {
+      "source_quote": "Since your inputs are restricted to the range [-12, 12]",
+      "reason": "Contextual assumption statement"
+    },
+    {
+      "source_quote": "Because `x` and `y` start at the same value (or different values within the small negative/positive range) and are incremented by the same amount, they remain close to each other.",
+      "reason": "Explanatory reasoning about variable behavior rather than a direct factual assertion of code state or control flow"
+    },
+    {
+      "source_quote": "Given that the inputs are much smaller than 100, the loop will run many times",
+      "reason": "Qualitative description of loop behavior"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general flow and logic but omit specific formal details of the conditions and operations. Specifically, the guard condition is an OR relationship, the loop condition is an AND relationship, the loop body increments both variables explicitly, and the final assertion is an OR relationship. These logical connectives are critical factual assertions about the program's structure that are implied but not explicitly quoted in the selected text."
+}

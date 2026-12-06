@@ -1,0 +1,15 @@
+{
+  "original_response_sha256": "480e993b18ce32af36f4afc2189c567e133817edeeb25af987d42d4d8e67ef70",
+  "bindings": [
+    {
+      "model_quote": "The maximum number of unique pairs among three items is 3, so the maximum possible value for `cnt` is actually 4 only if we count the initial 1 plus three increments.",
+      "exact_source_quote": "However, the maximum number of unique pairs among three items is 3, so the maximum possible value for `cnt` is actually 4 only if we count the initial 1 plus three increments.",
+      "reason": "Copied the exact source sentence including its transition word and capitalization; no factual correction."
+    },
+    {
+      "model_quote": "The assertion on line 12 states `assert cnt <= 3`.",
+      "exact_source_quote": "But the assertion on line 12 states `assert cnt <= 3`.",
+      "reason": "Copied the exact source sentence including its transition word and capitalization; no factual correction."
+    }
+  ]
+}

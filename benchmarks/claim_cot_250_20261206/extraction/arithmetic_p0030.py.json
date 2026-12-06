@@ -1,0 +1,123 @@
+{
+  "program": "arithmetic/p0030.py",
+  "narrative_sha256": "4a414192af20ddba3ee767f90787300c08390390850f87311189faf336f7460d",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an integer input `_initial_n` and assigns it to the local variable `n`.",
+      "normalized_text": "The program defines a function `main` taking integer `_initial_n` assigned to local variable `n`.",
+      "source_span": {
+        "start": 0,
+        "end": 121
+      }
+    },
+    "2": {
+      "quote": "On line 3, it calculates `q` as the integer division of `(n + 1)` by 3.",
+      "normalized_text": "On line 3, `q` is calculated as `(n + 1) // 3`.",
+      "source_span": {
+        "start": 122,
+        "end": 193
+      }
+    },
+    "3": {
+      "quote": "This operation effectively computes the ceiling of `n/3` for positive numbers, or a specific floor-like behavior for negatives.",
+      "normalized_text": "The operation `(n + 1) // 3` computes the ceiling of `n/3` for positive numbers.",
+      "source_span": {
+        "start": 194,
+        "end": 321
+      }
+    },
+    "4": {
+      "quote": "The core logic resides in the conditional block starting at line 4.",
+      "normalized_text": "The core logic is in a conditional block starting at line 4.",
+      "source_span": {
+        "start": 323,
+        "end": 390
+      }
+    },
+    "5": {
+      "quote": "If `n` is non-negative (i.e., 0 through 12), the program executes the assertion on line 5: `assert 3 * q >= n`.",
+      "normalized_text": "If `n` is in the range [0, 12], the assertion `3 * q >= n` on line 5 is executed.",
+      "source_span": {
+        "start": 391,
+        "end": 502
+      }
+    },
+    "6": {
+      "quote": "If `n` is 0, `q` becomes `(0+1)//3 = 0`, and `3*0 >= 0` holds true.",
+      "normalized_text": "For `n = 0`, `q` is 0 and the assertion `3 * 0 >= 0` holds.",
+      "source_span": {
+        "start": 538,
+        "end": 605
+      }
+    },
+    "7": {
+      "quote": "If `n` is 2, `q` is `(2+1)//3 = 1`, and `3*1 >= 2` is true.",
+      "normalized_text": "For `n = 2`, `q` is 1 and the assertion `3 * 1 >= 2` holds.",
+      "source_span": {
+        "start": 606,
+        "end": 665
+      }
+    },
+    "8": {
+      "quote": "If `n` is 3, `q` is `(3+1)//3 = 1`, and `3*1 >= 3` is true.",
+      "normalized_text": "For `n = 3`, `q` is 1 and the assertion `3 * 1 >= 3` holds.",
+      "source_span": {
+        "start": 666,
+        "end": 725
+      }
+    },
+    "9": {
+      "quote": "The assertion essentially verifies that `q` is large enough such that multiplying it by 3 covers `n`.",
+      "normalized_text": "The assertion verifies that `3 * q` is greater than or equal to `n`.",
+      "source_span": {
+        "start": 726,
+        "end": 827
+      }
+    },
+    "10": {
+      "quote": "For negative inputs in the range [-12, -1], the condition `n >= 0` on line 4 is false, so the assertion on line 5 is skipped entirely.",
+      "normalized_text": "For `n` in [-12, -1], the condition `n >= 0` is false, skipping the assertion on line 5.",
+      "source_span": {
+        "start": 829,
+        "end": 963
+      }
+    },
+    "11": {
+      "quote": "The function then implicitly returns `None` after calculating `q`.",
+      "normalized_text": "The function implicitly returns `None` after calculating `q`.",
+      "source_span": {
+        "start": 964,
+        "end": 1030
+      }
+    },
+    "12": {
+      "quote": "Since there are no loops or further operations, the program simply computes `q` and either validates it (for non-negative `n`) or exits silently (for negative `n`).",
+      "normalized_text": "The program has no loops; it computes `q` and validates it for non-negative `n` or exits silently for negative `n`.",
+      "source_span": {
+        "start": 1031,
+        "end": 1195
+      }
+    },
+    "13": {
+      "quote": "The assertion will never fail for the given input range because the integer division logic ensures `3*q` is always close to or greater than `n` when `n` is non-negative.",
+      "normalized_text": "The assertion never fails for the input range because `3 * q` is always close to or greater than `n` for non-negative `n`.",
+      "source_span": {
+        "start": 1196,
+        "end": 1365
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "Let's trace this for a few values.",
+      "reason": "Meta-prose / instructional filler"
+    },
+    {
+      "source_quote": "The assertion essentially verifies that `q` is large enough such that multiplying it by 3 covers `n`.",
+      "reason": "Interpretive summary of the assertion logic (redundant with the explicit assertion claim)"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes omit the specific input range boundaries (0-12 for non-negative, -12 to -1 for negative) mentioned in the walkthrough text, which are factual assertions about the scope of the analysis. Additionally, the quote about the 'core logic' does not explicitly state the line number (4) in the quoted substring itself, though it is mentioned in the surrounding context. The ranges are hard-to-formalize facts specific to this walkthrough's trace."
+}

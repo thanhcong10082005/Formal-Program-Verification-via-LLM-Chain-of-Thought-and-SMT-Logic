@@ -1,0 +1,96 @@
+{
+  "program": "arithmetic/p0020.py",
+  "narrative_sha256": "ee7b4b3d58bb807ff4c7b675d476482827cb4246062d3de7071569602f44f767",
+  "segments": {
+    "1": {
+      "quote": "This Python program defines a function `main` that takes an integer input `_initial_side`.",
+      "normalized_text": "The program defines a function `main` taking an integer input `_initial_side`.",
+      "source_span": {
+        "start": 0,
+        "end": 90
+      }
+    },
+    "2": {
+      "quote": "Inside the function, the input is assigned to the variable `side` on line 2.",
+      "normalized_text": "On line 2, the input `_initial_side` is assigned to the variable `side`.",
+      "source_span": {
+        "start": 91,
+        "end": 167
+      }
+    },
+    "3": {
+      "quote": "On line 3, the program calculates the `perimeter` by multiplying `side` by 4.",
+      "normalized_text": "On line 3, `perimeter` is calculated by multiplying `side` by 4.",
+      "source_span": {
+        "start": 168,
+        "end": 245
+      }
+    },
+    "4": {
+      "quote": "The core logic resides in the conditional statement on line 4, which checks if `side` is greater than or equal to 0.",
+      "normalized_text": "On line 4, a conditional statement checks if `side` is greater than or equal to 0.",
+      "source_span": {
+        "start": 247,
+        "end": 363
+      }
+    },
+    "5": {
+      "quote": "If this condition is true, the code enters the `if` block and executes the assertion on line 5, verifying that `perimeter` is at least 4.",
+      "normalized_text": "If the condition `side >= 0` is true, the code enters the `if` block and executes an assertion on line 5 verifying `perimeter` is at least 4.",
+      "source_span": {
+        "start": 364,
+        "end": 501
+      }
+    },
+    "6": {
+      "quote": "This assertion will hold true for any non-negative integer input because the smallest non-negative integer is 0 (yielding a perimeter of 0, which would actually fail the assertion, suggesting a potential logical error in the assertion itself for the input 0, but strictly speaking, for inputs 1 through 12, the perimeter ranges from 4 to 48, satisfying the condition).",
+      "normalized_text": "The assertion `perimeter >= 4` fails for input 0 (yielding perimeter 0) but holds for inputs 1 through 12 (perimeter ranges from 4 to 48).",
+      "source_span": {
+        "start": 502,
+        "end": 870
+      }
+    },
+    "7": {
+      "quote": "If the input `side` is negative (i.e., in the range [-12, -1]), the condition on line 4 evaluates to false.",
+      "normalized_text": "If `side` is in the range [-12, -1], the condition on line 4 evaluates to false.",
+      "source_span": {
+        "start": 872,
+        "end": 979
+      }
+    },
+    "8": {
+      "quote": "Consequently, the code inside the `if` block, including the assertion on line 5, is skipped entirely.",
+      "normalized_text": "When the condition on line 4 is false, the code inside the `if` block, including the assertion on line 5, is skipped entirely.",
+      "source_span": {
+        "start": 980,
+        "end": 1081
+      }
+    },
+    "9": {
+      "quote": "The function then implicitly returns `None` after line 5, as there is no explicit return statement.",
+      "normalized_text": "The function implicitly returns `None` after line 5 because there is no explicit return statement.",
+      "source_span": {
+        "start": 1082,
+        "end": 1181
+      }
+    },
+    "10": {
+      "quote": "Therefore, for negative inputs, the assertion is never executed, and the program does not crash due to the assertion failure, whereas for positive inputs, it validates the geometric property that a square with a positive side length must have a perimeter of at least 4.",
+      "normalized_text": "For negative inputs, the assertion is never executed and the program does not crash; for positive inputs, the assertion validates that a square with a positive side length has a perimeter of at least 4.",
+      "source_span": {
+        "start": 1182,
+        "end": 1451
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose/header"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the structural flow and general logic but omit specific line number attributions for each step (lines 2, 3, 4, 5) which are present in the source text. It also omits the specific input range [-12, -1] for negative cases and the specific behavior for input 0 (failure) versus inputs 1-12 (success) which is a hard-to-formalize factual detail about the assertion's validity range. The conclusion about the implicit return and the specific consequence for negative vs positive inputs is covered, but the explicit line references and the specific failure case for 0 are additional factual assertions in the source text not fully captured in the *meaning* of the selected quotes if interpreted strictly as the quote text itself. However, looking closely, the quotes *do* contain most of this. Let's re-evaluate. The quotes are long and contain the line numbers. The only thing potentially missing is the explicit statement that the function name is `main` (covered in quote 1) and the specific line numbers. Actually, the quotes *are* the text. The task is to check if explicit factual meaning is *omitted* from the selected quotes. The selected quotes are the entire text essentially. Wait, the selected quotes are a subset. Let's look at the source text vs selected quotes. Source: 'This Python program defines a function `main`...'. Selected: 'This Python program defines a function `main`...'. It seems the selected quotes cover almost everything. Is there anything omitted? The source text says 'Inside the function, the input is assigned to the variable `side` on line 2.' Selected: same. 'On line 3...'. Selected: same. 'The core logic... on line 4...'. Selected: same. '...assertion on line 5...'. Selected: same. '...inputs 1 through 12...'. Selected: same. '...range [-12, -1]...'. Selected: same. '...implicitly returns `None`...'. Selected: same. '...Therefore, for negative inputs...'. Selected: same. It appears the selected quotes cover all factual assertions. I will return an empty list if I find no omissions. But wait, the instruction says 'Check whether explicit factual meaning is omitted'. If the quotes are verbatim from the text, then nothing is omitted. Let's look for subtle omissions. The source text mentions 'frozen walkthrough' context. The selected quotes are the content. I see no omitted factual assertions. The quotes are comprehensive. I will return an empty list."
+}

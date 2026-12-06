@@ -1,0 +1,138 @@
+{
+  "program": "arithmetic/p0012.py",
+  "narrative_sha256": "78d711df265e85794746a5ce15dbad03553189f6b19cd58dd3ec480793ae3dc6",
+  "segments": {
+    "1": {
+      "quote": "The program defines a function `main` that takes an initial integer input `_initial_h`.",
+      "normalized_text": "The program defines a function `main` taking an integer input `_initial_h`.",
+      "source_span": {
+        "start": 0,
+        "end": 87
+      }
+    },
+    "2": {
+      "quote": "On line 2, this input is assigned to the variable `h`.",
+      "normalized_text": "On line 2, the input `_initial_h` is assigned to the variable `h`.",
+      "source_span": {
+        "start": 88,
+        "end": 142
+      }
+    },
+    "3": {
+      "quote": "Line 3 calculates `d` as `7 * h`.",
+      "normalized_text": "On line 3, `d` is calculated as `7 * h`.",
+      "source_span": {
+        "start": 143,
+        "end": 176
+      }
+    },
+    "4": {
+      "quote": "The core logic resides in the conditional block starting at line 4, which checks if `h` is greater than or equal to zero.",
+      "normalized_text": "A conditional block starting at line 4 checks if `h >= 0`.",
+      "source_span": {
+        "start": 177,
+        "end": 298
+      }
+    },
+    "5": {
+      "quote": "For integer inputs in the range [-12, 12], if `h` is non-negative (0 through 12), the code enters the `if` block.",
+      "normalized_text": "For integer inputs in [-12, 12], if `h` is in [0, 12], the code enters the `if` block.",
+      "source_span": {
+        "start": 300,
+        "end": 413
+      }
+    },
+    "6": {
+      "quote": "Here, line 5 executes an assertion. It verifies two conditions: first, that `d` indeed equals `7 * h` (which is always true by construction on line 3), and second, that `d >= h`.",
+      "normalized_text": "Line 5 executes an assertion verifying `d == 7 * h` and `d >= h`.",
+      "source_span": {
+        "start": 414,
+        "end": 592
+      }
+    },
+    "7": {
+      "quote": "It verifies two conditions: first, that `d` indeed equals `7 * h` (which is always true by construction on line 3)",
+      "normalized_text": "The assertion verifies `d == 7 * h`, which is always true by construction on line 3.",
+      "source_span": {
+        "start": 450,
+        "end": 564
+      }
+    },
+    "8": {
+      "quote": "and second, that `d >= h`. Since `d` is 7 times `h`, and `h` is non-negative, `7 * h` will always be greater than or equal to `h` (for `h=0`, `0>=0`; for `h>0`, `7h > h`).",
+      "normalized_text": "For non-negative `h`, `d >= h` holds because `d = 7 * h`.",
+      "source_span": {
+        "start": 566,
+        "end": 737
+      }
+    },
+    "9": {
+      "quote": "Thus, for all non-negative inputs in the specified range, the assertion passes, and the function completes successfully without error.",
+      "normalized_text": "For all non-negative inputs in [-12, 12], the assertion passes and the function completes successfully.",
+      "source_span": {
+        "start": 738,
+        "end": 872
+      }
+    },
+    "10": {
+      "quote": "However, if the input `h` is negative (from -12 to -1), the condition `h >= 0` on line 4 evaluates to false.",
+      "normalized_text": "If `h` is in [-12, -1], the condition `h >= 0` on line 4 evaluates to false.",
+      "source_span": {
+        "start": 874,
+        "end": 982
+      }
+    },
+    "11": {
+      "quote": "Consequently, the code inside the `if` block, specifically the assertion on line 5, is skipped entirely.",
+      "normalized_text": "If `h < 0`, the assertion on line 5 is skipped.",
+      "source_span": {
+        "start": 983,
+        "end": 1087
+      }
+    },
+    "12": {
+      "quote": "The function then implicitly returns `None` after line 5.",
+      "normalized_text": "The function implicitly returns `None` after line 5.",
+      "source_span": {
+        "start": 1088,
+        "end": 1145
+      }
+    },
+    "13": {
+      "quote": "In this negative case, no assertion is performed, so the program does not crash or raise an error based on the logic provided; it simply finishes execution.",
+      "normalized_text": "For negative `h`, no assertion is performed, and the program finishes execution without crashing.",
+      "source_span": {
+        "start": 1146,
+        "end": 1302
+      }
+    },
+    "14": {
+      "quote": "The assertion is strictly guarded by the non-negativity of `h`, ensuring it only runs when the mathematical relationship `d >= h` holds true for the multiplier 7.",
+      "normalized_text": "The assertion is guarded by `h >= 0`, ensuring it only runs when `d >= h` holds.",
+      "source_span": {
+        "start": 1303,
+        "end": 1465
+      }
+    },
+    "15": {
+      "quote": "Here, line 5 executes an assertion.",
+      "normalized_text": "The assertion statement is located on line 5.",
+      "source_span": {
+        "start": 414,
+        "end": 449
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose / Title"
+    }
+  ],
+  "reused_pilot": false,
+  "manual_quote_binding": true,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general logic and outcomes but omit specific line numbers for the function definition, variable assignment, calculation, conditional check, and assertion statement. Additionally, the specific function name `main` and the explicit return value `None` for the negative case (which contrasts with the successful completion description for the positive case) are partially covered or implied but the specific line mappings are missing from the quotes. The claim about the function name and specific line numbers for each step constitutes additional factual extraction coverage."
+}

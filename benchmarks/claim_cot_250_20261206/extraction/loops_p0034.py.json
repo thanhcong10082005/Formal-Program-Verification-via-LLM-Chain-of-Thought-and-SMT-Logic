@@ -1,0 +1,136 @@
+{
+  "program": "loops/p0034.py",
+  "narrative_sha256": "a470d10ca3de5b679f4a5b9ceeb900b1a9470b50248b0ae36eb693cf028b11b9",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`, which are immediately assigned to local variables `x` and `y` on lines 2 and 3.",
+      "normalized_text": "The function `main` takes inputs `_initial_x` and `_initial_y`, assigning them to local variables `x` and `y` on lines 2 and 3 respectively.",
+      "source_span": {
+        "start": 0,
+        "end": 180
+      }
+    },
+    "2": {
+      "quote": "The core logic begins at line 4 with a conditional check. If it is *not* true that `_initial_x` equals `_initial_y` AND `_initial_x` is non-negative, the function returns immediately.",
+      "normalized_text": "At line 4, a conditional check tests if `_initial_x` equals `_initial_y` AND `_initial_x` is non-negative; if this condition is false, the function returns immediately.",
+      "source_span": {
+        "start": 181,
+        "end": 364
+      }
+    },
+    "3": {
+      "quote": "This means for the code to proceed past line 5, the inputs must be equal and non-negative.",
+      "normalized_text": "For the code to proceed past line 5, `_initial_x` must equal `_initial_y` and `_initial_x` must be non-negative.",
+      "source_span": {
+        "start": 365,
+        "end": 455
+      }
+    },
+    "4": {
+      "quote": "Given the input range of [-12, 12], valid inputs that pass this check are pairs like (0,0), (1,1), up to (12,12).",
+      "normalized_text": "Within the input range [-12, 12], valid inputs passing the line 4 check are pairs where both values are equal and non-negative, ranging from (0,0) to (12,12).",
+      "source_span": {
+        "start": 456,
+        "end": 569
+      }
+    },
+    "5": {
+      "quote": "Any input where the numbers differ or where `_initial_x` is negative will cause the function to exit silently.",
+      "normalized_text": "Inputs where `_initial_x` differs from `_initial_y` or where `_initial_x` is negative cause the function to exit silently.",
+      "source_span": {
+        "start": 570,
+        "end": 680
+      }
+    },
+    "6": {
+      "quote": "If the condition on line 4 is satisfied, the program enters a `while` loop on line 6 that continues as long as `x` is greater than 0.",
+      "normalized_text": "If the line 4 condition is satisfied, a `while` loop on line 6 executes as long as `x` > 0.",
+      "source_span": {
+        "start": 682,
+        "end": 815
+      }
+    },
+    "7": {
+      "quote": "Inside the loop, both `x` and `y` are decremented by 1 on lines 7 and 8.",
+      "normalized_text": "Inside the loop, `x` and `y` are each decremented by 1 on lines 7 and 8.",
+      "source_span": {
+        "start": 816,
+        "end": 888
+      }
+    },
+    "8": {
+      "quote": "Since `x` started equal to `_initial_x` (which is non-negative), this loop effectively subtracts the value of `_initial_x` from both `x` and `y`.",
+      "normalized_text": "The loop subtracts the initial value of `_initial_x` from both `x` and `y`.",
+      "source_span": {
+        "start": 889,
+        "end": 1034
+      }
+    },
+    "9": {
+      "quote": "When `x` finally reaches 0, the loop terminates.",
+      "normalized_text": "The loop terminates when `x` reaches 0.",
+      "source_span": {
+        "start": 1035,
+        "end": 1083
+      }
+    },
+    "10": {
+      "quote": "At this point, `y` has been reduced by the same amount `x` was initially.",
+      "normalized_text": "When the loop terminates, `y` has been reduced by the initial value of `x` (`_initial_x`).",
+      "source_span": {
+        "start": 1084,
+        "end": 1157
+      }
+    },
+    "11": {
+      "quote": "Because `_initial_x` equaled `_initial_y` and we subtracted `_initial_x` from `_initial_y`, the final value of `y` must be 0.",
+      "normalized_text": "The final value of `y` is 0 because `_initial_x` equaled `_initial_y` and `_initial_x` was subtracted from `y`.",
+      "source_span": {
+        "start": 1158,
+        "end": 1283
+      }
+    },
+    "12": {
+      "quote": "The assertion on line 9 checks if `y >= 0`.",
+      "normalized_text": "Line 9 contains an assertion checking if `y >= 0`.",
+      "source_span": {
+        "start": 1284,
+        "end": 1327
+      }
+    },
+    "13": {
+      "quote": "Since `y` will be exactly 0 for all valid inputs, this assertion holds true.",
+      "normalized_text": "For all valid inputs, `y` is exactly 0, so the assertion `y >= 0` holds true.",
+      "source_span": {
+        "start": 1328,
+        "end": 1404
+      }
+    },
+    "14": {
+      "quote": "If invalid inputs somehow bypassed the early return (which they can't in this specific logic), the assertion might fail, but the structure ensures only non-negative, equal pairs reach this point.",
+      "normalized_text": "The structure ensures only non-negative, equal pairs reach the assertion; invalid inputs cannot bypass the early return.",
+      "source_span": {
+        "start": 1405,
+        "end": 1600
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Meta-prose introducing the subject"
+    },
+    {
+      "source_quote": "The core logic begins at line 4",
+      "reason": "Meta-prose describing structure"
+    },
+    {
+      "source_quote": "Given the input range of [-12, 12]",
+      "reason": "Contextual assumption statement"
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level flow and conclusions but omit specific formal details present in the walkthrough text. Specifically, the exact logical structure of the conditional (negation of a conjunction), the specific loop condition (`x > 0`), the specific operations inside the loop (decrement by 1), and the explicit assertion statement (`y >= 0`) are described in the narrative but not captured as explicit factual assertions in the selected quotes. These are hard-to-formalize facts regarding the control flow and data transformations that are crucial for a complete audit of the program's logic."
+}

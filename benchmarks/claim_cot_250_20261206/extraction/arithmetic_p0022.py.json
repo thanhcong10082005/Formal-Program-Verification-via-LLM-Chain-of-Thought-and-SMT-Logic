@@ -1,0 +1,131 @@
+{
+  "program": "arithmetic/p0022.py",
+  "narrative_sha256": "441948c613c65597b9dea3e1a4fed20219ac7232fc5e35be88eb6c35487194a4",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes an initial integer input `_initial_h`.",
+      "normalized_text": "The program defines a function named `main` which accepts an integer input parameter `_initial_h`.",
+      "source_span": {
+        "start": 0,
+        "end": 88
+      }
+    },
+    "2": {
+      "quote": "On line 2, this input is assigned to the variable `h`.",
+      "normalized_text": "The input `_initial_h` is assigned to the variable `h` on line 2.",
+      "source_span": {
+        "start": 89,
+        "end": 143
+      }
+    },
+    "3": {
+      "quote": "Line 3 calculates `d` as seven times `h`.",
+      "normalized_text": "The variable `d` is calculated as 7 multiplied by `h` on line 3.",
+      "source_span": {
+        "start": 144,
+        "end": 185
+      }
+    },
+    "4": {
+      "quote": "Finally, line 4 contains an assertion that checks if `d` is greater than or equal to `h`.",
+      "normalized_text": "Line 4 contains an assertion checking the condition `d >= h`.",
+      "source_span": {
+        "start": 186,
+        "end": 275
+      }
+    },
+    "5": {
+      "quote": "For integer inputs in the range [-12, 12], the behavior depends on the sign of `h`.",
+      "normalized_text": "For integer inputs between -12 and 12 inclusive, the program's behavior is determined by whether `h` is positive, zero, or negative.",
+      "source_span": {
+        "start": 277,
+        "end": 360
+      }
+    },
+    "6": {
+      "quote": "If `h` is positive or zero (0 to 12), `d` will be 7 times `h`, which is naturally greater than or equal to `h`.",
+      "normalized_text": "If `h` is in the range [0, 12], the value of `d` (7*h) is greater than or equal to `h`.",
+      "source_span": {
+        "start": 361,
+        "end": 472
+      }
+    },
+    "7": {
+      "quote": "For example, if `h` is 2, `d` becomes 14, and the assertion `14 >= 2` holds true.",
+      "normalized_text": "When `h` is 2, `d` is 14, and the assertion `14 >= 2` evaluates to true.",
+      "source_span": {
+        "start": 473,
+        "end": 554
+      }
+    },
+    "8": {
+      "quote": "If `h` is 0, `d` is 0, and `0 >= 0` is also true.",
+      "normalized_text": "When `h` is 0, `d` is 0, and the assertion `0 >= 0` evaluates to true.",
+      "source_span": {
+        "start": 555,
+        "end": 604
+      }
+    },
+    "9": {
+      "quote": "However, if `h` is negative (from -12 to -1), `d` becomes a negative number seven times larger in magnitude.",
+      "normalized_text": "If `h` is in the range [-12, -1], `d` is a negative number with a magnitude seven times that of `h`.",
+      "source_span": {
+        "start": 606,
+        "end": 714
+      }
+    },
+    "10": {
+      "quote": "For instance, if `h` is -1, `d` becomes -7.",
+      "normalized_text": "When `h` is -1, `d` is -7.",
+      "source_span": {
+        "start": 715,
+        "end": 758
+      }
+    },
+    "11": {
+      "quote": "The assertion then checks if `-7 >= -1`, which is false.",
+      "normalized_text": "When `h` is -1, the assertion checks `-7 >= -1`, which evaluates to false.",
+      "source_span": {
+        "start": 759,
+        "end": 815
+      }
+    },
+    "12": {
+      "quote": "Consequently, the program will raise an `AssertionError` for any negative input.",
+      "normalized_text": "The program raises an `AssertionError` for any negative input value of `h`.",
+      "source_span": {
+        "start": 816,
+        "end": 896
+      }
+    },
+    "13": {
+      "quote": "The code does not contain loops or complex branches, so execution simply proceeds linearly until the assertion fails or passes.",
+      "normalized_text": "The code lacks loops or complex branches, resulting in linear execution until the assertion outcome is determined.",
+      "source_span": {
+        "start": 897,
+        "end": 1024
+      }
+    },
+    "14": {
+      "quote": "This means the program effectively validates that the input `_initial_h` is non-negative within the given range.",
+      "normalized_text": "The program effectively validates that the input `_initial_h` is non-negative within the range [-12, 12].",
+      "source_span": {
+        "start": 1025,
+        "end": 1137
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes an initial integer input `_initial_h`. On line 2, this input is assigned to the variable `h`. Line 3 calculates `d` as seven times `h`. Finally, line 4 contains an assertion that checks if `d` is greater than or equal to `h`.",
+      "reason": "This is a summary introduction; the specific factual claims within it are extracted separately above."
+    },
+    {
+      "source_quote": "For integer inputs in the range [-12, 12], the behavior depends on the sign of `h`.",
+      "reason": "This is a general statement introducing the specific cases detailed in subsequent sentences."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the variable assignments, calculations, assertion logic, and behavior for positive/zero/negative inputs. However, the first quote mentions the function takes an input `_initial_h` but does not explicitly state the function's name is `main`, which is a factual assertion present in the walkthrough text. No other significant factual meanings (such as loop counts, which are explicitly stated as absent, or self-corrected statements) are omitted."
+}

@@ -1,0 +1,160 @@
+{
+  "program": "loops/p0007.py",
+  "narrative_sha256": "dab6e1e700e9958476bc158cc4aa53e6b97ad7e787ce5c09dadfa31ab428451a",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer arguments: `_initial_i`, `_initial_k`, and `_initial_n`.",
+      "normalized_text": "The function `main` accepts three integer arguments named `_initial_i`, `_initial_k`, and `_initial_n`.",
+      "source_span": {
+        "start": 0,
+        "end": 120
+      }
+    },
+    "2": {
+      "quote": "Inside the function, these inputs are assigned to local variables `i`, `k`, and `n` on lines 2 through 4.",
+      "normalized_text": "Inputs `_initial_i`, `_initial_k`, and `_initial_n` are assigned to local variables `i`, `k`, and `n` respectively on lines 2-4.",
+      "source_span": {
+        "start": 121,
+        "end": 226
+      }
+    },
+    "3": {
+      "quote": "The first critical check occurs on line 5. The condition `if not (_initial_i == 0 and _initial_k == 0)` evaluates whether both initial inputs are zero.",
+      "normalized_text": "Line 5 contains a condition checking if both `_initial_i` and `_initial_k` are zero.",
+      "source_span": {
+        "start": 228,
+        "end": 379
+      }
+    },
+    "4": {
+      "quote": "If either `_initial_i` or `_initial_k` is non-zero, the condition is true, and the function immediately returns on line 6, terminating execution without running the rest of the code.",
+      "normalized_text": "If `_initial_i` or `_initial_k` is non-zero, the function returns on line 6.",
+      "source_span": {
+        "start": 380,
+        "end": 562
+      }
+    },
+    "5": {
+      "quote": "This means the loop and assertion only execute if the caller provides `0` for both the first and second arguments.",
+      "normalized_text": "The loop and assertion execute only if `_initial_i` is 0 and `_initial_k` is 0.",
+      "source_span": {
+        "start": 563,
+        "end": 677
+      }
+    },
+    "6": {
+      "quote": "If the function passes the initial check, it enters a `while` loop on line 7, which continues as long as `i` is less than `n`.",
+      "normalized_text": "A `while` loop on line 7 runs while `i < n`.",
+      "source_span": {
+        "start": 679,
+        "end": 805
+      }
+    },
+    "7": {
+      "quote": "Since `i` starts at 0 (because `_initial_i` must be 0), the loop increments both `i` and `k` by 1 in each iteration (lines 8 and 9).",
+      "normalized_text": "Inside the loop, `i` and `k` are incremented by 1 in each iteration.",
+      "source_span": {
+        "start": 806,
+        "end": 938
+      }
+    },
+    "8": {
+      "quote": "The loop effectively counts up from 0 to `n`. Once `i` reaches `n`, the loop terminates.",
+      "normalized_text": "The loop terminates when `i` reaches `n`.",
+      "source_span": {
+        "start": 939,
+        "end": 1027
+      }
+    },
+    "9": {
+      "quote": "At this point, `k` has also been incremented the same number of times as `i`, so `k` equals `n`.",
+      "normalized_text": "When the loop terminates, `k` equals `n`.",
+      "source_span": {
+        "start": 1028,
+        "end": 1124
+      }
+    },
+    "10": {
+      "quote": "Finally, line 10 asserts that `k >= n`.",
+      "normalized_text": "Line 10 contains an assertion that `k >= n`.",
+      "source_span": {
+        "start": 1126,
+        "end": 1165
+      }
+    },
+    "11": {
+      "quote": "Since `k` equals `n` when the loop finishes, this assertion will always hold true for valid inputs where the loop completes.",
+      "normalized_text": "The assertion `k >= n` holds true when the loop completes.",
+      "source_span": {
+        "start": 1166,
+        "end": 1290
+      }
+    },
+    "12": {
+      "quote": "However, if `_initial_n` is less than or equal to 0, the loop condition `i < n` (0 < n) is initially false, so the loop body never executes.",
+      "normalized_text": "If `_initial_n` <= 0, the loop body never executes because `i < n` is initially false.",
+      "source_span": {
+        "start": 1291,
+        "end": 1431
+      }
+    },
+    "13": {
+      "quote": "In that case, `k` remains 0.",
+      "normalized_text": "If the loop body never executes, `k` remains 0.",
+      "source_span": {
+        "start": 1432,
+        "end": 1460
+      }
+    },
+    "14": {
+      "quote": "If `_initial_n` is 0, the assertion `0 >= 0` holds.",
+      "normalized_text": "If `_initial_n` is 0, the assertion holds.",
+      "source_span": {
+        "start": 1461,
+        "end": 1512
+      }
+    },
+    "15": {
+      "quote": "If `_initial_n` is negative, the assertion `0 >= negative_number` also holds.",
+      "normalized_text": "If `_initial_n` is negative, the assertion holds.",
+      "source_span": {
+        "start": 1513,
+        "end": 1590
+      }
+    },
+    "16": {
+      "quote": "Thus, for all integer inputs in the range [-12, 12], the program either returns early or successfully passes the assertion.",
+      "normalized_text": "For all integer inputs in the range [-12, 12], the program either returns early or passes the assertion.",
+      "source_span": {
+        "start": 1591,
+        "end": 1714
+      }
+    },
+    "17": {
+      "quote": "The loop effectively counts up from 0 to `n`.",
+      "normalized_text": "The loop iterates exactly `n` times when `_initial_n` > 0, incrementing `i` from 0 to `n-1` before terminating.",
+      "source_span": {
+        "start": 939,
+        "end": 984
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory prose"
+    },
+    {
+      "source_quote": "The first critical check occurs on line 5.",
+      "reason": "Subjective characterization ('critical') rather than factual assertion of behavior"
+    },
+    {
+      "source_quote": "The loop effectively counts up from 0 to `n`.",
+      "reason": "Interpretive description of loop behavior rather than explicit factual claim about state or control flow"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general logic flow but omit the specific iteration count detail (that the loop runs `n` times) and the explicit constraint on the input range [-12, 12] which limits the scope of the final conclusion."
+}

@@ -1,0 +1,125 @@
+{
+  "program": "loops/p0025.py",
+  "narrative_sha256": "7138012ab36a6ef41c678e179329338efcaa31fb253add895f6c0c73f674d5b3",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs: `_initial_x`, `_initial_z`, and `_initial_tmp`.",
+      "normalized_text": "The function `main` accepts three integer parameters named `_initial_x`, `_initial_z`, and `_initial_tmp`.",
+      "source_span": {
+        "start": 0,
+        "end": 119
+      }
+    },
+    "2": {
+      "quote": "First, it assigns these inputs to local variables `x`, `z`, and `tmp` (lines 2-4).",
+      "normalized_text": "Inputs `_initial_x`, `_initial_z`, and `_initial_tmp` are assigned to local variables `x`, `z`, and `tmp` respectively in lines 2-4.",
+      "source_span": {
+        "start": 120,
+        "end": 202
+      }
+    },
+    "3": {
+      "quote": "If `_initial_x` is not greater than -100 (line 5) or not less than 200 (line 7), the function returns immediately.",
+      "normalized_text": "The function returns immediately if `_initial_x` <= -100 or `_initial_x` >= 200.",
+      "source_span": {
+        "start": 277,
+        "end": 391
+      }
+    },
+    "4": {
+      "quote": "Similarly, if `_initial_z` is not greater than 100 (line 9) or not less than 200 (line 11), it also returns.",
+      "normalized_text": "The function returns immediately if `_initial_z` <= 100 or `_initial_z` >= 200.",
+      "source_span": {
+        "start": 392,
+        "end": 500
+      }
+    },
+    "5": {
+      "quote": "For integer inputs in the range [-12, 12], let's trace the execution.",
+      "normalized_text": "The following analysis applies to integer inputs where the value is in the range [-12, 12].",
+      "source_span": {
+        "start": 502,
+        "end": 571
+      }
+    },
+    "6": {
+      "quote": "Since any value in this range is greater than -100 and less than 200, the checks on lines 5 and 7 will pass for `x`.",
+      "normalized_text": "For inputs in [-12, 12], the condition `_initial_x` > -100 is true and `_initial_x` < 200 is true, so the checks on lines 5 and 7 pass.",
+      "source_span": {
+        "start": 572,
+        "end": 688
+      }
+    },
+    "7": {
+      "quote": "However, the checks on lines 9 and 11 require `_initial_z` to be strictly greater than 100.",
+      "normalized_text": "The check on line 9 requires `_initial_z` > 100 to be true for the function to continue.",
+      "source_span": {
+        "start": 689,
+        "end": 780
+      }
+    },
+    "8": {
+      "quote": "Since the input `z` is at most 12, the condition `_initial_z > 100` is false.",
+      "normalized_text": "For inputs in [-12, 12], `_initial_z` <= 12, so `_initial_z` > 100 is false.",
+      "source_span": {
+        "start": 781,
+        "end": 858
+      }
+    },
+    "9": {
+      "quote": "Consequently, `not _initial_z > 100` is true, causing the function to return at line 10 before entering the `while` loop.",
+      "normalized_text": "Because `_initial_z` > 100 is false, `not _initial_z > 100` is true, causing an immediate return at line 10.",
+      "source_span": {
+        "start": 859,
+        "end": 980
+      }
+    },
+    "10": {
+      "quote": "Because the function returns early due to the invalid `z` input range, the loop starting at line 13 and the assertion at line 20 never execute.",
+      "normalized_text": "The while loop at line 13 and the assertion at line 20 are unreachable because the function returns at line 10.",
+      "source_span": {
+        "start": 982,
+        "end": 1125
+      }
+    },
+    "11": {
+      "quote": "The logic inside the loop, which modifies `x` and `z` based on whether `tmp` is zero, is unreachable for the specified input constraints.",
+      "normalized_text": "The loop body logic modifying `x` and `z` based on `tmp` is unreachable for inputs in [-12, 12].",
+      "source_span": {
+        "start": 1126,
+        "end": 1263
+      }
+    },
+    "12": {
+      "quote": "The program effectively acts as a validator that rejects any `z` value less than or equal to 100.",
+      "normalized_text": "The program returns (rejects) for any input `z` <= 100.",
+      "source_span": {
+        "start": 1264,
+        "end": 1361
+      }
+    },
+    "13": {
+      "quote": "The code then performs a series of boundary checks on the initial inputs.",
+      "normalized_text": "The program explicitly performs boundary validation checks on the input parameters before proceeding with logic.",
+      "source_span": {
+        "start": 203,
+        "end": 276
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory prose"
+    },
+    {
+      "source_quote": "let's trace the execution",
+      "reason": "Meta-prose/instructional"
+    }
+  ],
+  "invalid_nonclaim_metadata": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the input definitions, variable assignments, specific boundary check conditions, the trace for the range [-12, 12], and the conclusion that the loop is unreachable. However, the quote 'The code then performs a series of boundary checks on the initial inputs' is a factual assertion about the program's structure that is not fully captured by the subsequent specific condition quotes. Additionally, the detail that the loop logic modifies `x` and `z` *based on whether `tmp` is zero* is a specific factual claim about the unreachable code's behavior that adds context to why it is significant, which is only partially covered in the final quote about the loop being unreachable. These points represent explicit factual meanings present in the walkthrough text that are not fully encapsulated in the selected contiguous substrings."
+}

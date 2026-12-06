@@ -1,0 +1,132 @@
+{
+  "program": "arithmetic/p0008.py",
+  "narrative_sha256": "d10f879b5029f724d1760d4edbed1c21acaae3536551b3dbed5be79e36d9cb74",
+  "segments": {
+    "1": {
+      "quote": "This Python program defines a function `main` that takes an initial integer input, `_initial_x`",
+      "normalized_text": "The program defines a function named `main` which accepts a parameter `_initial_x`.",
+      "source_span": {
+        "start": 0,
+        "end": 95
+      }
+    },
+    "2": {
+      "quote": "line 2 assigns the input value to the variable `x`",
+      "normalized_text": "On line 2, the input value is assigned to the variable `x`.",
+      "source_span": {
+        "start": 173,
+        "end": 223
+      }
+    },
+    "3": {
+      "quote": "on line 3, the program calculates `r` as three times `x`",
+      "normalized_text": "On line 3, the variable `r` is calculated as `3 * x`.",
+      "source_span": {
+        "start": 244,
+        "end": 300
+      }
+    },
+    "4": {
+      "quote": "line 4, which contains an assertion: `assert r - x == 2 * x`",
+      "normalized_text": "Line 4 contains the assertion statement `assert r - x == 2 * x`.",
+      "source_span": {
+        "start": 329,
+        "end": 389
+      }
+    },
+    "5": {
+      "quote": "This line checks whether the difference between `r` and `x` equals twice `x`",
+      "normalized_text": "The assertion checks if `r - x` is equal to `2 * x`.",
+      "source_span": {
+        "start": 391,
+        "end": 467
+      }
+    },
+    "6": {
+      "quote": "since `r` is defined as `3 * x`, the expression `r - x` simplifies to `3 * x - x`, which is indeed `2 * x`",
+      "normalized_text": "Mathematically, substituting `r = 3 * x` into `r - x` yields `2 * x`.",
+      "source_span": {
+        "start": 485,
+        "end": 591
+      }
+    },
+    "7": {
+      "quote": "for any integer input, including those in the range [-12, 12], this condition will always evaluate to true",
+      "normalized_text": "The assertion condition evaluates to true for all integer inputs, specifically including the range [-12, 12].",
+      "source_span": {
+        "start": 604,
+        "end": 710
+      }
+    },
+    "8": {
+      "quote": "the program will not raise an `AssertionError` and will complete successfully without entering any error-handling branches",
+      "normalized_text": "The program does not raise an `AssertionError` and completes successfully without entering error-handling branches.",
+      "source_span": {
+        "start": 776,
+        "end": 898
+      }
+    },
+    "9": {
+      "quote": "There are no loops or conditional branches in this snippet",
+      "normalized_text": "The code snippet contains no loops or conditional branches.",
+      "source_span": {
+        "start": 942,
+        "end": 1000
+      }
+    },
+    "10": {
+      "quote": "execution flows linearly from line 1 to line 4",
+      "normalized_text": "Execution proceeds linearly from line 1 to line 4.",
+      "source_span": {
+        "start": 1005,
+        "end": 1051
+      }
+    },
+    "11": {
+      "quote": "The variable `x` retains its initial input value throughout",
+      "normalized_text": "The variable `x` keeps its initial input value for the duration of the function.",
+      "source_span": {
+        "start": 1053,
+        "end": 1112
+      }
+    },
+    "12": {
+      "quote": "`r` serves as an intermediate calculated value used solely for the verification check",
+      "normalized_text": "The variable `r` is an intermediate value used only for the verification assertion.",
+      "source_span": {
+        "start": 1120,
+        "end": 1205
+      }
+    },
+    "13": {
+      "quote": "this code acts as a sanity check to confirm basic algebraic consistency within the function's scope",
+      "normalized_text": "The code functions as a sanity check for algebraic consistency.",
+      "source_span": {
+        "start": 1220,
+        "end": 1319
+      }
+    },
+    "14": {
+      "quote": "defines a function `main`",
+      "normalized_text": "The function is explicitly named `main`.",
+      "source_span": {
+        "start": 20,
+        "end": 45
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "When the function is called",
+      "reason": "Meta-prose describing context rather than a factual assertion about code state or logic."
+    },
+    {
+      "source_quote": "though none are explicitly written here",
+      "reason": "Meta-commentary on the code structure."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the variable assignments, the assertion logic, the mathematical simplification, the range of inputs, the lack of loops/branches, and the linear execution flow. However, the quote 'This Python program defines a function `main`...' is truncated in the selected quotes list (it ends at `_initial_x`), and while the name `main` is mentioned in the first selected quote's context, the specific fact that the function is named `main` is not fully captured as a distinct extracted claim in the provided list of quotes (the first quote is cut off). More importantly, the walkthrough mentions the function takes an input `_initial_x`, but the selected quotes do not explicitly capture the parameter name `_initial_x` in a complete form that asserts it is the input parameter to `main`. The first selected quote is 'This Python program defines a function `main` that takes an initial integer input, `_initial_x`', which actually does cover it. Let's re-evaluate. \n\nActually, looking closely, the selected quotes are substrings. The first one is 'This Python program defines a function `main` that takes an initial integer input, `_initial_x`'. This covers the function name and input. \n\nIs there anything missing? The walkthrough states 'line 2 assigns... line 3 calculates... line 4 contains assertion'. The quotes cover lines 2, 3, and 4. \n\nThe walkthrough mentions 'including those in the range [-12, 12]'. The quote covers this. \n\nThe walkthrough mentions 'no error-handling branches (though none are explicitly written here)'. The quote covers 'without entering any error-handling branches'. It omits the parenthetical note that none are explicitly written. This is a minor detail about the code structure (absence of explicit handlers) vs the behavior. \n\nThe walkthrough says 'execution flows linearly from line 1 to line 4'. The quote covers this. \n\nThe walkthrough says 'The variable `x` retains its initial input value throughout'. The quote covers this. \n\nThe walkthrough says '`r` serves as an intermediate calculated value used solely for the verification check'. The quote covers this. \n\nThe walkthrough says 'this code acts as a sanity check...'. The quote covers this. \n\nOne potential omission: The walkthrough explicitly states 'line 2', 'line 3', 'line 4'. The quotes reference these lines. \n\nHowever, the walkthrough implies the function *body* starts at line 2. The first quote says 'defines a function `main`'. It doesn't explicitly quote the part about the function body structure or the fact that `_initial_x` is the parameter name passed to the function. Wait, the first quote *does* say 'takes an initial integer input, `_initial_x`'. \n\nLet's look for 'conclusions, loop counts, failure cases, statements later self-corrected'. \n- Loop counts: Covered ('no loops'). \n- Failure cases: Covered ('will not raise AssertionError'). \n- Self-corrected: None. \n- Conclusions: Covered ('sanity check', 'always evaluate to true'). \n\nIs there a hard-to-formalize fact? The 'sanity check' purpose is a high-level interpretation. It is covered. \n\nThe only slight omission is the parenthetical '(though none are explicitly written here)' regarding error-handling branches. This adds the factual detail that the code *lacks* explicit error handling code, not just that it doesn't enter it. \n\nAlso, the walkthrough says 'line 2 assigns... Immediately after, on line 3...'. The temporal/sequential nature 'Immediately after' is slightly lost, but 'execution flows linearly' covers the order. \n\nI will add the claim about the absence of explicitly written error-handling branches."
+}

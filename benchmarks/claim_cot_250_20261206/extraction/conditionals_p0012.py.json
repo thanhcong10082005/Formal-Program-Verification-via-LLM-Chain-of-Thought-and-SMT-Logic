@@ -1,0 +1,103 @@
+{
+  "program": "conditionals/p0012.py",
+  "narrative_sha256": "531bcf2c6cedf14edd7a4a4c9c4b8ab487a249d1d0341cdcf02a5389a7619289",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_a` and `_initial_b`, assigned to local variables `a` and `b` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 168
+      }
+    },
+    "2": {
+      "quote": "The core logic begins on line 4, where a conditional check determines if `a` and `b` have opposite signs.",
+      "normalized_text": "Line 4 contains a conditional check to determine if `a` and `b` have opposite signs.",
+      "source_span": {
+        "start": 169,
+        "end": 274
+      }
+    },
+    "3": {
+      "quote": "Specifically, the condition `(a < 0 and b > 0) or (a > 0 and b < 0)` evaluates to true if one number is negative and the other is positive.",
+      "normalized_text": "The condition `(a < 0 and b > 0) or (a > 0 and b < 0)` evaluates to true if one number is negative and the other is positive.",
+      "source_span": {
+        "start": 275,
+        "end": 414
+      }
+    },
+    "4": {
+      "quote": "If this condition holds, the variable `opp` is set to 1 on line 5; otherwise, it is set to 0 on line 7.",
+      "normalized_text": "If the condition on line 4 holds, `opp` is set to 1 on line 5; otherwise, `opp` is set to 0 on line 7.",
+      "source_span": {
+        "start": 415,
+        "end": 518
+      }
+    },
+    "5": {
+      "quote": "The final line, line 8, contains an assertion that acts as a validation check.",
+      "normalized_text": "Line 8 contains an assertion acting as a validation check.",
+      "source_span": {
+        "start": 520,
+        "end": 598
+      }
+    },
+    "6": {
+      "quote": "It states that it is not the case that either `a` or `b` is zero, unless `opp` is 0.",
+      "normalized_text": "The assertion states that it is not the case that either `a` or `b` is zero, unless `opp` is 0.",
+      "source_span": {
+        "start": 599,
+        "end": 683
+      }
+    },
+    "7": {
+      "quote": "In logical terms, if either input is zero, `opp` must be 0.",
+      "normalized_text": "In logical terms, if either input is zero, `opp` must be 0.",
+      "source_span": {
+        "start": 684,
+        "end": 743
+      }
+    },
+    "8": {
+      "quote": "This makes sense because if one number is zero, they cannot have opposite signs (since zero is neither positive nor negative), so the condition on line 4 would fail, setting `opp` to 0.",
+      "normalized_text": "If one number is zero, they cannot have opposite signs, so the condition on line 4 fails, setting `opp` to 0.",
+      "source_span": {
+        "start": 744,
+        "end": 929
+      }
+    },
+    "9": {
+      "quote": "Conversely, if both numbers are non-zero and have opposite signs, `opp` is 1, and the assertion `not (a == 0 or b == 0)` holds true, so the assertion passes.",
+      "normalized_text": "If both numbers are non-zero and have opposite signs, `opp` is 1, and the assertion `not (a == 0 or b == 0)` holds true, so the assertion passes.",
+      "source_span": {
+        "start": 930,
+        "end": 1087
+      }
+    },
+    "10": {
+      "quote": "If both numbers are non-zero but have the same sign (both positive or both negative), `opp` is 0, and the assertion also passes because the first part of the `or` condition is false.",
+      "normalized_text": "If both numbers are non-zero but have the same sign, `opp` is 0, and the assertion passes because the first part of the `or` condition is false.",
+      "source_span": {
+        "start": 1088,
+        "end": 1270
+      }
+    },
+    "11": {
+      "quote": "The program effectively categorizes pairs of non-zero integers by sign opposition and validates that zero values are handled consistently with this categorization.",
+      "normalized_text": "The program categorizes pairs of non-zero integers by sign opposition and validates that zero values are handled consistently with this categorization.",
+      "source_span": {
+        "start": 1271,
+        "end": 1434
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main` that takes two integer inputs, `_initial_a` and `_initial_b`, which are assigned to local variables `a` and `b` on lines 2 and 3. The core logic begins on line 4, where a conditional check determines if `a` and `b` have opposite signs. Specifically, the condition `(a < 0 and b > 0) or (a > 0 and b < 0)` evaluates to true if one number is negative and the other is positive. If this condition holds, the variable `opp` is set to 1 on line 5; otherwise, it is set to 0 on line 7.",
+      "reason": "This is a contiguous block of factual assertions already extracted individually or in smaller chunks. The prompt asks to split independent assertions where a contiguous exact substring permits this. The above sentences are dense with facts. However, looking at the instruction 'Split independent assertions where a contiguous exact substring permits this', I will ensure the claims are granular. The nonclaims list is for nonfactual or duplicate meta-prose. The entire paragraph is factual. I will list the nonclaims as empty or only if there is pure meta-commentary. The text 'This makes sense because...' contains reasoning/explanation which is factual about the program's logic. I will treat the entire text as containing claims. Let's re-read: 'Only nonfactual/meta prose may be listed as nonclaims'. The text is all factual description of the code. So nonclaims should be empty or contain only if there is fluff. There is no fluff. I will return an empty nonclaims list."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general flow and logical implications but omit specific factual details regarding line numbers for variable assignment (lines 2, 3), the specific line numbers for the `opp` assignments (lines 5, 7), and the specific line number of the assertion (line 8). These are explicit factual assertions about the code structure present in the walkthrough text but not fully captured in the selected substrings."
+}

@@ -1,0 +1,114 @@
+{
+  "program": "conditionals/p0031.py",
+  "narrative_sha256": "08be25cbb03ce8116a5b070475da8e888f60a03a5cec298c63b515b092678630",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer inputs, `_initial_c1` and `_initial_c2`, which are assigned to local variables `c1` and `c2` on lines 2 and 3.",
+      "normalized_text": "The program defines a function `main` taking inputs `_initial_c1` and `_initial_c2`, assigned to local variables `c1` and `c2` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 172
+      }
+    },
+    "2": {
+      "quote": "A variable `lk` is initialized to 0 on line 4.",
+      "normalized_text": "Variable `lk` is initialized to 0 on line 4.",
+      "source_span": {
+        "start": 173,
+        "end": 219
+      }
+    },
+    "3": {
+      "quote": "The logic then proceeds through two independent conditional checks.",
+      "normalized_text": "The logic proceeds through two independent conditional checks.",
+      "source_span": {
+        "start": 220,
+        "end": 287
+      }
+    },
+    "4": {
+      "quote": "On line 5, if `c1` is not equal to 0, the code enters the block on line 6 and sets `lk` to 1.",
+      "normalized_text": "On line 5, if `c1` != 0, the code enters the block on line 6 and sets `lk` to 1.",
+      "source_span": {
+        "start": 288,
+        "end": 381
+      }
+    },
+    "5": {
+      "quote": "Immediately after, on line 7, if `c2` is not equal to 0, the code enters the block on line 8 and sets `lk` back to 0.",
+      "normalized_text": "On line 7, if `c2` != 0, the code enters the block on line 8 and sets `lk` to 0.",
+      "source_span": {
+        "start": 382,
+        "end": 499
+      }
+    },
+    "6": {
+      "quote": "Finally, line 9 asserts that `lk` must be 0 for the program to continue without error.",
+      "normalized_text": "Line 9 asserts that `lk` must be 0.",
+      "source_span": {
+        "start": 500,
+        "end": 586
+      }
+    },
+    "7": {
+      "quote": "For the assertion to hold true, the final value of `lk` must be 0.",
+      "normalized_text": "For the assertion to hold true, the final value of `lk` must be 0.",
+      "source_span": {
+        "start": 588,
+        "end": 654
+      }
+    },
+    "8": {
+      "quote": "This means that if `c1` is non-zero, `lk` becomes 1, but it can only return to 0 if `c2` is also non-zero (triggering line 8).",
+      "normalized_text": "If `c1` is non-zero, `lk` becomes 1, and it can only return to 0 if `c2` is also non-zero.",
+      "source_span": {
+        "start": 655,
+        "end": 781
+      }
+    },
+    "9": {
+      "quote": "If `c1` is 0, `lk` remains 0 initially, and it stays 0 unless `c2` is non-zero (which sets it to 0 again, so no change).",
+      "normalized_text": "If `c1` is 0, `lk` remains 0 initially, and it stays 0 even if `c2` is non-zero (which sets it to 0 again).",
+      "source_span": {
+        "start": 782,
+        "end": 902
+      }
+    },
+    "10": {
+      "quote": "However, if `c1` is non-zero and `c2` is 0, `lk` remains 1, causing the assertion on line 9 to fail.",
+      "normalized_text": "If `c1` is non-zero and `c2` is 0, `lk` remains 1, causing the assertion on line 9 to fail.",
+      "source_span": {
+        "start": 903,
+        "end": 1003
+      }
+    },
+    "11": {
+      "quote": "Therefore, the program effectively asserts that it is not the case that `c1` is non-zero while `c2` is zero.",
+      "normalized_text": "The program effectively asserts that it is not the case that `c1` is non-zero while `c2` is zero.",
+      "source_span": {
+        "start": 1004,
+        "end": 1112
+      }
+    },
+    "12": {
+      "quote": "For inputs in the range [-12, 12], the code executes linearly with no loops",
+      "normalized_text": "For inputs in the range [-12, 12], the code executes linearly with no loops.",
+      "source_span": {
+        "start": 1113,
+        "end": 1188
+      }
+    },
+    "13": {
+      "quote": "and the only failing case is when `c1 != 0` and `c2 == 0`.",
+      "normalized_text": "The only failing case is when `c1 != 0` and `c2 == 0`.",
+      "source_span": {
+        "start": 1190,
+        "end": 1248
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including variable initialization, conditional logic, the final assertion, the logical conditions for success/failure, the specific failing case, and the absence of loops. No conclusions, loop counts, failure cases, or hard-to-formalize facts are omitted."
+}

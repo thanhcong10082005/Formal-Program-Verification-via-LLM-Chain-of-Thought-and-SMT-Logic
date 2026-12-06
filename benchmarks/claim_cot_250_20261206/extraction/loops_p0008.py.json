@@ -1,0 +1,128 @@
+{
+  "program": "loops/p0008.py",
+  "narrative_sha256": "4a8986454d995cb07afddf8c2710e4e22952906cef956ec3cc4dffdbc46ae28d",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes two integer arguments, `_initial_l` and `_initial_n`, which are immediately assigned to local variables `l` and `n` on lines 2 and 3.",
+      "normalized_text": "The function `main` takes two integer arguments `_initial_l` and `_initial_n`, assigned to local variables `l` and `n` on lines 2 and 3.",
+      "source_span": {
+        "start": 0,
+        "end": 183
+      }
+    },
+    "2": {
+      "quote": "The variable `i` is initialized to the value of `l` on line 4.",
+      "normalized_text": "Variable `i` is initialized to the value of `l` on line 4.",
+      "source_span": {
+        "start": 184,
+        "end": 246
+      }
+    },
+    "3": {
+      "quote": "The logic first checks a condition on line 5: `if not l > 0`.",
+      "normalized_text": "The code checks the condition `if not l > 0` on line 5.",
+      "source_span": {
+        "start": 248,
+        "end": 309
+      }
+    },
+    "4": {
+      "quote": "If `l` is less than or equal to 0 (which includes all negative integers and zero in the input range [-12, 12]), the function immediately returns without executing any further code.",
+      "normalized_text": "If `l` <= 0 (including negative integers and zero in [-12, 12]), the function returns immediately without executing further code.",
+      "source_span": {
+        "start": 310,
+        "end": 490
+      }
+    },
+    "5": {
+      "quote": "This means for any input where `_initial_l` is in [-12, 0], the rest of the function is skipped.",
+      "normalized_text": "For any input where `_initial_l` is in [-12, 0], the rest of the function is skipped.",
+      "source_span": {
+        "start": 491,
+        "end": 587
+      }
+    },
+    "6": {
+      "quote": "If `l` is positive (i.e., in [1, 12]), the program proceeds to the `while` loop on line 7.",
+      "normalized_text": "If `l` is positive (in [1, 12]), the program proceeds to the `while` loop on line 7.",
+      "source_span": {
+        "start": 589,
+        "end": 679
+      }
+    },
+    "7": {
+      "quote": "The loop continues as long as `i` is less than `n`.",
+      "normalized_text": "The `while` loop continues as long as `i` < `n`.",
+      "source_span": {
+        "start": 680,
+        "end": 731
+      }
+    },
+    "8": {
+      "quote": "Inside the loop, `i` is incremented by 1 on line 8.",
+      "normalized_text": "Inside the loop, `i` is incremented by 1 on line 8.",
+      "source_span": {
+        "start": 732,
+        "end": 783
+      }
+    },
+    "9": {
+      "quote": "This loop effectively counts up from `l` until `i` reaches `n`.",
+      "normalized_text": "The loop counts up from `l` until `i` reaches `n`.",
+      "source_span": {
+        "start": 784,
+        "end": 847
+      }
+    },
+    "10": {
+      "quote": "Once the loop terminates (either because `i` equals `n` or, if `n` is less than or equal to `l`, the loop condition is initially false), the program reaches the assertion on line 10: `assert l >= 1`.",
+      "normalized_text": "The loop terminates when `i` equals `n` or if `n` <= `l` (loop condition initially false), after which the program reaches the assertion `assert l >= 1` on line 10.",
+      "source_span": {
+        "start": 848,
+        "end": 1047
+      }
+    },
+    "11": {
+      "quote": "Since the function only continues past line 5 if `l > 0`, the assertion `l >= 1` will always hold true for any execution that reaches it.",
+      "normalized_text": "Since the function only continues past line 5 if `l > 0`, the assertion `l >= 1` always holds true for any execution that reaches it.",
+      "source_span": {
+        "start": 1049,
+        "end": 1186
+      }
+    },
+    "12": {
+      "quote": "If `n` is less than or equal to `l`, the loop body never executes, and the assertion is checked immediately.",
+      "normalized_text": "If `n` <= `l`, the loop body never executes, and the assertion is checked immediately.",
+      "source_span": {
+        "start": 1187,
+        "end": 1295
+      }
+    },
+    "13": {
+      "quote": "If `n` is greater than `l`, the loop runs, incrementing `i` until it equals `n`, after which the assertion is checked.",
+      "normalized_text": "If `n` > `l`, the loop runs, incrementing `i` until it equals `n`, after which the assertion is checked.",
+      "source_span": {
+        "start": 1296,
+        "end": 1414
+      }
+    },
+    "14": {
+      "quote": "The assertion serves as a sanity check confirming that the initial value of `l` was indeed positive, which is guaranteed by the early return condition.",
+      "normalized_text": "The assertion serves as a sanity check confirming that the initial value of `l` was indeed positive, which is guaranteed by the early return condition.",
+      "source_span": {
+        "start": 1415,
+        "end": 1566
+      }
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose/header"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level logic and control flow but omit specific factual details about the variable initialization and loop mechanics that are explicitly stated in the walkthrough. Specifically, the initialization of `i` to `l`, the exact loop condition (`i < n`), and the increment operation (`i += 1`) are described in the text but not captured in the selected quotes. Additionally, the specific line numbers for the assignment of `l` and `n` (lines 2 and 3) and the assertion (line 10) are mentioned in the text but only partially covered in the quotes (line 10 is covered, but lines 2/3 are not explicitly quoted as the source of the assignment). The claim about `i` starting at `l` is a key factual assertion about the program state that is missing from the quotes."
+}

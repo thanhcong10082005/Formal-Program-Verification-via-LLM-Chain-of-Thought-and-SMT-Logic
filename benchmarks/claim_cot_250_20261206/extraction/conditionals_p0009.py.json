@@ -1,0 +1,98 @@
+{
+  "program": "conditionals/p0009.py",
+  "narrative_sha256": "c9d261627065a87876c24ca11161112dfad5ff3b1dc99355522a9f2f0b1d68b3",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, and determines the median value among them.",
+      "normalized_text": "The program defines a function `main` taking three integer inputs `_initial_a`, `_initial_b`, `_initial_c` to determine their median.",
+      "source_span": {
+        "start": 0,
+        "end": 161
+      }
+    },
+    "2": {
+      "quote": "The logic begins by assigning these inputs to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "normalized_text": "Inputs are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "source_span": {
+        "start": 162,
+        "end": 263
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in the conditional structure spanning lines 5 to 10.",
+      "normalized_text": "The core logic is in a conditional structure spanning lines 5 to 10.",
+      "source_span": {
+        "start": 265,
+        "end": 340
+      }
+    },
+    "4": {
+      "quote": "On line 5, the code checks if `b` is the median by verifying if it lies between `a` and `c` (either `a <= b <= c` or `c <= b <= a`).",
+      "normalized_text": "On line 5, the code checks if `b` is the median by verifying if `a <= b <= c` or `c <= b <= a`.",
+      "source_span": {
+        "start": 341,
+        "end": 473
+      }
+    },
+    "5": {
+      "quote": "If this condition is true, `med` is assigned the value of `b` on line 6.",
+      "normalized_text": "If the line 5 condition is true, `med` is assigned `b` on line 6.",
+      "source_span": {
+        "start": 474,
+        "end": 546
+      }
+    },
+    "6": {
+      "quote": "If the first condition fails, the `elif` block on line 7 checks if `a` is the median by seeing if it lies between `b` and `c`.",
+      "normalized_text": "If the first condition fails, the `elif` block on line 7 checks if `a` is the median by seeing if it lies between `b` and `c`.",
+      "source_span": {
+        "start": 547,
+        "end": 673
+      }
+    },
+    "7": {
+      "quote": "If so, `med` becomes `a` on line 8.",
+      "normalized_text": "If the line 7 condition is true, `med` becomes `a` on line 8.",
+      "source_span": {
+        "start": 674,
+        "end": 709
+      }
+    },
+    "8": {
+      "quote": "If neither of these conditions holds, the `else` block on line 9 executes, assigning `c` to `med` on line 10, implying `c` must be the middle value.",
+      "normalized_text": "If neither the line 5 nor line 7 conditions hold, the `else` block on line 9 executes, assigning `c` to `med` on line 10.",
+      "source_span": {
+        "start": 710,
+        "end": 858
+      }
+    },
+    "9": {
+      "quote": "Finally, line 11 contains an assertion that validates the result.",
+      "normalized_text": "Line 11 contains an assertion that validates the result.",
+      "source_span": {
+        "start": 860,
+        "end": 925
+      }
+    },
+    "10": {
+      "quote": "It ensures `med` is equal to one of the input variables and that it is not strictly smaller than all three, which serves as a sanity check for the median logic.",
+      "normalized_text": "The assertion ensures `med` is equal to one of the input variables and is not strictly smaller than all three.",
+      "source_span": {
+        "start": 926,
+        "end": 1086
+      }
+    },
+    "11": {
+      "quote": "For any integer inputs in the range [-12, 12], exactly one of the branches (lines 6, 8, or 9) will execute, ensuring `med` correctly holds the median value.",
+      "normalized_text": "For any integer inputs in the range [-12, 12], exactly one of the branches (lines 6, 8, or 9) will execute.",
+      "source_span": {
+        "start": 1087,
+        "end": 1243
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignments, conditional logic structure, specific branch conditions and assignments, the assertion validation criteria, and the coverage guarantee for the specified input range. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted."
+}

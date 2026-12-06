@@ -1,0 +1,271 @@
+{
+  "programs": {
+    "conditionals/p0027.py": {
+      "2": {
+        "quote": "When called with integer inputs in the range [-12, 12], the logic proceeds as follows:",
+        "reason": "Pure framing of the walkthrough and its input domain, not an independently asserted program behavior.",
+        "reviewer": "assistant"
+      },
+      "9": {
+        "quote": "This assertion is critical for understanding the program's behavior.",
+        "reason": "Truth-blind eligibility rule: bare source-location fragment or pure discourse/importance statement, not an independently asserted program proposition.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "15": {
+        "quote": "When called with integer inputs in the range [-12, 12]",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "16": {
+        "quote": "lines 2-3",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "17": {
+        "quote": "line 4",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "18": {
+        "quote": "line 5",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "19": {
+        "quote": "line 7",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "20": {
+        "quote": "lines 8-9",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "conditionals/p0029.py": {
+      "12": {
+        "quote": "Let's trace the values for inputs in the range [-12, 12].",
+        "reason": "Truth-blind eligibility rule: bare source-location fragment or pure discourse/importance statement, not an independently asserted program proposition.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "arithmetic/p0008.py": {
+      "14": {
+        "quote": "defines a function `main`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "conditionals/p0002.py": {
+      "11": {
+        "quote": "This program defines a function `main` that takes two integer inputs, `_initial_x` and `_initial_y`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "12": {
+        "quote": "lines 2 and 3 simply assign these input parameters to local variables `x` and `y`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "13": {
+        "quote": "For any integer inputs within the specified range of [-12, 12], this assertion will always hold true",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "14": {
+        "quote": "There are no loops or complex branches that could fail to execute; the flow is linear and deterministic",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "arithmetic/p0003.py": {
+      "14": {
+        "quote": "takes an initial integer input `_initial_n`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "conditionals/p0016.py": {
+      "15": {
+        "quote": "Lines 8 and 9 set `lk2` to 1 if `c2` is non-zero",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "16": {
+        "quote": "lines 12 and 13 reset it to 0 if `c2` is non-zero",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "arithmetic/p0007.py": {
+      "11": {
+        "quote": "This program defines a function `main`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "conditionals/p0033.py": {
+      "17": {
+        "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "18": {
+        "quote": "Lines 2 through 4 simply assign these input parameters to local variables `a`, `b`, and `c`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "arithmetic/p0023.py": {
+      "14": {
+        "quote": "This program defines a function `main`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "15": {
+        "quote": "For integer inputs in the range [-12, 12]",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "conditionals/p0015.py": {
+      "11": {
+        "quote": "which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "12": {
+        "quote": "determine a count, `cnt`, representing how many of the inputs are identical",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "13": {
+        "quote": "checks if all three values are equal (`a == b and b == c`)",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "14": {
+        "quote": "checks if any pair of values is equal (`a == b or b == c or a == c`)",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "15": {
+        "quote": "setting `cnt` to 1 on line 10",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "16": {
+        "quote": "specifically checks that `cnt` equals 3 if and only if all three inputs are equal",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "17": {
+        "quote": "For any integer inputs in the range [-12, 12]",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "18": {
+        "quote": "execute one of the three branches (line 6, 8, or 10) exactly once",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "loops/p0003.py": {
+      "14": {
+        "quote": "Line 3 checks if `_initial_i` is outside the range [0, 200]",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "loops/p0007.py": {
+      "17": {
+        "quote": "The loop effectively counts up from 0 to `n`.",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "loops/p0012.py": {
+      "20": {
+        "quote": "`w` starts as `_initial_w`, `y` as `_initial_y`",
+        "reason": "Coverage candidate combines exactly the two initialization facts already separately represented by claims1and2; no new assertion.",
+        "reviewer": "assistant"
+      }
+    },
+    "conditionals/p0001.py": {
+      "12": {
+        "quote": "This program defines a function `main`",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "arithmetic/p0012.py": {
+      "15": {
+        "quote": "Here, line 5 executes an assertion.",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "conditionals/p0032.py": {
+      "12": {
+        "quote": "lines 2 through 4",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "13": {
+        "quote": "lines 5 to 10",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "14": {
+        "quote": "line 11",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      },
+      "15": {
+        "quote": "exactly one of the three branches",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "loops/p0002.py": {
+      "14": {
+        "quote": "The condition `not (_initial_i == 0 and _initial_k == 0 and (n > 0))` evaluates to true if any of the three sub-conditions fail.",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "loops/p0014.py": {
+      "20": {
+        "quote": "If neither of the first two conditions met, the code checks if `nd_1` is non-zero. If so, `x` increases by 4 and `y` remains or becomes 1. Otherwise, `x` increases by 5 and `y` stays 1.",
+        "reason": "Coverage candidate concatenates the same three conditional branch facts already represented by original claims13,14,15; no new assertion.",
+        "reviewer": "assistant"
+      },
+      "21": {
+        "quote": "If the loop completes and `y` is still 0, the final assertion (line 22) checks that `x` is now divisible by 3.",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "loops/p0022.py": {
+      "13": {
+        "quote": "if none of the initial values `_initial_y`, `_initial_x`, or `_initial_z` are greater than zero, the function returns early without executing the loop.",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    },
+    "loops/p0025.py": {
+      "5": {
+        "quote": "For integer inputs in the range [-12, 12], let's trace the execution.",
+        "reason": "Invitation to trace the specified input domain; no independent factual behavior is asserted. The domain remains in full context and protocol.",
+        "reviewer": "assistant"
+      }
+    },
+    "loops/p0030.py": {
+      "16": {
+        "quote": "The core logic resides in a `while` loop (line 4)",
+        "reason": "Coverage-audit quote is already contained in another retained full quote; both methods must check all clauses of that full quote. Removed duplicate meaning without consulting labels.",
+        "reviewer": "assistant-defined factual-claim eligibility rule"
+      }
+    }
+  }
+}

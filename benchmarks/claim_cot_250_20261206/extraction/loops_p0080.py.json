@@ -1,0 +1,56 @@
+{
+  "program": "loops/p0080.py",
+  "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+  "segments": {
+    "1": {
+      "quote": "line 4 checks if `n` is negative; if so, the function returns early",
+      "normalized_text": null,
+      "source_span": {
+        "start": 188,
+        "end": 255
+      }
+    },
+    "2": {
+      "quote": "initializes counters `i`, `x`, and `y` to zero on lines 6–8",
+      "normalized_text": null,
+      "source_span": {
+        "start": 354,
+        "end": 413
+      }
+    },
+    "4": {
+      "quote": "Inside the loop, `i` is incremented on line 10",
+      "normalized_text": null,
+      "source_span": {
+        "start": 491,
+        "end": 537
+      }
+    },
+    "5": {
+      "quote": "if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2",
+      "normalized_text": null,
+      "source_span": {
+        "start": 582,
+        "end": 674
+      }
+    },
+    "6": {
+      "quote": "if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1",
+      "normalized_text": null,
+      "source_span": {
+        "start": 685,
+        "end": 822
+      }
+    },
+    "7": {
+      "quote": "line 17 asserts that `3 * n` equals `x + y`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 952,
+        "end": 995
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

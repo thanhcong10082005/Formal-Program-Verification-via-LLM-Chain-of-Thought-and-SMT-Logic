@@ -1,0 +1,136 @@
+{
+  "program": "loops/p0003.py",
+  "narrative_sha256": "323b3693f0babc4bdd5b681b9c1b4df9d0f248444f303c732b22503ec949e214",
+  "segments": {
+    "1": {
+      "quote": "The program defines a function `main` that takes an integer `_initial_i` as input.",
+      "normalized_text": "The program defines a function named `main` accepting an integer parameter `_initial_i`.",
+      "source_span": {
+        "start": 0,
+        "end": 82
+      }
+    },
+    "2": {
+      "quote": "On line 2, this input is assigned to the local variable `i`.",
+      "normalized_text": "Line 2 assigns the input `_initial_i` to the local variable `i`.",
+      "source_span": {
+        "start": 83,
+        "end": 143
+      }
+    },
+    "3": {
+      "quote": "Line 3 checks if `_initial_i` is outside the range [0, 200]; if it is, the function returns immediately, doing nothing further.",
+      "normalized_text": "Line 3 checks if `_initial_i` is outside the range [0, 200]; if true, the function returns immediately.",
+      "source_span": {
+        "start": 144,
+        "end": 271
+      }
+    },
+    "4": {
+      "quote": "Since your inputs are restricted to [-12, 12], any negative input (like -5) will trigger this condition and cause the function to exit right away.",
+      "normalized_text": "For inputs restricted to [-12, 12], any negative input triggers the condition on line 3 and causes immediate exit.",
+      "source_span": {
+        "start": 272,
+        "end": 418
+      }
+    },
+    "5": {
+      "quote": "For non-negative inputs within [0, 12], the code proceeds to line 5, entering a `while` loop that continues as long as `i` is greater than 0.",
+      "normalized_text": "For non-negative inputs in [0, 12], the code proceeds to line 5 and enters a `while` loop continuing while `i > 0`.",
+      "source_span": {
+        "start": 420,
+        "end": 561
+      }
+    },
+    "6": {
+      "quote": "Inside the loop (line 6), `i` is decremented by 1 in each iteration.",
+      "normalized_text": "Inside the loop on line 6, `i` is decremented by 1 in each iteration.",
+      "source_span": {
+        "start": 562,
+        "end": 630
+      }
+    },
+    "7": {
+      "quote": "This loop effectively counts down from the initial positive value of `i` until `i` becomes 0.",
+      "normalized_text": "The loop counts down from the initial positive value of `i` until `i` becomes 0.",
+      "source_span": {
+        "start": 631,
+        "end": 724
+      }
+    },
+    "8": {
+      "quote": "For example, if `_initial_i` is 3, `i` becomes 2, then 1, then 0.",
+      "normalized_text": "If `_initial_i` is 3, `i` takes the values 2, then 1, then 0 during iterations.",
+      "source_span": {
+        "start": 725,
+        "end": 790
+      }
+    },
+    "9": {
+      "quote": "Once `i` reaches 0, the condition `i > 0` fails, and the loop terminates.",
+      "normalized_text": "When `i` reaches 0, the condition `i > 0` fails and the loop terminates.",
+      "source_span": {
+        "start": 791,
+        "end": 864
+      }
+    },
+    "10": {
+      "quote": "Finally, line 7 asserts that `i >= 0`.",
+      "normalized_text": "Line 7 asserts that `i >= 0`.",
+      "source_span": {
+        "start": 866,
+        "end": 904
+      }
+    },
+    "11": {
+      "quote": "For any valid non-negative input that entered the loop, `i` will be exactly 0 when the loop finishes, satisfying the assertion.",
+      "normalized_text": "For non-negative inputs that entered the loop, `i` is exactly 0 when the loop finishes, satisfying the assertion.",
+      "source_span": {
+        "start": 905,
+        "end": 1032
+      }
+    },
+    "12": {
+      "quote": "If the input was 0 initially, the loop condition `i > 0` is false immediately, so the loop body never executes, and `i` remains 0, also satisfying the assertion.",
+      "normalized_text": "If the input is 0 initially, the loop condition `i > 0` is false immediately, the loop body does not execute, `i` remains 0, and the assertion is satisfied.",
+      "source_span": {
+        "start": 1033,
+        "end": 1194
+      }
+    },
+    "13": {
+      "quote": "Thus, for inputs in [0, 12], the function runs the loop to reduce `i` to 0 and passes the assertion; for inputs in [-12, -1], it returns early without executing the loop or assertion.",
+      "normalized_text": "For inputs in [0, 12], the function runs the loop to reduce `i` to 0 and passes the assertion; for inputs in [-12, -1], it returns early without executing the loop or assertion.",
+      "source_span": {
+        "start": 1195,
+        "end": 1378
+      }
+    },
+    "14": {
+      "quote": "Line 3 checks if `_initial_i` is outside the range [0, 200]",
+      "normalized_text": "The validation range upper bound is 200, which is significantly larger than the input restriction of 12.",
+      "source_span": {
+        "start": 144,
+        "end": 203
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "The program defines a function `main` that takes an integer `_initial_i` as input. On line 2, this input is assigned to the local variable `i`. Line 3 checks if `_initial_i` is outside the range [0, 200]; if it is, the function returns immediately, doing nothing further. Since your inputs are restricted to [-12, 12], any negative input (like -5) will trigger this condition and cause the function to exit right away.",
+      "reason": "This block contains multiple factual assertions already extracted; the introductory phrasing serves as context."
+    },
+    {
+      "source_quote": "For non-negative inputs within [0, 12], the code proceeds to line 5, entering a `while` loop that continues as long as `i` is greater than 0. Inside the loop (line 6), `i` is decremented by 1 in each iteration. This loop effectively counts down from the initial positive value of `i` until `i` becomes 0. For example, if `_initial_i` is 3, `i` becomes 2, then 1, then 0. Once `i` reaches 0, the condition `i > 0` fails, and the loop terminates.",
+      "reason": "This block contains multiple factual assertions already extracted; the narrative flow connects them."
+    },
+    {
+      "source_quote": "Finally, line 7 asserts that `i >= 0`. For any valid non-negative input that entered the loop, `i` will be exactly 0 when the loop finishes, satisfying the assertion. If the input was 0 initially, the loop condition `i > 0` is false immediately, so the loop body never executes, and `i` remains 0, also satisfying the assertion. Thus, for inputs in [0, 12], the function runs the loop to reduce `i` to 0 and passes the assertion; for inputs in [-12, -1], it returns early without executing the loop or assertion.",
+      "reason": "This block contains multiple factual assertions already extracted; the concluding summary ties them together."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the general flow and specific examples, but omit the specific upper bound of the validation range (200) which distinguishes it from the input constraint (12). It also omits the explicit fact that the number of loop iterations equals the initial value of i, and the specific structural consequence that negative inputs bypass the assertion line entirely rather than just failing a condition."
+}

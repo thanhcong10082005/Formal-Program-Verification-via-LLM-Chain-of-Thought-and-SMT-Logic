@@ -1,0 +1,49 @@
+{
+  "protocol": "claim_250_v1",
+  "unit": "one frozen extracted quote/claim with full unchanged CoT context",
+  "input_domain": [
+    -12,
+    12
+  ],
+  "positive_class": "TRUE",
+  "unknown_mapping": "FALSE",
+  "base_url": "https://api.tokenlab.amd.com/v1",
+  "model": "MiniCPM-V-4.7-35B-A3B",
+  "seed": 42,
+  "effective_rpm": 18,
+  "initial_mining_rpm": 30,
+  "requested_rpm_ceiling": 30,
+  "workers": 4,
+  "method_workers": 8,
+  "method_rpm": 18,
+  "method_pacing_reason": "Requested ceiling30; conservative18 avoids the endpoint20/minute behavior observed in the prior run. Extraction remains capped30 with4 workers.",
+  "generation_max_tokens": 6000,
+  "method_max_tokens": 3000,
+  "splits": {
+    "development15": 15,
+    "evaluation235": 235
+  },
+  "legacy_15": "Reuse exact 72 original pilot quotes and labels; report separately from new extraction on235.",
+  "mining_prompt": "Extract the factual assertions from this FROZEN code walkthrough, including\nits incorrect statements. Do NOT judge truth, consult code, correct, rewrite or\nadd facts. Extract every explicit factual assertion, not just easy state facts:\nassignments, conditions being tested, branches, loop counts, invariants, failure\nconditions, termination, reachability and conclusions. No fixed number of claims.\nSplit independent assertions where a contiguous exact substring permits this,\nbut retain all antecedents, quantifiers, timing and referents in their original\ncontext. Never turn a conditional conclusion into an unconditional claim.\nsource_quote MUST be a nonempty EXACT CONTIGUOUS substring of the walkthrough.\nThe full unchanged walkthrough will accompany every quote in later evaluation.\nDo not output predicates, SMT, IR, truth labels or new explanations. Keep false\nstatements and explicit self-corrections as written, with context. Deduplicate\nidentical meanings, not distinct conditions. Only nonfactual/meta prose may be\nlisted as nonclaims; do not omit hard-to-formalize facts.\nReturn JSON {\"claims\":[{\"source_quote\":\"exact substring\",\"text\":\"brief meaning\"}],\n\"nonclaims\":[{\"source_quote\":\"exact substring\",\"reason\":\"nonfactual or duplicate\"}]}.\nFrozen walkthrough:\n",
+  "coverage_prompt": "Audit ONLY extraction coverage of factual assertions in a frozen walkthrough.\nDo not judge factual correctness, consult code, or generate IR/SMT/labels. Check\nwhether explicit factual meaning is omitted from the selected quotes. Include\nconclusions, loop counts, failure cases, statements later self-corrected, and\nhard-to-formalize facts. Do not add duplicate meanings already covered in context.\nReturn JSON {\"additional_claims\":[{\"source_quote\":\"exact contiguous substring\",\n\"text\":\"brief meaning\"}],\"reason\":\"coverage findings\"}. An empty list is allowed.\n",
+  "reference_protocol": "Assistant reviews original source and raw quotes with full CoT context before either method; no method verdict or IR used.",
+  "original_corpus_sha256": "1e29c4c86585f18813f062526bba945324645a0810bb824086d9db174207fd24",
+  "source_sha256": {
+    "src/astverifier/core/scoped_ir.py": "bef122009d23e3424244c9585d50a22c710efe717d2eb14859c969560b08a926",
+    "src/astverifier/core/claim_ir.py": "bfe4eb4dee0e01d709b55ad194c20cfb4a20699cd101a0f239afcf4ac95ad2b0",
+    "src/astverifier/core/executor.py": "a39a27b52ddfac68257a6bc8653b0a10bafafd2e13b8769f8ad220d333aa012a",
+    "src/astverifier/core/pipeline.py": "e5562186ddfaee35fe151099ce08aa45a68798494aadf27967585414980077df",
+    "src/astverifier/core/obligations.py": "cf9a242bab7c6cdd542fdd13338c44dccbc6efb81e632bafc6742c1a45590b32",
+    "src/astverifier/core/binding.py": "5c55d240d543b62dc11bd5a2774b7ce5707d478ecf15b52db8166eae9d2ca713",
+    "src/astverifier/shared/prover.py": "e05281bc512548bedb2bce37cce4879883f7de8c1c573f6c50fbfd2cf8b9befc",
+    "src/astverifier/shared/schemas.py": "44b7cfd5fd9fd2ea0728507abb46a68a475e402d98e5727b383a0231b10d2a34",
+    "src/astverifier/baselines/a_direct_smt.py": "832f6cccbc850cd8dab6a28f77f0a1b927c8642a8607e9cd8b7a72762f6a1b02",
+    "tools/run_scoped_ir_pilot.py": "a440cf5f7137f3137ea83149f0decbe60abf10f3aaad91efee642039bd43ae4b",
+    "tools/run_narrative_baseline_a.py": "f155ea842a31299c9d870202febd4b9106bc0631da99b36049aad308046903f2"
+  },
+  "methods": [
+    "proposed_scoped_ir",
+    "baseline_a"
+  ],
+  "whole_cot_previous_run": "Interrupted, not pooled with claim-level results."
+}

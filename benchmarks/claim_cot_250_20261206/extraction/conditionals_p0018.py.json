@@ -1,0 +1,72 @@
+{
+  "program": "conditionals/p0018.py",
+  "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+  "segments": {
+    "1": {
+      "quote": "variable `m` is initialized to the value of `a`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 243,
+        "end": 290
+      }
+    },
+    "2": {
+      "quote": "On line 6, the program checks if `b` is greater than the current value of `m`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 365,
+        "end": 442
+      }
+    },
+    "3": {
+      "quote": "If this condition is true, line 7 executes, updating `m` to hold the value of `b`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 444,
+        "end": 525
+      }
+    },
+    "4": {
+      "quote": "If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value",
+      "normalized_text": null,
+      "source_span": {
+        "start": 527,
+        "end": 616
+      }
+    },
+    "5": {
+      "quote": "on line 8, the program checks if `c` is greater than the current `m`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 624,
+        "end": 692
+      }
+    },
+    "6": {
+      "quote": "If true, line 9 executes, updating `m` to the value of `c`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 694,
+        "end": 752
+      }
+    },
+    "7": {
+      "quote": "If false, this block is also skipped",
+      "normalized_text": null,
+      "source_span": {
+        "start": 754,
+        "end": 790
+      }
+    },
+    "8": {
+      "quote": "line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them",
+      "normalized_text": null,
+      "source_span": {
+        "start": 891,
+        "end": 1075
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

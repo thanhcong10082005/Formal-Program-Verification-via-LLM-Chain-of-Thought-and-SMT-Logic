@@ -1,0 +1,14 @@
+{
+  "original_response_sha256": "3380477758a6f24ca03b52d45ca252b792c493fe5989d9b019e3ae1ebc12be2d",
+  "bindings": [
+    {
+      "model_quote": "Here, line 5 executes an assertion. It verifies two conditions: first, that `d` indeed equals `7 * h` ... and second, that `d >= h`.",
+      "exact_source_quote": "Here, line 5 executes an assertion. It verifies two conditions: first, that `d` indeed equals `7 * h` (which is always true by construction on line 3), and second, that `d >= h`.",
+      "source_span": {
+        "start": 414,
+        "end": 592
+      },
+      "reason": "Model abbreviated a parenthetical with ellipses; assistant copied the full original contiguous passage. No CoT edit and no truth decision."
+    }
+  ]
+}

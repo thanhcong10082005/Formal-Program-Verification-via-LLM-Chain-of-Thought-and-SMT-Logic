@@ -1,0 +1,129 @@
+{
+  "program": "loops/p0002.py",
+  "narrative_sha256": "741dd69685953f01d499037db112b239d03fdb323cc41932a669db07e802651b",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer arguments: `_initial_i`, `_initial_k`, and `_initial_n`.",
+      "normalized_text": "The function `main` is defined taking three integer arguments: `_initial_i`, `_initial_k`, and `_initial_n`.",
+      "source_span": {
+        "start": 0,
+        "end": 120
+      }
+    },
+    "2": {
+      "quote": "Inside the function, these inputs are assigned to local variables `i`, `k`, and `n` on lines 2 through 4.",
+      "normalized_text": "Inputs are assigned to local variables `i`, `k`, and `n` on lines 2 through 4.",
+      "source_span": {
+        "start": 121,
+        "end": 226
+      }
+    },
+    "3": {
+      "quote": "The core logic begins at line 5 with a conditional check. The condition `not (_initial_i == 0 and _initial_k == 0 and (n > 0))` evaluates to true if any of the three sub-conditions fail.",
+      "normalized_text": "A conditional check at line 5 uses the condition `not (_initial_i == 0 and _initial_k == 0 and (n > 0))`, which evaluates to true if any sub-condition fails.",
+      "source_span": {
+        "start": 228,
+        "end": 414
+      }
+    },
+    "4": {
+      "quote": "Specifically, if `_initial_i` is not 0, or `_initial_k` is not 0, or `n` is not positive, the `if` block executes.",
+      "normalized_text": "The `if` block executes if `_initial_i` is not 0, or `_initial_k` is not 0, or `n` is not positive.",
+      "source_span": {
+        "start": 415,
+        "end": 529
+      }
+    },
+    "5": {
+      "quote": "Since the block contains only a `return` statement on line 6, the function terminates immediately without executing the subsequent loop.",
+      "normalized_text": "The `if` block contains a `return` statement on line 6, causing the function to terminate immediately without executing the loop.",
+      "source_span": {
+        "start": 530,
+        "end": 666
+      }
+    },
+    "6": {
+      "quote": "This means the code inside the `while` loop and the final assertion can only run if the input satisfies `_initial_i == 0`, `_initial_k == 0`, and `n > 0`.",
+      "normalized_text": "The code inside the `while` loop and the final assertion can only run if `_initial_i == 0`, `_initial_k == 0`, and `n > 0`.",
+      "source_span": {
+        "start": 667,
+        "end": 821
+      }
+    },
+    "7": {
+      "quote": "If the initial conditions are met, the program enters the `while` loop on line 7, which continues as long as `i` is less than `n`.",
+      "normalized_text": "The program enters the `while` loop on line 7, which continues as long as `i < n`.",
+      "source_span": {
+        "start": 823,
+        "end": 953
+      }
+    },
+    "8": {
+      "quote": "Inside the loop (lines 8-9), both `i` and `k` are incremented by 1 in each iteration.",
+      "normalized_text": "Inside the loop, both `i` and `k` are incremented by 1 in each iteration.",
+      "source_span": {
+        "start": 954,
+        "end": 1039
+      }
+    },
+    "9": {
+      "quote": "Since `i` starts at 0 and `k` starts at 0, and they are incremented at the same rate, they remain equal throughout the loop.",
+      "normalized_text": "`i` starts at 0 and `k` starts at 0, and they are incremented at the same rate, so they remain equal throughout the loop.",
+      "source_span": {
+        "start": 1040,
+        "end": 1164
+      }
+    },
+    "10": {
+      "quote": "The loop terminates when `i` reaches `n`.",
+      "normalized_text": "The loop terminates when `i` reaches `n`.",
+      "source_span": {
+        "start": 1165,
+        "end": 1206
+      }
+    },
+    "11": {
+      "quote": "At this point, `k` has also been incremented the same number of times, so `k` also equals `n`.",
+      "normalized_text": "When the loop terminates, `k` equals `n`.",
+      "source_span": {
+        "start": 1207,
+        "end": 1301
+      }
+    },
+    "12": {
+      "quote": "Consequently, the assertion on line 11, `assert i == k and k == n`, will always hold true for valid inputs where `n` is a positive integer within the specified range.",
+      "normalized_text": "The assertion `assert i == k and k == n` on line 11 will always hold true for valid inputs where `n` is a positive integer.",
+      "source_span": {
+        "start": 1302,
+        "end": 1468
+      }
+    },
+    "13": {
+      "quote": "If `n` were 0 or negative, the function would have returned early, preventing the assertion from being reached.",
+      "normalized_text": "If `n` is 0 or negative, the function returns early, preventing the assertion from being reached.",
+      "source_span": {
+        "start": 1469,
+        "end": 1580
+      }
+    },
+    "14": {
+      "quote": "The condition `not (_initial_i == 0 and _initial_k == 0 and (n > 0))` evaluates to true if any of the three sub-conditions fail.",
+      "normalized_text": "The conditional check uses a negated conjunction, meaning the early return triggers if `_initial_i` is non-zero OR `_initial_k` is non-zero OR `n` is not positive.",
+      "source_span": {
+        "start": 286,
+        "end": 414
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Frozen walkthrough:",
+      "reason": "Meta-prose/header"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level structure and logic flow but omit explicit details on the logical structure of the condition (negated conjunction), the immediate termination behavior of the if-block, the specific simultaneous increment operations, the exact termination condition of the loop, and the specific invariant verified by the assertion. These omissions represent factual assertions about the program's behavior that are present in the walkthrough but not fully captured in the selected substrings."
+}

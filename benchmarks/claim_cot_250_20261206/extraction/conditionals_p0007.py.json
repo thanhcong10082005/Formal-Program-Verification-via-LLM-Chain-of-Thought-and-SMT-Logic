@@ -1,0 +1,119 @@
+{
+  "program": "conditionals/p0007.py",
+  "narrative_sha256": "b637565baf6bd0bd34784e66781a1544cc2d4cf866f5f9a852533910fb227421",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, and determines the minimum value among them.",
+      "normalized_text": "The program defines a function `main` taking three integer inputs `_initial_a`, `_initial_b`, `_initial_c` to determine the minimum value.",
+      "source_span": {
+        "start": 0,
+        "end": 162
+      }
+    },
+    "2": {
+      "quote": "Lines 2 through 4 simply assign these input parameters to local variables `a`, `b`, and `c` for easier manipulation.",
+      "normalized_text": "Lines 2-4 assign input parameters `_initial_a`, `_initial_b`, `_initial_c` to local variables `a`, `b`, `c`.",
+      "source_span": {
+        "start": 163,
+        "end": 279
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in the conditional structure spanning lines 5 to 10.",
+      "normalized_text": "The core logic is in a conditional structure spanning lines 5 to 10.",
+      "source_span": {
+        "start": 281,
+        "end": 356
+      }
+    },
+    "4": {
+      "quote": "The program first checks if `a` is less than or equal to both `b` and `c` (line 5).",
+      "normalized_text": "Line 5 checks if `a` <= `b` and `a` <= `c`.",
+      "source_span": {
+        "start": 357,
+        "end": 440
+      }
+    },
+    "5": {
+      "quote": "If this condition holds true, `a` is identified as the minimum, and line 6 assigns `a` to the variable `m`.",
+      "normalized_text": "If `a` <= `b` and `a` <= `c` is true, line 6 assigns `a` to `m`.",
+      "source_span": {
+        "start": 441,
+        "end": 548
+      }
+    },
+    "6": {
+      "quote": "If the first condition fails, the program evaluates the `elif` statement on line 7, checking if `b` is less than or equal to both `a` and `c`.",
+      "normalized_text": "If the first condition fails, line 7 checks if `b` <= `a` and `b` <= `c`.",
+      "source_span": {
+        "start": 549,
+        "end": 691
+      }
+    },
+    "7": {
+      "quote": "If this is true, line 8 assigns `b` to `m`.",
+      "normalized_text": "If `b` <= `a` and `b` <= `c` is true, line 8 assigns `b` to `m`.",
+      "source_span": {
+        "start": 692,
+        "end": 735
+      }
+    },
+    "8": {
+      "quote": "If neither of the first two conditions is met, the `else` block on line 9 executes, assigning `c` to `m` on line 10.",
+      "normalized_text": "If neither of the first two conditions is met, the `else` block on line 9 executes, assigning `c` to `m` on line 10.",
+      "source_span": {
+        "start": 736,
+        "end": 852
+      }
+    },
+    "9": {
+      "quote": "This structure ensures that `m` always captures the smallest of the three values.",
+      "normalized_text": "The structure ensures `m` captures the smallest of the three values.",
+      "source_span": {
+        "start": 853,
+        "end": 934
+      }
+    },
+    "10": {
+      "quote": "Finally, line 11 contains an assertion that verifies the correctness of the result.",
+      "normalized_text": "Line 11 contains an assertion verifying the correctness of the result.",
+      "source_span": {
+        "start": 936,
+        "end": 1019
+      }
+    },
+    "11": {
+      "quote": "It checks that `m` is less than or equal to all three inputs (`a`, `b`, and `c`) and that `m` is actually equal to one of them.",
+      "normalized_text": "The assertion checks that `m` <= `a`, `m` <= `b`, `m` <= `c`, and `m` is equal to one of `a`, `b`, or `c`.",
+      "source_span": {
+        "start": 1020,
+        "end": 1147
+      }
+    },
+    "12": {
+      "quote": "For any integer inputs within the specified range of [-12, 12], this assertion will always pass because the preceding logic guarantees `m` is the minimum value.",
+      "normalized_text": "For integer inputs in [-12, 12], the assertion always passes because the logic guarantees `m` is the minimum.",
+      "source_span": {
+        "start": 1148,
+        "end": 1308
+      }
+    },
+    "13": {
+      "quote": "All branches are executable depending on the relative values of the inputs, but only one branch will run for any given set of inputs.",
+      "normalized_text": "All branches are executable depending on input values, but only one branch runs for any given set of inputs.",
+      "source_span": {
+        "start": 1309,
+        "end": 1442
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "for easier manipulation",
+      "reason": "Nonfactual purpose statement"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignments, conditional logic structure, assertion details, input range constraints, and branch execution behavior. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted."
+}

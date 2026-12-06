@@ -1,0 +1,151 @@
+{
+  "program": "arithmetic/p0029.py",
+  "narrative_sha256": "bd60d8ed9c44eb04277f272ad15f1c9e66dcb15ca6d0c984b95dcde54663f393",
+  "segments": {
+    "1": {
+      "quote": "The program defines a function `main` that takes an initial integer input `_initial_x`.",
+      "normalized_text": "The program defines a function named `main` which accepts an integer input parameter `_initial_x`.",
+      "source_span": {
+        "start": 0,
+        "end": 87
+      }
+    },
+    "2": {
+      "quote": "It immediately assigns this value to a local variable `x` on line 2.",
+      "normalized_text": "On line 2, the value of `_initial_x` is assigned to a local variable `x`.",
+      "source_span": {
+        "start": 88,
+        "end": 156
+      }
+    },
+    "3": {
+      "quote": "On line 3, it calculates `r` using integer division: `r` becomes the result of multiplying `x` by 7 and then dividing by 2, rounding down to the nearest integer.",
+      "normalized_text": "On line 3, the variable `r` is calculated as `(x * 7) // 2`.",
+      "source_span": {
+        "start": 157,
+        "end": 318
+      }
+    },
+    "4": {
+      "quote": "The core logic resides in the conditional block starting on line 4.",
+      "normalized_text": "The main logic is contained within a conditional block that begins on line 4.",
+      "source_span": {
+        "start": 320,
+        "end": 387
+      }
+    },
+    "5": {
+      "quote": "If `x` is strictly greater than 0, the program executes the assertion on line 5, checking if `r` equals `3 * x`.",
+      "normalized_text": "If the condition `x > 0` is true, the program executes an assertion on line 5 that checks if `r == 3 * x`.",
+      "source_span": {
+        "start": 388,
+        "end": 500
+      }
+    },
+    "6": {
+      "quote": "If `x` is 1, `r` is `(7*1)//2 = 3`.",
+      "normalized_text": "When `x` equals 1, the value of `r` is 3.",
+      "source_span": {
+        "start": 569,
+        "end": 604
+      }
+    },
+    "7": {
+      "quote": "The assertion checks if `3 == 3*1`, which is true.",
+      "normalized_text": "For `x=1`, the assertion `3 == 3*1` evaluates to true.",
+      "source_span": {
+        "start": 605,
+        "end": 655
+      }
+    },
+    "8": {
+      "quote": "If `x` is 2, `r` is `(7*2)//2 = 7`.",
+      "normalized_text": "When `x` equals 2, the value of `r` is 7.",
+      "source_span": {
+        "start": 656,
+        "end": 691
+      }
+    },
+    "9": {
+      "quote": "The assertion checks if `7 == 3*2` (i.e., `7 == 6`), which is false, causing an `AssertionError`.",
+      "normalized_text": "For `x=2`, the assertion `7 == 6` is false, resulting in an `AssertionError`.",
+      "source_span": {
+        "start": 692,
+        "end": 789
+      }
+    },
+    "10": {
+      "quote": "Thus, for any even positive `x`, the assertion fails because `7x/2` is not equal to `3x`.",
+      "normalized_text": "For any even positive integer `x`, the assertion fails because `7x/2` does not equal `3x`.",
+      "source_span": {
+        "start": 790,
+        "end": 879
+      }
+    },
+    "11": {
+      "quote": "For odd positive `x`, `7x//2` equals `(7x-1)/2`.",
+      "normalized_text": "For odd positive integers `x`, the integer division `7x//2` is equivalent to `(7x-1)/2`.",
+      "source_span": {
+        "start": 880,
+        "end": 928
+      }
+    },
+    "12": {
+      "quote": "The assertion ` (7x-1)/2 == 3x ` simplifies to `7x - 1 == 6x`, or `x == 1`.",
+      "normalized_text": "The assertion condition for odd `x` simplifies algebraically to `x == 1`.",
+      "source_span": {
+        "start": 929,
+        "end": 1004
+      }
+    },
+    "13": {
+      "quote": "So, only `x=1` passes the assertion among positive inputs.",
+      "normalized_text": "Among positive inputs, only `x=1` satisfies the assertion.",
+      "source_span": {
+        "start": 1005,
+        "end": 1063
+      }
+    },
+    "14": {
+      "quote": "If `x` is 0 or negative (from -12 to 0), the condition `x > 0` on line 4 is false.",
+      "normalized_text": "If `x` is 0 or negative, the condition `x > 0` evaluates to false.",
+      "source_span": {
+        "start": 1065,
+        "end": 1147
+      }
+    },
+    "15": {
+      "quote": "Consequently, the code inside the `if` block (line 5) never executes.",
+      "normalized_text": "When `x <= 0`, the code block containing the assertion on line 5 is not executed.",
+      "source_span": {
+        "start": 1148,
+        "end": 1217
+      }
+    },
+    "16": {
+      "quote": "The function simply completes without raising an error for these inputs.",
+      "normalized_text": "For `x <= 0`, the function completes successfully without raising an error.",
+      "source_span": {
+        "start": 1218,
+        "end": 1290
+      }
+    },
+    "17": {
+      "quote": "Therefore, the program only crashes for positive even integers and positive odd integers greater than 1.",
+      "normalized_text": "The program crashes (raises an AssertionError) only for positive even integers and positive odd integers greater than 1.",
+      "source_span": {
+        "start": 1291,
+        "end": 1395
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "For positive integers in the range [1, 12], let's trace the values.",
+      "reason": "Meta-prose indicating an intent to trace values rather than a factual assertion about the code's behavior."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover all explicit factual assertions in the frozen walkthrough, including variable assignments, calculation logic, conditional behavior, specific trace examples, generalizations for even/odd inputs, and the final conclusion about crash conditions. No explicit factual meaning is omitted from the selected quotes."
+}

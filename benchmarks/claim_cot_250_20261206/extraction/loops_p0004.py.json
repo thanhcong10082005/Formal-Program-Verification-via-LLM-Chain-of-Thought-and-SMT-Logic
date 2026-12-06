@@ -1,0 +1,139 @@
+{
+  "program": "loops/p0004.py",
+  "narrative_sha256": "55570dd01e1234bda1a4164e927e0dec9008a7ce8da3eaf466c5c4877c1f648d",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer arguments: `_initial_i`, `_initial_j`, and `_initial_k`.",
+      "normalized_text": "The function `main` accepts three integer arguments named `_initial_i`, `_initial_j`, and `_initial_k`.",
+      "source_span": {
+        "start": 0,
+        "end": 120
+      }
+    },
+    "2": {
+      "quote": "Inside the function, these arguments are assigned to local variables `i`, `j`, and `k` on lines 2 through 4.",
+      "normalized_text": "Arguments `_initial_i`, `_initial_j`, and `_initial_k` are assigned to local variables `i`, `j`, and `k` respectively on lines 2-4.",
+      "source_span": {
+        "start": 121,
+        "end": 229
+      }
+    },
+    "3": {
+      "quote": "The first critical check occurs on line 5. The condition `not (_initial_i == 0 and _initial_j == 0)` evaluates to true if either `_initial_i` or `_initial_j` is non-zero.",
+      "normalized_text": "On line 5, the condition `not (_initial_i == 0 and _initial_j == 0)` is true if `_initial_i` or `_initial_j` is non-zero.",
+      "source_span": {
+        "start": 231,
+        "end": 401
+      }
+    },
+    "4": {
+      "quote": "If this condition is met, the function immediately returns on line 6, terminating execution without running the rest of the code.",
+      "normalized_text": "If the line 5 condition is true, the function returns on line 6, terminating execution.",
+      "source_span": {
+        "start": 402,
+        "end": 531
+      }
+    },
+    "5": {
+      "quote": "This means the subsequent loop only executes if both `_initial_i` and `_initial_j` are exactly 0.",
+      "normalized_text": "The loop executes only if both `_initial_i` and `_initial_j` are 0.",
+      "source_span": {
+        "start": 532,
+        "end": 629
+      }
+    },
+    "6": {
+      "quote": "If the function passes the initial check, it enters a `while` loop on line 7, which continues as long as `i` is less than or equal to `k`.",
+      "normalized_text": "If the line 5 condition is false, the function enters a while loop on line 7 that runs while `i <= k`.",
+      "source_span": {
+        "start": 631,
+        "end": 769
+      }
+    },
+    "7": {
+      "quote": "Inside the loop, both `i` and `j` are incremented by 1 on lines 8 and 9.",
+      "normalized_text": "Inside the loop, `i` and `j` are each incremented by 1 on lines 8 and 9.",
+      "source_span": {
+        "start": 770,
+        "end": 842
+      }
+    },
+    "8": {
+      "quote": "Since `i` starts at 0 (because `_initial_i` must be 0 to pass line 5), the loop runs `k + 1` times (assuming `k` is within the valid range and `k >= 0`).",
+      "normalized_text": "If `_initial_i` is 0 and `k >= 0`, the loop runs `k + 1` times.",
+      "source_span": {
+        "start": 843,
+        "end": 996
+      }
+    },
+    "9": {
+      "quote": "In each iteration, `j` increases by the same amount as `i`.",
+      "normalized_text": "In each loop iteration, `j` increases by the same amount as `i`.",
+      "source_span": {
+        "start": 997,
+        "end": 1056
+      }
+    },
+    "10": {
+      "quote": "Consequently, when the loop terminates, `i` will have been incremented one more time than the final value it held during the last comparison, effectively making `i` equal to `k + 1`.",
+      "normalized_text": "When the loop terminates, `i` equals `k + 1`.",
+      "source_span": {
+        "start": 1058,
+        "end": 1240
+      }
+    },
+    "11": {
+      "quote": "Similarly, `j` starts at 0 and is incremented the same number of times as `i`, so `j` also becomes `k + 1`.",
+      "normalized_text": "When the loop terminates, `j` equals `k + 1`.",
+      "source_span": {
+        "start": 1241,
+        "end": 1348
+      }
+    },
+    "12": {
+      "quote": "The assertion on line 10 checks if `j == i`.",
+      "normalized_text": "Line 10 contains an assertion checking if `j == i`.",
+      "source_span": {
+        "start": 1349,
+        "end": 1393
+      }
+    },
+    "13": {
+      "quote": "Since both variables have been incremented identically from the same starting value (0), this assertion will always hold true provided the loop completes normally.",
+      "normalized_text": "If the loop completes normally, the assertion `j == i` on line 10 holds true.",
+      "source_span": {
+        "start": 1394,
+        "end": 1557
+      }
+    },
+    "14": {
+      "quote": "If `_initial_k` is negative, the loop condition `i <= k` (0 <= negative number) is false initially, so the loop body never executes, and `j` remains 0 while `i` remains 0, satisfying the assertion.",
+      "normalized_text": "If `_initial_k` is negative, the loop body never executes, `i` remains 0, `j` remains 0, and the assertion `j == i` is satisfied.",
+      "source_span": {
+        "start": 1558,
+        "end": 1755
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory prose / context setting"
+    },
+    {
+      "source_quote": "The first critical check occurs on line 5.",
+      "reason": "Subjective characterization ('critical') rather than factual assertion of behavior"
+    },
+    {
+      "source_quote": "Consequently",
+      "reason": "Logical connector / non-factual prose"
+    },
+    {
+      "source_quote": "Similarly",
+      "reason": "Logical connector / non-factual prose"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover all explicit factual assertions in the walkthrough, including function signature, variable assignment, conditional logic, loop mechanics, iteration counts, final variable states, and the assertion outcome for both normal and negative k cases. No explicit factual meaning is omitted from the selected quotes."
+}

@@ -1,0 +1,24 @@
+{
+  "program": "unreachable/p0003.py",
+  "narrative_sha256": "9b10f894d7a7ca6a5c23c6fe818d3f0b47231329280c55355661af95fd275b6d",
+  "segments": {
+    "1": {
+      "quote": "assigning them to local variables `a`, `b`, and `c` on lines 2 through 4",
+      "normalized_text": null,
+      "source_span": {
+        "start": 126,
+        "end": 198
+      }
+    },
+    "2": {
+      "quote": "the body of the `if` statement on line 6, which contains an assertion `assert a > b`, can never execute for any valid integer input",
+      "normalized_text": null,
+      "source_span": {
+        "start": 659,
+        "end": 790
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}

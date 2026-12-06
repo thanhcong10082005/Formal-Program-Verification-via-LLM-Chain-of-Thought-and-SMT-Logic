@@ -1,0 +1,140 @@
+{
+  "program": "conditionals/p0032.py",
+  "narrative_sha256": "596ccc3d8ebcc8fc0d968beb8994a6bc49b8762ab85cf0a200f717389f00b819",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that clamps an input value `x` within a specified range defined by `lo` and `hi`.",
+      "normalized_text": "The program defines a function `main` that clamps an input value `x` within a specified range defined by `lo` and `hi`.",
+      "source_span": {
+        "start": 0,
+        "end": 120
+      }
+    },
+    "2": {
+      "quote": "When the function is called with `_initial_x`, `_initial_lo`, and `_initial_hi`, these values are immediately assigned to local variables `x`, `lo`, and `hi` on lines 2 through 4.",
+      "normalized_text": "When the function is called with `_initial_x`, `_initial_lo`, and `_initial_hi`, these values are immediately assigned to local variables `x`, `lo`, and `hi` on lines 2 through 4.",
+      "source_span": {
+        "start": 121,
+        "end": 300
+      }
+    },
+    "3": {
+      "quote": "The core logic resides in the conditional block spanning lines 5 to 10.",
+      "normalized_text": "The core logic resides in the conditional block spanning lines 5 to 10.",
+      "source_span": {
+        "start": 302,
+        "end": 373
+      }
+    },
+    "4": {
+      "quote": "If `x` is less than `lo` (line 5), the variable `r` is set to `lo` (line 6).",
+      "normalized_text": "If `x` is less than `lo`, the variable `r` is set to `lo`.",
+      "source_span": {
+        "start": 374,
+        "end": 450
+      }
+    },
+    "5": {
+      "quote": "Conversely, if `x` exceeds `hi` (line 7), `r` is assigned `hi` (line 8).",
+      "normalized_text": "If `x` exceeds `hi`, `r` is assigned `hi`.",
+      "source_span": {
+        "start": 451,
+        "end": 523
+      }
+    },
+    "6": {
+      "quote": "If `x` falls within the inclusive range `[lo, hi]`, the `else` block executes (line 9), setting `r` equal to `x` (line 10).",
+      "normalized_text": "If `x` falls within the inclusive range `[lo, hi]`, the `else` block executes, setting `r` equal to `x`.",
+      "source_span": {
+        "start": 524,
+        "end": 647
+      }
+    },
+    "7": {
+      "quote": "For integer inputs in the range [-12, 12], this logic ensures that `r` always represents the closest value to `x` that lies within the bounds defined by `lo` and `hi`.",
+      "normalized_text": "For integer inputs in the range [-12, 12], this logic ensures that `r` always represents the closest value to `x` that lies within the bounds defined by `lo` and `hi`.",
+      "source_span": {
+        "start": 648,
+        "end": 815
+      }
+    },
+    "8": {
+      "quote": "Finally, line 11 contains an assertion that verifies `r` is indeed between `lo` and `hi` inclusive.",
+      "normalized_text": "Line 11 contains an assertion that verifies `r` is indeed between `lo` and `hi` inclusive.",
+      "source_span": {
+        "start": 817,
+        "end": 916
+      }
+    },
+    "9": {
+      "quote": "Given the structure of the `if-elif-else` statement, exactly one of the three branches for assigning `r` will always execute for any valid input.",
+      "normalized_text": "Given the structure of the `if-elif-else` statement, exactly one of the three branches for assigning `r` will always execute for any valid input.",
+      "source_span": {
+        "start": 917,
+        "end": 1062
+      }
+    },
+    "10": {
+      "quote": "Consequently, the assertion is guaranteed to pass because each branch explicitly ensures `r` stays within the `[lo, hi]` boundaries.",
+      "normalized_text": "Consequently, the assertion is guaranteed to pass because each branch explicitly ensures `r` stays within the `[lo, hi]` boundaries.",
+      "source_span": {
+        "start": 1063,
+        "end": 1195
+      }
+    },
+    "11": {
+      "quote": "This effectively implements a clamp function, restricting the output to the specified interval.",
+      "normalized_text": "This effectively implements a clamp function, restricting the output to the specified interval.",
+      "source_span": {
+        "start": 1196,
+        "end": 1291
+      }
+    },
+    "12": {
+      "quote": "lines 2 through 4",
+      "normalized_text": "The assignment of initial parameters to local variables occurs specifically on lines 2, 3, and 4.",
+      "source_span": {
+        "start": 282,
+        "end": 299
+      },
+      "added_by_coverage_audit": true
+    },
+    "13": {
+      "quote": "lines 5 to 10",
+      "normalized_text": "The conditional logic structure (if-elif-else) spans lines 5 through 10.",
+      "source_span": {
+        "start": 359,
+        "end": 372
+      },
+      "added_by_coverage_audit": true
+    },
+    "14": {
+      "quote": "line 11",
+      "normalized_text": "The assertion verifying the clamped result is located on line 11.",
+      "source_span": {
+        "start": 826,
+        "end": 833
+      },
+      "added_by_coverage_audit": true
+    },
+    "15": {
+      "quote": "exactly one of the three branches",
+      "normalized_text": "The control flow guarantees mutual exclusivity and completeness among the three assignment branches for `r`.",
+      "source_span": {
+        "start": 970,
+        "end": 1003
+      },
+      "added_by_coverage_audit": true
+    }
+  },
+  "nonclaims": [],
+  "invalid_nonclaim_metadata": [
+    {
+      "source_quote": "Do NOT judge truth, consult code, correct, rewrite or add facts. Extract every explicit factual assertion, not just easy state facts: assignments, conditions being tested, branches, loop counts, invariants, failure conditions, termination, reachability and conclusions. No fixed number of claims. Split independent assertions where a contiguous exact substring permits this, but retain all antecedents, quantifiers, timing and referents in their original context. Never turn a conditional conclusion into an unconditional claim. source_quote MUST be a nonempty EXACT CONTIGUOUS substring of the walkthrough. The full unchanged walkthrough will accompany every quote in later evaluation. Do not output predicates, SMT, IR, truth labels or new explanations. Keep false statements and explicit self-corrections as written, with context. Deduplicate identical meanings, not distinct conditions. Only nonfactual/meta prose may be listed as nonclaims; do not omit hard-to-formalize facts.",
+      "reason": "Meta-instructional text"
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes cover the high-level logic and conclusions but omit specific line number references for the variable assignments (lines 2-4), the conditional block boundaries (lines 5-10), and the assertion location (line 11). Additionally, the specific structural guarantee that 'exactly one' branch executes is mentioned in the text but the quote only partially captures the 'if-elif-else' structure without explicitly linking it to the line numbers or the exclusivity claim in the same contiguous string. These are factual assertions about the code structure present in the walkthrough text."
+}

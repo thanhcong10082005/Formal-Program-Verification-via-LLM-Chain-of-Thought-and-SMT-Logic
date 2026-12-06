@@ -1,0 +1,103 @@
+{
+  "program": "arithmetic/p0002.py",
+  "narrative_sha256": "13cd2a59a2e8f5130e75cf8bde13b8aa8b2cd771629e4fa54404be233edfda98",
+  "segments": {
+    "1": {
+      "quote": "This program defines a function `main` that takes three integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4.",
+      "normalized_text": "The program defines a function `main` with three integer inputs `_initial_a`, `_initial_b`, `_initial_c` assigned to local variables `a`, `b`, `c` on lines 2-4.",
+      "source_span": {
+        "start": 0,
+        "end": 195
+      }
+    },
+    "2": {
+      "quote": "The core logic occurs on line 5, where a boolean condition is evaluated: it checks if any one of the three variables equals the sum of the other two.",
+      "normalized_text": "Line 5 evaluates a boolean condition checking if any variable equals the sum of the other two.",
+      "source_span": {
+        "start": 196,
+        "end": 345
+      }
+    },
+    "3": {
+      "quote": "Specifically, it tests if `a == b + c`, `b == a + c`, or `c == a + b`.",
+      "normalized_text": "The condition specifically tests `a == b + c`, `b == a + c`, or `c == a + b`.",
+      "source_span": {
+        "start": 346,
+        "end": 416
+      }
+    },
+    "4": {
+      "quote": "If this condition is true, the variable `ok` is set to 1; otherwise, it is set to 0.",
+      "normalized_text": "If the condition on line 5 is true, `ok` is set to 1; otherwise, `ok` is set to 0.",
+      "source_span": {
+        "start": 417,
+        "end": 501
+      }
+    },
+    "5": {
+      "quote": "Line 6 contains an assertion that verifies the correctness of the logic on line 5.",
+      "normalized_text": "Line 6 contains an assertion verifying the logic on line 5.",
+      "source_span": {
+        "start": 503,
+        "end": 585
+      }
+    },
+    "6": {
+      "quote": "It asserts that the value of `ok` (which is 1 or 0) is logically equivalent to the result of the same condition checked on line 5.",
+      "normalized_text": "The assertion asserts that `ok` is logically equivalent to the result of the condition on line 5.",
+      "source_span": {
+        "start": 586,
+        "end": 716
+      }
+    },
+    "7": {
+      "quote": "Since `ok` is explicitly derived from that condition, this assertion will always hold true for any integer input, effectively acting as a sanity check or documentation of the intended behavior.",
+      "normalized_text": "The assertion on line 6 will always hold true for any integer input because `ok` is derived from the condition.",
+      "source_span": {
+        "start": 717,
+        "end": 910
+      }
+    },
+    "8": {
+      "quote": "For integer inputs in the range [-12, 12], the program simply evaluates this additive relationship.",
+      "normalized_text": "For integer inputs in the range [-12, 12], the program evaluates the additive relationship.",
+      "source_span": {
+        "start": 912,
+        "end": 1011
+      }
+    },
+    "9": {
+      "quote": "There are no loops or complex branches that might skip execution; every line runs sequentially.",
+      "normalized_text": "The program has no loops or complex branches; every line runs sequentially.",
+      "source_span": {
+        "start": 1012,
+        "end": 1107
+      }
+    },
+    "10": {
+      "quote": "The assertion ensures that the flag `ok` accurately reflects whether the triplet `(a, b, c)` satisfies the property that one number is the sum of the other two.",
+      "normalized_text": "The assertion ensures `ok` reflects whether the triplet `(a, b, c)` satisfies the property that one number is the sum of the other two.",
+      "source_span": {
+        "start": 1108,
+        "end": 1268
+      }
+    },
+    "11": {
+      "quote": "If the inputs were such that this property held (e.g., 3, 1, 2), `ok` would be 1; otherwise, it would be 0.",
+      "normalized_text": "If the property holds (e.g., inputs 3, 1, 2), `ok` is 1; otherwise, `ok` is 0.",
+      "source_span": {
+        "start": 1269,
+        "end": 1376
+      }
+    }
+  },
+  "nonclaims": [
+    {
+      "source_quote": "This program defines a function `main`",
+      "reason": "Introductory context not a specific factual assertion about state or logic flow beyond the definition itself which is covered in the first claim."
+    }
+  ],
+  "reused_pilot": false,
+  "coverage_audited": true,
+  "coverage_reason": "The selected quotes comprehensively cover all explicit factual assertions in the frozen walkthrough, including the function definition, variable assignments, core logic condition, assignment of `ok`, the assertion's purpose and tautological nature, the input range context, the sequential execution flow, and the example case. No conclusions, loop counts, failure cases, self-corrected statements, or hard-to-formalize facts are omitted."
+}

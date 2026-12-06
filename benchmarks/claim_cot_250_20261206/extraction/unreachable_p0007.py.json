@@ -1,0 +1,40 @@
+{
+  "program": "unreachable/p0007.py",
+  "narrative_sha256": "e7d8ca7b8fa8dde58f4f54f9bc4875d491bc72178a3590b2093ce35910915074",
+  "segments": {
+    "1": {
+      "quote": "Line 3 calculates `r` as `n % 5`",
+      "normalized_text": null,
+      "source_span": {
+        "start": 133,
+        "end": 165
+      }
+    },
+    "2": {
+      "quote": "In Python, the modulo operator `%` always returns a result with the same sign as the divisor (which is positive 5 here), so `r` will always be in the range [0, 4] for any integer input.",
+      "normalized_text": null,
+      "source_span": {
+        "start": 216,
+        "end": 401
+      }
+    },
+    "3": {
+      "quote": "the condition on line 4, `if r >= 5`, can never be true because `r` is strictly less than 5",
+      "normalized_text": null,
+      "source_span": {
+        "start": 414,
+        "end": 505
+      }
+    },
+    "4": {
+      "quote": "the `assert r < 0` on line 5, will never execute",
+      "normalized_text": null,
+      "source_span": {
+        "start": 577,
+        "end": 625
+      }
+    }
+  },
+  "nonclaims": [],
+  "reused_pilot": true
+}
