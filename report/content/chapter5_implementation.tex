@@ -6,25 +6,37 @@ Chương này trình bày chi tiết về mặt kỹ thuật phần mềm, cấu
 \section{Kiến trúc Phần mềm và Tổ chức Mã nguồn}
 \label{sec:software_architecture}
 
-Cấu trúc dưới đây tập trung vào package và benchmark đang dùng trên nhánh \texttt{main}.
+Bảng \ref{tab:repo_structure} tóm tắt cấu trúc thư mục của gói \texttt{astverifier}, các kịch bản thực nghiệm và dữ liệu benchmark trên nhánh \texttt{main}.
 
-\begin{verbatim}
-src/astverifier/
-  core/                       AST binding, execution, verification
-  shared/                     Solver, replay and concrete probes
-  baselines/llm.py             Shared LLM client
-tools/
-  run_cot_pilot.py             Sentence generation and verification
-  label_cot_reference.py       Reference labeling
-  run_cot_behavior_baselines.py
-  run_etf_cot_baseline.py
-  run_cot_referee.py
-  run_satlm_cot_baseline.py
-  score_cot_behavior.py
-dataset_250/                  Python programs
-benchmarks/behavior_250/
-  inputs/  reference/  predictions/  metrics/  reachability/
-\end{verbatim}
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Tổ chức mã nguồn và dữ liệu benchmark của hệ thống}
+\label{tab:repo_structure}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Đường dẫn} & \textbf{Vai trò chính} \\
+\midrule
+\textbf{\texttt{src/astverifier/}} & \textbf{Gói lõi của framework kiểm chứng} \\
+\quad\texttt{core/} & Pipeline chính: neo AST (\texttt{binding.py}), thực thi ký hiệu (\texttt{executor.py}), hai truy vấn Z3 (\texttt{obligations.py}), bất biến vòng lặp (\texttt{invariants.py}), điều phối (\texttt{pipeline.py}). \\
+\quad\texttt{shared/} & Mô-đun dùng chung: kiểm tra biểu thức (\texttt{expressions.py}), định danh \texttt{NodeId} (\texttt{anchors.py}), Z3/Spacer (\texttt{prover.py}), replay CPython (\texttt{replay.py}), thăm dò thực thi (\texttt{concrete\_probes.py}), schema (\texttt{schemas.py}). \\
+\quad\texttt{baselines/llm.py} & Giao diện \texttt{LLMClient} dùng chung cho các lượt gọi mô hình ngôn ngữ. \\
+\midrule
+\textbf{\texttt{tools/}} & \textbf{Kịch bản chạy thí nghiệm, đối chứng và chấm điểm} \\
+\quad\texttt{run\_cot\_pilot.py} & Sinh câu mô tả, đối chiếu nghĩa hai chiều (Tầng 1) và gọi pipeline kiểm chứng (Tầng 2). \\
+\quad\texttt{label\_cot\_reference.py} & Lập vị từ tham chiếu và gán nhãn \texttt{TRUE}/\texttt{FALSE} độc lập trên CPython. \\
+\quad\texttt{run\_cot\_behavior\_baselines.py} & Chạy hai đối chứng LLM judge (trực tiếp và kèm vết thực thi). \\
+\quad\texttt{run\_etf\_cot\_baseline.py} & Adapter đối chứng ETF điều chỉnh (ánh xạ tên qua AST Python). \\
+\quad\texttt{run\_cot\_referee.py} & Adapter đối chứng ReFEree và G-Eval điều chỉnh từ bản phát hành upstream. \\
+\quad\texttt{run\_satlm\_cot\_baseline.py} & Adapter đối chứng SatLM điều chỉnh (dịch trực tiếp sang SMT-LIB2 và giải bằng Z3). \\
+\quad\texttt{score\_cot\_behavior.py} & Ghép dự đoán theo định danh, đối chiếu mã băm câu nguồn và tổng hợp chỉ số. \\
+\midrule
+\textbf{\texttt{dataset\_250/}} & 250 chương trình Python phân theo 4 nhóm (\texttt{arithmetic}, \texttt{conditionals}, \texttt{loops}, \texttt{unreachable}). \\
+\textbf{\texttt{benchmarks/behavior\_250/}} & Dữ liệu đầu vào (\texttt{inputs/}), vị từ tham chiếu (\texttt{reference/}), dự đoán (\texttt{predictions/}), điểm số (\texttt{metrics/}) và thí nghiệm khả đạt kèm SatLM (\texttt{reachability/}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Hiện thực Các Mô-đun Cốt lõi của Proposed Method}
 \label{sec:core_modules_implementation}
