@@ -4,18 +4,42 @@
 \section{Thiết lập đánh giá}
 \label{sec:eval_setup}
 
-\subsection{Tập câu và nhãn tham chiếu}
+\subsection{Tập dữ liệu CoT và nhãn tham chiếu}
 \label{sec:datasets}
 
-Benchmark gồm 250 chương trình Python: 30 số học, 40 rẽ nhánh, 150 vòng lặp và 30 không khả đạt. MiniCPM-V-4.7-35B-A3B nhận mã đánh số dòng và sinh các câu mô tả kèm biểu thức ứng viên về trạng thái ngay trước mọi lần thực thi một dòng. Tất cả phương pháp làm việc trên cùng tập câu cố định, cùng mã nguồn và cùng miền số nguyên $[-12,12]$ cho từng tham số.
+Bộ dữ liệu thực nghiệm gồm hai lớp tách biệt:
+\begin{enumerate}
+    \item \textbf{Tập chương trình nguồn (\texttt{dataset\_250}):} Gồm 250 hàm Python thuộc tập con được mô hình hóa, phân chia thành 4 nhóm bài toán: số học (\texttt{arithmetic}, 30 chương trình), rẽ nhánh (\texttt{conditionals}, 40 chương trình), vòng lặp (\texttt{loops}, 150 chương trình) và nhánh chết (\texttt{unreachable}, 30 chương trình). Mỗi tham số đầu vào được xét trên miền số nguyên có chặn $[-12,12]$.
+    \item \textbf{Tập câu CoT đánh giá (\texttt{behavior\_250}):} MiniCPM-V-4.7-35B-A3B nhận mã nguồn đánh số dòng và sinh các \emph{câu CoT có cấu trúc độc lập} dạng \texttt{Before every execution of line L, ...} mô tả trạng thái biến ngay trước mọi lần thực thi dòng $L$ (tương ứng với phạm vi hiện thực bước đầu của Tầng 1), kèm biểu thức ứng viên. Tập câu nguồn được cố định trước khi chấm; cả bảy phương pháp đánh giá cùng một tập câu, cùng mã nguồn và cùng miền đầu vào $[-12,12]$.
+\end{enumerate}
 
-Quy trình tạo nhãn lấy vị từ tham chiếu độc lập từ câu tiếng Anh và vị trí trong mã, không phụ thuộc vào biểu thức hay phán quyết của Proposed. Bộ gán nhãn dùng CPython quan sát trạng thái ngay trước dòng đích trên miền đầu vào $[-12,12]$:
+Quy trình tạo nhãn tham chiếu chuẩn hóa vị từ độc lập từ câu tiếng Anh và vị trí dòng trong mã, không phụ thuộc vào biểu thức hay phán quyết của Proposed. Bộ gán nhãn dùng CPython quan sát trạng thái ngay trước dòng đích trên miền $[-12,12]$:
 \begin{itemize}
     \item Nhãn \texttt{TRUE}: đã xét hết tích Descartes của miền đầu vào, dòng đích được ghé ít nhất một lần và vị từ đúng tại mọi lần ghé.
     \item Nhãn \texttt{FALSE}: xảy ra một trong hai trường hợp: (i) có ít nhất một lần ghé làm sai vị từ (\texttt{COUNTEREXAMPLE}), hoặc (ii) đã xét hết miền nhưng dòng đích không bao giờ được ghé (\texttt{UNREACHABLE}).
 \end{itemize}
 
-Sau khi lọc bỏ các câu không chuẩn hóa được vị từ tham chiếu hoặc không đủ điều kiện xác lập nhãn trên miền đầu vào, tập đánh giá gồm \textbf{644 câu} có nhãn tham chiếu \texttt{TRUE}/\texttt{FALSE}: \textbf{455 câu \texttt{TRUE}} và \textbf{189 câu \texttt{FALSE}} (gồm 172 câu có phản ví dụ thực thi và 17 câu nằm trên dòng không khả đạt). Toàn bộ bảng so sánh và chỉ số trong chương này tính trên tập 644 câu này.
+Sau khi lọc bỏ các câu không chuẩn hóa được vị từ tham chiếu hoặc không đủ điều kiện xác lập nhãn trên miền đầu vào, tập đánh giá gồm \textbf{644 câu CoT} có nhãn tham chiếu \texttt{TRUE}/\texttt{FALSE}: \textbf{455 câu \texttt{TRUE}} và \textbf{189 câu \texttt{FALSE}} (gồm 172 câu có phản ví dụ thực thi và 17 câu nằm trên nhánh không khả đạt). Bảng \ref{tab:cot-dataset-distribution} trình bày phân bố 644 câu CoT theo bốn nhóm chương trình; trong đó nhóm \texttt{loops} chiếm tỷ trọng lớn nhất (385/644 câu, 59,8\%). Toàn bộ bảng so sánh và chỉ số trong chương này tính trên tập 644 câu này.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Phân bố 250 chương trình nguồn và 644 câu CoT theo nhóm bài toán và nhãn tham chiếu}
+\label{tab:cot-dataset-distribution}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Nhóm chương trình & \makecell[r]{Số chương\\trình} & \makecell[r]{Câu CoT\\\texttt{TRUE}} & \makecell[r]{\texttt{FALSE}\\(phản ví dụ)} & \makecell[r]{\texttt{FALSE}\\(nhánh chết)} & \makecell[r]{Tổng\\câu CoT} \\
+\midrule
+\texttt{arithmetic} & 30 & 68 & 8 & 0 & 76 \\
+\texttt{conditionals} & 40 & 86 & 20 & 3 & 109 \\
+\texttt{loops} & 150 & 238 & 140 & 7 & 385 \\
+\texttt{unreachable} & 30 & 63 & 4 & 7 & 74 \\
+\midrule
+\textbf{Tổng cộng} & \textbf{250} & \textbf{455} & \textbf{172} & \textbf{17} & \textbf{644} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Phương pháp và đối chứng}
 
