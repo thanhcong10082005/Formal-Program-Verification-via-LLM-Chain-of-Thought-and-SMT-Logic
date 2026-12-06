@@ -89,3 +89,11 @@ def test_grounding_exception_is_controlled_failure():
     del payload["claims"][0]["end_line"]
     with pytest.raises(ValueError, match="GROUNDING_OR_COMPILE"):
         compile_formalization(SOURCE, payload, SPANS)
+
+
+def test_missing_coverage_fields_is_repairable_schema_error_not_honest_abstention():
+    payload = formal("(= x (+ pre__x 1))")
+    del payload["coverage_complete"]
+    with pytest.raises(ValueError, match="SCHEMA:") as exc:
+        compile_formalization(SOURCE, payload, SPANS)
+    assert "WHOLE_COT_UNSUPPORTED" not in str(exc.value)

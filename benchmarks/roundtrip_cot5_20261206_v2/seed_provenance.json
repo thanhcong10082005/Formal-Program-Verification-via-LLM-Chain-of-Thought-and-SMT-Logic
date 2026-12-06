@@ -1,0 +1,79 @@
+{
+  "reason": "Implementation bug: absent coverage_complete was incorrectly treated as declared unsupported, suppressing syntax repair. Version2 distinguishes malformed response from honest abstention. Syntax repair budget3; all raw responses retained. No verdict-based prompt/CoT/label changes.",
+  "rows": [
+    {
+      "method": "proposed_scoped_ir",
+      "program": "arithmetic/p0026.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "baseline_a",
+      "program": "arithmetic/p0026.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "conditionals/p0011.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "baseline_a",
+      "program": "conditionals/p0011.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "roundtrip",
+      "program": "conditionals/p0011.py",
+      "reused": "original successful T1 response; no resampling",
+      "source_sha256": "9a8c8a25b02d0f9216a9f3d1c3c63a63dd9d246c14fdfc62445b039d7b232111"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "conditionals/p0018.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "baseline_a",
+      "program": "conditionals/p0018.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "roundtrip",
+      "program": "conditionals/p0018.py",
+      "reused": "original successful T1 response; no resampling",
+      "source_sha256": "5bed0d2617246d4818a36cd1fc1f8b75fe5e4c93f6854c1d9fea984ce3104157"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "loops/p0029.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "baseline_a",
+      "program": "loops/p0029.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "roundtrip",
+      "program": "loops/p0029.py",
+      "reused": "original successful T1 response; no resampling",
+      "source_sha256": "4f04fdb82b2c5c51ca719735fec4abc4792ada3f5b369ffaf7ea068eb5d16e5c"
+    },
+    {
+      "method": "proposed_scoped_ir",
+      "program": "loops/p0080.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "baseline_a",
+      "program": "loops/p0080.py",
+      "reused": "exact completed comparator output"
+    },
+    {
+      "method": "roundtrip",
+      "program": "loops/p0080.py",
+      "reused": "original successful T1 response; no resampling",
+      "source_sha256": "715e90ec26bd1ee3de7dfdc88233f23ecdfe35ad3152e209af038faef243a169"
+    }
+  ]
+}

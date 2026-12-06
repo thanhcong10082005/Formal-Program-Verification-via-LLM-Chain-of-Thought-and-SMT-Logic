@@ -1,0 +1,159 @@
+{
+  "system": "Translate the ENTIRE frozen natural CoT into scoped SMT claims. Never correct\nits factual mistakes using code. Code provides symbols, executable points and timing.\nPreserve every factual assertion, scope/condition, negation and false statement.\nA description of what code tests/asserts is not a claim that it always holds.\nReturn only JSON {\"claims\":[...],\"unsupported\":[],\"coverage_complete\":true}.\nEach claim: id (unique string), span_id from supplied paragraphs, kind, line, phase,\nformula (one raw Boolean SMT-LIB TERM, no declarations/assert/commands).\nKinds and metadata:\nSTATE: PRE before EVERY visit or POST after an exact simple assignment, formula\nasserted true on all reachable visits; at least one visit must exist. Input [-12,12].\nUNREACHABLE: PRE at the explicitly dead statement, formula \"false\". A guard always\nfalse is STATE (not guard), not an unreachable guard. Never infer unreachable.\nCODE_TEST/CODE_ASSERT: PRE at actual if/while/assert, formula is what code TESTS\nor ASSERTS according to prose. This does not assert it always passes.\nTRANSITION: POST, line and end_line MUST match a catalog region exactly. formula\nrelates bare variables at exit to pre__NAME snapshots at region entry. May cover\ncontiguous assignments or total pure if/else, never a loop region.\nCONTROL: PRE at target statement plus controller_line, controller_kind \"IF\",\nbranch \"body\"/\"orelse\", effect \"ENTER\"/\"SKIP\", optional statement_kind.\nformula is the condition the CoT says causes this effect. Only direct IF arms.\nOptional assumption is a Boolean SMT TERM, for STATE PRE or TRANSITION only,\nrepresenting restrictions EXPLICIT in the CoT. Do not add code-derived assumptions.\nNo end_line except TRANSITION, no controller fields except CONTROL. No line1\nfunction definition as a state. POST available only where catalog lists it.\nSymbols/types from schema only. pre__NAME is frozen at exact region/assignment\nentry (allowed only POST/TRANSITION). Raw names denote state at chosen point.\nOperators = distinct < <= > >= + - * div mod and or not => ite; div/mod only positive\ninteger literal divisor. No quantifiers, arbitrary functions or return pseudo-var.\nDo not fabricate return values. Every supplied paragraph must be represented by\nclaims, but every factual clause INSIDE it must also be captured. Unlimited small\nclaims, not a single convenient consequence. Use extra claims for both state AND\nstructural assertions. Non-factual prose/function introduction need no fake predicate.\nIf any substantive clause cannot be represented, put exact missing meaning and\nspan_id in unsupported and coverage_complete=false; do not approximate or omit it.\nConjunctive updates can be one formula. Keep statements about checks distinct from\nstatements about safety. Explicit wrong line numbers must remain wrong, not fixed.\n",
+  "prompt": "{\"numbered_source\": \"1: def main(_initial_m):\\n2:     m = _initial_m\\n3:     if m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12:\\n4:         res = 1\\n5:     else:\\n6:         res = 0\\n7:     if 1 <= m and m <= 12:\\n8:         assert not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0\", \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"m = _initial_m\", \"PRE\": [\"_initial_m\"], \"POST\": [\"_initial_m\", \"m\"]}, {\"line\": 3, \"statement\": \"if m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12):\\n    res = 1\\nelse:\\n    res = 0\", \"PRE\": [\"_initial_m\", \"m\"]}, {\"line\": 4, \"statement\": \"res = 1\", \"PRE\": [\"_initial_m\", \"m\"], \"POST\": [\"_initial_m\", \"m\", \"res\"]}, {\"line\": 6, \"statement\": \"res = 0\", \"PRE\": [\"_initial_m\", \"m\"], \"POST\": [\"_initial_m\", \"m\", \"res\"]}, {\"line\": 7, \"statement\": \"if 1 <= m and m <= 12:\\n    assert not (m == 2 or m == 4 or m == 6 or (m == 9) or (m == 11)) or res == 0\", \"PRE\": [\"_initial_m\", \"m\", \"res\"]}, {\"line\": 8, \"statement\": \"assert not (m == 2 or m == 4 or m == 6 or (m == 9) or (m == 11)) or res == 0\", \"PRE\": [\"_initial_m\", \"m\", \"res\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 6}, {\"start_line\": 3, \"end_line\": 6}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 6, \"end_line\": 6}], \"control_edges\": [{\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [4]}, {\"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"direct_statement_lines\": [6]}, {\"controller_line\": 7, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [8]}]}, \"symbol_sorts\": {\"_initial_m\": \"int\", \"m\": \"int\", \"res\": \"int\"}, \"SMT_symbols\": {\"_initial_m\": \"int\", \"m\": \"int\", \"res\": \"int\", \"pre___initial_m\": \"int\", \"pre__m\": \"int\", \"pre__res\": \"int\"}, \"input_domain\": [-12, 12], \"frozen_text\": \"The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\\n\\nFollowing this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \\\"other\\\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \\\"positive\\\" months or days defined in the first condition.\", \"paragraphs\": {\"p1\": \"The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\", \"p2\": \"Following this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \\\"other\\\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \\\"positive\\\" months or days defined in the first condition.\"}}",
+  "prompt_sha256": "1e5c15008a2df6db8e042c0b7e45e691ad92ddf81fae015ab549ec17d86ad4af",
+  "raw": "{\"claims\": [{\"id\": \"state_line2_pre\", \"span_id\": 2, \"kind\": \"STATE\", \"line\": 2, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line2_post\", \"span_id\": 2, \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"m = _initial_m\"}, {\"id\": \"state_line3_pre\", \"span_id\": 3, \"kind\": \"STATE\", \"line\": 3, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"control_line3_body\", \"span_id\": 3, \"kind\": \"CONTROL\", \"line\": 4, \"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12\"}, {\"id\": \"control_line3_orelse\", \"span_id\": 3, \"kind\": \"CONTROL\", \"line\": 6, \"controller_line\": 3, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"effect\": \"ENTER\", \"formula\": \"not (m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12)\"}, {\"id\": \"state_line4_post\", \"span_id\": 4, \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"res = 1\"}, {\"id\": \"state_line6_post\", \"span_id\": 6, \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"res = 0\"}, {\"id\": \"state_line7_pre\", \"span_id\": 7, \"kind\": \"STATE\", \"line\": 7, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"control_line7_body\", \"span_id\": 7, \"kind\": \"CONTROL\", \"line\": 8, \"controller_line\": 7, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"1 <= m and m <= 12\"}, {\"id\": \"code_assert_line8\", \"span_id\": 8, \"kind\": \"CODE_ASSERT\", \"line\": 8, \"phase\": \"PRE\", \"formula\": \"not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0\"}, {\"id\": \"trans_line2_2\", \"span_id\": 2, \"kind\": \"TRANSITION\", \"line\": 2, \"end_line\": 2, \"formula\": \"m = pre__m\"}, {\"id\": \"trans_line3_6\", \"span_id\": 3, \"kind\": \"TRANSITION\", \"line\": 3, \"end_line\": 6, \"formula\": \"if (m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12) then res = 1 else res = 0\"}, {\"id\": \"trans_line4_4\", \"span_id\": 4, \"kind\": \"TRANSITION\", \"line\": 4, \"end_line\": 4, \"formula\": \"res = 1\"}, {\"id\": \"trans_line6_6\", \"span_id\": 6, \"kind\": \"TRANSITION\", \"line\": 6, \"end_line\": 6, \"formula\": \"res = 0\"}, {\"id\": \"trans_line7_8\", \"span_id\": 7, \"kind\": \"TRANSITION\", \"line\": 7, \"end_line\": 8, \"formula\": \"if (1 <= m and m <= 12) then assert (not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0)\"}, {\"id\": \"p1_assertion\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"PRE\", \"formula\": \"The code checks if m is one of 1, 3, 5, 7, 8, 10, or 12. If so, res=1, else res=0.\"}, {\"id\": \"p2_assertion\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 7, \"phase\": \"PRE\", \"formula\": \"The code checks if 1 <= m <= 12. If so, it asserts that m is not in {2, 4, 6, 9, 11} or res==0.\"}]}",
+  "tokens_in": 2252,
+  "tokens_out": 1081,
+  "finish_reason": "stop",
+  "parsed": {
+    "claims": [
+      {
+        "id": "state_line2_pre",
+        "span_id": 2,
+        "kind": "STATE",
+        "line": 2,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "state_line2_post",
+        "span_id": 2,
+        "kind": "STATE",
+        "line": 2,
+        "phase": "POST",
+        "formula": "m = _initial_m"
+      },
+      {
+        "id": "state_line3_pre",
+        "span_id": 3,
+        "kind": "STATE",
+        "line": 3,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "control_line3_body",
+        "span_id": 3,
+        "kind": "CONTROL",
+        "line": 4,
+        "controller_line": 3,
+        "controller_kind": "IF",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12"
+      },
+      {
+        "id": "control_line3_orelse",
+        "span_id": 3,
+        "kind": "CONTROL",
+        "line": 6,
+        "controller_line": 3,
+        "controller_kind": "IF",
+        "branch": "orelse",
+        "effect": "ENTER",
+        "formula": "not (m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12)"
+      },
+      {
+        "id": "state_line4_post",
+        "span_id": 4,
+        "kind": "STATE",
+        "line": 4,
+        "phase": "POST",
+        "formula": "res = 1"
+      },
+      {
+        "id": "state_line6_post",
+        "span_id": 6,
+        "kind": "STATE",
+        "line": 6,
+        "phase": "POST",
+        "formula": "res = 0"
+      },
+      {
+        "id": "state_line7_pre",
+        "span_id": 7,
+        "kind": "STATE",
+        "line": 7,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "control_line7_body",
+        "span_id": 7,
+        "kind": "CONTROL",
+        "line": 8,
+        "controller_line": 7,
+        "controller_kind": "IF",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "1 <= m and m <= 12"
+      },
+      {
+        "id": "code_assert_line8",
+        "span_id": 8,
+        "kind": "CODE_ASSERT",
+        "line": 8,
+        "phase": "PRE",
+        "formula": "not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0"
+      },
+      {
+        "id": "trans_line2_2",
+        "span_id": 2,
+        "kind": "TRANSITION",
+        "line": 2,
+        "end_line": 2,
+        "formula": "m = pre__m"
+      },
+      {
+        "id": "trans_line3_6",
+        "span_id": 3,
+        "kind": "TRANSITION",
+        "line": 3,
+        "end_line": 6,
+        "formula": "if (m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12) then res = 1 else res = 0"
+      },
+      {
+        "id": "trans_line4_4",
+        "span_id": 4,
+        "kind": "TRANSITION",
+        "line": 4,
+        "end_line": 4,
+        "formula": "res = 1"
+      },
+      {
+        "id": "trans_line6_6",
+        "span_id": 6,
+        "kind": "TRANSITION",
+        "line": 6,
+        "end_line": 6,
+        "formula": "res = 0"
+      },
+      {
+        "id": "trans_line7_8",
+        "span_id": 7,
+        "kind": "TRANSITION",
+        "line": 7,
+        "end_line": 8,
+        "formula": "if (1 <= m and m <= 12) then assert (not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0)"
+      },
+      {
+        "id": "p1_assertion",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 3,
+        "phase": "PRE",
+        "formula": "The code checks if m is one of 1, 3, 5, 7, 8, 10, or 12. If so, res=1, else res=0."
+      },
+      {
+        "id": "p2_assertion",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 7,
+        "phase": "PRE",
+        "formula": "The code checks if 1 <= m <= 12. If so, it asserts that m is not in {2, 4, 6, 9, 11} or res==0."
+      }
+    ]
+  },
+  "elapsed_seconds": 57.210209915880114
+}

@@ -1,0 +1,188 @@
+{
+  "system": "Translate the ENTIRE frozen natural CoT into scoped SMT claims. Never correct\nits factual mistakes using code. Code provides symbols, executable points and timing.\nPreserve every factual assertion, scope/condition, negation and false statement.\nA description of what code tests/asserts is not a claim that it always holds.\nReturn only JSON {\"claims\":[...],\"unsupported\":[],\"coverage_complete\":true}.\nEach claim: id (unique string), span_id from supplied paragraphs, kind, line, phase,\nformula (one raw Boolean SMT-LIB TERM, no declarations/assert/commands).\nKinds and metadata:\nSTATE: PRE before EVERY visit or POST after an exact simple assignment, formula\nasserted true on all reachable visits; at least one visit must exist. Input [-12,12].\nUNREACHABLE: PRE at the explicitly dead statement, formula \"false\". A guard always\nfalse is STATE (not guard), not an unreachable guard. Never infer unreachable.\nCODE_TEST/CODE_ASSERT: PRE at actual if/while/assert, formula is what code TESTS\nor ASSERTS according to prose. This does not assert it always passes.\nTRANSITION: POST, line and end_line MUST match a catalog region exactly. formula\nrelates bare variables at exit to pre__NAME snapshots at region entry. May cover\ncontiguous assignments or total pure if/else, never a loop region.\nCONTROL: PRE at target statement plus controller_line, controller_kind \"IF\",\nbranch \"body\"/\"orelse\", effect \"ENTER\"/\"SKIP\", optional statement_kind.\nformula is the condition the CoT says causes this effect. Only direct IF arms.\nOptional assumption is a Boolean SMT TERM, for STATE PRE or TRANSITION only,\nrepresenting restrictions EXPLICIT in the CoT. Do not add code-derived assumptions.\nNo end_line except TRANSITION, no controller fields except CONTROL. No line1\nfunction definition as a state. POST available only where catalog lists it.\nSymbols/types from schema only. pre__NAME is frozen at exact region/assignment\nentry (allowed only POST/TRANSITION). Raw names denote state at chosen point.\nOperators = distinct < <= > >= + - * div mod and or not => ite; div/mod only positive\ninteger literal divisor. No quantifiers, arbitrary functions or return pseudo-var.\nDo not fabricate return values. Every supplied paragraph must be represented by\nclaims, but every factual clause INSIDE it must also be captured. Unlimited small\nclaims, not a single convenient consequence. Use extra claims for both state AND\nstructural assertions. Non-factual prose/function introduction need no fake predicate.\nIf any substantive clause cannot be represented, put exact missing meaning and\nspan_id in unsupported and coverage_complete=false; do not approximate or omit it.\nConjunctive updates can be one formula. Keep statements about checks distinct from\nstatements about safety. Explicit wrong line numbers must remain wrong, not fixed.\n",
+  "prompt": "{\"numbered_source\": \"1: def main(_initial_a, _initial_b, _initial_c):\\n2:     a = _initial_a\\n3:     b = _initial_b\\n4:     c = _initial_c\\n5:     m = a\\n6:     if b > m:\\n7:         m = b\\n8:     if c > m:\\n9:         m = c\\n10:     assert m >= a and m >= b and m >= c and (m == a or m == b or m == c)\", \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"a = _initial_a\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\"]}, {\"line\": 3, \"statement\": \"b = _initial_b\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\"]}, {\"line\": 4, \"statement\": \"c = _initial_c\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\"]}, {\"line\": 5, \"statement\": \"m = a\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"]}, {\"line\": 6, \"statement\": \"if b > m:\\n    m = b\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"]}, {\"line\": 7, \"statement\": \"m = b\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"]}, {\"line\": 8, \"statement\": \"if c > m:\\n    m = c\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"]}, {\"line\": 9, \"statement\": \"m = c\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"], \"POST\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"]}, {\"line\": 10, \"statement\": \"assert m >= a and m >= b and (m >= c) and (m == a or m == b or m == c)\", \"PRE\": [\"_initial_a\", \"_initial_b\", \"_initial_c\", \"a\", \"b\", \"c\", \"m\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 2, \"end_line\": 4}, {\"start_line\": 2, \"end_line\": 5}, {\"start_line\": 2, \"end_line\": 7}, {\"start_line\": 2, \"end_line\": 9}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 4}, {\"start_line\": 3, \"end_line\": 5}, {\"start_line\": 3, \"end_line\": 7}, {\"start_line\": 3, \"end_line\": 9}, {\"start_line\": 4, \"end_line\": 4}, {\"start_line\": 4, \"end_line\": 5}, {\"start_line\": 4, \"end_line\": 7}, {\"start_line\": 4, \"end_line\": 9}, {\"start_line\": 5, \"end_line\": 5}, {\"start_line\": 5, \"end_line\": 7}, {\"start_line\": 5, \"end_line\": 9}, {\"start_line\": 6, \"end_line\": 7}, {\"start_line\": 6, \"end_line\": 9}, {\"start_line\": 8, \"end_line\": 9}, {\"start_line\": 7, \"end_line\": 7}, {\"start_line\": 9, \"end_line\": 9}], \"control_edges\": [{\"controller_line\": 6, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [7]}, {\"controller_line\": 8, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [9]}]}, \"symbol_sorts\": {\"_initial_a\": \"int\", \"_initial_b\": \"int\", \"_initial_c\": \"int\", \"a\": \"int\", \"b\": \"int\", \"c\": \"int\", \"m\": \"int\"}, \"SMT_symbols\": {\"_initial_a\": \"int\", \"_initial_b\": \"int\", \"_initial_c\": \"int\", \"a\": \"int\", \"b\": \"int\", \"c\": \"int\", \"m\": \"int\", \"pre___initial_a\": \"int\", \"pre___initial_b\": \"int\", \"pre___initial_c\": \"int\", \"pre__a\": \"int\", \"pre__b\": \"int\", \"pre__c\": \"int\", \"pre__m\": \"int\"}, \"input_domain\": [-12, 12], \"frozen_text\": \"This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\\n\\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\\n\\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.\", \"paragraphs\": {\"p1\": \"This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\", \"p2\": \"On line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\", \"p3\": \"Finally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.\"}}",
+  "prompt_sha256": "d520a08f9d852302971867b3cbce814817959ae18d6b5dccd8840a7ead1098f9",
+  "raw": "{\"claims\": [{\"id\": \"state_line2_pre\", \"span_id\": 2, \"kind\": \"STATE\", \"line\": 2, \"phase\": \"PRE\", \"formula\": \"true\"}, {\"id\": \"state_line2_post\", \"span_id\": 2, \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"a = _initial_a\"}, {\"id\": \"state_line3_pre\", \"span_id\": 3, \"kind\": \"STATE\", \"line\": 3, \"phase\": \"PRE\", \"formula\": \"a = _initial_a\"}, {\"id\": \"state_line3_post\", \"span_id\": 3, \"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"formula\": \"b = _initial_b\"}, {\"id\": \"state_line4_pre\", \"span_id\": 4, \"kind\": \"STATE\", \"line\": 4, \"phase\": \"PRE\", \"formula\": \"a = _initial_a and b = _initial_b\"}, {\"id\": \"state_line4_post\", \"span_id\": 4, \"kind\": \"STATE\", \"line\": 4, \"phase\": \"POST\", \"formula\": \"c = _initial_c\"}, {\"id\": \"state_line5_pre\", \"span_id\": 5, \"kind\": \"STATE\", \"line\": 5, \"phase\": \"PRE\", \"formula\": \"a = _initial_a and b = _initial_b and c = _initial_c\"}, {\"id\": \"state_line5_post\", \"span_id\": 5, \"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"formula\": \"m = a\"}, {\"id\": \"control_line6_body\", \"span_id\": 6, \"kind\": \"CONTROL\", \"line\": 6, \"controller_line\": 6, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"b > m\"}, {\"id\": \"control_line6_orelse\", \"span_id\": 6, \"kind\": \"CONTROL\", \"line\": 6, \"controller_line\": 6, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"effect\": \"SKIP\", \"formula\": \"b <= m\"}, {\"id\": \"state_line7_post\", \"span_id\": 7, \"kind\": \"STATE\", \"line\": 7, \"phase\": \"POST\", \"formula\": \"m = b\"}, {\"id\": \"control_line8_body\", \"span_id\": 8, \"kind\": \"CONTROL\", \"line\": 8, \"controller_line\": 8, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"c > m\"}, {\"id\": \"control_line8_orelse\", \"span_id\": 8, \"kind\": \"CONTROL\", \"line\": 8, \"controller_line\": 8, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"effect\": \"SKIP\", \"formula\": \"c <= m\"}, {\"id\": \"state_line9_post\", \"span_id\": 9, \"kind\": \"STATE\", \"line\": 9, \"phase\": \"POST\", \"formula\": \"m = c\"}, {\"id\": \"assert_line10\", \"span_id\": 10, \"kind\": \"CODE_ASSERT\", \"line\": 10, \"phase\": \"PRE\", \"formula\": \"m >= a and m >= b and m >= c and (m == a or m == b or m == c)\"}, {\"id\": \"trans_line6_7\", \"span_id\": 6, \"kind\": \"TRANSITION\", \"line\": 6, \"end_line\": 7, \"formula\": \"if b > pre__m then m = pre__b else m = pre__m\"}, {\"id\": \"trans_line8_9\", \"span_id\": 8, \"kind\": \"TRANSITION\", \"line\": 8, \"end_line\": 9, \"formula\": \"if c > pre__m then m = pre__c else m = pre__m\"}, {\"id\": \"p1_assignment\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"formula\": \"a = _initial_a and b = _initial_b and c = _initial_c and m = a\"}, {\"id\": \"p2_logic\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 9, \"phase\": \"POST\", \"formula\": \"m = max(a, b, c)\"}, {\"id\": \"p3_assertion\", \"span_id\": \"p3\", \"kind\": \"CODE_ASSERT\", \"line\": 10, \"phase\": \"PRE\", \"formula\": \"m >= a and m >= b and m >= c and (m == a or m == b or m == c)\"}], \"unsupported\": [], \"coverage_complete\": true}",
+  "tokens_in": 2574,
+  "tokens_out": 1079,
+  "finish_reason": "stop",
+  "parsed": {
+    "claims": [
+      {
+        "id": "state_line2_pre",
+        "span_id": 2,
+        "kind": "STATE",
+        "line": 2,
+        "phase": "PRE",
+        "formula": "true"
+      },
+      {
+        "id": "state_line2_post",
+        "span_id": 2,
+        "kind": "STATE",
+        "line": 2,
+        "phase": "POST",
+        "formula": "a = _initial_a"
+      },
+      {
+        "id": "state_line3_pre",
+        "span_id": 3,
+        "kind": "STATE",
+        "line": 3,
+        "phase": "PRE",
+        "formula": "a = _initial_a"
+      },
+      {
+        "id": "state_line3_post",
+        "span_id": 3,
+        "kind": "STATE",
+        "line": 3,
+        "phase": "POST",
+        "formula": "b = _initial_b"
+      },
+      {
+        "id": "state_line4_pre",
+        "span_id": 4,
+        "kind": "STATE",
+        "line": 4,
+        "phase": "PRE",
+        "formula": "a = _initial_a and b = _initial_b"
+      },
+      {
+        "id": "state_line4_post",
+        "span_id": 4,
+        "kind": "STATE",
+        "line": 4,
+        "phase": "POST",
+        "formula": "c = _initial_c"
+      },
+      {
+        "id": "state_line5_pre",
+        "span_id": 5,
+        "kind": "STATE",
+        "line": 5,
+        "phase": "PRE",
+        "formula": "a = _initial_a and b = _initial_b and c = _initial_c"
+      },
+      {
+        "id": "state_line5_post",
+        "span_id": 5,
+        "kind": "STATE",
+        "line": 5,
+        "phase": "POST",
+        "formula": "m = a"
+      },
+      {
+        "id": "control_line6_body",
+        "span_id": 6,
+        "kind": "CONTROL",
+        "line": 6,
+        "controller_line": 6,
+        "controller_kind": "IF",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "b > m"
+      },
+      {
+        "id": "control_line6_orelse",
+        "span_id": 6,
+        "kind": "CONTROL",
+        "line": 6,
+        "controller_line": 6,
+        "controller_kind": "IF",
+        "branch": "orelse",
+        "effect": "SKIP",
+        "formula": "b <= m"
+      },
+      {
+        "id": "state_line7_post",
+        "span_id": 7,
+        "kind": "STATE",
+        "line": 7,
+        "phase": "POST",
+        "formula": "m = b"
+      },
+      {
+        "id": "control_line8_body",
+        "span_id": 8,
+        "kind": "CONTROL",
+        "line": 8,
+        "controller_line": 8,
+        "controller_kind": "IF",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "c > m"
+      },
+      {
+        "id": "control_line8_orelse",
+        "span_id": 8,
+        "kind": "CONTROL",
+        "line": 8,
+        "controller_line": 8,
+        "controller_kind": "IF",
+        "branch": "orelse",
+        "effect": "SKIP",
+        "formula": "c <= m"
+      },
+      {
+        "id": "state_line9_post",
+        "span_id": 9,
+        "kind": "STATE",
+        "line": 9,
+        "phase": "POST",
+        "formula": "m = c"
+      },
+      {
+        "id": "assert_line10",
+        "span_id": 10,
+        "kind": "CODE_ASSERT",
+        "line": 10,
+        "phase": "PRE",
+        "formula": "m >= a and m >= b and m >= c and (m == a or m == b or m == c)"
+      },
+      {
+        "id": "trans_line6_7",
+        "span_id": 6,
+        "kind": "TRANSITION",
+        "line": 6,
+        "end_line": 7,
+        "formula": "if b > pre__m then m = pre__b else m = pre__m"
+      },
+      {
+        "id": "trans_line8_9",
+        "span_id": 8,
+        "kind": "TRANSITION",
+        "line": 8,
+        "end_line": 9,
+        "formula": "if c > pre__m then m = pre__c else m = pre__m"
+      },
+      {
+        "id": "p1_assignment",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 5,
+        "phase": "POST",
+        "formula": "a = _initial_a and b = _initial_b and c = _initial_c and m = a"
+      },
+      {
+        "id": "p2_logic",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 9,
+        "phase": "POST",
+        "formula": "m = max(a, b, c)"
+      },
+      {
+        "id": "p3_assertion",
+        "span_id": "p3",
+        "kind": "CODE_ASSERT",
+        "line": 10,
+        "phase": "PRE",
+        "formula": "m >= a and m >= b and m >= c and (m == a or m == b or m == c)"
+      }
+    ],
+    "unsupported": [],
+    "coverage_complete": true
+  },
+  "elapsed_seconds": 25.792971500195563
+}

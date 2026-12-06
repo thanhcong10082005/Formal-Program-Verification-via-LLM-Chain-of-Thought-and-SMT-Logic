@@ -1,0 +1,63 @@
+{
+  "programs": {
+    "arithmetic/p0026.py": {
+      "label": "FALSE",
+      "reason": "The CoT says successful execution except n=-12 or10. n=-1 is in domain, yields r=10 and raises AssertionError at L5; it is missing from that exhaustive conclusion.",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false,
+      "false_quote": "the program executes successfully only when `n` is not -12 and not 10.",
+      "witness": {
+        "_initial_n": -1,
+        "r": 10,
+        "exception": "AssertionError"
+      }
+    },
+    "conditionals/p0011.py": {
+      "label": "FALSE",
+      "reason": "Under a literal reading, the final paragraph says res may be0 for negative numbers or12. At m=12, membership in the first list deterministically yields res=1. The parenthetical notes membership but does not replace the stated res=0 consequence. This is a wording-sensitive whole-CoT annotation.",
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": true,
+      "false_quote": "potentially leading to `res` being 0 for negative numbers or 12",
+      "witness": {
+        "_initial_m": 12,
+        "res": 1
+      }
+    },
+    "conditionals/p0018.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "loops/p0029.py": {
+      "label": "TRUE",
+      "reason": "All factual assertions reviewed against source and domain; no contradiction identified.",
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false
+    },
+    "loops/p0080.py": {
+      "label": "FALSE",
+      "reason": "The explanation mistakes while-else for an inner-if else and claims x+y always equals3*n. With n=0,nd_1=0 the while body is skipped but the while-else sets x=2,y=1, so assertion0==3 fails.",
+      "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+      "reviewer": "assistant",
+      "reused_development_reference": true,
+      "wording_sensitive": false,
+      "false_quote": "This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1).",
+      "witness": {
+        "_initial_n": 0,
+        "_initial_nd_1": 0,
+        "x": 2,
+        "y": 1,
+        "exception": "AssertionError"
+      }
+    }
+  }
+}

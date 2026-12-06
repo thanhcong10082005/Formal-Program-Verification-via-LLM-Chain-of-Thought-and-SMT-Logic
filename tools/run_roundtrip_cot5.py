@@ -31,7 +31,7 @@ from astverifier.core.claim_ir import symbol_sorts
 from astverifier.core.roundtrip import compile_formalization, declarations, equivalent
 from astverifier.core.scoped_ir import aggregate, catalog, meaning, verify_obligation
 
-OUT = ROOT / "benchmarks/roundtrip_cot5_20261206"
+OUT = ROOT / "benchmarks/roundtrip_cot5_20261206_v2"
 METHODS = ("roundtrip", "proposed_scoped_ir", "baseline_a")
 TRANSLATE = """Translate the ENTIRE frozen natural CoT into scoped SMT claims. Never correct
 its factual mistakes using code. Code provides symbols, executable points and timing.
@@ -114,7 +114,8 @@ def frozen(out):
         "requested_rpm_ceiling": 30,
         "effective_rpm": 15,
         "max_roundtrip_repairs": 3,
-        "syntax_repairs_per_stage": 1,
+        "syntax_repairs_per_stage": 3,
+        "version": "v2: missing coverage fields are schema errors eligible for repair, not unsupported. Initial successful T1 responses and unchanged comparator results reused from v1; all retained for audit.",
         "unknown_policy": "UNKNOWN -> FALSE",
         "adaptation": "Direct Boolean SMT terms over trusted symbol/state interface; parse into existing trusted obligation compiler, no12-obligation bundle cap. Existing Proposed/A unchanged. No auxiliary NLI gating.",
         "fidelity_check": "Point/kind/phase/control/assumption scope plus SMT equivalence without program constraints; does not certify original NL coverage",
@@ -207,8 +208,8 @@ def run_roundtrip(llm, out, program, batch, digest):
             payload["semantic_repair"] = repair
         candidate = None
         error = ""
-        for attempt in range(2):
-            name = stage + ("_syntax_repair" if attempt else "")
+        for attempt in range(4):
+            name = stage + (f"_syntax_repair{attempt}" if attempt else "")
             if attempt:
                 payload = {
                     **payload,
@@ -222,7 +223,7 @@ def run_roundtrip(llm, out, program, batch, digest):
             except ValueError as exc:
                 error = str(exc)
                 # Honest explicit inability is abstention, not a reason to force a weaker formula.
-                if "WHOLE_COT_UNSUPPORTED" in error or attempt:
+                if "WHOLE_COT_UNSUPPORTED" in error or attempt == 3:
                     raise
         raise AssertionError("unreachable")
 

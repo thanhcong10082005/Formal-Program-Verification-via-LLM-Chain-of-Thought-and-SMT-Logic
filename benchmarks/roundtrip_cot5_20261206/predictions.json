@@ -1,0 +1,1448 @@
+{
+  "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+  "rows": [
+    {
+      "program": "arithmetic/p0026.py",
+      "method": "roundtrip",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "label": "UNKNOWN",
+      "unknown_cause": "RuntimeError: OpenAI-compatible endpoint HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: at most 4 concurrent requests per key. Please retry in 1 second. 请 1 秒后重试。\",\"type\":\"rate_limit_error\",\"param\":null,\"code\":\"rate_limit_exceeded\"}}",
+      "roundtrip_pass": false,
+      "history": [],
+      "last_diagnostic": null,
+      "elapsed_seconds": 51.55847749998793
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "method": "proposed_scoped_ir",
+      "label": "UNKNOWN",
+      "unknown_cause": "COMPILE_INTENT_SCOPE",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 128.7501049581915,
+      "result": {
+        "program": "arithmetic/p0026.py",
+        "narrative": "This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\n\nFor inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\n\nThe critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\n\nThus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.",
+        "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+        "rows": {
+          "__cot__": {
+            "sentence": "This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\n\nFor inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\n\nThe critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\n\nThus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.",
+            "source_span": {
+              "start": 0,
+              "end": 1633
+            },
+            "ir": {
+              "obligations": [
+                {
+                  "kind": "STATE",
+                  "evidence": "It immediately assigns this value to a local variable `n` on line 2.",
+                  "line": 2,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "n",
+                    "_initial_n"
+                  ]
+                },
+                {
+                  "kind": "TRANSITION",
+                  "evidence": "`q` is calculated as the integer division of `n` by 11",
+                  "line": 3,
+                  "end_line": 3,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "q",
+                    [
+                      "div",
+                      "n",
+                      11
+                    ]
+                  ]
+                },
+                {
+                  "kind": "TRANSITION",
+                  "evidence": "`r` is calculated as the remainder of `n` divided by 11",
+                  "line": 4,
+                  "end_line": 4,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "r",
+                    [
+                      "mod",
+                      "n",
+                      11
+                    ]
+                  ]
+                },
+                {
+                  "kind": "CODE_ASSERT",
+                  "evidence": "`assert r <= 9`",
+                  "line": 5,
+                  "phase": "PRE",
+                  "predicate": [
+                    "le",
+                    "r",
+                    9
+                  ]
+                },
+                {
+                  "kind": "STATE",
+                  "evidence": "In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10].",
+                  "line": 4,
+                  "phase": "POST",
+                  "predicate": [
+                    "and",
+                    [
+                      "ge",
+                      "r",
+                      0
+                    ],
+                    [
+                      "le",
+                      "r",
+                      10
+                    ]
+                  ]
+                },
+                {
+                  "kind": "STATE",
+                  "evidence": "if `n` is -12... `-12 % 11` equals 10",
+                  "line": 4,
+                  "phase": "POST",
+                  "predicate": [
+                    "implies",
+                    [
+                      "eq",
+                      "n",
+                      -12
+                    ],
+                    [
+                      "eq",
+                      "r",
+                      10
+                    ]
+                  ]
+                },
+                {
+                  "kind": "STATE",
+                  "evidence": "if `n=10`, `r=10`, assertion fails",
+                  "line": 4,
+                  "phase": "POST",
+                  "predicate": [
+                    "implies",
+                    [
+                      "eq",
+                      "n",
+                      10
+                    ],
+                    [
+                      "eq",
+                      "r",
+                      10
+                    ]
+                  ]
+                },
+                {
+                  "kind": "STATE",
+                  "evidence": "the program executes successfully only when `n` is not -12 and not 10",
+                  "line": 5,
+                  "phase": "POST",
+                  "predicate": [
+                    "implies",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "n",
+                        -12
+                      ],
+                      [
+                        "ne",
+                        "n",
+                        10
+                      ]
+                    ],
+                    [
+                      "eq",
+                      "r",
+                      [
+                        "pre",
+                        "r"
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            "unsupported_reason": "Obligation evidence must be an exact substring of fixed excerpt (formatting-only alignment allowed)",
+            "audit": null,
+            "audit_pass": false,
+            "label": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "program": "arithmetic/p0026.py",
+      "method": "baseline_a",
+      "label": "UNKNOWN",
+      "unknown_cause": "TRANSLATION_ERROR",
+      "narrative_sha256": "7cb4ff932ed3f22121f8bdd7029599782689f3d0bd6a703f56d432ce8127aa55",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 21.73042345792055,
+      "result": {
+        "program_id": "arithmetic/p0026.py",
+        "source_path": "dataset_250/arithmetic/p0026.py",
+        "source_text": "def main(_initial_n):\n    n = _initial_n\n    q = n // 11\n    r = n % 11\n    assert r <= 9\n",
+        "n_claims": 1,
+        "n_verified": 0,
+        "n_counterexample": 0,
+        "n_unreachable": 0,
+        "n_unsupported": 0,
+        "n_translation_error": 1,
+        "n_unknown_timeout": 0,
+        "claim_results": [
+          {
+            "claim_id": "__cot__",
+            "claim_text": "This program defines a function `main` that takes an initial integer input `_initial_n`. It immediately assigns this value to a local variable `n` on line 2. The core logic begins on line 3, where `q` is calculated as the integer division of `n` by 11, and on line 4, where `r` is calculated as the remainder of `n` divided by 11.\n\nFor inputs in the range [-12, 12], we must carefully trace the behavior of the modulo operator `%`. In Python, the result of `n % 11` always has the same sign as the divisor (11), meaning `r` will always be in the range [0, 10]. Specifically, if `n` is between -10 and 12, `r` will be between 0 and 10. However, if `n` is -11, `r` becomes 0. If `n` is -12, `n // 11` is -2 (since -24/11 rounds down), and `-12 % 11` equals 10 (because -12 = -2*11 + 10).\n\nThe critical constraint is the assertion on line 5: `assert r <= 9`. This line checks if the remainder `r` is less than or equal to 9. Since the possible values for `r` in this range are 0 through 10, the assertion will fail if `r` equals 10. Looking at our trace, `r` equals 10 when `n` is -12 or `n` is 10? No, `10 % 11` is 10. Wait, if `n=10`, `r=10`, assertion fails. If `n=-12`, `r=10`, assertion fails. If `n=11`, `r=0`. If `n=-11`, `r=0`.\n\nThus, for the input range [-12, 12], the program executes successfully only when `n` is not -12 and not 10. If the input is -12 or 10, the program raises an `AssertionError` at line 5 because the remainder `r` is 10, which violates the condition `r <= 9`. All other lines execute sequentially without loops or complex branches, making the flow straightforward except for this final validation check.",
+            "status": "TRANSLATION_ERROR",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "the model did not return SMT-LIB2 constraints and a claim",
+            "explanation": ""
+          }
+        ],
+        "elapsed_seconds": 21.728717166930437,
+        "total_tokens_in": 3685,
+        "total_tokens_out": 218,
+        "cot_trace": "(declare-fun _initial_n () Int)\n(declare-fun n () Int)\n(declare-fun q () Int)\n(declare-fun r () Int)\n(assert (= n _initial_n))\n(assert (= q (_div n 11)))\n(assert (= r (_mod n 11)))\n(assert (<= r 9))\n(assert (and (>= _initial_n -12) (<= _initial_n 12)))",
+        "baseline": "A",
+        "precondition": "(-12 <= _initial_n and _initial_n <=12)",
+        "direct_constraints": [
+          "(declare-fun _initial_n () Int)\n(declare-fun n () Int)\n(declare-fun q () Int)\n(declare-fun r () Int)\n(assert (= n _initial_n))\n(assert (= q (_div n 11)))\n(assert (= r (_mod n 11)))\n(assert (<= r 9))\n(assert (and (>= _initial_n -12) (<= _initial_n 12)))"
+        ],
+        "rejected_by_subset": false,
+        "subset_rejection_reason": null
+      }
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "method": "roundtrip",
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "label": "UNKNOWN",
+      "unknown_cause": "WHOLE_COT_UNSUPPORTED: None",
+      "roundtrip_pass": false,
+      "history": [],
+      "last_diagnostic": null,
+      "elapsed_seconds": 57.218041125219315
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "method": "proposed_scoped_ir",
+      "label": "TRUE",
+      "unknown_cause": null,
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 66.10100412508473,
+      "result": {
+        "program": "conditionals/p0011.py",
+        "narrative": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\n\nFollowing this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \"positive\" months or days defined in the first condition.",
+        "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+        "rows": {
+          "__cot__": {
+            "sentence": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\n\nFollowing this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \"positive\" months or days defined in the first condition.",
+            "source_span": {
+              "start": 0,
+              "end": 1594
+            },
+            "ir": {
+              "obligations": [
+                {
+                  "kind": "STATE",
+                  "evidence": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+                  "line": 2,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "m",
+                    "_initial_m"
+                  ],
+                  "assumption": null,
+                  "end_line": null,
+                  "controller_line": null,
+                  "controller_kind": null,
+                  "branch": null,
+                  "effect": null,
+                  "statement_kind": null
+                },
+                {
+                  "kind": "TRANSITION",
+                  "evidence": "The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+                  "line": 3,
+                  "phase": "POST",
+                  "predicate": [
+                    "or",
+                    [
+                      "eq",
+                      "res",
+                      1
+                    ],
+                    [
+                      "eq",
+                      "res",
+                      0
+                    ]
+                  ],
+                  "assumption": null,
+                  "end_line": 6,
+                  "controller_line": null,
+                  "controller_kind": null,
+                  "branch": null,
+                  "effect": null,
+                  "statement_kind": null
+                },
+                {
+                  "kind": "CODE_TEST",
+                  "evidence": "line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12",
+                  "line": 3,
+                  "phase": "PRE",
+                  "predicate": [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      1
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      3
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      5
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      7
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      8
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      10
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      12
+                    ]
+                  ],
+                  "assumption": null,
+                  "end_line": null,
+                  "controller_line": null,
+                  "controller_kind": null,
+                  "branch": null,
+                  "effect": null,
+                  "statement_kind": null
+                },
+                {
+                  "kind": "CONTROL",
+                  "evidence": "If `m` matches any of these, the variable `res` is set to 1",
+                  "line": 4,
+                  "phase": "PRE",
+                  "predicate": [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      1
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      3
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      5
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      7
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      8
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      10
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      12
+                    ]
+                  ],
+                  "assumption": null,
+                  "end_line": null,
+                  "controller_line": 3,
+                  "controller_kind": "IF",
+                  "branch": "body",
+                  "effect": "ENTER",
+                  "statement_kind": null
+                },
+                {
+                  "kind": "CONTROL",
+                  "evidence": "otherwise, in the `else` block at line 6, `res` is set to 0",
+                  "line": 6,
+                  "phase": "PRE",
+                  "predicate": [
+                    "not",
+                    [
+                      "or",
+                      [
+                        "eq",
+                        "m",
+                        1
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        3
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        5
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        7
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        8
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        10
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        12
+                      ]
+                    ]
+                  ],
+                  "assumption": null,
+                  "end_line": null,
+                  "controller_line": 3,
+                  "controller_kind": "IF",
+                  "branch": "orelse",
+                  "effect": "ENTER",
+                  "statement_kind": null
+                },
+                {
+                  "kind": "CODE_TEST",
+                  "evidence": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive",
+                  "line": 7,
+                  "phase": "PRE",
+                  "predicate": [
+                    "and",
+                    [
+                      "ge",
+                      "m",
+                      1
+                    ],
+                    [
+                      "le",
+                      "m",
+                      12
+                    ]
+                  ],
+                  "assumption": null,
+                  "end_line": null,
+                  "controller_line": null,
+                  "controller_kind": null,
+                  "branch": null,
+                  "effect": null,
+                  "statement_kind": null
+                },
+                {
+                  "kind": "CODE_ASSERT",
+                  "evidence": "the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0",
+                  "line": 8,
+                  "phase": "PRE",
+                  "predicate": [
+                    "or",
+                    [
+                      "not",
+                      [
+                        "or",
+                        [
+                          "eq",
+                          "m",
+                          2
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          4
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          6
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          9
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          11
+                        ]
+                      ]
+                    ],
+                    [
+                      "eq",
+                      "res",
+                      0
+                    ]
+                  ],
+                  "assumption": null,
+                  "end_line": null,
+                  "controller_line": null,
+                  "controller_kind": null,
+                  "branch": null,
+                  "effect": null,
+                  "statement_kind": null
+                }
+              ]
+            },
+            "obligations": [
+              {
+                "kind": "STATE",
+                "evidence": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`.",
+                "line": 2,
+                "phase": "POST",
+                "predicate": [
+                  "eq",
+                  "m",
+                  "_initial_m"
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null,
+                "expression": "m == _initial_m",
+                "proof_line": 2,
+                "proof_phase": "POST"
+              },
+              {
+                "kind": "TRANSITION",
+                "evidence": "The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0.",
+                "line": 3,
+                "phase": "POST",
+                "predicate": [
+                  "or",
+                  [
+                    "eq",
+                    "res",
+                    1
+                  ],
+                  [
+                    "eq",
+                    "res",
+                    0
+                  ]
+                ],
+                "assumption": null,
+                "end_line": 6,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null,
+                "expression": "res == 1 or res == 0",
+                "proof_expression": "1 == 1 or 1 == 0 if m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12) else 0 == 1 or 0 == 0",
+                "proof_line": 3,
+                "proof_phase": "PRE"
+              },
+              {
+                "kind": "CODE_TEST",
+                "evidence": "line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12",
+                "line": 3,
+                "phase": "PRE",
+                "predicate": [
+                  "or",
+                  [
+                    "eq",
+                    "m",
+                    1
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    3
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    5
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    7
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    8
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    10
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    12
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null,
+                "expression": "m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)"
+              },
+              {
+                "kind": "CONTROL",
+                "evidence": "If `m` matches any of these, the variable `res` is set to 1",
+                "line": 4,
+                "phase": "PRE",
+                "predicate": [
+                  "or",
+                  [
+                    "eq",
+                    "m",
+                    1
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    3
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    5
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    7
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    8
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    10
+                  ],
+                  [
+                    "eq",
+                    "m",
+                    12
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": 3,
+                "controller_kind": "IF",
+                "branch": "body",
+                "effect": "ENTER",
+                "statement_kind": null,
+                "expression": "m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)"
+              },
+              {
+                "kind": "CONTROL",
+                "evidence": "otherwise, in the `else` block at line 6, `res` is set to 0",
+                "line": 6,
+                "phase": "PRE",
+                "predicate": [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "eq",
+                      "m",
+                      1
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      3
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      5
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      7
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      8
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      10
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      12
+                    ]
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": 3,
+                "controller_kind": "IF",
+                "branch": "orelse",
+                "effect": "ENTER",
+                "statement_kind": null,
+                "expression": "not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12))"
+              },
+              {
+                "kind": "CODE_TEST",
+                "evidence": "line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive",
+                "line": 7,
+                "phase": "PRE",
+                "predicate": [
+                  "and",
+                  [
+                    "ge",
+                    "m",
+                    1
+                  ],
+                  [
+                    "le",
+                    "m",
+                    12
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null,
+                "expression": "m >= 1 and m <= 12"
+              },
+              {
+                "kind": "CODE_ASSERT",
+                "evidence": "the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0",
+                "line": 8,
+                "phase": "PRE",
+                "predicate": [
+                  "or",
+                  [
+                    "not",
+                    [
+                      "or",
+                      [
+                        "eq",
+                        "m",
+                        2
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        4
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        6
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        9
+                      ],
+                      [
+                        "eq",
+                        "m",
+                        11
+                      ]
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "res",
+                    0
+                  ]
+                ],
+                "assumption": null,
+                "end_line": null,
+                "controller_line": null,
+                "controller_kind": null,
+                "branch": null,
+                "effect": null,
+                "statement_kind": null,
+                "expression": "not (m == 2 or m == 4 or m == 6 or (m == 9) or (m == 11)) or res == 0"
+              }
+            ],
+            "canonical_meaning": [
+              "integer function inputs [-12,12]; assume True at entry; STATE POST L2: the Boolean formula (m == _initial_m) IS TRUE at EVERY reachable visit. It is NOT just the expression tested by the code. At least one visit must exist.",
+              "integer function inputs [-12,12]; assume True at entry; PRE L3 -> POST L6: res == 1 or res == 0; every pre_x is frozen at L3 entry; checked at every visit",
+              "Code at L3 tests predicate (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)); does NOT claim predicate always true",
+              "Code has IF L3: when (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12)), ENTER body statement L4 of kind any",
+              "Code has IF L3: when (not (m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12))), ENTER orelse statement L6 of kind any",
+              "Code at L7 tests predicate (m >= 1 and m <= 12); does NOT claim predicate always true",
+              "Code at L8 asserts predicate (not (m == 2 or m == 4 or m == 6 or (m == 9) or (m == 11)) or res == 0); does NOT claim predicate always true"
+            ],
+            "audit": {
+              "source_implies_reverse": true,
+              "reverse_implies_source": true,
+              "same_polarity": true,
+              "same_scope": true,
+              "explicit_unreachable": false,
+              "reason": "The candidate canonical_meaning accurately reflects the FULL bundle of the __cot__ excerpt. It correctly identifies the STATE POST L2 (m == _initial_m), the TRANSITION PRE L3 -> POST L6 (res == 1 or res == 0), the CODE_TEST at L3, the CONTROL edges for IF L3 (body/orelse), the CODE_TEST at L7, and the CODE_ASSERT at L8. All substantive clauses from the CoT are represented with correct timing (PRE/POST) and scope. The CoT's description of the assertion logic ('not ... unless res == 0') is correctly mapped to the OR predicate in the candidate. No fidelity defects found."
+            },
+            "audit_pass": true,
+            "label": "TRUE",
+            "verification": [
+              {
+                "label": "TRUE",
+                "solver": {
+                  "claim_id": "llm_claim_1_L2",
+                  "claim_text": "m == _initial_m",
+                  "status": "VERIFIED",
+                  "kind": "STATE",
+                  "phase": "POST",
+                  "aligned": true,
+                  "anchor": {
+                    "node_ids": [
+                      "main@Assign:L2:C4#0"
+                    ],
+                    "source_lines": [
+                      2
+                    ],
+                    "has_grounding": true
+                  },
+                  "counterexample": null,
+                  "z3_stats": {
+                    "reach_ms": 2.3698327131569386,
+                    "valid_ms": 0.0
+                  },
+                  "reason": "claim holds on every complete path to its exact target node",
+                  "explanation": ""
+                },
+                "proofs": []
+              },
+              {
+                "label": "TRUE",
+                "solver": {
+                  "claim_id": "llm_claim_1_L3",
+                  "claim_text": "1 == 1 or 1 == 0 if m == 1 or m == 3 or m == 5 or (m == 7) or (m == 8) or (m == 10) or (m == 12) else 0 == 1 or 0 == 0",
+                  "status": "VERIFIED",
+                  "kind": "STATE",
+                  "phase": "PRE",
+                  "aligned": true,
+                  "anchor": {
+                    "node_ids": [
+                      "main@If:L3:C4#0"
+                    ],
+                    "source_lines": [
+                      3
+                    ],
+                    "has_grounding": true
+                  },
+                  "counterexample": null,
+                  "z3_stats": {
+                    "reach_ms": 2.4629998952150345,
+                    "valid_ms": 0.0
+                  },
+                  "reason": "claim holds on every complete path to its exact target node",
+                  "explanation": ""
+                },
+                "proofs": []
+              },
+              {
+                "label": "TRUE",
+                "solver": {
+                  "query": "structural mismatch OR predicate XOR",
+                  "status": "unsat",
+                  "structural_match": true,
+                  "actual_predicate": "Or(1 == m, 3 == m, 5 == m, 7 == m, 8 == m, 10 == m, 12 == m)",
+                  "counterexample": null
+                }
+              },
+              {
+                "label": "TRUE",
+                "solver": {
+                  "query": "structural mismatch OR predicate XOR",
+                  "status": "unsat",
+                  "structural_match": true,
+                  "actual_predicate": "Or(1 == m, 3 == m, 5 == m, 7 == m, 8 == m, 10 == m, 12 == m)",
+                  "counterexample": null
+                }
+              },
+              {
+                "label": "TRUE",
+                "solver": {
+                  "query": "structural mismatch OR predicate XOR",
+                  "status": "unsat",
+                  "structural_match": true,
+                  "actual_predicate": "Not(Or(1 == m,\n       3 == m,\n       5 == m,\n       7 == m,\n       8 == m,\n       10 == m,\n       12 == m))",
+                  "counterexample": null
+                }
+              },
+              {
+                "label": "TRUE",
+                "solver": {
+                  "query": "structural mismatch OR predicate XOR",
+                  "status": "unsat",
+                  "structural_match": true,
+                  "actual_predicate": "And(1 <= m, 12 >= m)",
+                  "counterexample": null
+                }
+              },
+              {
+                "label": "TRUE",
+                "solver": {
+                  "query": "structural mismatch OR predicate XOR",
+                  "status": "unsat",
+                  "structural_match": true,
+                  "actual_predicate": "Or(Not(Or(2 == m, 4 == m, 6 == m, 9 == m, 11 == m)),\n   0 == res)",
+                  "counterexample": null
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "program": "conditionals/p0011.py",
+      "method": "baseline_a",
+      "label": "UNKNOWN",
+      "unknown_cause": "TRANSLATION_ERROR",
+      "narrative_sha256": "5f451e27db876e7dee3530a3d2fd8290c746e12e2d16bbf4545c5198ec030ac5",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 12.28555537527427,
+      "result": {
+        "program_id": "conditionals/p0011.py",
+        "source_path": "dataset_250/conditionals/p0011.py",
+        "source_text": "def main(_initial_m):\n    m = _initial_m\n    if m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12:\n        res = 1\n    else:\n        res = 0\n    if 1 <= m and m <= 12:\n        assert not (m == 2 or m == 4 or m == 6 or m == 9 or m == 11) or res == 0\n",
+        "n_claims": 1,
+        "n_verified": 0,
+        "n_counterexample": 0,
+        "n_unreachable": 0,
+        "n_unsupported": 0,
+        "n_translation_error": 1,
+        "n_unknown_timeout": 0,
+        "claim_results": [
+          {
+            "claim_id": "__cot__",
+            "claim_text": "The program defines a function `main` that takes an integer input `_initial_m`, which it immediately assigns to the local variable `m`. The core logic begins at line 3, where the code checks if `m` is one of the specific values: 1, 3, 5, 7, 8, 10, or 12. If `m` matches any of these, the variable `res` is set to 1; otherwise, in the `else` block at line 6, `res` is set to 0. This effectively categorizes the input into two groups based on these specific integers.\n\nFollowing this classification, line 7 introduces a conditional check to ensure `m` is within the range of 1 to 12 inclusive. If this condition holds true, the program executes the assertion at line 8. This assertion verifies a logical constraint: it asserts that it is not the case that `m` is one of the \"other\" numbers (2, 4, 6, 9, 11) unless `res` is 0. Since `res` is only 0 when `m` is not in the first group (i.e., when `m` is 2, 4, 6, 9, 11, or potentially other values outside the first list but inside the range), the assertion essentially confirms that the classification in lines 3-6 is consistent with the range check. For inputs outside the 1-12 range, the assertion is skipped entirely. Given the input constraint of [-12, 12], inputs like 0, -1, or 13 would bypass the assertion but still undergo the initial `res` assignment, potentially leading to `res` being 0 for negative numbers or 12 (if 12 is in the first list, which it is). The code effectively validates that the boolean flag `res` correctly reflects whether `m` belongs to the specific set of \"positive\" months or days defined in the first condition.",
+            "status": "TRANSLATION_ERROR",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": null,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "the model did not return SMT-LIB2 constraints and a claim",
+            "explanation": ""
+          }
+        ],
+        "elapsed_seconds": 12.284475124906749,
+        "total_tokens_in": 3565,
+        "total_tokens_out": 458,
+        "cot_trace": "(declare-fun _initial_m () Int)\n(declare-fun m () Int)\n(declare-fun res () Int)\n(assert (= m _initial_m))\n(assert (and (>= _initial_m -12) (<= _initial_m 12)))\n(assert (or (and (or (= m 1) (= m 3) (= m 5) (= m 7) (= m 8) (= m 10) (= m 12)) (= res 1)) (and (not (or (= m 1) (= m 3) (= m 5) (= m 7) (= m 8) (= m 10) (= m 12))) (= res 0))))\n(assert (or (not (and (>= m 1) (<= m 12))) (or (not (or (= m 2) (= m 4) (= m 6) (= m 9) (= m 11))) (= res 0)))))",
+        "baseline": "A",
+        "precondition": "(-12 <= _initial_m and _initial_m <=12)",
+        "direct_constraints": [
+          "(declare-fun _initial_m () Int)\n(declare-fun m () Int)\n(declare-fun res () Int)\n(assert (= m _initial_m))\n(assert (and (>= _initial_m -12) (<= _initial_m 12)))\n(assert (or (and (or (= m 1) (= m 3) (= m 5) (= m 7) (= m 8) (= m 10) (= m 12)) (= res 1)) (and (not (or (= m 1) (= m 3) (= m 5) (= m 7) (= m 8) (= m 10) (= m 12))) (= res 0))))\n(assert (or (not (and (>= m 1) (<= m 12))) (or (not (or (= m 2) (= m 4) (= m 6) (= m 9) (= m 11))) (= res 0)))))"
+        ],
+        "rejected_by_subset": false,
+        "subset_rejection_reason": null
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "method": "roundtrip",
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "label": "UNKNOWN",
+      "unknown_cause": "Missing exact frozen span ID",
+      "roundtrip_pass": false,
+      "history": [],
+      "last_diagnostic": null,
+      "elapsed_seconds": 45.993002499919385
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "method": "proposed_scoped_ir",
+      "label": "UNKNOWN",
+      "unknown_cause": "COMPILE_INTENT_SCOPE",
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 120.25656220782548,
+      "result": {
+        "program": "conditionals/p0018.py",
+        "narrative": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+        "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+        "rows": {
+          "__cot__": {
+            "sentence": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+            "source_span": {
+              "start": 0,
+              "end": 1346
+            },
+            "ir": {
+              "obligations": [
+                {
+                  "kind": "STATE",
+                  "evidence": "_initial_a, _initial_b, and _initial_c, which are assigned to local variables a, b, and c on lines 2 through 4",
+                  "line": 2,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "a",
+                    "_initial_a"
+                  ]
+                },
+                {
+                  "kind": "STATE",
+                  "evidence": "_initial_a, _initial_b, and _initial_c, which are assigned to local variables a, b, and c on lines 2 through 4",
+                  "line": 3,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "b",
+                    "_initial_b"
+                  ]
+                },
+                {
+                  "kind": "STATE",
+                  "evidence": "_initial_a, _initial_b, and _initial_c, which are assigned to local variables a, b, and c on lines 2 through 4",
+                  "line": 4,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "c",
+                    "_initial_c"
+                  ]
+                },
+                {
+                  "kind": "TRANSITION",
+                  "evidence": "variable m is initialized to the value of a",
+                  "line": 5,
+                  "end_line": 5,
+                  "phase": "POST",
+                  "predicate": [
+                    "eq",
+                    "m",
+                    [
+                      "pre",
+                      "a"
+                    ]
+                  ]
+                },
+                {
+                  "kind": "CODE_TEST",
+                  "evidence": "On line 6, the program checks if b is greater than the current value of m",
+                  "line": 6,
+                  "phase": "PRE",
+                  "predicate": [
+                    "gt",
+                    "b",
+                    [
+                      "pre",
+                      "m"
+                    ]
+                  ]
+                },
+                {
+                  "kind": "CONTROL",
+                  "evidence": "If this condition is true, line 7 executes, updating m to hold the value of b",
+                  "line": 7,
+                  "controller_line": 6,
+                  "controller_kind": "IF",
+                  "branch": "body",
+                  "effect": "ENTER",
+                  "predicate": [
+                    "gt",
+                    "b",
+                    [
+                      "pre",
+                      "m"
+                    ]
+                  ]
+                },
+                {
+                  "kind": "CONTROL",
+                  "evidence": "If b is not greater than m, this block is skipped, and m retains its previous value",
+                  "line": 7,
+                  "controller_line": 6,
+                  "controller_kind": "IF",
+                  "branch": "orelse",
+                  "effect": "SKIP",
+                  "predicate": [
+                    "not",
+                    [
+                      "gt",
+                      "b",
+                      [
+                        "pre",
+                        "m"
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "kind": "TRANSITION",
+                  "evidence": "If this condition is true, line 7 executes, updating m to hold the value of b. If b is not greater than m, this block is skipped, and m retains its previous value",
+                  "line": 6,
+                  "end_line": 7,
+                  "phase": "POST",
+                  "predicate": [
+                    "implies",
+                    [
+                      "gt",
+                      "b",
+                      [
+                        "pre",
+                        "m"
+                      ]
+                    ],
+                    [
+                      "eq",
+                      "m",
+                      "b"
+                    ]
+                  ],
+                  "obligations": [
+                    {
+                      "kind": "TRANSITION",
+                      "evidence": "If b is not greater than m, this block is skipped, and m retains its previous value",
+                      "line": 6,
+                      "end_line": 7,
+                      "phase": "POST",
+                      "predicate": [
+                        "implies",
+                        [
+                          "not",
+                          [
+                            "gt",
+                            "b",
+                            [
+                              "pre",
+                              "m"
+                            ]
+                          ]
+                        ],
+                        [
+                          "eq",
+                          "m",
+                          [
+                            "pre",
+                            "m"
+                          ]
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "kind",
+                "evidence",
+                "line",
+                "end_line",
+                "phase",
+                "predicate"
+              ]
+            },
+            "unsupported_reason": "1 validation error for Bundle\nobligations\n  List should have at most 12 items after validation, not 14 [type=too_long, input_value=[{'kind': 'STATE', 'evide...', 'phase', 'predicate'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_long",
+            "audit": null,
+            "audit_pass": false,
+            "label": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "program": "conditionals/p0018.py",
+      "method": "baseline_a",
+      "label": "TRUE",
+      "unknown_cause": null,
+      "narrative_sha256": "244bfddde5df74f0077aec8598429abfece2c0b774b6477a310f8a3ae297b432",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 35.69117316743359,
+      "result": {
+        "program_id": "conditionals/p0018.py",
+        "source_path": "dataset_250/conditionals/p0018.py",
+        "source_text": "def main(_initial_a, _initial_b, _initial_c):\n    a = _initial_a\n    b = _initial_b\n    c = _initial_c\n    m = a\n    if b > m:\n        m = b\n    if c > m:\n        m = c\n    assert m >= a and m >= b and m >= c and (m == a or m == b or m == c)\n",
+        "n_claims": 1,
+        "n_verified": 1,
+        "n_counterexample": 0,
+        "n_unreachable": 0,
+        "n_unsupported": 0,
+        "n_translation_error": 0,
+        "n_unknown_timeout": 0,
+        "claim_results": [
+          {
+            "claim_id": "__cot__",
+            "claim_text": "This program defines a function `main` that takes three initial integer inputs, `_initial_a`, `_initial_b`, and `_initial_c`, which are assigned to local variables `a`, `b`, and `c` on lines 2 through 4. The core logic begins on line 5, where variable `m` is initialized to the value of `a`. This sets `m` as a temporary holder for the maximum value found so far.\n\nOn line 6, the program checks if `b` is greater than the current value of `m`. If this condition is true, line 7 executes, updating `m` to hold the value of `b`. If `b` is not greater than `m`, this block is skipped, and `m` retains its previous value. Next, on line 8, the program checks if `c` is greater than the current `m`. If true, line 9 executes, updating `m` to the value of `c`. If false, this block is also skipped. By the end of these conditional blocks, `m` holds the largest of the three input values.\n\nFinally, line 10 contains an assertion that verifies the correctness of the logic. It checks that `m` is greater than or equal to `a`, `b`, and `c`, and that `m` is exactly equal to one of them. For any integer inputs in the range [-12, 12], this assertion will always pass because the preceding logic correctly identifies the maximum value. The code contains no loops, so execution flows linearly through the conditional branches based solely on the input values.",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "the solver proved the claim cannot be violated",
+            "explanation": ""
+          }
+        ],
+        "elapsed_seconds": 35.68901383318007,
+        "total_tokens_in": 3288,
+        "total_tokens_out": 523,
+        "cot_trace": "(declare-fun _initial_a () Int)\n(declare-fun _initial_b () Int)\n(declare-fun _initial_c () Int)\n(declare-fun a () Int)\n(declare-fun b () Int)\n(declare-fun c () Int)\n(declare-fun m_exit () Int)\n(assert (and (>= _initial_a -12) (<= _initial_a 12)))\n(assert (and (>= _initial_b -12) (<= _initial_b 12)))\n(assert (and (>= _initial_c -12) (<= _initial_c 12)))\n(assert (= a _initial_a))\n(assert (= b _initial_b))\n(assert (= c _initial_c))\n(assert (= m_exit (ite (> b a) (ite (> c b) c b) (ite (> c a) c a))))",
+        "baseline": "A",
+        "precondition": "(-12 <= _initial_a and _initial_a <=12) and (-12 <= _initial_b and _initial_b <=12) and (-12 <= _initial_c and _initial_c <=12)",
+        "direct_constraints": [
+          "(declare-fun _initial_a () Int)\n(declare-fun _initial_b () Int)\n(declare-fun _initial_c () Int)\n(declare-fun a () Int)\n(declare-fun b () Int)\n(declare-fun c () Int)\n(declare-fun m_exit () Int)\n(assert (and (>= _initial_a -12) (<= _initial_a 12)))\n(assert (and (>= _initial_b -12) (<= _initial_b 12)))\n(assert (and (>= _initial_c -12) (<= _initial_c 12)))\n(assert (= a _initial_a))\n(assert (= b _initial_b))\n(assert (= c _initial_c))\n(assert (= m_exit (ite (> b a) (ite (> c b) c b) (ite (> c a) c a))))"
+        ],
+        "rejected_by_subset": false,
+        "subset_rejection_reason": null
+      }
+    },
+    {
+      "program": "loops/p0029.py",
+      "method": "roundtrip",
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "label": "UNKNOWN",
+      "unknown_cause": "Invalid SMT term: b'(error \"line 1 column 11: invalid assert command, term is not Boolean\")\\n'",
+      "roundtrip_pass": false,
+      "history": [],
+      "last_diagnostic": null,
+      "elapsed_seconds": 113.64997358294204
+    },
+    {
+      "program": "loops/p0029.py",
+      "method": "proposed_scoped_ir",
+      "label": "UNKNOWN",
+      "unknown_cause": "StopIteration",
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "result": {
+        "error": "StopIteration"
+      },
+      "elapsed_seconds": 23.04526216723025
+    },
+    {
+      "program": "loops/p0029.py",
+      "method": "baseline_a",
+      "label": "TRUE",
+      "unknown_cause": null,
+      "narrative_sha256": "a98526c6d54c223177f0c0e49ddd03afb7bc659a036f097a02eda42994b2bd39",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 9.819208040833473,
+      "result": {
+        "program_id": "loops/p0029.py",
+        "source_path": "dataset_250/loops/p0029.py",
+        "source_text": "def main():\n    i = 1\n    j = 10\n    while j >= i:\n        i = i + 2\n        j = -1 + j\n    assert j == 6\n",
+        "n_claims": 1,
+        "n_verified": 1,
+        "n_counterexample": 0,
+        "n_unreachable": 0,
+        "n_unsupported": 0,
+        "n_translation_error": 0,
+        "n_unknown_timeout": 0,
+        "claim_results": [
+          {
+            "claim_id": "__cot__",
+            "claim_text": "This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\n\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\n\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "the solver proved the claim cannot be violated",
+            "explanation": ""
+          }
+        ],
+        "elapsed_seconds": 9.816740999929607,
+        "total_tokens_in": 1397,
+        "total_tokens_out": 293,
+        "cot_trace": "(declare-fun i_0 () Int)\n(declare-fun j_0 () Int)\n(assert (= i_0 1))\n(assert (= j_0 10))\n(declare-fun i_exit () Int)\n(declare-fun j_exit () Int)\n(assert (= i_exit (ite (>= j_0 i_0) (ite (>= (- j_0 1) (+ i_0 2)) (ite (>= (- (- j_0 1) 1) (+ (+ i_0 2) 2)) (ite (>= (- (- (- j_0 1) 1) 1) (+ (+ (+ i_0 2) 2) 2)) 9 7) 5) 3) 1)))\n(assert (= j_exit (ite (>= j_0 i_0) (ite (>= (- j_0 1) (+ i_0 2)) (ite (>= (- (- j_0 1) 1) (+ (+ i_0 2) 2)) (ite (>= (- (- (- j_0 1) 1) 1) (+ (+ (+ i_0 2) 2) 2)) 6 7) 8) 9) 10)))",
+        "baseline": "A",
+        "precondition": "True",
+        "direct_constraints": [
+          "(declare-fun i_0 () Int)\n(declare-fun j_0 () Int)\n(assert (= i_0 1))\n(assert (= j_0 10))\n(declare-fun i_exit () Int)\n(declare-fun j_exit () Int)\n(assert (= i_exit (ite (>= j_0 i_0) (ite (>= (- j_0 1) (+ i_0 2)) (ite (>= (- (- j_0 1) 1) (+ (+ i_0 2) 2)) (ite (>= (- (- (- j_0 1) 1) 1) (+ (+ (+ i_0 2) 2) 2)) 9 7) 5) 3) 1)))\n(assert (= j_exit (ite (>= j_0 i_0) (ite (>= (- j_0 1) (+ i_0 2)) (ite (>= (- (- j_0 1) 1) (+ (+ i_0 2) 2)) (ite (>= (- (- (- j_0 1) 1) 1) (+ (+ (+ i_0 2) 2) 2)) 6 7) 8) 9) 10)))"
+        ],
+        "rejected_by_subset": false,
+        "subset_rejection_reason": null
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "method": "roundtrip",
+      "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "label": "UNKNOWN",
+      "unknown_cause": "WHOLE_COT_UNSUPPORTED: ['Invalid SMT term: b\\'(error \"line 1 column 11: invalid assert command, term is not Boolean\")\\\\n\\'']",
+      "roundtrip_pass": false,
+      "history": [],
+      "last_diagnostic": null,
+      "elapsed_seconds": 73.95212612487376
+    },
+    {
+      "program": "loops/p0080.py",
+      "method": "proposed_scoped_ir",
+      "label": "UNKNOWN",
+      "unknown_cause": "UPSTREAM_API",
+      "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 252.3716094577685,
+      "result": {
+        "program": "loops/p0080.py",
+        "narrative": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+        "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+        "rows": {
+          "__cot__": {
+            "sentence": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+            "source_span": {
+              "start": 0,
+              "end": 1253
+            },
+            "ir": {
+              "unsupported": "UPSTREAM_ERROR: OUTPUT_TRUNCATED"
+            },
+            "unsupported_reason": "UPSTREAM_ERROR: OUTPUT_TRUNCATED",
+            "audit": null,
+            "audit_pass": false,
+            "label": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "program": "loops/p0080.py",
+      "method": "baseline_a",
+      "label": "TRUE",
+      "unknown_cause": null,
+      "narrative_sha256": "031a0fafa0e9f476ca90e5b4d0faca2d968a8cf1473da163e9d867d6149d3289",
+      "config_sha256": "240807de5ba23a02f253c3684153001730c707f14a8bdbae3e1fc834fbe4e3c5",
+      "elapsed_seconds": 6.177145000081509,
+      "result": {
+        "program_id": "loops/p0080.py",
+        "source_path": "dataset_250/loops/p0080.py",
+        "source_text": "def main(_initial_n: int, _initial_nd_1: int):\n    n = _initial_n\n    nd_1 = _initial_nd_1\n    if not n >= 0:\n        return\n    i = 0\n    x = 0\n    y = 0\n    while i < n:\n        i = i + 1\n        if nd_1 != 0:\n            x = x + 1\n            y = y + 2\n    else:\n        x = x + 2\n        y = y + 1\n    assert 3 * n == x + y\n",
+        "n_claims": 1,
+        "n_verified": 1,
+        "n_counterexample": 0,
+        "n_unreachable": 0,
+        "n_unsupported": 0,
+        "n_translation_error": 0,
+        "n_unknown_timeout": 0,
+        "claim_results": [
+          {
+            "claim_id": "__cot__",
+            "claim_text": "This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\n\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\n\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.",
+            "status": "VERIFIED",
+            "kind": "STATE",
+            "phase": "PRE",
+            "aligned": true,
+            "anchor": {
+              "node_ids": [],
+              "source_lines": [],
+              "has_grounding": false
+            },
+            "counterexample": null,
+            "z3_stats": {},
+            "reason": "the solver proved the claim cannot be violated",
+            "explanation": ""
+          }
+        ],
+        "elapsed_seconds": 6.17070358293131,
+        "total_tokens_in": 1577,
+        "total_tokens_out": 244,
+        "cot_trace": "(declare-fun _initial_n () Int)\n(declare-fun _initial_nd_1 () Int)\n(declare-fun n () Int)\n(declare-fun nd_1 () Int)\n(declare-fun i () Int)\n(declare-fun x () Int)\n(declare-fun y () Int)\n(assert (= n _initial_n))\n(assert (= nd_1 _initial_nd_1))\n(assert (or (>= n 0) true))\n(assert (= i 0))\n(assert (= x 0))\n(assert (= y 0))\n(assert (= i (ite (< 0 n) n 0)))\n(assert (= x (ite (= nd_1 0) (* 2 n) (* 1 n))))\n(assert (= y (ite (= nd_1 0) (+ (* 1 n) (* 2 n)) (+ (* 2 n) (* 1 n)))))\n(assert (= y (ite (= nd_1 0) n (+ n (* 2 n)))))",
+        "baseline": "A",
+        "precondition": "(-12 <= _initial_n and _initial_n <=12) and (-12 <= _initial_nd_1 and _initial_nd_1 <=12)",
+        "direct_constraints": [
+          "(declare-fun _initial_n () Int)\n(declare-fun _initial_nd_1 () Int)\n(declare-fun n () Int)\n(declare-fun nd_1 () Int)\n(declare-fun i () Int)\n(declare-fun x () Int)\n(declare-fun y () Int)\n(assert (= n _initial_n))\n(assert (= nd_1 _initial_nd_1))\n(assert (or (>= n 0) true))\n(assert (= i 0))\n(assert (= x 0))\n(assert (= y 0))\n(assert (= i (ite (< 0 n) n 0)))\n(assert (= x (ite (= nd_1 0) (* 2 n) (* 1 n))))\n(assert (= y (ite (= nd_1 0) (+ (* 1 n) (* 2 n)) (+ (* 2 n) (* 1 n)))))\n(assert (= y (ite (= nd_1 0) n (+ n (* 2 n)))))"
+        ],
+        "rejected_by_subset": false,
+        "subset_rejection_reason": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "system": "Translate the ENTIRE frozen natural CoT into scoped SMT claims. Never correct\nits factual mistakes using code. Code provides symbols, executable points and timing.\nPreserve every factual assertion, scope/condition, negation and false statement.\nA description of what code tests/asserts is not a claim that it always holds.\nReturn only JSON {\"claims\":[...],\"unsupported\":[],\"coverage_complete\":true}.\nEach claim: id (unique string), span_id from supplied paragraphs, kind, line, phase,\nformula (one raw Boolean SMT-LIB TERM, no declarations/assert/commands).\nKinds and metadata:\nSTATE: PRE before EVERY visit or POST after an exact simple assignment, formula\nasserted true on all reachable visits; at least one visit must exist. Input [-12,12].\nUNREACHABLE: PRE at the explicitly dead statement, formula \"false\". A guard always\nfalse is STATE (not guard), not an unreachable guard. Never infer unreachable.\nCODE_TEST/CODE_ASSERT: PRE at actual if/while/assert, formula is what code TESTS\nor ASSERTS according to prose. This does not assert it always passes.\nTRANSITION: POST, line and end_line MUST match a catalog region exactly. formula\nrelates bare variables at exit to pre__NAME snapshots at region entry. May cover\ncontiguous assignments or total pure if/else, never a loop region.\nCONTROL: PRE at target statement plus controller_line, controller_kind \"IF\",\nbranch \"body\"/\"orelse\", effect \"ENTER\"/\"SKIP\", optional statement_kind.\nformula is the condition the CoT says causes this effect. Only direct IF arms.\nOptional assumption is a Boolean SMT TERM, for STATE PRE or TRANSITION only,\nrepresenting restrictions EXPLICIT in the CoT. Do not add code-derived assumptions.\nNo end_line except TRANSITION, no controller fields except CONTROL. No line1\nfunction definition as a state. POST available only where catalog lists it.\nSymbols/types from schema only. pre__NAME is frozen at exact region/assignment\nentry (allowed only POST/TRANSITION). Raw names denote state at chosen point.\nOperators = distinct < <= > >= + - * div mod and or not => ite; div/mod only positive\ninteger literal divisor. No quantifiers, arbitrary functions or return pseudo-var.\nDo not fabricate return values. Every supplied paragraph must be represented by\nclaims, but every factual clause INSIDE it must also be captured. Unlimited small\nclaims, not a single convenient consequence. Use extra claims for both state AND\nstructural assertions. Non-factual prose/function introduction need no fake predicate.\nIf any substantive clause cannot be represented, put exact missing meaning and\nspan_id in unsupported and coverage_complete=false; do not approximate or omit it.\nConjunctive updates can be one formula. Keep statements about checks distinct from\nstatements about safety. Explicit wrong line numbers must remain wrong, not fixed.\n",
+  "prompt": "{\"numbered_source\": \"1: def main(_initial_n: int, _initial_nd_1: int):\\n2:     n = _initial_n\\n3:     nd_1 = _initial_nd_1\\n4:     if not n >= 0:\\n5:         return\\n6:     i = 0\\n7:     x = 0\\n8:     y = 0\\n9:     while i < n:\\n10:         i = i + 1\\n11:         if nd_1 != 0:\\n12:             x = x + 1\\n13:             y = y + 2\\n14:     else:\\n15:         x = x + 2\\n16:         y = y + 1\\n17:     assert 3 * n == x + y\", \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"n = _initial_n\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"n\"]}, {\"line\": 3, \"statement\": \"nd_1 = _initial_nd_1\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"n\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"n\", \"nd_1\"]}, {\"line\": 4, \"statement\": \"if not n >= 0:\\n    return\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"n\", \"nd_1\"]}, {\"line\": 5, \"statement\": \"return\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"n\", \"nd_1\"]}, {\"line\": 6, \"statement\": \"i = 0\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"n\", \"nd_1\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\"]}, {\"line\": 7, \"statement\": \"x = 0\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\"]}, {\"line\": 8, \"statement\": \"y = 0\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"]}, {\"line\": 9, \"statement\": \"while i < n:\\n    i = i + 1\\n    if nd_1 != 0:\\n        x = x + 1\\n        y = y + 2\\nelse:\\n    x = x + 2\\n    y = y + 1\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"]}, {\"line\": 10, \"statement\": \"i = i + 1\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"]}, {\"line\": 11, \"statement\": \"if nd_1 != 0:\\n    x = x + 1\\n    y = y + 2\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"]}, {\"line\": 12, \"statement\": \"x = x + 1\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"]}, {\"line\": 13, \"statement\": \"y = y + 2\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"], \"POST\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"]}, {\"line\": 15, \"statement\": \"x = x + 2\", \"PRE\": [], \"POST\": [\"x\"]}, {\"line\": 16, \"statement\": \"y = y + 1\", \"PRE\": [], \"POST\": [\"y\"]}, {\"line\": 17, \"statement\": \"assert 3 * n == x + y\", \"PRE\": [\"_initial_n\", \"_initial_nd_1\", \"i\", \"n\", \"nd_1\", \"x\", \"y\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 6, \"end_line\": 6}, {\"start_line\": 6, \"end_line\": 7}, {\"start_line\": 6, \"end_line\": 8}, {\"start_line\": 7, \"end_line\": 7}, {\"start_line\": 7, \"end_line\": 8}, {\"start_line\": 8, \"end_line\": 8}, {\"start_line\": 10, \"end_line\": 10}, {\"start_line\": 10, \"end_line\": 13}, {\"start_line\": 11, \"end_line\": 13}, {\"start_line\": 15, \"end_line\": 15}, {\"start_line\": 15, \"end_line\": 16}, {\"start_line\": 16, \"end_line\": 16}, {\"start_line\": 12, \"end_line\": 12}, {\"start_line\": 12, \"end_line\": 13}, {\"start_line\": 13, \"end_line\": 13}], \"control_edges\": [{\"controller_line\": 4, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [5]}, {\"controller_line\": 9, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"direct_statement_lines\": [10, 11]}, {\"controller_line\": 9, \"controller_kind\": \"WHILE\", \"branch\": \"orelse\", \"direct_statement_lines\": [15, 16]}, {\"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"body\", \"direct_statement_lines\": [12, 13]}]}, \"symbol_sorts\": {\"_initial_n\": \"int\", \"_initial_nd_1\": \"int\", \"n\": \"int\", \"nd_1\": \"int\", \"i\": \"int\", \"x\": \"int\", \"y\": \"int\"}, \"SMT_symbols\": {\"_initial_n\": \"int\", \"_initial_nd_1\": \"int\", \"n\": \"int\", \"nd_1\": \"int\", \"i\": \"int\", \"x\": \"int\", \"y\": \"int\", \"pre___initial_n\": \"int\", \"pre___initial_nd_1\": \"int\", \"pre__n\": \"int\", \"pre__nd_1\": \"int\", \"pre__i\": \"int\", \"pre__x\": \"int\", \"pre__y\": \"int\"}, \"input_domain\": [-12, 12], \"frozen_text\": \"This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\\n\\nThe core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\\n\\nAfter the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.\", \"paragraphs\": {\"p1\": \"This program defines a function `main` that takes two integer inputs, `_initial_n` and `_initial_nd_1`, which are assigned to local variables `n` and `nd_1` on lines 2 and 3. Immediately, line 4 checks if `n` is negative; if so, the function returns early without executing the rest of the logic. For valid inputs where `n` is between 0 and 12, the code initializes counters `i`, `x`, and `y` to zero on lines 6–8.\", \"p2\": \"The core logic resides in a `while` loop (line 9) that iterates `n` times. Inside the loop, `i` is incremented on line 10. The critical branching happens on line 11: if `nd_1` is not zero, the code executes lines 12 and 13, incrementing `x` by 1 and `y` by 2. However, if `nd_1` equals zero, the `if` block is skipped, and the `else` block (lines 14–16) executes instead, incrementing `x` by 2 and `y` by 1. This structure ensures that for every iteration of the loop, exactly one of these two branches runs.\", \"p3\": \"After the loop completes, line 17 asserts that `3 * n` equals `x + y`. This assertion holds true because in every iteration, the sum `x + y` increases by exactly 3 (either 1+2 or 2+1). Since the loop runs `n` times, the total sum `x + y` will always be `3n`, satisfying the condition for any integer `n` in the specified range.\"}, \"invalid_candidate\": {\"claims\": [{\"id\": \"state_line2\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"n = _initial_n\"}, {\"id\": \"state_line3\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"formula\": \"nd_1 = _initial_nd_1\"}, {\"id\": \"control_line4_body\", \"span_id\": \"p1\", \"kind\": \"CONTROL\", \"line\": 4, \"controller_line\": 4, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"not (n >= 0)\"}, {\"id\": \"state_line4_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"PRE\", \"formula\": \"n >= 0\"}, {\"id\": \"state_line6\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 0\"}, {\"id\": \"state_line7\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 7, \"phase\": \"POST\", \"formula\": \"x = 0\"}, {\"id\": \"state_line8\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 8, \"phase\": \"POST\", \"formula\": \"y = 0\"}, {\"id\": \"control_line9_body\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 9, \"controller_line\": 9, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"i < n\"}, {\"id\": \"control_line9_orelse\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 9, \"controller_line\": 9, \"controller_kind\": \"WHILE\", \"branch\": \"orelse\", \"effect\": \"ENTER\", \"formula\": \"not (i < n)\"}, {\"id\": \"state_line10\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 10, \"phase\": \"POST\", \"formula\": \"i = pre__i + 1\"}, {\"id\": \"control_line11_body\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 11, \"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"nd_1 != 0\"}, {\"id\": \"control_line11_orelse\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 11, \"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"effect\": \"ENTER\", \"formula\": \"nd_1 = 0\"}, {\"id\": \"state_line12\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 12, \"phase\": \"POST\", \"formula\": \"x = pre__x + 1\"}, {\"id\": \"state_line13\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 13, \"phase\": \"POST\", \"formula\": \"y = pre__y + 2\"}, {\"id\": \"state_line15\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 15, \"phase\": \"POST\", \"formula\": \"x = pre__x + 2\"}, {\"id\": \"state_line16\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 16, \"phase\": \"POST\", \"formula\": \"y = pre__y + 1\"}, {\"id\": \"code_assert_line17\", \"span_id\": \"p3\", \"kind\": \"CODE_ASSERT\", \"line\": 17, \"phase\": \"PRE\", \"formula\": \"3 * n = x + y\"}, {\"id\": \"trans_line10_13\", \"span_id\": \"p2\", \"kind\": \"TRANSITION\", \"line\": 10, \"end_line\": 13, \"formula\": \"i = pre__i + 1 and (if nd_1 != 0 then x = pre__x + 1 and y = pre__y + 2 else x = pre__x and y = pre__y)\"}, {\"id\": \"trans_line15_16\", \"span_id\": \"p2\", \"kind\": \"TRANSITION\", \"line\": 15, \"end_line\": 16, \"formula\": \"x = pre__x + 2 and y = pre__y + 1\"}, {\"id\": \"logic_sum_increase\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 11, \"phase\": \"PRE\", \"formula\": \"(nd_1 != 0 and x + 1 + y + 2 = x + y + 3) or (nd_1 = 0 and x + 2 + y + 1 = x + y + 3)\"}, {\"id\": \"logic_loop_count\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 9, \"phase\": \"PRE\", \"formula\": \"i goes from 0 to n in the loop\"}, {\"id\": \"logic_assert_valid\", \"span_id\": \"p3\", \"kind\": \"STATE\", \"line\": 17, \"phase\": \"PRE\", \"formula\": \"n >= 0 and n <= 12\"}], \"unsupported\": [], \"coverage_complete\": true}, \"compiler_diagnostic\": \"Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'\", \"instruction\": \"Repair translation only. Never change original false assertions or add missing code preconditions.\"}",
+  "prompt_sha256": "461ba32ea2bd2dd791dca4d1ce3699c3f19a629aa9d6bdaecf6c9ff201dbb2b0",
+  "raw": "{\"claims\": [{\"id\": \"state_line2\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"n = _initial_n\"}, {\"id\": \"state_line3\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"formula\": \"nd_1 = _initial_nd_1\"}, {\"id\": \"control_line4_body\", \"span_id\": \"p1\", \"kind\": \"CONTROL\", \"line\": 4, \"controller_line\": 4, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"not (n >= 0)\"}, {\"id\": \"state_line4_pre\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 4, \"phase\": \"PRE\", \"formula\": \"n >= 0\"}, {\"id\": \"state_line6\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 0\"}, {\"id\": \"state_line7\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 7, \"phase\": \"POST\", \"formula\": \"x = 0\"}, {\"id\": \"state_line8\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 8, \"phase\": \"POST\", \"formula\": \"y = 0\"}, {\"id\": \"control_line9_body\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 9, \"controller_line\": 9, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"i < n\"}, {\"id\": \"control_line9_orelse\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 9, \"controller_line\": 9, \"controller_kind\": \"WHILE\", \"branch\": \"orelse\", \"effect\": \"ENTER\", \"formula\": \"not (i < n)\"}, {\"id\": \"state_line10\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 10, \"phase\": \"POST\", \"formula\": \"i = pre__i + 1\"}, {\"id\": \"control_line11_body\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 11, \"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"nd_1 != 0\"}, {\"id\": \"control_line11_orelse\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 11, \"controller_line\": 11, \"controller_kind\": \"IF\", \"branch\": \"orelse\", \"effect\": \"ENTER\", \"formula\": \"nd_1 = 0\"}, {\"id\": \"state_line12\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 12, \"phase\": \"POST\", \"formula\": \"x = pre__x + 1\"}, {\"id\": \"state_line13\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 13, \"phase\": \"POST\", \"formula\": \"y = pre__y + 2\"}, {\"id\": \"state_line15\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 15, \"phase\": \"POST\", \"formula\": \"x = pre__x + 2\"}, {\"id\": \"state_line16\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 16, \"phase\": \"POST\", \"formula\": \"y = pre__y + 1\"}, {\"id\": \"code_assert_line17\", \"span_id\": \"p3\", \"kind\": \"CODE_ASSERT\", \"line\": 17, \"phase\": \"PRE\", \"formula\": \"3 * n = x + y\"}, {\"id\": \"trans_line10_13\", \"span_id\": \"p2\", \"kind\": \"TRANSITION\", \"line\": 10, \"end_line\": 13, \"formula\": \"i = pre__i + 1 and (if nd_1 != 0 then x = pre__x + 1 and y = pre__y + 2 else x = pre__x and y = pre__y)\"}, {\"id\": \"trans_line15_16\", \"span_id\": \"p2\", \"kind\": \"TRANSITION\", \"line\": 15, \"end_line\": 16, \"formula\": \"x = pre__x + 2 and y = pre__y + 1\"}, {\"id\": \"logic_sum_increase\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 11, \"phase\": \"PRE\", \"formula\": \"(nd_1 != 0 and x + 1 + y + 2 = x + y + 3) or (nd_1 = 0 and x + 2 + y + 1 = x + y + 3)\"}, {\"id\": \"logic_loop_count\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 9, \"phase\": \"PRE\", \"formula\": \"i goes from 0 to n in the loop\"}, {\"id\": \"logic_assert_valid\", \"span_id\": \"p3\", \"kind\": \"STATE\", \"line\": 17, \"phase\": \"PRE\", \"formula\": \"n >= 0 and n <= 12\"}], \"unsupported\": [\"Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'\"], \"coverage_complete\": false}",
+  "tokens_in": 4421,
+  "tokens_out": 1295,
+  "finish_reason": "stop",
+  "parsed": {
+    "claims": [
+      {
+        "id": "state_line2",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 2,
+        "phase": "POST",
+        "formula": "n = _initial_n"
+      },
+      {
+        "id": "state_line3",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 3,
+        "phase": "POST",
+        "formula": "nd_1 = _initial_nd_1"
+      },
+      {
+        "id": "control_line4_body",
+        "span_id": "p1",
+        "kind": "CONTROL",
+        "line": 4,
+        "controller_line": 4,
+        "controller_kind": "IF",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "not (n >= 0)"
+      },
+      {
+        "id": "state_line4_pre",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 4,
+        "phase": "PRE",
+        "formula": "n >= 0"
+      },
+      {
+        "id": "state_line6",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 6,
+        "phase": "POST",
+        "formula": "i = 0"
+      },
+      {
+        "id": "state_line7",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 7,
+        "phase": "POST",
+        "formula": "x = 0"
+      },
+      {
+        "id": "state_line8",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 8,
+        "phase": "POST",
+        "formula": "y = 0"
+      },
+      {
+        "id": "control_line9_body",
+        "span_id": "p2",
+        "kind": "CONTROL",
+        "line": 9,
+        "controller_line": 9,
+        "controller_kind": "WHILE",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "i < n"
+      },
+      {
+        "id": "control_line9_orelse",
+        "span_id": "p2",
+        "kind": "CONTROL",
+        "line": 9,
+        "controller_line": 9,
+        "controller_kind": "WHILE",
+        "branch": "orelse",
+        "effect": "ENTER",
+        "formula": "not (i < n)"
+      },
+      {
+        "id": "state_line10",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 10,
+        "phase": "POST",
+        "formula": "i = pre__i + 1"
+      },
+      {
+        "id": "control_line11_body",
+        "span_id": "p2",
+        "kind": "CONTROL",
+        "line": 11,
+        "controller_line": 11,
+        "controller_kind": "IF",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "nd_1 != 0"
+      },
+      {
+        "id": "control_line11_orelse",
+        "span_id": "p2",
+        "kind": "CONTROL",
+        "line": 11,
+        "controller_line": 11,
+        "controller_kind": "IF",
+        "branch": "orelse",
+        "effect": "ENTER",
+        "formula": "nd_1 = 0"
+      },
+      {
+        "id": "state_line12",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 12,
+        "phase": "POST",
+        "formula": "x = pre__x + 1"
+      },
+      {
+        "id": "state_line13",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 13,
+        "phase": "POST",
+        "formula": "y = pre__y + 2"
+      },
+      {
+        "id": "state_line15",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 15,
+        "phase": "POST",
+        "formula": "x = pre__x + 2"
+      },
+      {
+        "id": "state_line16",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 16,
+        "phase": "POST",
+        "formula": "y = pre__y + 1"
+      },
+      {
+        "id": "code_assert_line17",
+        "span_id": "p3",
+        "kind": "CODE_ASSERT",
+        "line": 17,
+        "phase": "PRE",
+        "formula": "3 * n = x + y"
+      },
+      {
+        "id": "trans_line10_13",
+        "span_id": "p2",
+        "kind": "TRANSITION",
+        "line": 10,
+        "end_line": 13,
+        "formula": "i = pre__i + 1 and (if nd_1 != 0 then x = pre__x + 1 and y = pre__y + 2 else x = pre__x and y = pre__y)"
+      },
+      {
+        "id": "trans_line15_16",
+        "span_id": "p2",
+        "kind": "TRANSITION",
+        "line": 15,
+        "end_line": 16,
+        "formula": "x = pre__x + 2 and y = pre__y + 1"
+      },
+      {
+        "id": "logic_sum_increase",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 11,
+        "phase": "PRE",
+        "formula": "(nd_1 != 0 and x + 1 + y + 2 = x + y + 3) or (nd_1 = 0 and x + 2 + y + 1 = x + y + 3)"
+      },
+      {
+        "id": "logic_loop_count",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 9,
+        "phase": "PRE",
+        "formula": "i goes from 0 to n in the loop"
+      },
+      {
+        "id": "logic_assert_valid",
+        "span_id": "p3",
+        "kind": "STATE",
+        "line": 17,
+        "phase": "PRE",
+        "formula": "n >= 0 and n <= 12"
+      }
+    ],
+    "unsupported": [
+      "Invalid SMT term: b'(error \"line 1 column 11: invalid assert command, term is not Boolean\")\\n'"
+    ],
+    "coverage_complete": false
+  },
+  "elapsed_seconds": 44.864925290923566
+}

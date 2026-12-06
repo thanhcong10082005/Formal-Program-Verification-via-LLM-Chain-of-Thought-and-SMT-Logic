@@ -1,0 +1,15 @@
+{
+  "stages": {},
+  "upstream_errors": [
+    {
+      "stage": "scoped_extraction_v3",
+      "id": "__cot__",
+      "error": "OpenAI-compatible endpoint connection failed: The read operation timed out"
+    },
+    {
+      "stage": "scope_repair_v3",
+      "id": "__cot__",
+      "error": "OUTPUT_TRUNCATED"
+    }
+  ]
+}

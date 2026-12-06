@@ -161,10 +161,37 @@ def compile_formalization(source, payload, spans):
         "coverage_complete",
     }:
         raise ValueError("Expected claims/unsupported/coverage_complete object")
-    if payload.get("coverage_complete") is not True or payload.get("unsupported"):
+    if type(payload.get("coverage_complete")) is not bool or not isinstance(
+        payload.get("unsupported"), list
+    ):
         raise ValueError(
-            "WHOLE_COT_UNSUPPORTED: " + str(payload.get("unsupported"))[:450]
+            "SCHEMA: top-level requires claims:list, unsupported:list, coverage_complete:Boolean. Missing fields are malformed output, not an abstention."
         )
+    if payload["unsupported"]:
+        raise ValueError("WHOLE_COT_UNSUPPORTED: " + str(payload["unsupported"])[:450])
+    if payload["coverage_complete"] is not True:
+        raise ValueError(
+            "SCHEMA: incomplete coverage needs explicit unsupported reasons, never silently drop clauses."
+        )
+    diagnostics = []
+    for index, raw in enumerate(payload.get("claims", [])):
+        if not isinstance(raw, dict):
+            diagnostics.append(f"claim {index}: expected object")
+            continue
+        if raw.get("span_id") not in spans:
+            diagnostics.append(
+                f"claim {index}: span_id must be a paragraph ID string in {list(spans)}, not a source line number"
+            )
+        if raw.get("phase") not in ("PRE", "POST"):
+            diagnostics.append(f"claim {index}: explicit phase PRE/POST required")
+        try:
+            parse_term(raw.get("formula"), source)
+        except ValueError as exc:
+            diagnostics.append(
+                f"claim {index}: raw SMT prefix Boolean term required ({exc}); no Python/English/infix equality"
+            )
+    if diagnostics:
+        raise ValueError("SCHEMA_OR_SMT: " + "; ".join(diagnostics)[:3000])
     claims = payload.get("claims")
     if not isinstance(claims, list) or not claims or len(claims) > 100:
         raise ValueError("Expected 1..100 claims for entire CoT")

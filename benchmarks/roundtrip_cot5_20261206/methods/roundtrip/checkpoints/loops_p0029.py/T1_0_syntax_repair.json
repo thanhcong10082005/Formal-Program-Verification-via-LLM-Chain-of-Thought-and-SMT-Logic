@@ -1,0 +1,110 @@
+{
+  "system": "Translate the ENTIRE frozen natural CoT into scoped SMT claims. Never correct\nits factual mistakes using code. Code provides symbols, executable points and timing.\nPreserve every factual assertion, scope/condition, negation and false statement.\nA description of what code tests/asserts is not a claim that it always holds.\nReturn only JSON {\"claims\":[...],\"unsupported\":[],\"coverage_complete\":true}.\nEach claim: id (unique string), span_id from supplied paragraphs, kind, line, phase,\nformula (one raw Boolean SMT-LIB TERM, no declarations/assert/commands).\nKinds and metadata:\nSTATE: PRE before EVERY visit or POST after an exact simple assignment, formula\nasserted true on all reachable visits; at least one visit must exist. Input [-12,12].\nUNREACHABLE: PRE at the explicitly dead statement, formula \"false\". A guard always\nfalse is STATE (not guard), not an unreachable guard. Never infer unreachable.\nCODE_TEST/CODE_ASSERT: PRE at actual if/while/assert, formula is what code TESTS\nor ASSERTS according to prose. This does not assert it always passes.\nTRANSITION: POST, line and end_line MUST match a catalog region exactly. formula\nrelates bare variables at exit to pre__NAME snapshots at region entry. May cover\ncontiguous assignments or total pure if/else, never a loop region.\nCONTROL: PRE at target statement plus controller_line, controller_kind \"IF\",\nbranch \"body\"/\"orelse\", effect \"ENTER\"/\"SKIP\", optional statement_kind.\nformula is the condition the CoT says causes this effect. Only direct IF arms.\nOptional assumption is a Boolean SMT TERM, for STATE PRE or TRANSITION only,\nrepresenting restrictions EXPLICIT in the CoT. Do not add code-derived assumptions.\nNo end_line except TRANSITION, no controller fields except CONTROL. No line1\nfunction definition as a state. POST available only where catalog lists it.\nSymbols/types from schema only. pre__NAME is frozen at exact region/assignment\nentry (allowed only POST/TRANSITION). Raw names denote state at chosen point.\nOperators = distinct < <= > >= + - * div mod and or not => ite; div/mod only positive\ninteger literal divisor. No quantifiers, arbitrary functions or return pseudo-var.\nDo not fabricate return values. Every supplied paragraph must be represented by\nclaims, but every factual clause INSIDE it must also be captured. Unlimited small\nclaims, not a single convenient consequence. Use extra claims for both state AND\nstructural assertions. Non-factual prose/function introduction need no fake predicate.\nIf any substantive clause cannot be represented, put exact missing meaning and\nspan_id in unsupported and coverage_complete=false; do not approximate or omit it.\nConjunctive updates can be one formula. Keep statements about checks distinct from\nstatements about safety. Explicit wrong line numbers must remain wrong, not fixed.\n",
+  "prompt": "{\"numbered_source\": \"1: def main():\\n2:     i = 1\\n3:     j = 10\\n4:     while j >= i:\\n5:         i = i + 2\\n6:         j = -1 + j\\n7:     assert j == 6\", \"catalog\": {\"points\": [{\"line\": 2, \"statement\": \"i = 1\", \"PRE\": [], \"POST\": [\"i\"]}, {\"line\": 3, \"statement\": \"j = 10\", \"PRE\": [\"i\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 4, \"statement\": \"while j >= i:\\n    i = i + 2\\n    j = -1 + j\", \"PRE\": [\"i\", \"j\"]}, {\"line\": 5, \"statement\": \"i = i + 2\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 6, \"statement\": \"j = -1 + j\", \"PRE\": [\"i\", \"j\"], \"POST\": [\"i\", \"j\"]}, {\"line\": 7, \"statement\": \"assert j == 6\", \"PRE\": [\"i\", \"j\"]}], \"regions\": [{\"start_line\": 2, \"end_line\": 2}, {\"start_line\": 2, \"end_line\": 3}, {\"start_line\": 3, \"end_line\": 3}, {\"start_line\": 5, \"end_line\": 5}, {\"start_line\": 5, \"end_line\": 6}, {\"start_line\": 6, \"end_line\": 6}], \"control_edges\": [{\"controller_line\": 4, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"direct_statement_lines\": [5, 6]}]}, \"symbol_sorts\": {\"i\": \"int\", \"j\": \"int\"}, \"SMT_symbols\": {\"i\": \"int\", \"j\": \"int\", \"pre__i\": \"int\", \"pre__j\": \"int\"}, \"input_domain\": [-12, 12], \"frozen_text\": \"This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\\n\\nLet's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\\n\\nAfter the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.\", \"paragraphs\": {\"p1\": \"This program defines a `main` function that initializes two integer variables, `i` to 1 and `j` to 10. It then enters a `while` loop that continues executing as long as `j` is greater than or equal to `i`. Inside the loop, `i` is incremented by 2 in each iteration, while `j` is decremented by 1.\", \"p2\": \"Let's trace the execution step-by-step. Initially, `i=1` and `j=10`. Since `10 >= 1` is true, the loop body runs: `i` becomes 3, and `j` becomes 9. In the next iteration, `9 >= 3` is true, so `i` becomes 5 and `j` becomes 8. The condition `8 >= 5` holds, leading to `i=7` and `j=7`. Now, `7 >= 7` is still true, so the loop runs one final time: `i` becomes 9 and `j` becomes 6. At this point, the condition `6 >= 9` is false, so the loop terminates.\", \"p3\": \"After the loop, the program executes an assertion checking if `j` equals 6. Since our trace shows `j` is indeed 6, the assertion passes without error. The input range mentioned in the prompt [-12, 12] is irrelevant here because the program does not accept any external input; it uses hardcoded initial values. The logic is deterministic and relies solely on the initial values of `i` and `j` and the loop conditions. The code is safe for these integer values as no overflow or invalid operations occur within the standard Python integer handling.\"}, \"invalid_candidate\": {\"claims\": [{\"id\": \"state_line2_init_i\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"i = 1\"}, {\"id\": \"state_line3_init_j\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"formula\": \"j = 10\"}, {\"id\": \"control_while_condition\", \"span_id\": \"p1\", \"kind\": \"CONTROL\", \"line\": 4, \"controller_line\": 4, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"j >= i\"}, {\"id\": \"transition_loop_body\", \"span_id\": \"p1\", \"kind\": \"TRANSITION\", \"line\": 5, \"end_line\": 6, \"formula\": \"i = pre__i + 2 AND j = pre__j - 1\"}, {\"id\": \"state_assert_j\", \"span_id\": \"p3\", \"kind\": \"CODE_ASSERT\", \"line\": 7, \"phase\": \"PRE\", \"formula\": \"j == 6\"}, {\"id\": \"trace_step1\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"formula\": \"i = 3 AND j = 9\"}, {\"id\": \"trace_step2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 5 AND j = 8\"}, {\"id\": \"trace_step3\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 7 AND j = 7\"}, {\"id\": \"trace_step4\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 9 AND j = 6\"}, {\"id\": \"trace_loop_terminate\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 4, \"controller_line\": 4, \"controller_kind\": \"WHILE\", \"branch\": \"orelse\", \"effect\": \"SKIP\", \"formula\": \"j < i\"}, {\"id\": \"assertion_passes\", \"span_id\": \"p3\", \"kind\": \"CODE_TEST\", \"line\": 7, \"phase\": \"PRE\", \"formula\": \"j == 6\"}], \"unsupported\": [], \"coverage_complete\": true}, \"compiler_diagnostic\": \"Invalid SMT term: b'(error \\\"line 1 column 11: invalid assert command, term is not Boolean\\\")\\\\n'\", \"instruction\": \"Repair translation only. Never change original false assertions or add missing code preconditions.\"}",
+  "prompt_sha256": "41f7935a17a664bcafc1c75fabe070d0e46f61f9be653244cb2881b854e525c1",
+  "raw": "{\"claims\": [{\"id\": \"state_line2_init_i\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 2, \"phase\": \"POST\", \"formula\": \"i = 1\"}, {\"id\": \"state_line3_init_j\", \"span_id\": \"p1\", \"kind\": \"STATE\", \"line\": 3, \"phase\": \"POST\", \"formula\": \"j = 10\"}, {\"id\": \"control_while_condition\", \"span_id\": \"p1\", \"kind\": \"CONTROL\", \"line\": 4, \"controller_line\": 4, \"controller_kind\": \"WHILE\", \"branch\": \"body\", \"effect\": \"ENTER\", \"formula\": \"j >= i\"}, {\"id\": \"transition_loop_body\", \"span_id\": \"p1\", \"kind\": \"TRANSITION\", \"line\": 5, \"end_line\": 6, \"formula\": \"i = pre__i + 2 AND j = pre__j - 1\"}, {\"id\": \"state_assert_j\", \"span_id\": \"p3\", \"kind\": \"CODE_ASSERT\", \"line\": 7, \"phase\": \"PRE\", \"formula\": \"j = 6\"}, {\"id\": \"trace_step1\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 5, \"phase\": \"POST\", \"formula\": \"i = 3 AND j = 9\"}, {\"id\": \"trace_step2\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 5 AND j = 8\"}, {\"id\": \"trace_step3\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 7 AND j = 7\"}, {\"id\": \"trace_step4\", \"span_id\": \"p2\", \"kind\": \"STATE\", \"line\": 6, \"phase\": \"POST\", \"formula\": \"i = 9 AND j = 6\"}, {\"id\": \"trace_loop_terminate\", \"span_id\": \"p2\", \"kind\": \"CONTROL\", \"line\": 4, \"controller_line\": 4, \"controller_kind\": \"WHILE\", \"branch\": \"orelse\", \"effect\": \"SKIP\", \"formula\": \"j < i\"}, {\"id\": \"assertion_passes\", \"span_id\": \"p3\", \"kind\": \"CODE_TEST\", \"line\": 7, \"phase\": \"PRE\", \"formula\": \"j = 6\"}], \"unsupported\": [], \"coverage_complete\": true}",
+  "tokens_in": 2472,
+  "tokens_out": 573,
+  "finish_reason": "stop",
+  "parsed": {
+    "claims": [
+      {
+        "id": "state_line2_init_i",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 2,
+        "phase": "POST",
+        "formula": "i = 1"
+      },
+      {
+        "id": "state_line3_init_j",
+        "span_id": "p1",
+        "kind": "STATE",
+        "line": 3,
+        "phase": "POST",
+        "formula": "j = 10"
+      },
+      {
+        "id": "control_while_condition",
+        "span_id": "p1",
+        "kind": "CONTROL",
+        "line": 4,
+        "controller_line": 4,
+        "controller_kind": "WHILE",
+        "branch": "body",
+        "effect": "ENTER",
+        "formula": "j >= i"
+      },
+      {
+        "id": "transition_loop_body",
+        "span_id": "p1",
+        "kind": "TRANSITION",
+        "line": 5,
+        "end_line": 6,
+        "formula": "i = pre__i + 2 AND j = pre__j - 1"
+      },
+      {
+        "id": "state_assert_j",
+        "span_id": "p3",
+        "kind": "CODE_ASSERT",
+        "line": 7,
+        "phase": "PRE",
+        "formula": "j = 6"
+      },
+      {
+        "id": "trace_step1",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 5,
+        "phase": "POST",
+        "formula": "i = 3 AND j = 9"
+      },
+      {
+        "id": "trace_step2",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 6,
+        "phase": "POST",
+        "formula": "i = 5 AND j = 8"
+      },
+      {
+        "id": "trace_step3",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 6,
+        "phase": "POST",
+        "formula": "i = 7 AND j = 7"
+      },
+      {
+        "id": "trace_step4",
+        "span_id": "p2",
+        "kind": "STATE",
+        "line": 6,
+        "phase": "POST",
+        "formula": "i = 9 AND j = 6"
+      },
+      {
+        "id": "trace_loop_terminate",
+        "span_id": "p2",
+        "kind": "CONTROL",
+        "line": 4,
+        "controller_line": 4,
+        "controller_kind": "WHILE",
+        "branch": "orelse",
+        "effect": "SKIP",
+        "formula": "j < i"
+      },
+      {
+        "id": "assertion_passes",
+        "span_id": "p3",
+        "kind": "CODE_TEST",
+        "line": 7,
+        "phase": "PRE",
+        "formula": "j = 6"
+      }
+    ],
+    "unsupported": [],
+    "coverage_complete": true
+  },
+  "elapsed_seconds": 92.27294387482107
+}
