@@ -16,13 +16,15 @@ type         ::= "int" | "bool" | "None"
 stmt_list    ::= stmt+
 stmt         ::= simple_stmt | compound_stmt
 
-simple_stmt  ::= (assign_stmt | augassign_stmt | assert_stmt | return_stmt | pass_stmt) NEWLINE
+simple_stmt  ::= (assign_stmt | augassign_stmt | assert_stmt | return_stmt | break_stmt | continue_stmt | pass_stmt) NEWLINE
 compound_stmt::= if_stmt | while_stmt | for_stmt
 
 assign_stmt  ::= NAME "=" expr
 augassign_stmt::= NAME ("+=" | "-=") expr
 assert_stmt  ::= "assert" bexpr ["," STRING]
 return_stmt  ::= "return" [expr]
+break_stmt   ::= "break"
+continue_stmt::= "continue"
 pass_stmt    ::= "pass"
 
 if_stmt      ::= "if" bexpr ":" suite ("elif" bexpr ":" suite)* ["else" ":" suite]
@@ -86,9 +88,14 @@ Trong bảng, \texttt{truth} giữ nguyên toán hạng Boolean và kiểm tra k
 \chapter{Cấu trúc Dữ liệu}
 \label{app:data_schemas}
 
-\section{Tập câu và dự đoán}
+\section{Tập câu CoT, nhãn tham chiếu và dự đoán}
 
-\path{inputs/sentences.json} nhóm câu nguồn theo định danh chương trình và chỉ số câu. \path{reference/expressions.json} lưu số dòng và diễn giải tham chiếu. \path{reference/labels.json} lưu nhãn cùng mã băm của tập câu. Các tệp trong \path{predictions/} dùng cùng định danh và giữ câu nguồn để đối chiếu nội dung. Ba trạng thái dùng để so sánh là \texttt{TRUE}, \texttt{FALSE} và \texttt{UNKNOWN}.
+Trong thư mục \path{benchmarks/behavior_250/}:
+\begin{itemize}
+    \item \path{inputs/sentences.json} nhóm các câu CoT nguồn cố định theo định danh chương trình và chỉ số câu.
+    \item \path{reference/expressions.json} lưu số dòng và vị từ tham chiếu độc lập; \path{reachability/reference_labels.json} lưu nhãn tham chiếu (\texttt{TRUE} hoặc \texttt{FALSE}, kèm lý do \texttt{COUNTEREXAMPLE} hoặc \texttt{UNREACHABLE}) cùng mã băm của tập câu.
+    \item Các tệp trong \path{reachability/predictions/} và \path{reachability/satlm_250/predictions.json} dùng cùng định danh chương trình--câu và lưu câu nguồn để đối chiếu nội dung; verdict đầu ra của từng phương pháp thuộc một trong ba trạng thái \texttt{TRUE}, \texttt{FALSE} hoặc \texttt{UNKNOWN}.
+\end{itemize}
 
 \chapter{Tái lập các phép đối chiếu}
 \label{app:baselines_specification}
@@ -109,7 +116,11 @@ python tools/score_cot_behavior.py \
   --satlm "$exp/satlm_250/predictions.json"
 \end{lstlisting}
 
-Các bước chạy mới và phụ thuộc đầu vào của từng adapter được ghi tại \path{benchmarks/behavior_250/reachability/README.md} và \path{benchmarks/behavior_250/reachability/satlm_250/README.md}. Dữ liệu và script benchmark assert lịch sử nằm trên nhánh \path{archive/assert-benchmark-250}.
+Các bước chạy mới và phụ thuộc đầu vào của từng adapter được ghi chi tiết tại:
+\begin{itemize}
+    \item \path{benchmarks/behavior_250/reachability/README.md}
+    \item \path{benchmarks/behavior_250/reachability/satlm_250/README.md}
+\end{itemize}
 
 \chapter{Mẫu Nhắc lệnh}
 \label{app:prompt_templates}
@@ -118,12 +129,15 @@ Các bước chạy mới và phụ thuộc đầu vào của từng adapter đ�
 Prompt yêu cầu ba câu tiếng Anh về trạng thái biến, mỗi câu kèm một biểu thức Boolean Python. Mỗi câu chỉ rõ dòng và theo khung \texttt{Before every execution of line L, ...}. Biểu thức được diễn giải trên trạng thái trước khi câu lệnh tại dòng đó thực thi.
 
 \section{Đối chiếu và dịch lại}
-Prompt dịch ngược yêu cầu giữ biến, phép phủ định và điều kiện của biểu thức. Prompt đối chiếu kiểm tra hai chiều kéo theo giữa câu nguồn và câu dịch ngược. Lượt dịch thay thế nhận thuộc tính của câu nguồn, sau đó đi qua cùng bước kiểm tra.
+Prompt dịch ngược yêu cầu giữ biến, phép phủ định và điều kiện của biểu thức mà không nhìn mã nguồn. Prompt đối chiếu kiểm tra hai chiều kéo theo giữa phần thuộc tính của câu nguồn và câu dịch ngược trên trạng thái số nguyên tùy ý. Lượt dịch thay thế nhận riêng thuộc tính của câu nguồn, sau đó đi qua cùng bước kiểm tra.
+
+\section{Quy ước khả đạt cho các phương pháp đối chứng}
+Để bảo đảm công bằng giữa Proposed và sáu đối chứng trong Chương \ref{ch:evaluation}, prompt của các đối chứng đều nêu rõ quy ước: một câu mô tả trạng thái trước dòng $L$ chỉ nhận \texttt{TRUE} khi dòng $L$ khả đạt trên miền đầu vào $[-12,12]$ và thuộc tính đúng tại mọi lần ghé; câu nhận \texttt{FALSE} khi tồn tại lần ghé vi phạm hoặc dòng $L$ không thể đạt tới; và nhận \texttt{UNKNOWN} khi không đủ căn cứ kết luận.
 
 \chapter{Các Ví dụ Minh họa}
 \label{app:case_studies}
 
-Phụ lục này dùng ba chương trình nhỏ để minh họa cách lập nghĩa vụ chứng minh, kiểm tra bất biến và tái hiện phản ví dụ. Các bước dưới đây được diễn giải từ mã nguồn và công thức của từng ví dụ.
+Phụ lục này dùng ba chương trình nhỏ để minh họa toàn bộ luồng từ câu CoT có cấu trúc đến lập nghĩa vụ chứng minh, kiểm tra bất biến, tái hiện phản ví dụ và phát hiện nhánh chết.
 
 \section{Ca Nghiên cứu 1: Kiểm chứng Vòng lặp với Bất biến Quy nạp}
 \begin{lstlisting}[language=Python, caption={Mã nguồn bài toán loop\_sum\_safe}]
@@ -139,7 +153,8 @@ def loop_sum(n: int) -> int:
 \end{lstlisting}
 
 \begin{itemize}
-    \item \textbf{Cổng neo AST:} Khẳng định \texttt{s == n} gắn với câu lệnh \texttt{assert} ở dòng 8 và được xét trên trạng thái ngay trước khi câu lệnh chạy.
+    \item \textbf{Câu CoT nguồn (Tầng 1):} \textit{``Before every execution of line 8, \texttt{s} equals \texttt{n}.''} $\rightarrow$ biểu thức ứng viên \texttt{s == n} đạt đối chiếu nghĩa hai chiều.
+    \item \textbf{Cổng neo AST (Tầng 2):} Khẳng định \texttt{s == n} được neo vào câu lệnh tại dòng 8 với định danh \texttt{loop\_sum@Assert:L8:C4\#0}; cả hai biến \texttt{s}, \texttt{n} đều đã khởi tạo trước dòng 8.
     \item \textbf{Tổng hợp bất biến:} Xét ứng viên bất biến sau.
     \begin{equation*}
     I(s, i, n) \equiv (s == i) \land (0 \le i \le n)
@@ -150,10 +165,10 @@ def loop_sum(n: int) -> int:
         \item \textit{Bảo toàn:} $(s == i \land 0 \le i \le n \land i < n \land s' = s + 1 \land i' = i + 1) \implies (s' == i' \land 0 \le i' \le n)$ $\implies$ \texttt{UNSAT} cho phủ định $\implies$ Đúng.
         \item \textit{Hậu điều kiện:} Khi vòng lặp kết thúc, $\neg (i < n) \implies i \ge n$. Kết hợp với $i \le n$ từ bất biến suy ra $i == n$. Vì $s == i$, suy ra $s == n$.
     \end{enumerate}
-    \item \textbf{Phán quyết Cuối cùng:} \texttt{VERIFIED}.
+    \item \textbf{Phán quyết cuối cùng:} \texttt{VERIFIED} $\rightarrow$ \texttt{TRUE}.
 \end{itemize}
 
-\section{Ca Nghiên cứu 2: Phát hiện Phản ví dụ và Minh họa Tinh chỉnh Khẳng định}
+\section{Ca Nghiên cứu 2: Phát hiện Phản ví dụ và Tái hiện trên CPython}
 \begin{lstlisting}[language=Python, caption={Mã nguồn bài toán bước nhảy step\_two\_buggy}]
 def step_two(n: int) -> int:
     # Precondition: n >= 0
@@ -165,21 +180,16 @@ def step_two(n: int) -> int:
 \end{lstlisting}
 
 \begin{itemize}
-    \item \textbf{Khẳng định ban đầu:} \texttt{x == n} tại dòng 6.
-    \item \textbf{Z3 Validity Query:} Solver tìm được nghiệm phản ví dụ: $n = 1$.
+    \item \textbf{Câu CoT nguồn (Tầng 1):} \textit{``Before every execution of line 6, \texttt{x} equals \texttt{n}.''} $\rightarrow$ biểu thức \texttt{x == n} tại dòng 6.
+    \item \textbf{Z3 Validity Query:} Sau khi Truy vấn 1 xác nhận dòng 6 khả đạt, Truy vấn 2 tìm được nghiệm phản ví dụ: $n = 1$.
     \begin{itemize}
-        \item Khởi tạo: $x = 0$. Vòng lặp kiểm tra: $0 < 1$ (True).
-        \item Thân vòng lặp: $x = 0 + 2 = 2$.
+        \item Khởi tạo: $x = 0$. Vòng lặp kiểm tra: $0 < 1$ (True) $\implies x = 0 + 2 = 2$.
         \item Vòng lặp kiểm tra tiếp: $2 < 1$ (False) $\implies$ Thoát vòng lặp.
-        \item Tại dòng assert: kiểm tra $x == n \iff 2 == 1 \implies$ Sai!
+        \item Ngay trước dòng 6: kiểm tra $x == n \iff 2 == 1 \implies$ Sai.
     \end{itemize}
-    \item \textbf{CPython replay:} Với $n = 1$, câu lệnh \texttt{assert} tại dòng 6 nhận $x = 2$ và phát sinh \texttt{AssertionError}.
-    \item \textbf{Phản hồi hồi cứu:} Trạng thái $n = 1, x = 2$ cung cấp ngữ cảnh để đề xuất một khẳng định phụ thuộc vào tính chẵn lẻ của $n$.
-    \item \textbf{Khẳng định được tinh chỉnh:} Xét tính chất sau tại vị trí neo.
-    \begin{equation*}
-    \text{Revised Claim:} \quad (n \% 2 == 0 \implies x == n) \land (n \% 2 == 1 \implies x == n + 1)
-    \end{equation*}
-    \item \textbf{Kiểm chứng lại:} Nếu chứng minh được khẳng định tinh chỉnh, phán quyết áp dụng cho chính khẳng định đó. Với $n = 1$, câu lệnh \texttt{assert x == n} gốc vẫn vi phạm.
+    \item \textbf{CPython replay:} Với $n = 1$, tiến trình con CPython xác nhận tại dòng 6 trạng thái là $n = 1, x = 2$ làm sai biểu thức \texttt{x == n}.
+    \item \textbf{Phán quyết cuối cùng:} \texttt{COUNTEREXAMPLE} (đã xác nhận replay) $\rightarrow$ \texttt{FALSE}.
+    \item \textbf{Mở rộng tinh chỉnh (tùy chọn ngoài benchmark):} Khi bật chế độ phản hồi hồi cứu của API tổng quát, trạng thái $n = 1, x = 2$ được dùng để đề xuất khẳng định phụ thuộc tính chẵn lẻ $(n \% 2 == 0 \implies x == n) \land (n \% 2 == 1 \implies x == n + 1)$ và kiểm chứng lại độc lập; câu CoT gốc vẫn giữ phán quyết \texttt{FALSE}.
 \end{itemize}
 
 \section{Ca Nghiên cứu 3: Ngăn chặn Chứng minh Rỗng trên Nhánh Chết}
@@ -193,10 +203,11 @@ def dead_code_demo(a: int):
 \end{lstlisting}
 
 \begin{itemize}
-    \item \textbf{Kiểm tra tính hợp lệ:} Truy vấn $(a > 10 \land a < 5) \land \neg (1 == 0)$ vô nghiệm do điều kiện đường đi mâu thuẫn.
+    \item \textbf{Câu CoT nguồn (Tầng 1):} \textit{``Before every execution of line 6, \texttt{1 == 0}.''} $\rightarrow$ biểu thức \texttt{1 == 0} tại dòng 6.
+    \item \textbf{Hạn chế của truy vấn đơn:} Truy vấn tìm vi phạm $(a > 10 \land a < 5) \land \neg (1 == 0)$ vô nghiệm do điều kiện đường đi mâu thuẫn, dễ dẫn tới kết luận \texttt{VERIFIED} rỗng nếu thiếu bước kiểm tra khả đạt.
     \item \textbf{Proposed Pipeline:} Giao thức Hai Truy vấn thực thi Truy vấn 1 (Reachability):
     \begin{equation*}
     \Phi_{\text{reach}} \equiv \exists a.\,(a > 10 \land a < 5)
     \end{equation*}
-    Truy vấn trả về \texttt{UNSAT}, nên khẳng định tại vị trí này được gắn nhãn \texttt{UNREACHABLE}.
+    Truy vấn trả về \texttt{UNSAT} trên toàn bộ đường đi tới dòng 6 $\implies$ \texttt{UNREACHABLE} $\rightarrow$ \texttt{FALSE} (bác bỏ mô tả trên nhánh không khả đạt).
 \end{itemize}
