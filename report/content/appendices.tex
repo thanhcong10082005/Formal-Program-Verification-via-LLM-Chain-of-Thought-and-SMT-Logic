@@ -85,24 +85,43 @@ Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương
 
 Trong bảng, \texttt{truth} giữ nguyên toán hạng Boolean và kiểm tra khác 0 đối với số nguyên. Bộ mã hóa biểu diễn Boolean bằng 0 hoặc 1 khi các toán hạng Boolean và số nguyên được trộn trong một phép chọn. Các phép chia và lấy dư yêu cầu số chia là hằng số khác 0.
 
-\chapter{Cấu trúc Dữ liệu}
+\chapter{Cấu trúc Dữ liệu và Hướng dẫn Tái lập}
 \label{app:data_schemas}
-
-\section{Tập câu CoT, nhãn tham chiếu và dự đoán}
-
-Trong thư mục \path{benchmarks/behavior_250/}:
-\begin{itemize}
-    \item \path{inputs/sentences.json} nhóm các câu CoT nguồn cố định theo định danh chương trình và chỉ số câu.
-    \item \path{reference/expressions.json} lưu số dòng và vị từ tham chiếu độc lập; \path{reachability/reference_labels.json} lưu nhãn tham chiếu (\texttt{TRUE} hoặc \texttt{FALSE}, kèm lý do \texttt{COUNTEREXAMPLE} hoặc \texttt{UNREACHABLE}) cùng mã băm của tập câu.
-    \item Các tệp trong \path{reachability/predictions/} và \path{reachability/satlm_250/predictions.json} dùng cùng định danh chương trình--câu và lưu câu nguồn để đối chiếu nội dung; verdict đầu ra của từng phương pháp thuộc một trong ba trạng thái \texttt{TRUE}, \texttt{FALSE} hoặc \texttt{UNKNOWN}.
-\end{itemize}
-
-\chapter{Tái lập các phép đối chiếu}
 \label{app:baselines_specification}
 
-Chạy từ thư mục gốc sau khi cài package. Lệnh dùng dự đoán đã lưu và có thể chạy ngoại tuyến.
+\section{Cấu trúc tệp benchmark và bản ghi mẫu}
 
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+Trong thư mục \path{benchmarks/behavior_250/}, dữ liệu được tổ chức thành ba nhóm tệp chính:
+\begin{itemize}
+    \item \path{inputs/sentences.json}: nhóm các câu CoT nguồn cố định theo định danh chương trình và chỉ số câu (\texttt{"1"}, \texttt{"2"}, \texttt{"3"}).
+    \item \path{reference/expressions.json} và \path{reachability/reference_labels.json}: lưu vị từ tham chiếu độc lập, nhãn tham chiếu (\texttt{TRUE} hoặc \texttt{FALSE}, kèm lý do \texttt{COUNTEREXAMPLE} hoặc \texttt{UNREACHABLE}), số lần ghé dòng đích, phản ví dụ xác nhận (nếu có) và mã băm SHA-256 của tập câu nguồn.
+    \item \path{reachability/predictions/} và \path{reachability/satlm_250/predictions.json}: lưu dự đoán theo cùng định danh chương trình--câu; mỗi phương pháp xuất một trong ba verdict \texttt{TRUE}, \texttt{FALSE} hoặc \texttt{UNKNOWN}.
+\end{itemize}
+
+Ví dụ dưới đây trích trực tiếp bản ghi tham chiếu của câu thứ 3 trong \path{arithmetic/p0016.py} (\textit{``Before every execution of line 5, 2 * avg equals a + b.''}):
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Bản ghi nhãn tham chiếu mẫu trích từ \texttt{reachability/reference\_labels.json}}]
+{
+  "line": 5,
+  "predicate": "2 * avg == a + b",
+  "visits": 625,
+  "evaluation_errors": 0,
+  "witness": {
+    "inputs": [0, -11],
+    "line": 5,
+    "state": {"_initial_a": 0, "_initial_b": -11, "a": 0, "b": -11, "avg": -6}
+  },
+  "label": "FALSE",
+  "reason": "COUNTEREXAMPLE",
+  "incomplete_inputs": 0
+}
+\end{lstlisting}
+
+\section{Hướng dẫn chấm lại ngoại tuyến và tái lập}
+
+Sau khi cài đặt gói (\texttt{python -m pip install -e '.[dev]'}), lệnh sau chấm lại toàn bộ 7 phương pháp trên 644 câu từ các tệp dự đoán đã lưu mà không cần gọi API:
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Lệnh chấm lại ngoại tuyến bảng kết quả Chương 6}]
 bench=benchmarks/behavior_250
 exp="$bench/reachability"
 mkdir -p results
@@ -116,7 +135,7 @@ python tools/score_cot_behavior.py \
   --satlm "$exp/satlm_250/predictions.json"
 \end{lstlisting}
 
-Các bước chạy mới và phụ thuộc đầu vào của từng adapter được ghi chi tiết tại:
+Chi tiết các lệnh chạy mới (gồm cấu hình biến môi trường API và tham số cho từng adapter ETF, ReFEree, G-Eval và SatLM) được ghi tại:
 \begin{itemize}
     \item \path{benchmarks/behavior_250/reachability/README.md}
     \item \path{benchmarks/behavior_250/reachability/satlm_250/README.md}
@@ -125,14 +144,51 @@ Các bước chạy mới và phụ thuộc đầu vào của từng adapter đ�
 \chapter{Mẫu Nhắc lệnh}
 \label{app:prompt_templates}
 
-\section{Sinh câu mô tả và biểu thức ứng viên}
-Prompt yêu cầu ba câu tiếng Anh về trạng thái biến, mỗi câu kèm một biểu thức Boolean Python. Mỗi câu chỉ rõ dòng và theo khung \texttt{Before every execution of line L, ...}. Biểu thức được diễn giải trên trạng thái trước khi câu lệnh tại dòng đó thực thi.
+Phụ lục này trình bày các mẫu nhắc lệnh (rút gọn nguyên văn từ \path{tools/run_cot_pilot.py} và \path{tools/cot_reachability.py}) dùng trong Tầng 1 và trong các đối chứng ở Chương \ref{ch:evaluation}.
 
-\section{Đối chiếu và dịch lại}
-Prompt dịch ngược yêu cầu giữ biến, phép phủ định và điều kiện của biểu thức mà không nhìn mã nguồn. Prompt đối chiếu kiểm tra hai chiều kéo theo giữa phần thuộc tính của câu nguồn và câu dịch ngược trên trạng thái số nguyên tùy ý. Lượt dịch thay thế nhận riêng thuộc tính của câu nguồn, sau đó đi qua cùng bước kiểm tra.
+\section{Sinh câu CoT có cấu trúc và biểu thức ứng viên}
+
+Mô hình nhận mã nguồn đánh số dòng và sinh đồng thời ba cặp gồm câu tiếng Anh theo mẫu \texttt{Before every execution of line L, ...} và biểu thức Boolean Python tương ứng trên trạng thái trước dòng $L$. Khi biểu thức ứng viên vi phạm cú pháp hoặc tập toán tử hỗ trợ, hệ thống gọi một lượt sửa cú pháp (\texttt{repair}) với yêu cầu giữ nguyên nghĩa câu nguồn ngay cả khi câu sai trên chương trình.
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Quy tắc biểu thức dùng khi sinh, sửa cú pháp và dịch độc lập}]
+Use plain Python Boolean expressions over integer variables and constants,
+with comparisons, and/or/not, arithmetic, abs/min/max; no implies token,
+no comprehensions, no method calls. Keep the exact meaning of the source
+sentence even if it is factually false in the program.
+\end{lstlisting}
+
+\section{Dịch ngược và đối chiếu nghĩa hai chiều}
+
+Biểu thức ứng viên được đưa cho LLM dịch ngược sang tiếng Anh mà không cung cấp mã nguồn. Sau đó, cặp \texttt{(source, reverse)} được kiểm tra tính tương đương ngữ nghĩa trên trạng thái số nguyên tùy ý bằng mẫu nhắc lệnh sau (\texttt{ALIGNMENT\_PROMPT}):
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Mẫu nhắc lệnh đối chiếu nghĩa hai chiều trong \texttt{tools/run\_cot\_pilot.py}}]
+Check whether the candidate preserves the full meaning of the source.
+The source may be factually false. Do not infer facts from the program
+or assume its guards always hold.
+For each pair check:
+  - source_implies_reverse and reverse_implies_source
+  - same_polarity (including words like never, impossible, always false)
+  - same_scope (referents, guard conditions, timing, substantive clauses)
+Look for a state or execution that distinguishes the meanings.
+Return those four fields as Booleans (or null if uncertain) and a short reason.
+\end{lstlisting}
+
+Nếu ứng viên ban đầu không vượt qua bước kiểm tra trên, hệ thống yêu cầu dịch lại độc lập chỉ từ phần thuộc tính của câu nguồn (không cho xem biểu thức cũ hay mã nguồn) rồi áp dụng lại đúng quy trình dịch ngược và đối chiếu hai chiều.
 
 \section{Quy ước khả đạt cho các phương pháp đối chứng}
-Để bảo đảm công bằng giữa Proposed và sáu đối chứng trong Chương \ref{ch:evaluation}, prompt của các đối chứng đều nêu rõ quy ước: một câu mô tả trạng thái trước dòng $L$ chỉ nhận \texttt{TRUE} khi dòng $L$ khả đạt trên miền đầu vào $[-12,12]$ và thuộc tính đúng tại mọi lần ghé; câu nhận \texttt{FALSE} khi tồn tại lần ghé vi phạm hoặc dòng $L$ không thể đạt tới; và nhận \texttt{UNKNOWN} khi không đủ căn cứ kết luận.
+
+Để bảo đảm phép so sánh công bằng trên tập 644 câu, sáu đối chứng trong Chương \ref{ch:evaluation} sử dụng chung quy ước khả đạt (\texttt{REACHABILITY\_RULE}):
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Quy ước khả đạt dùng chung cho các đối chứng (\texttt{tools/cot\_reachability.py})}]
+Assume integer inputs in [-12,12]. Each statement refers to the state
+immediately before every visit to the specified line, including the final
+evaluation of a while guard. Treat asserts as executable code.
+A correct description must refer to a line reached by at least one allowed
+input and must hold on every visit. It is incorrect if no allowed input
+reaches the line or if a reachable visit contradicts the description.
+If you cannot establish any of those outcomes, abstain.
+Missing a line in sampled traces does not establish that it is unreachable.
+\end{lstlisting}
 
 \chapter{Các Ví dụ Minh họa}
 \label{app:case_studies}
