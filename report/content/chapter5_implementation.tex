@@ -56,22 +56,31 @@ Hình \ref{fig:repo_tree} trình bày cây thư mục tổ chức mã nguồn c�
 \label{sec:core_modules_implementation}
 
 \subsection{Lớp Kết quả và Trạng thái Chuẩn tắc (\texttt{shared/schemas.py})}
-Kiểu \texttt{StatusEnum} định nghĩa sáu trạng thái: \texttt{VERIFIED}, \texttt{COUNTEREXAMPLE}, \texttt{UNREACHABLE}, \texttt{UNSUPPORTED}, \texttt{TRANSLATION\_ERROR} và \texttt{UNKNOWN\_TIMEOUT}. Mỗi \texttt{ClaimResult} lưu nội dung khẳng định, trạng thái, thông tin neo và phản ví dụ nếu có. \texttt{ProgramResult} lưu danh sách \texttt{claim\_results}, số lượng claim theo trạng thái và thời gian chạy.
+Kiểu \texttt{StatusEnum} định nghĩa sáu trạng thái nội bộ: \texttt{VERIFIED}, \texttt{COUNTEREXAMPLE}, \texttt{UNREACHABLE}, \texttt{UNSUPPORTED}, \texttt{TRANSLATION\_ERROR} và \texttt{UNKNOWN\_TIMEOUT}. Toàn bộ dữ liệu trao đổi giữa các tầng được chuẩn hóa bằng Pydantic model:
+\begin{itemize}
+    \item \texttt{AnchorInfo}: lưu danh sách \texttt{node\_ids}, số dòng nguồn \texttt{source\_lines} và cờ \texttt{has\_grounding} xác nhận biểu thức đã neo thành công vào AST.
+    \item \texttt{CounterexampleInfo}: lưu từ điển giá trị đầu vào \texttt{inputs} giải mã từ mô hình Z3, trạng thái biến tại dòng vi phạm \texttt{state\_at\_crash} và kết quả chạy lại \texttt{replay\_verdict} (\texttt{True}/\texttt{False}/\texttt{None}).
+    \item \texttt{ClaimResult}: tổng hợp định danh \texttt{claim\_id}, biểu thức nguồn, trạng thái \texttt{StatusEnum}, thông tin neo, phản ví dụ (nếu có) và thông điệp chẩn đoán.
+    \item \texttt{ProgramResult}: gom danh sách \texttt{claim\_results}, bộ đếm theo từng trạng thái và thời gian thực thi của chương trình.
+\end{itemize}
 
 \subsection{Bộ điều phối pipeline (\texttt{core/pipeline.py})}
-Hàm \texttt{run\_pipeline} nhận mã nguồn và trả về \texttt{ProgramResult}. Pipeline trích xuất claim từ \texttt{assert}, có thể bổ sung claim do LLM đề xuất, rồi xử lý từng claim tại vị trí neo. Bước tổng hợp đếm số claim theo từng trạng thái trong mỗi chương trình.
+Hàm \texttt{run\_pipeline} là điểm vào duy nhất của Tầng 2: nhận mã nguồn Python, tiền điều kiện miền đầu vào (\texttt{precondition}) và danh sách biểu thức ứng viên từ Tầng 1 (\texttt{suggested\_claims}), sau đó điều phối tuần tự: (i) phân tích AST bằng \texttt{ast.parse} và cấp phát \texttt{NodeId} qua \texttt{shared/anchors.py}; (ii) neo và kiểm tra phạm vi biến tại Cổng neo AST (\texttt{core/binding.py}); (iii) thực thi ký hiệu và sinh nghĩa vụ hai truy vấn Z3 cho từng đường đi khả đạt; (iv) kích hoạt chứng minh bất biến vòng lặp hoặc Z3/Spacer khi độ bao phủ chưa đầy đủ; và (v) chạy lại phản ví dụ ứng viên trên tiến trình con CPython trước khi trả về \texttt{ProgramResult}.
 
 \subsection{Trình thực thi ký hiệu (\texttt{core/executor.py})}
-Lớp \texttt{TrustedSymbolicExecutor} dựng quan hệ chuyển trạng thái từ AST. Với mỗi đường tới vị trí neo, quan hệ gồm điều kiện đường đi và các phương trình ràng buộc trạng thái ký hiệu ngay trước câu lệnh đích.
+Lớp \texttt{TrustedSymbolicExecutor} dựng quan hệ chuyển trạng thái trực tiếp từ AST theo dạng SSA. Với mỗi câu lệnh gán, gán kết hợp hoặc rẽ nhánh \texttt{if/elif/else}, bộ thực thi cập nhật ánh xạ biến sang biểu thức Z3 và tích lũy điều kiện đường đi (\texttt{Path Condition}). Đối với vòng lặp \texttt{while} và \texttt{for range}, bộ thực thi áp dụng duỗi vòng có chặn kèm cờ theo dõi độ bao phủ (\texttt{incomplete\_coverage}). Khi gặp cấu trúc ngoài phạm vi mô hình hóa trên một đường đi, bộ thực thi không làm sụp đổ chương trình mà đánh dấu thiếu bao phủ để ngăn kết luận \texttt{VERIFIED} thiếu căn cứ.
 
-\subsection{Cổng neo AST (\texttt{core/binding.py})}
-Hàm \texttt{bind\_llm\_claims} phân tích biểu thức Python, tìm câu lệnh AST theo số dòng và đối chiếu các tên biến tại vị trí neo. Các lỗi cú pháp được ghi là \texttt{TRANSLATION\_ERROR}. Các vị trí mơ hồ, biểu thức ngoài tập con hoặc tên biến không hợp lệ được ghi là \texttt{UNSUPPORTED}.
+\subsection{Cổng neo AST và kiểm tra biểu thức (\texttt{core/binding.py}, \texttt{shared/expressions.py})}
+Hàm \texttt{bind\_llm\_claims} ánh xạ số dòng trong đề xuất sang nút câu lệnh AST tương ứng. Biểu thức trước hết qua \texttt{validate\_expression} trong \texttt{shared/expressions.py} để kiểm tra cú pháp và tập toán tử cho phép (số học tuyến tính, chia sàn/lấy dư với hằng khác $0$, phép so sánh, logic Boolean và \texttt{ALLOWED\_BUILTINS}). Tiếp đó, bộ phân tích phạm vi từ vựng tính tập biến chắc chắn đã khởi tạo ngay trước nút đích (lấy phép giao \texttt{then\_names \& else\_names} sau rẽ nhánh \texttt{if/else}, không tính biến chỉ gán trong thân vòng lặp). Lỗi cú pháp nhận \texttt{TRANSLATION\_ERROR}; vị trí mơ hồ, biểu thức ngoài tập cho phép hoặc biến chưa khởi tạo nhận \texttt{UNSUPPORTED}.
 
 \subsection{Bộ sinh nghĩa vụ hai truy vấn (\texttt{core/obligations.py})}
-Hàm \texttt{build\_obligations} tạo hai bộ giải Z3 với cùng các ràng buộc đường đi và tiền điều kiện. Bộ giải thứ hai thêm phủ định của claim tại trạng thái đích. Pipeline gọi \texttt{run\_validity} khi \texttt{run\_reachability} trả về \texttt{SAT} trên đường đang xét.
+Hàm \texttt{build\_obligations} khởi tạo hai bộ giải Z3 độc lập trên cùng tập ràng buộc đường đi và tiền điều kiện $A_\pi$. Truy vấn 1 (\texttt{run\_reachability}) kiểm tra tính khả thỏa của $R_\pi \land A_\pi$; chỉ khi kết quả là \texttt{SAT}, pipeline mới chạy Truy vấn 2 (\texttt{run\_validity}) trên $R_\pi \land A_\pi \land \neg C(s)$. Cách tách này vừa cắt giảm chi phí giải trên nhánh chết vừa loại bỏ hoàn toàn hiện tượng chân lý rỗng.
 
-\subsection{Replay CPython và ghi nhận trạng thái (\texttt{shared/replay.py})}
-Hàm \texttt{replay\_counterexample} khởi chạy một tiến trình con CPython bằng \texttt{subprocess.run}. Trong chế độ replay tại vị trí neo, hàm theo dõi dòng bằng \texttt{sys.settrace} và kiểm tra biểu thức claim trong trạng thái thực thi. Tùy chọn \texttt{capture\_state} lưu các giá trị số quan sát được tại điểm vi phạm để phục vụ vòng phản hồi.
+\subsection{Chứng minh vòng lặp và Z3/Spacer (\texttt{core/invariants.py}, \texttt{shared/prover.py})}
+Khi duỗi vòng có chặn không đủ bao phủ toàn bộ số lần lặp, hệ thống sử dụng hai cơ chế bổ trợ: (i) \texttt{core/invariants.py} sinh các mẫu bất biến quan hệ và kiểm chứng điều kiện khởi tạo cùng bước quy nạp một bước bằng Z3 để dựng bản tóm lược sau vòng lặp; và (ii) \texttt{shared/prover.py} mã hóa các câu lệnh đích nằm ở đầu hoặc trong thân vòng lặp thành hệ ràng buộc Horn (CHC) và giải bằng động cơ \texttt{Spacer} của Z3. Nhờ đó, nhiều câu CoT về trạng thái bên trong vòng lặp (bao gồm cả lần kiểm tra cuối của điều kiện \texttt{while}) được chứng minh đầy đủ trên toàn miền $[-12,12]$.
+
+\subsection{Replay CPython và thăm dò thực thi cụ thể (\texttt{shared/replay.py}, \texttt{shared/concrete\_probes.py})}
+Hàm \texttt{replay\_counterexample} khởi chạy chương trình trong tiến trình con CPython bằng \texttt{subprocess.run} với đầu vào trích từ mô hình Z3, theo dõi dòng bằng \texttt{sys.settrace} và đánh giá trực tiếp biểu thức tại vị trí neo. Song song đó, mô-đun \texttt{shared/concrete\_probes.py} cung cấp cơ chế thăm dò thực thi có chặn trên lưới giá trị biên (như $0, -1, 1, -12, 12$) để kiểm tra chéo các trường hợp Z3 quá thời gian hoặc phản ví dụ chưa xác nhận được, giúp phát hiện thêm vi phạm thực tế có bằng chứng chạy cụ thể.
 
 
 \section{Hiện thực benchmark và đối chứng}
@@ -86,9 +95,15 @@ Hàm \texttt{replay\_counterexample} khởi chạy một tiến trình con CPyth
 \section{Xử lý lỗi và giới hạn tài nguyên}
 \label{sec:safety_fault_tolerance}
 
-Benchmark runner bắt ngoại lệ tại bước xử lý từng chương trình và tạo kết quả dự phòng kèm thông tin chẩn đoán. Mỗi truy vấn khả đạt hoặc hợp lệ của pipeline chính có giới hạn 5.000 ms trong Z3. Tiến trình con dùng cho replay mặc định có giới hạn 2.000 ms.
+Benchmark runner bắt ngoại lệ tại bước xử lý từng chương trình và tạo kết quả dự phòng kèm thông tin chẩn đoán. Mỗi truy vấn khả đạt hoặc hợp lệ của pipeline chính có giới hạn 5.000 ms trong Z3. Tiến trình con dùng cho replay mặc định có giới hạn 2.000 ms. Để tránh bùng nổ đường đi khi chương trình có nhiều nhánh điều kiện lồng nhau, bộ liệt kê đường đi trong \path{core/executor.py} áp đặt ngưỡng mặc định \texttt{max\_paths = 256} và \texttt{max\_depth = 40}; khi vượt ngưỡng, hệ thống đánh dấu độ bao phủ chưa đầy đủ và hạ phán quyết xuống \texttt{UNKNOWN\_TIMEOUT} thay vì kết luận \texttt{VERIFIED}.
 
 \section{Kiểm thử hệ thống}
 \label{sec:testing_quality_assurance}
 
-Bộ kiểm thử Pytest kiểm tra neo AST, thực thi ký hiệu, đối chiếu nghĩa và hồi quy cho các đích trong vòng lặp. Có ca kiểm thử sai cực tính của điều kiện và ca kiểm tra phản ví dụ trên lần ghé thứ 102.
+Hệ thống duy trì bộ kiểm thử tự động gồm \textbf{136 bài kiểm thử Pytest} chia thành sáu nhóm chuyên biệt:
+\begin{itemize}
+    \item \textbf{Kiểm thử đối chiếu nghĩa Tầng 1 (\texttt{test\_cot\_pilot\_alignment.py}):} Kiểm tra bộ lọc định dạng câu, sửa cú pháp, đối chiếu kéo theo hai chiều, phát hiện sai cực tính phủ định và kiểm tra tương đương phủ định guard bằng Z3.
+    \item \textbf{Kiểm thử bất biến và vòng lặp (\texttt{test\_cot\_invariants.py}):} Xác minh các đích ở đầu và thân vòng lặp, lần kiểm tra cuối của điều kiện \texttt{while} và phản ví dụ xuất hiện sau nhiều lần lặp (chẳng hạn lần ghé thứ 102).
+    \item \textbf{Kiểm thử hồi quy pipeline (\texttt{test\_regressions.py}, \texttt{test\_extensions.py}):} Kiểm tra Cổng neo AST, phép giao phạm vi biến sau \texttt{if/else}, Giao thức Hai truy vấn Z3, replay CPython và xử lý an toàn khi gặp cấu trúc ngoài phạm vi mô hình hóa.
+    \item \textbf{Kiểm thử giao diện mô hình, chỉ số và hợp đồng (\texttt{test\_llm\_client\_and\_metrics.py}, \texttt{test\_baselines.py}):} Kiểm tra lớp \texttt{LLMClient}, tính toàn vẹn tính toán chỉ số và tính độc lập kiến trúc giữa các mô-đun đối chứng với gói \texttt{core/}.
+\end{itemize}
