@@ -95,6 +95,54 @@ def test_openai_compatible_client_parses_chat_completion(monkeypatch):
     assert "reasoning_effort" not in captured["body"]
 
 
+def test_openai_compatible_stream_retries_incomplete_response(monkeypatch):
+    bodies = []
+    partial = b'data: {"choices":[{"delta":{"content":"broken"}}]}\n'
+    complete = (
+        b'data: {"choices":[{"delta":{"reasoning_content":"private"}}]}\n'
+        b'data: {"choices":[{"delta":{"content":"{"}}]}\n'
+        b'data: {"choices":[{"delta":{"content":"}"},"finish_reason":"stop"}]}\n'
+        b'data: {"choices":[],"usage":{"prompt_tokens":4,"completion_tokens":8}}\n'
+        b'data: [DONE]\n'
+    )
+    responses = iter((io.BytesIO(partial), io.BytesIO(complete)))
+
+    def urlopen(req, timeout):
+        bodies.append(json.loads(req.data))
+        return next(responses)
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    reply = OpenAICompatibleClient(stream=True, max_retries=1).complete("ping")
+    assert reply.text == "{}"
+    assert (reply.tokens_in, reply.tokens_out) == (4, 8)
+    assert len(bodies) == 2
+    assert bodies[0]["stream"] is True
+    assert bodies[0]["stream_options"] == {"include_usage": True}
+
+
+def test_rate_limited_clients_can_share_one_endpoint_pace(monkeypatch):
+    now = 0.0
+    times = []
+
+    def sleep(seconds):
+        nonlocal now
+        now += seconds
+
+    def urlopen(req, timeout):
+        times.append(now)
+        return _FakeHTTPResponse({"choices": [{"message": {"content": "{}"}}]})
+
+    monkeypatch.setattr("time.monotonic", lambda: now)
+    monkeypatch.setattr("time.sleep", sleep)
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    first = RateLimitedClient(OpenAICompatibleClient(), rpm=12)
+    second = RateLimitedClient(OpenAICompatibleClient(), rpm=12, share_with=first)
+    first.complete("first")
+    second.complete("second")
+    assert times == [0.0, 5.0]
+
+
 def test_rate_limited_client_delegates():
     stub = StubClient('{"verdict": "VERIFIED"}')
     wrapped = RateLimitedClient(stub, rpm=6000.0)

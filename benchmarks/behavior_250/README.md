@@ -60,6 +60,10 @@ cặp câu ở lượt đầu và lượt dịch lại. Cần ít nhất hai mod
 bốn tiêu chí để duyệt bản dịch. Phản hồi lỗi hoặc chưa chắc không tính
 là phiếu đồng ý. Kết quả lưu từng phiếu theo model.
 
+Qwen3.8-27B, DeepSeek-V4-Flash và Gemma-4-31B-IT dùng streaming với trần
+4.096 token. Qwen và DeepSeek dùng `reasoning_effort=low`. Khi một lô
+trả JSON thiếu hoặc sai cấu trúc, runner thử lại từng cặp.
+
 Ba model dùng endpoint TokenLab mặc định. Để dùng endpoint tương thích
 OpenAI riêng cho model thứ `N` (1–3), đặt `COT_JUDGE_N_BASE_URL` và
 `COT_JUDGE_N_API_KEY` trong môi trường hoặc `.env`.
@@ -67,6 +71,7 @@ OpenAI riêng cho model thứ `N` (1–3), đặt `COT_JUDGE_N_BASE_URL` và
 ```bash
 python tools/run_cot_pilot.py \
   --joint-cot --loop-target-invariants \
-  --judge-model "$JUDGE_1" --judge-model "$JUDGE_2" --judge-model "$JUDGE_3" \
+  --judge-model Qwen3.8-27B --judge-model DeepSeek-V4-Flash \
+  --judge-model Gemma-4-31B-IT --rpm 8 \
   --out-dir results/behavior_250_majority
 ```

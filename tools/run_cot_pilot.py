@@ -30,6 +30,11 @@ PROGRAMS = (
 )
 DEFAULT_OUTPUT = ROOT / "results" / "behavior_250"
 MODEL = "MiniCPM-V-4.7-35B-A3B"
+JUDGE_STREAM_PROFILES = {
+    "qwen3.8-27b": {"reasoning_effort": "low"},
+    "deepseek-v4-flash": {"reasoning_effort": "low"},
+    "gemma-4-31b-it": {},
+}
 JOINT_GENERATION_STAGE = "joint_values_v3"
 PREFIX = re.compile(r"Before every execution of line (\d+), (.+)", re.DOTALL)
 EXPLICIT_PRE_STATE = re.compile(
@@ -119,6 +124,38 @@ def ask(client, prompt, key, ids, attempts=2, *, validate=None):
     return {"data": {}, "raw": reply.text, "error": "Invalid JSON response schema"}
 
 
+def ask_alignment(client, prompt, pairs, *, split_invalid=False):
+    def valid(judgment):
+        return isinstance(judgment, dict) and all(
+            field in judgment
+            and (judgment[field] is None or type(judgment[field]) is bool)
+            for field in ALIGNMENT_CHECKS
+        )
+
+    def request(selected, attempts):
+        return ask(
+            client, prompt + json.dumps(selected), "checks", selected,
+            attempts=attempts, validate=valid,
+        )
+
+    result = request(pairs, 1 if split_invalid and len(pairs) > 1 else 2)
+    if result["data"] or not split_invalid or len(pairs) <= 1:
+        return result
+
+    split = {}
+    data = {}
+    for key, pair in pairs.items():
+        try:
+            split[key] = request({key: pair}, 1)
+        except RuntimeError as exc:
+            split[key] = {"data": {}, "error": str(exc)}
+        data.update(split[key]["data"])
+    result.update(data=data, split=split)
+    if len(data) == len(pairs):
+        result.pop("error")
+    return result
+
+
 def parse(expression):
     if not isinstance(expression, str):
         return None, "Expected an expression string"
@@ -194,6 +231,24 @@ def validate_judge_models(models):
     return tuple(model.strip() for model in models)
 
 
+def streaming_judge_profile(model):
+    preset = JUDGE_STREAM_PROFILES.get(model.casefold().rsplit("/", 1)[-1])
+    if preset is None:
+        return None
+    return {"max_tokens": 4096, "stream": True, "timeout": 45, "stream_timeout": 210, **preset}
+
+
+def make_model_client(model, base_url, api_key, *, rpm, profile=None, share_with=None):
+    options = profile if profile is not None else {"max_tokens": 1800, "timeout": 65}
+    return RateLimitedClient(
+        OpenAICompatibleClient(
+            base_url=base_url, api_key=api_key, model=model, max_retries=2, **options
+        ),
+        rpm=rpm,
+        share_with=share_with,
+    )
+
+
 def alignment_vote(judgments, fields):
     votes = {}
     for model, judgment in judgments.items():
@@ -229,8 +284,10 @@ def gather(
     fixed_anchors=False,
     judge_clients=None,
     judge_endpoints=(),
+    judge_profiles=None,
 ):
     judges = {} if judge_clients is None else judge_clients
+    profiles = {} if judge_profiles is None else judge_profiles
     if judges:
         validate_judge_models(judges)
         if legacy_alignment:
@@ -242,6 +299,8 @@ def gather(
         "endpoints": list(judge_endpoints),
         "fixed_anchors": fixed_anchors,
     }
+    if profiles:
+        judge_config["profiles"] = profiles
     if stages and stages.get("semantic_judges") != (judge_config if judges else None):
         raise ValueError("Use a new output directory when changing the semantic judges")
     if judges:
@@ -279,19 +338,20 @@ def gather(
     strict_alignment = bool(natural_cot or joint_cot or judges) and not legacy_alignment
     alignment_fields = ALIGNMENT_CHECKS if strict_alignment else IMPLICATIONS
 
-    def stage(name, prompt, key, ids, attempts=2, *, validate=None, judge=None):
+    def stage(name, prompt, key, ids, attempts=2, *, validate=None, judge=None, split_invalid=False):
         if not ids:
             return {}
         if fixed_anchors and name not in generation_stages:
             name = f"fixed_{name}"
         cached = stages.get(name, {})
-        request = hashlib.sha256(prompt.encode()).hexdigest() if judges else None
+        request_text = prompt + json.dumps(ids) if judge is not None else prompt
+        request = hashlib.sha256(request_text.encode()).hexdigest() if judges else None
         if not cached or "error" in cached or cached.get("request") != request:
             if judge is None:
                 result = ask(client, prompt, key, ids, attempts, validate=validate)
             else:
                 try:
-                    result = ask(judge, prompt, key, ids, attempts, validate=validate)
+                    result = ask_alignment(judge, prompt, ids, split_invalid=split_invalid)
                 except RuntimeError as exc:
                     result = {"data": {}, "error": str(exc)}
                 result["judge_stage"] = True
@@ -304,20 +364,13 @@ def gather(
         return {key: data[key] for key in ids if key in data}
 
     def check_alignment(name, prompt, pairs):
-        prompt += json.dumps(pairs)
         if not judges:
-            return stage(name, prompt, "checks", pairs)
-
-        def valid(judgment):
-            return isinstance(judgment, dict) and all(
-                field in judgment
-                and (judgment[field] is None or type(judgment[field]) is bool)
-                for field in ALIGNMENT_CHECKS
-            )
+            return stage(name, prompt + json.dumps(pairs), "checks", pairs)
 
         per_model = {
             model: stage(
-                f"{name}_judge_{index}", prompt, "checks", pairs, validate=valid, judge=judge
+                f"{name}_judge_{index}", prompt, "checks", pairs, judge=judge,
+                split_invalid=model in profiles,
             )
             for index, (model, judge) in enumerate(judges.items(), 1)
         }
@@ -803,7 +856,7 @@ def main():
         "--program-ids", type=Path, help="JSON list of dataset program IDs."
     )
     parser.add_argument(
-        "--rpm", type=float, default=10, help="Model request limit per minute."
+        "--rpm", type=float, default=10, help="Request limit per minute per endpoint."
     )
     prompt_options = parser.add_mutually_exclusive_group()
     prompt_options.add_argument(
@@ -873,35 +926,32 @@ def main():
     results_path = args.out_dir / "results_fixed.json"
     load_dotenv()
 
-    def model_client(model, base_url, api_key):
-        return RateLimitedClient(
-            OpenAICompatibleClient(
-                base_url=base_url,
-                api_key=api_key,
-                model=model,
-                max_tokens=1800,
-                timeout=65,
-                max_retries=2,
-            ),
-            rpm=args.rpm,
-        )
-
     tokenlab_url = os.environ["TOKENLAB_BASE_URL"]
     tokenlab_key = os.environ["TOKENLAB_API_KEY"]
-    client = model_client(MODEL, tokenlab_url, tokenlab_key)
+    client = make_model_client(MODEL, tokenlab_url, tokenlab_key, rpm=args.rpm)
+    limits = {tokenlab_url.rstrip("/"): client}
     judge_clients = {}
     judge_endpoints = []
+    judge_profiles = {}
     for index, model in enumerate(judge_models, 1):
         override = os.environ.get(f"COT_JUDGE_{index}_BASE_URL")
         base_url = override or tokenlab_url
         key = os.environ.get(f"COT_JUDGE_{index}_API_KEY", None if override else tokenlab_key)
-        judge_clients[model] = model_client(model, base_url, key)
-        judge_endpoints.append(hashlib.sha256(base_url.rstrip("/").encode()).hexdigest())
+        endpoint = base_url.rstrip("/")
+        profile = streaming_judge_profile(model)
+        if profile is not None:
+            judge_profiles[model] = profile
+        judge_clients[model] = make_model_client(
+            model, base_url, key, rpm=args.rpm, profile=profile, share_with=limits.get(endpoint)
+        )
+        limits.setdefault(endpoint, judge_clients[model])
+        judge_endpoints.append(hashlib.sha256(endpoint.encode()).hexdigest())
     if results_path.exists():
         previous = json.loads(results_path.read_text())
         if (
             previous.get("semantic_judges", []) != list(judge_models)
             or previous.get("semantic_judge_endpoints", []) != judge_endpoints
+            or previous.get("semantic_judge_profiles", {}) != judge_profiles
         ):
             parser.error("Use a new output directory when changing the semantic judges")
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -921,6 +971,7 @@ def main():
                 fixed_anchors=args.fixed_anchors,
                 judge_clients=judge_clients,
                 judge_endpoints=judge_endpoints,
+                judge_profiles=judge_profiles,
             ): p
             for p in programs
         }
@@ -960,6 +1011,7 @@ def main():
                     else "legacy",
                     "semantic_judges": list(judge_models),
                     "semantic_judge_endpoints": judge_endpoints,
+                    "semantic_judge_profiles": judge_profiles,
                     "programs": results,
                     "errors": errors,
                 },

@@ -20,6 +20,7 @@ a client. That is what makes the contract test able to run offline.
 from __future__ import annotations
 
 import contextlib
+import http.client
 import json
 import re
 import threading
@@ -238,6 +239,8 @@ class OpenAICompatibleClient:
         max_tokens: int | None = 1024,
         reasoning_effort: str | None = None,
         response_format: dict[str, str] | None = None,
+        stream: bool = False,
+        stream_timeout: float | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -249,6 +252,8 @@ class OpenAICompatibleClient:
         self.max_tokens = max_tokens
         self.reasoning_effort = reasoning_effort
         self.response_format = response_format
+        self.stream = stream
+        self.stream_timeout = stream_timeout
         self._wait_for_attempt: Callable[[], None] | None = None
 
     def complete(
@@ -277,6 +282,9 @@ class OpenAICompatibleClient:
             payload["reasoning_effort"] = self.reasoning_effort
         if self.response_format is not None:
             payload["response_format"] = self.response_format
+        if self.stream:
+            payload["stream"] = True
+            payload["stream_options"] = {"include_usage": True}
 
         url = f"{self.base_url}/chat/completions"
         body = json.dumps(payload).encode("utf-8")
@@ -290,7 +298,10 @@ class OpenAICompatibleClient:
                 self._wait_for_attempt()
             req = urllib.request.Request(url, data=body, headers=headers, method="POST")
             try:
+                started = time.monotonic()
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    if self.stream:
+                        return self._parse_stream(resp, started)
                     raw = resp.read().decode("utf-8")
                 data = json.loads(raw)
                 return self._parse_response(data)
@@ -305,7 +316,7 @@ class OpenAICompatibleClient:
                     ) from exc
                 delay = self._retry_delay(exc, attempt)
                 time.sleep(delay)
-            except (urllib.error.URLError, TimeoutError) as exc:
+            except (OSError, http.client.HTTPException) as exc:
                 last_exc = exc
                 if attempt >= self.max_retries:
                     raise RuntimeError(
@@ -314,6 +325,41 @@ class OpenAICompatibleClient:
                 time.sleep(self.retry_base_delay * (2**attempt))
 
         raise RuntimeError(f"OpenAI-compatible request failed: {last_exc}")
+
+    def _parse_stream(self, response, started: float) -> LLMReply:
+        content: list[str] = []
+        usage: dict[str, Any] = {}
+        model = self.model
+        finished = False
+        for line in response:
+            if self.stream_timeout is not None and time.monotonic() - started > self.stream_timeout:
+                raise TimeoutError("Completion stream exceeded time limit")
+            if not line.startswith(b"data:"):
+                continue
+            event = line[5:].strip()
+            if event == b"[DONE]":
+                break
+            try:
+                data = json.loads(event)
+            except ValueError as exc:
+                raise OSError("Invalid completion stream event") from exc
+            if data.get("error"):
+                raise OSError("Provider reported a completion stream error")
+            if isinstance(data.get("usage"), dict):
+                usage = data["usage"]
+            model = data.get("model") or model
+            for choice in data.get("choices", []):
+                if choice.get("index", 0) != 0:
+                    continue
+                finished = finished or choice.get("finish_reason") is not None
+                text = (choice.get("delta") or {}).get("content")
+                if isinstance(text, str):
+                    content.append(text)
+        if not finished:
+            raise OSError("Completion stream ended before its final choice")
+        return self._parse_response(
+            {"choices": [{"message": {"content": "".join(content)}}], "usage": usage, "model": model}
+        )
 
     def _retry_delay(self, exc: urllib.error.HTTPError, attempt: int) -> float:
         backoff = self.retry_base_delay * (2**attempt)
@@ -355,15 +401,18 @@ class OpenAICompatibleClient:
 class RateLimitedClient:
     """Thread-safe wrapper that paces calls to an :class:`LLMClient`."""
 
-    def __init__(self, inner: LLMClient, *, rpm: float) -> None:
+    def __init__(
+        self, inner: LLMClient, *, rpm: float, share_with: RateLimitedClient | None = None
+    ) -> None:
         if rpm <= 0:
             raise ValueError("rpm must be positive")
         self._inner = inner
         self._min_interval = 60.0 / rpm
         self._lock = threading.Lock()
         self._next_allowed = 0.0
+        self._pace = self._wait if share_with is None else share_with._pace
         if isinstance(inner, OpenAICompatibleClient):
-            inner._wait_for_attempt = self._wait
+            inner._wait_for_attempt = self._pace
 
     def complete(
         self,
@@ -374,7 +423,7 @@ class RateLimitedClient:
     ) -> LLMReply:
         """Wait if needed to honour ``rpm``, then delegate to the wrapped client."""
         if not isinstance(self._inner, OpenAICompatibleClient):
-            self._wait()
+            self._pace()
         return self._inner.complete(prompt, system=system, temperature=temperature)
 
     def _wait(self) -> None:

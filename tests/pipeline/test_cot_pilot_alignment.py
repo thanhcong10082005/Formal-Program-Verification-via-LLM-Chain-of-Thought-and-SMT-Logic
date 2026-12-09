@@ -128,6 +128,29 @@ def test_majority_requires_two_whole_claim_approvals():
     )["accepted"]
 
 
+def test_invalid_judge_batch_retries_each_pair_and_preserves_valid_votes():
+    pairs = {"1": {"source": "x is positive", "reverse": "x > 0"},
+             "2": {"source": "x is nonnegative", "reverse": "x > 0"}}
+    judgment = dict.fromkeys(pilot.ALIGNMENT_CHECKS, True)
+    responses = iter((
+        SimpleNamespace(text='{"checks":'),
+        SimpleNamespace(text=json.dumps({"checks": {"1": judgment}})),
+        RuntimeError("stream unavailable"),
+    ))
+
+    def complete(prompt, *, temperature):
+        reply = next(responses)
+        if isinstance(reply, RuntimeError):
+            raise reply
+        return reply
+
+    client = SimpleNamespace(complete=complete)
+    result = pilot.ask_alignment(client, pilot.ALIGNMENT_PROMPT, pairs, split_invalid=True)
+    assert result["data"] == {"1": judgment}
+    assert result["split"]["2"]["error"] == "stream unavailable"
+    assert "error" in result
+
+
 @pytest.mark.parametrize("models", [
     ["model-a", "model-b"],
     ["model-a", "org/MODEL-A", "model-c"],
