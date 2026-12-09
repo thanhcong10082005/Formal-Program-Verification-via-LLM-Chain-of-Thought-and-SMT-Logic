@@ -51,3 +51,22 @@ python tools/run_cot_pilot.py \
 [ETF](../../tools/run_etf_cot_baseline.py) nhận `results_fixed.json` từ lượt chạy.
 [ReFEree và G-Eval](../../tools/run_cot_referee.py) nhận tệp câu đã cố định.
 Dùng `--help` để xem tham số và đầu vào upstream.
+
+## Đối chiếu nghĩa bằng ba model
+
+Dùng ba cờ `--judge-model` với ba model ID khác nhau, ngoài MiniCPM.
+MiniCPM vẫn sinh câu, dịch và dịch ngược. Mỗi model chấm độc lập cùng
+cặp câu ở lượt đầu và lượt dịch lại. Cần ít nhất hai model xác nhận đủ
+bốn tiêu chí để duyệt bản dịch. Phản hồi lỗi hoặc chưa chắc không tính
+là phiếu đồng ý. Kết quả lưu từng phiếu theo model.
+
+Ba model dùng endpoint TokenLab mặc định. Để dùng endpoint tương thích
+OpenAI riêng cho model thứ `N` (1–3), đặt `COT_JUDGE_N_BASE_URL` và
+`COT_JUDGE_N_API_KEY` trong môi trường hoặc `.env`.
+
+```bash
+python tools/run_cot_pilot.py \
+  --joint-cot --loop-target-invariants \
+  --judge-model "$JUDGE_1" --judge-model "$JUDGE_2" --judge-model "$JUDGE_3" \
+  --out-dir results/behavior_250_majority
+```

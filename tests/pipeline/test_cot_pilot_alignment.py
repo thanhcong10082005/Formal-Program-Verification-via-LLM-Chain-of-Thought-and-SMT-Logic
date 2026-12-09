@@ -107,3 +107,76 @@ def test_reference_keeps_implication_and_checks_every_input():
 def test_reference_rejects_ambiguous_compound_arithmetic_prose():
     sentence = "Before every execution of line 3, if a + b is even then a equals b."
     assert "expression" not in predicate_for(sentence, {3: ast.Pass()}, {"a", "b"})
+
+
+def test_majority_requires_two_whole_claim_approvals():
+    fields = pilot.ALIGNMENT_CHECKS
+    yes = dict.fromkeys(fields, True)
+    uncertain = dict.fromkeys(fields, None)
+    split = {
+        "model-a": {**yes, "same_scope": False},
+        "model-b": {**yes, "same_polarity": False},
+        "model-c": yes,
+    }
+    assert not pilot.alignment_vote(split, fields)["accepted"]
+    two_yes = {"model-a": yes, "model-b": yes, "model-c": uncertain}
+    result = pilot.alignment_vote(two_yes, fields)
+    assert result["accepted"]
+    assert result["votes"]["model-c"]["vote"] == "abstain"
+    assert not pilot.alignment_vote(
+        {"model-a": yes, "model-b": None, "model-c": uncertain}, fields
+    )["accepted"]
+
+
+@pytest.mark.parametrize("models", [
+    ["model-a", "model-b"],
+    ["model-a", "org/MODEL-A", "model-c"],
+    ["model-a", "model-b", "org/MiniCPM-V-4.7-35B-A3B"],
+])
+def test_majority_requires_three_distinct_non_minicpm_models(models):
+    with pytest.raises(ValueError):
+        pilot.validate_judge_models(models)
+
+
+def test_majority_checks_both_translations_with_same_judges(tmp_path, monkeypatch):
+    dataset = tmp_path / "dataset_250"
+    dataset.mkdir()
+    (dataset / "example.py").write_text("def main(x):\n    n = x\n    assert n == x\n")
+    monkeypatch.setattr(pilot, "ROOT", tmp_path)
+    source = "Before every execution of line 3, n equals x."
+    generation = iter((
+        {"items": {"1": {"text": source, "expression": "n >= x"}, "2": {}}},
+        {"sentences": {"1": "n is at least x."}},
+        {"expressions": {"1": "n == x"}},
+        {"sentences": {"1": "n equals x."}},
+    ))
+    generator = SimpleNamespace(
+        complete=lambda prompt, *, temperature: SimpleNamespace(text=json.dumps(next(generation)))
+    )
+    calls = {name: [] for name in ["model-a", "model-b", "model-c"]}
+
+    def judge(name):
+        def complete(prompt, *, temperature):
+            calls[name].append(prompt)
+            if name == "model-c":
+                raise RuntimeError("unavailable")
+            reply = dict.fromkeys(pilot.ALIGNMENT_CHECKS, True)
+            if "n is at least x." in prompt and name == "model-b":
+                reply["reverse_implies_source"] = False
+            return SimpleNamespace(text=json.dumps({"checks": {"1": reply}}))
+        return SimpleNamespace(complete=complete)
+
+    judges = {name: judge(name) for name in calls}
+    data = pilot.gather(generator, "example.py", tmp_path, judge_clients=judges)
+    row = data["rows"]["1"]
+    assert len(calls["model-a"]) == len(calls["model-b"]) == len(calls["model-c"]) == 2
+    assert calls["model-a"] == calls["model-b"] == calls["model-c"]
+    assert data["stage_errors"] == {}
+    assert not row["nli_pass"]
+    assert row["alternate_nli_pass"]
+    assert row["alternate_nli"]["votes"]["model-c"]["vote"] == "abstain"
+    assert pilot.score(data)["rows"]["1"]["text_with_fix"] == "VERIFIED"
+    with pytest.raises(ValueError, match="new output directory"):
+        pilot.gather(generator, "example.py", tmp_path, judge_clients={
+            **{name: judges[name] for name in ("model-a", "model-b")}, "model-d": judge("model-d"),
+        })

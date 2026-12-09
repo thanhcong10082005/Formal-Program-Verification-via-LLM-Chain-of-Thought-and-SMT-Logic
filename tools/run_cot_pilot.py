@@ -3,6 +3,7 @@
 import argparse
 import ast
 import concurrent.futures
+import hashlib
 import itertools
 import json
 import os
@@ -183,6 +184,32 @@ def passes_alignment(judgment, fields):
     )
 
 
+def validate_judge_models(models):
+    names = [model.strip().casefold() for model in models]
+    identities = {name.rsplit("/", 1)[-1] for name in names}
+    if len(names) != 3 or len(identities) != 3 or "" in identities:
+        raise ValueError("Provide exactly three distinct semantic judge model IDs")
+    if any("minicpm" in name for name in names):
+        raise ValueError("MiniCPM is reserved for generation and translation")
+    return tuple(model.strip() for model in models)
+
+
+def alignment_vote(judgments, fields):
+    votes = {}
+    for model, judgment in judgments.items():
+        if passes_alignment(judgment, fields):
+            vote = "accept"
+        elif isinstance(judgment, dict) and any(
+            judgment.get(field) is False for field in fields
+        ):
+            vote = "reject"
+        else:
+            vote = "abstain"
+        votes[model] = {"vote": vote, "judgment": judgment}
+    accepted = sum(vote["vote"] == "accept" for vote in votes.values())
+    return {"votes": votes, "accepted": accepted >= 2}
+
+
 def expected_guard_negation(property_text, guard):
     if guard is None or not NEVER_TRUE_GUARD.search(property_text):
         return None
@@ -200,9 +227,25 @@ def gather(
     joint_cot=False,
     legacy_alignment=False,
     fixed_anchors=False,
+    judge_clients=None,
+    judge_endpoints=(),
 ):
+    judges = {} if judge_clients is None else judge_clients
+    if judges:
+        validate_judge_models(judges)
+        if legacy_alignment:
+            raise ValueError("Majority voting requires strict semantic alignment")
     path = output / (program.replace("/", "_") + ".json")
     stages = json.loads(path.read_text()) if path.exists() else {}
+    judge_config = {
+        "models": list(judges),
+        "endpoints": list(judge_endpoints),
+        "fixed_anchors": fixed_anchors,
+    }
+    if stages and stages.get("semantic_judges") != (judge_config if judges else None):
+        raise ValueError("Use a new output directory when changing the semantic judges")
+    if judges:
+        stages["semantic_judges"] = judge_config
     generation_stages = {
         "joint",
         "natural_sentences",
@@ -233,20 +276,63 @@ def gather(
         for node in ast.walk(tree)
         if isinstance(node, (ast.If, ast.While))
     }
-    strict_alignment = (natural_cot or joint_cot) and not legacy_alignment
+    strict_alignment = bool(natural_cot or joint_cot or judges) and not legacy_alignment
     alignment_fields = ALIGNMENT_CHECKS if strict_alignment else IMPLICATIONS
 
-    def stage(name, prompt, key, ids, attempts=2, *, validate=None):
+    def stage(name, prompt, key, ids, attempts=2, *, validate=None, judge=None):
         if not ids:
             return {}
         if fixed_anchors and name not in generation_stages:
             name = f"fixed_{name}"
-        if name not in stages or "error" in stages[name]:
-            stages[name] = ask(client, prompt, key, ids, attempts, validate=validate)
+        cached = stages.get(name, {})
+        request = hashlib.sha256(prompt.encode()).hexdigest() if judges else None
+        if not cached or "error" in cached or cached.get("request") != request:
+            if judge is None:
+                result = ask(client, prompt, key, ids, attempts, validate=validate)
+            else:
+                try:
+                    result = ask(judge, prompt, key, ids, attempts, validate=validate)
+                except RuntimeError as exc:
+                    result = {"data": {}, "error": str(exc)}
+                result["judge_stage"] = True
+            if request is not None:
+                result["request"] = request
+            stages[name] = result
             save(path, stages)
-            print(program, name, len(stages[name]["data"]), flush=True)
+            print(program, name, len(result["data"]), flush=True)
         data = stages[name]["data"]
         return {key: data[key] for key in ids if key in data}
+
+    def check_alignment(name, prompt, pairs):
+        prompt += json.dumps(pairs)
+        if not judges:
+            return stage(name, prompt, "checks", pairs)
+
+        def valid(judgment):
+            return isinstance(judgment, dict) and all(
+                field in judgment
+                and (judgment[field] is None or type(judgment[field]) is bool)
+                for field in ALIGNMENT_CHECKS
+            )
+
+        per_model = {
+            model: stage(
+                f"{name}_judge_{index}", prompt, "checks", pairs, validate=valid, judge=judge
+            )
+            for index, (model, judge) in enumerate(judges.items(), 1)
+        }
+        return {
+            key: alignment_vote(
+                {model: answers.get(key) for model, answers in per_model.items()},
+                ALIGNMENT_CHECKS,
+            )
+            for key in pairs
+        }
+
+    def alignment_pass(judgment):
+        if judges:
+            return bool(judgment and judgment["accepted"])
+        return passes_alignment(judgment, alignment_fields)
 
     numbered = "\n".join(
         f"{n}: {line}" for n, line in enumerate(source.splitlines(), 1)
@@ -483,7 +569,7 @@ def gather(
         for k, v in back.items()
         if isinstance(v, str)
     }
-    checks = stage(
+    checks = check_alignment(
         "strict_nli" if strict_alignment else "nli",
         (
             ALIGNMENT_PROMPT
@@ -492,9 +578,7 @@ def gather(
             "Use arbitrary integer states. Each value must have two Booleans "
             "named source_implies_reverse and reverse_implies_source, or null when unclear. "
             "Judge each direction carefully.\n"
-        )
-        + json.dumps(pairs),
-        "checks",
+        ),
         pairs,
     )
     pending = {}
@@ -503,7 +587,7 @@ def gather(
         judgment = checks.get(key)
         row["back_translation"] = back.get(key)
         row["nli"] = judgment
-        row["nli_pass"] = passes_alignment(judgment, alignment_fields)
+        row["nli_pass"] = alignment_pass(judgment)
         expected = (
             expected_guard_negation(row["property"], guards.get(row["line"]))
             if strict_alignment
@@ -542,7 +626,7 @@ def gather(
         for k, value in alternate_back.items()
         if isinstance(value, str)
     }
-    alternate_checks = stage(
+    alternate_checks = check_alignment(
         "strict_alternate_nli" if strict_alignment else "alternate_nli",
         (
             ALIGNMENT_PROMPT
@@ -550,9 +634,7 @@ def gather(
             else "On arbitrary integer states, compare source and reverse in both directions. "
             "For each ID return source_implies_reverse and reverse_implies_source as Boolean fields. "
             "Only mark true if the implication holds for every state.\n"
-        )
-        + json.dumps(alternate_pairs),
-        "checks",
+        ),
         alternate_pairs,
     )
     for k, pair in alternate_pairs.items():
@@ -560,13 +642,15 @@ def gather(
         judgment = alternate_checks.get(k)
         row["alternate_back_translation"] = pair["reverse"]
         row["alternate_nli"] = judgment
-        row["alternate_nli_pass"] = passes_alignment(judgment, alignment_fields)
+        row["alternate_nli_pass"] = alignment_pass(judgment)
     return {
         "program": program,
         "rows": rows,
         "blind": second,
         "strict_alignment": strict_alignment,
-        "stage_errors": {k: v["error"] for k, v in stages.items() if "error" in v},
+        "stage_errors": {
+            k: v["error"] for k, v in stages.items() if "error" in v and not v.get("judge_stage")
+        },
     }
 
 
@@ -757,7 +841,21 @@ def main():
         action="store_true",
         help="Prove claims at loop headers and body statements with induction and Spacer.",
     )
+    parser.add_argument(
+        "--judge-model",
+        action="append",
+        default=[],
+        help="Repeat with three distinct model IDs to enable semantic majority voting",
+    )
     args = parser.parse_args()
+    judge_models = ()
+    if args.judge_model:
+        try:
+            judge_models = validate_judge_models(args.judge_model)
+        except ValueError as exc:
+            parser.error(str(exc))
+        if args.legacy_alignment:
+            parser.error("--judge-model requires strict alignment")
     natural_cot = args.natural_cot or args.guided_cot or args.value_cot
     if args.fixed_anchors and not natural_cot:
         parser.error("--fixed-anchors requires a natural-language CoT prompt")
@@ -772,19 +870,41 @@ def main():
         if not programs or len(set(programs)) != len(programs) or set(programs) - known:
             parser.error("--program-ids must contain distinct IDs from dataset_250")
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
+    results_path = args.out_dir / "results_fixed.json"
     load_dotenv()
-    client = RateLimitedClient(
-        OpenAICompatibleClient(
-            base_url=os.environ["TOKENLAB_BASE_URL"],
-            api_key=os.environ["TOKENLAB_API_KEY"],
-            model=MODEL,
-            max_tokens=1800,
-            timeout=65,
-            max_retries=2,
-        ),
-        rpm=args.rpm,
-    )
+
+    def model_client(model, base_url, api_key):
+        return RateLimitedClient(
+            OpenAICompatibleClient(
+                base_url=base_url,
+                api_key=api_key,
+                model=model,
+                max_tokens=1800,
+                timeout=65,
+                max_retries=2,
+            ),
+            rpm=args.rpm,
+        )
+
+    tokenlab_url = os.environ["TOKENLAB_BASE_URL"]
+    tokenlab_key = os.environ["TOKENLAB_API_KEY"]
+    client = model_client(MODEL, tokenlab_url, tokenlab_key)
+    judge_clients = {}
+    judge_endpoints = []
+    for index, model in enumerate(judge_models, 1):
+        override = os.environ.get(f"COT_JUDGE_{index}_BASE_URL")
+        base_url = override or tokenlab_url
+        key = os.environ.get(f"COT_JUDGE_{index}_API_KEY", None if override else tokenlab_key)
+        judge_clients[model] = model_client(model, base_url, key)
+        judge_endpoints.append(hashlib.sha256(base_url.rstrip("/").encode()).hexdigest())
+    if results_path.exists():
+        previous = json.loads(results_path.read_text())
+        if (
+            previous.get("semantic_judges", []) != list(judge_models)
+            or previous.get("semantic_judge_endpoints", []) != judge_endpoints
+        ):
+            parser.error("Use a new output directory when changing the semantic judges")
+    args.out_dir.mkdir(parents=True, exist_ok=True)
     errors, results = {}, {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures = {
@@ -799,6 +919,8 @@ def main():
                 joint_cot=args.joint_cot,
                 legacy_alignment=args.legacy_alignment,
                 fixed_anchors=args.fixed_anchors,
+                judge_clients=judge_clients,
+                judge_endpoints=judge_endpoints,
             ): p
             for p in programs
         }
@@ -815,7 +937,7 @@ def main():
                 errors[p] = str(exc)
                 print(p, exc, flush=True)
             save(
-                args.out_dir / "results_fixed.json",
+                results_path,
                 {
                     "model": MODEL,
                     "input_domain": [-12, 12],
@@ -834,8 +956,10 @@ def main():
                     "fixed_anchors": args.fixed_anchors,
                     "loop_target_invariants": args.loop_target_invariants,
                     "alignment_mode": "strict"
-                    if (natural_cot or args.joint_cot) and not args.legacy_alignment
+                    if (natural_cot or args.joint_cot or judge_models) and not args.legacy_alignment
                     else "legacy",
+                    "semantic_judges": list(judge_models),
+                    "semantic_judge_endpoints": judge_endpoints,
                     "programs": results,
                     "errors": errors,
                 },
