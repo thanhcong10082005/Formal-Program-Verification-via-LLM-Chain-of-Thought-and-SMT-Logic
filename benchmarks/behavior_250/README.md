@@ -54,6 +54,9 @@ Dùng `--help` để xem tham số và đầu vào upstream.
 
 ## Đối chiếu nghĩa bằng ba model
 
+[Kết quả benchmark 250 chương trình](semantic_vote_250/README.md) so sánh
+cổng 2/3 với MiniCPM chấm một mình trên cùng 750 câu.
+
 Dùng ba cờ `--judge-model` với ba model ID khác nhau, ngoài MiniCPM.
 MiniCPM vẫn sinh câu, dịch và dịch ngược. Mỗi model chấm độc lập cùng
 cặp câu ở lượt đầu và lượt dịch lại. Cần ít nhất hai model xác nhận đủ
