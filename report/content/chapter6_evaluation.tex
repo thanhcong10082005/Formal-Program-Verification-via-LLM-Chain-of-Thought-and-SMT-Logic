@@ -41,6 +41,13 @@ Nhóm chương trình & \makecell[r]{Số chương\\trình} & \makecell[r]{Câu 
 \end{tabular}
 \end{table}
 
+\paragraph*{Kiểm tra chất lượng và phạm vi của bộ dữ liệu.}
+Nhóm đã đối chiếu định danh của 250 chương trình và 750 câu nguồn giữa danh sách chương trình, tệp câu và tệp nhãn tham chiếu. Mã SHA-256 tính lại từ tập câu khớp với mã lưu trong bản ghi nhãn. Vị từ tham chiếu được chuẩn hóa từ câu gốc và vị trí dòng đích, với 20 trường hợp hiệu chỉnh thủ công được lưu để rà soát. Khi chạy lại quy trình gán nhãn bằng CPython, kết quả khớp với hồ sơ đã lưu trên cả 750 câu, kể cả các trạng thái \texttt{UNKNOWN}. Kiểm tra riêng 172 phản ví dụ xác nhận cả 172 đều ghé đúng dòng đích, tái hiện trạng thái đã ghi và làm sai vị từ tham chiếu.
+
+Trong 106 câu giữ nhãn \texttt{UNKNOWN} và nằm ngoài tập tính điểm, 57 câu chưa có vị từ tham chiếu, 29 câu phát sinh lỗi khi đánh giá vị từ và 20 câu có lượt duyệt đầu vào chưa hoàn tất. Tệp nguồn, vị từ và bằng chứng thực thi được lưu theo định danh chương trình--câu để có thể kiểm tra lại từng nhãn (Phụ lục~\ref{app:data_schemas}).
+
+Các nhãn mô tả hành vi trên miền số nguyên $[-12,12]$ và phụ thuộc vào cách chuẩn hóa nghĩa của câu nguồn thành vị từ. Vì vậy, các chỉ số phản ánh hiệu năng trên 644 câu có nhãn xác định, theo mẫu câu có vị trí dòng do MiniCPM sinh. Tổng quát hóa sang đầu vào ngoài miền này, câu CoT tự do hoặc câu sinh bởi mô hình khác cần được đánh giá riêng.
+
 \subsection{Phương pháp và đối chứng}
 
 Cả sáu đối chứng đều được cấu hình theo cùng quy ước khả đạt (một câu chỉ nhận \texttt{TRUE} khi dòng đích khả đạt và thuộc tính đúng tại mọi lần ghé; dòng không khả đạt hoặc có vi phạm nhận \texttt{FALSE}) và dùng cùng mô hình MiniCPM:
@@ -48,10 +55,10 @@ Cả sáu đối chứng đều được cấu hình theo cùng quy ước khả
     \item \textbf{Proposed.} Dùng MiniCPM sinh câu mô tả kèm biểu thức ứng viên và dịch ngược sang tiếng Anh, sau đó áp dụng cổng đối chiếu nghĩa hai chiều theo cơ chế bỏ phiếu đa số 2/3 bằng ba mô hình độc lập (\texttt{Qwen3.8-27B}, \texttt{DeepSeek-V4-Flash} và \texttt{Gemma-4-31B-IT}; dùng streaming trần 4.096 token, với \texttt{reasoning\_effort=low} cho Qwen và DeepSeek) và yêu cầu dịch lại độc lập khi cần. Biểu thức được duyệt đi qua Cổng neo AST, kiểm chứng bằng hai truy vấn Z3 kèm chứng minh đích trong vòng lặp, và kiểm tra phản ví dụ bằng CPython. Kết quả \texttt{VERIFIED} ánh xạ thành \texttt{TRUE}; \texttt{COUNTEREXAMPLE} đã xác nhận replay và \texttt{UNREACHABLE} ánh xạ thành \texttt{FALSE}; các trạng thái thiếu bằng chứng còn lại ánh xạ thành \texttt{UNKNOWN}.
     \item \textbf{LLM judge trực tiếp.} MiniCPM chấm câu dựa trên mã nguồn đánh số dòng, miền đầu vào và quy ước khả đạt.
     \item \textbf{LLM judge kèm trace.} Cùng mô hình chấm với thông tin bổ sung là vết thực thi CPython trên một số đầu vào lấy mẫu cố định.
-    \item \textbf{ETF điều chỉnh} \cite{maharaj2025etf}. Dùng hướng dẫn kiểm tra thực thể từ mã công bố, ánh xạ tên trong câu qua AST Python và tổng hợp verdict ở cấp câu.
-    \item \textbf{ReFEree điều chỉnh} \cite{bae2026referee}. Dùng bộ dựng prompt và các tiêu chí từ bản phát hành, đưa điều kiện khả đạt vào hạng mục chức năng.
-    \item \textbf{G-Eval điều chỉnh} \cite{liu2023geval}. Dùng rubric G-Eval trong bản phát hành ReFEree (có bổ sung điều kiện khả đạt) để chấm từ 1 đến 5, ánh xạ 1--2 thành \texttt{FALSE}, 3 thành \texttt{UNKNOWN} và 4--5 thành \texttt{TRUE}.
-    \item \textbf{SatLM điều chỉnh} \cite{ye2023satlm}. LLM dịch trực tiếp chương trình và câu mô tả sang công thức SMT-LIB2 rồi chuyển cho Z3 kiểm tra tính khả đạt và tìm vi phạm, không qua Cổng neo AST hay trình thực thi ký hiệu độc lập.
+    \item \textbf{ETF} \cite{maharaj2025etf}. Dùng hướng dẫn kiểm tra thực thể từ mã công bố, ánh xạ tên trong câu qua AST Python và tổng hợp verdict ở cấp câu.
+    \item \textbf{ReFEree} \cite{bae2026referee}. Dùng bộ dựng prompt và các tiêu chí từ bản phát hành, đưa điều kiện khả đạt vào hạng mục chức năng.
+    \item \textbf{G-Eval} \cite{liu2023geval}. Dùng rubric G-Eval trong bản phát hành ReFEree (có bổ sung điều kiện khả đạt) để chấm từ 1 đến 5, ánh xạ 1--2 thành \texttt{FALSE}, 3 thành \texttt{UNKNOWN} và 4--5 thành \texttt{TRUE}.
+    \item \textbf{SatLM} \cite{ye2023satlm}. LLM dịch trực tiếp chương trình và câu mô tả sang công thức SMT-LIB2 rồi chuyển cho Z3 kiểm tra tính khả đạt và tìm vi phạm, không qua Cổng neo AST hay trình thực thi ký hiệu độc lập.
 \end{itemize}
 
 \subsection{Chỉ số}
@@ -82,10 +89,10 @@ Phương pháp & Đúng & Sai & \makecell{Chưa\\kết luận} &
 \textbf{Proposed} & \textbf{591} & \textbf{1} & 52 & \textbf{91,8\%} & 91,9\% & \textbf{99,8\%} & \textbf{17 / 17} \\
 LLM judge kèm trace & 482 & 145 & 17 & 74,8\% & 97,4\% & 76,9\% & 3 / 17 \\
 LLM judge trực tiếp & 469 & 172 & 3 & 72,8\% & 99,5\% & 73,2\% & 7 / 17 \\
-ReFEree điều chỉnh & 448 & 175 & 21 & 69,6\% & 96,7\% & 71,9\% & 4 / 17 \\
-ETF điều chỉnh & 422 & 186 & 36 & 65,5\% & 94,4\% & 69,4\% & 5 / 17 \\
-SatLM điều chỉnh & 397 & 184 & 63 & 61,6\% & 90,2\% & 68,3\% & 12 / 17 \\
-G-Eval điều chỉnh & 397 & 169 & 78 & 61,6\% & 87,9\% & 70,1\% & 1 / 17 \\
+ReFEree& 448 & 175 & 21 & 69,6\% & 96,7\% & 71,9\% & 4 / 17 \\
+ETF & 422 & 186 & 36 & 65,5\% & 94,4\% & 69,4\% & 5 / 17 \\
+SatLM & 397 & 184 & 63 & 61,6\% & 90,2\% & 68,3\% & 12 / 17 \\
+G-Eval & 397 & 169 & 78 & 61,6\% & 87,9\% & 70,1\% & 1 / 17 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -107,10 +114,10 @@ Proposed chấm đúng \textbf{591/644} câu (91,8\%), cao hơn 109 câu so vớ
         7/Proposed/91.8/99.8,
         6/LLM judge + trace/74.8/76.9,
         5/LLM judge trực tiếp/72.8/73.2,
-        4/ReFEree điều chỉnh/69.6/71.9,
-        3/ETF điều chỉnh/65.5/69.4,
-        2/SatLM điều chỉnh/61.6/68.3,
-        1/G-Eval điều chỉnh/61.6/70.1
+        4/ReFEree/69.6/71.9,
+        3/ETF/65.5/69.4,
+        2/SatLM/61.6/68.3,
+        1/G-Eval/61.6/70.1
     } {
         \node[left, anchor=east] at (-1.5, \y) {\lbl};
         \fill[blue!65!black] (0, \y+0.03) rectangle (\acc, \y+0.33);
@@ -146,21 +153,21 @@ Phương pháp & \makecell[r]{\texttt{arithmetic}\\(76)} & \makecell[r]{\texttt{
 \textbf{Proposed} & 69 (90,8\%) & \textbf{101} (92,7\%) & \textbf{353} (91,7\%) & \textbf{68} (91,9\%) & \textbf{591} \\
 LLM judge kèm trace & 66 (86,8\%) & 93 (85,3\%) & 261 (67,8\%) & 62 (83,8\%) & 482 \\
 LLM judge trực tiếp & 64 (84,2\%) & 90 (82,6\%) & 256 (66,5\%) & 59 (79,7\%) & 469 \\
-ReFEree điều chỉnh & 71 (93,4\%) & 81 (74,3\%) & 233 (60,5\%) & 63 (85,1\%) & 448 \\
-ETF điều chỉnh & 38 (50,0\%) & 86 (78,9\%) & 240 (62,3\%) & 58 (78,4\%) & 422 \\
-SatLM điều chỉnh & 66 (86,8\%) & 90 (82,6\%) & 179 (46,5\%) & 62 (83,8\%) & 397 \\
-G-Eval điều chỉnh & 57 (75,0\%) & 80 (73,4\%) & 211 (54,8\%) & 49 (66,2\%) & 397 \\
+ReFEree& 71 (93,4\%) & 81 (74,3\%) & 233 (60,5\%) & 63 (85,1\%) & 448 \\
+ETF & 38 (50,0\%) & 86 (78,9\%) & 240 (62,3\%) & 58 (78,4\%) & 422 \\
+SatLM & 66 (86,8\%) & 90 (82,6\%) & 179 (46,5\%) & 62 (83,8\%) & 397 \\
+G-Eval & 57 (75,0\%) & 80 (73,4\%) & 211 (54,8\%) & 49 (66,2\%) & 397 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Proposed dẫn đầu trên các nhóm có điều kiện, vòng lặp và nhánh chết, đặc biệt tạo cách biệt lớn nhất ở nhóm \texttt{loops} (\textbf{353/385}, đạt 91,7\% so với 67,8\% của LLM judge kèm trace và chỉ 46,5\% của SatLM điều chỉnh). Riêng ở nhóm \texttt{arithmetic}, Proposed đạt 69/76 với \textbf{0 câu sai} (7 câu dừng an toàn ở \texttt{UNKNOWN} tại cổng đối chiếu nghĩa), trong khi ReFEree đạt 71/76 nhưng vẫn mắc lỗi chấm sai trên các câu còn lại. Kết quả phản ánh trực tiếp lợi thế của việc dựng quan hệ chuyển trạng thái độc lập từ AST kết hợp chứng minh bất biến vòng lặp và Z3/Spacer, thay vì để LLM tự suy luận diễn biến vòng lặp hoặc tự viết công thức SMT-LIB2.
+Proposed dẫn đầu trên các nhóm có điều kiện, vòng lặp và nhánh chết, đặc biệt tạo cách biệt lớn nhất ở nhóm \texttt{loops} (\textbf{353/385}, đạt 91,7\% so với 67,8\% của LLM judge kèm trace và chỉ 46,5\% của SatLM). Riêng ở nhóm \texttt{arithmetic}, Proposed đạt 69/76 với \textbf{0 câu sai} (7 câu dừng an toàn ở \texttt{UNKNOWN} tại cổng đối chiếu nghĩa), trong khi ReFEree đạt 71/76 nhưng vẫn mắc lỗi chấm sai trên các câu còn lại. Kết quả phản ánh trực tiếp lợi thế của việc dựng quan hệ chuyển trạng thái độc lập từ AST kết hợp chứng minh bất biến vòng lặp và Z3/Spacer, thay vì để LLM tự suy luận diễn biến vòng lặp hoặc tự viết công thức SMT-LIB2.
 
 \subsection{Phát hiện mô tả sai, nhánh chết và so sánh với SatLM (RQ2, RQ3, RQ4)}
 
 Trên 189 câu có nhãn \texttt{FALSE}, Proposed bác bỏ đúng \textbf{183/189} câu (gồm \textbf{166/172} câu có phản ví dụ thực thi và \textbf{17/17} câu không khả đạt nhờ truy vấn khả đạt của Giao thức Hai truy vấn Z3), để lại 6 câu chưa kết luận và không có trường hợp nào chấm nhầm thành \texttt{TRUE}. Ngược lại, dù đã được nhắc rõ quy ước khả đạt trong prompt, các đối chứng dùng LLM thuần chỉ bác bỏ được từ 1/17 (G-Eval) đến 7/17 (LLM judge trực tiếp) câu trên nhánh chết.
 
-Đối chứng \textbf{SatLM điều chỉnh} (dịch trực tiếp sang SMT-LIB2) đạt 397/644 (61,6\%) và bác bỏ được 12/17 câu không khả đạt, nhưng chỉ bác bỏ đúng 50/172 câu có phản ví dụ (trong đó 16 câu bị mã hóa sai dẫn tới gán nhầm \texttt{UNREACHABLE} dù tham chiếu tìm thấy lần ghé vi phạm). Chênh lệch lớn nhất giữa Proposed và SatLM nằm ở nhóm chương trình vòng lặp: Proposed chấm đúng \textbf{353/385} câu so với \textbf{179/385} của SatLM, cho thấy việc dựng quan hệ trạng thái độc lập từ AST và kiểm chứng bất biến giúp tránh sai lệch do LLM tự mã hóa SMT.
+Đối chứng \textbf{SatLM} (dịch trực tiếp sang SMT-LIB2) đạt 397/644 (61,6\%) và bác bỏ được 12/17 câu không khả đạt, nhưng chỉ bác bỏ đúng 50/172 câu có phản ví dụ (trong đó 16 câu bị mã hóa sai dẫn tới gán nhầm \texttt{UNREACHABLE} dù tham chiếu tìm thấy lần ghé vi phạm). Chênh lệch lớn nhất giữa Proposed và SatLM nằm ở nhóm chương trình vòng lặp: Proposed chấm đúng \textbf{353/385} câu so với \textbf{179/385} của SatLM, cho thấy việc dựng quan hệ trạng thái độc lập từ AST và kiểm chứng bất biến giúp tránh sai lệch do LLM tự mã hóa SMT.
 
 \subsection{Khảo sát cắt bỏ cổng đối chiếu nghĩa Tầng 1}
 \label{sec:ablation_semantic_gate}
@@ -212,7 +219,7 @@ def main(_initial_x):
     if ax < 0:
         assert ax == -1
 \end{lstlisting}
-Câu CoT thứ ba mô tả: \textit{``Before every execution of line 8, \texttt{ax} is non-negative.''} (biểu thức \texttt{ax >= 0}). Vì hai nhánh ở dòng 3--6 luôn gán $\texttt{ax} = |x| \ge 0$, điều kiện \texttt{ax < 0} ở dòng 7 không bao giờ thỏa và dòng 8 hoàn toàn không khả đạt. Trên câu này, \textbf{cả sáu đối chứng} (hai LLM judge, ETF, ReFEree, G-Eval và SatLM điều chỉnh) đều nhìn vào tính chất toàn cục $\texttt{ax} \ge 0$ và chấm sai thành \texttt{TRUE}. Ngược lại, Proposed thực hiện Truy vấn 1 (Reachability) của Giao thức Hai truy vấn Z3 trên cả hai đường đi tới dòng 8, đều thu được \texttt{UNSAT}, từ đó kết luận chính xác \texttt{UNREACHABLE} $\rightarrow$ \texttt{FALSE}.
+Câu CoT thứ ba mô tả: \textit{``Before every execution of line 8, \texttt{ax} is non-negative.''} (biểu thức \texttt{ax >= 0}). Vì hai nhánh ở dòng 3--6 luôn gán $\texttt{ax} = |x| \ge 0$, điều kiện \texttt{ax < 0} ở dòng 7 không bao giờ thỏa và dòng 8 hoàn toàn không khả đạt. Trên câu này, \textbf{cả sáu đối chứng} (hai LLM judge, ETF, ReFEree, G-Eval và SatLM) đều nhìn vào tính chất toàn cục $\texttt{ax} \ge 0$ và chấm sai thành \texttt{TRUE}. Ngược lại, Proposed thực hiện Truy vấn 1 (Reachability) của Giao thức Hai truy vấn Z3 trên cả hai đường đi tới dòng 8, đều thu được \texttt{UNSAT}, từ đó kết luận chính xác \texttt{UNREACHABLE} $\rightarrow$ \texttt{FALSE}.
 
 \section{Giới hạn và khả năng tái lập}
 \label{sec:threats_to_validity}
