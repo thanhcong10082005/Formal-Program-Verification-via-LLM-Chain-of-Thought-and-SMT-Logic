@@ -95,7 +95,7 @@ Trong thư mục \path{benchmarks/behavior_250/}, dữ liệu được tổ ch�
 \begin{itemize}
     \item \path{inputs/sentences.json}: nhóm các câu CoT nguồn cố định theo định danh chương trình và chỉ số câu (\texttt{"1"}, \texttt{"2"}, \texttt{"3"}).
     \item \path{reference/expressions.json} và \path{reachability/reference_labels.json}: lưu vị từ tham chiếu độc lập, nhãn tham chiếu (\texttt{TRUE} hoặc \texttt{FALSE}, kèm lý do \texttt{COUNTEREXAMPLE} hoặc \texttt{UNREACHABLE}), số lần ghé dòng đích, phản ví dụ xác nhận (nếu có) và mã băm SHA-256 của tập câu nguồn.
-    \item \path{reachability/predictions/} và \path{reachability/satlm_250/predictions.json}: lưu dự đoán theo cùng định danh chương trình--câu; mỗi phương pháp xuất một trong ba verdict \texttt{TRUE}, \texttt{FALSE} hoặc \texttt{UNKNOWN}.
+    \item \path{reachability/predictions/}, \path{reachability/satlm_250/predictions.json} và \path{semantic_vote_250/report.json}: lưu dự đoán theo cùng định danh chương trình--câu (gồm chi tiết phiếu của ba mô hình đối chiếu nghĩa); mỗi phương pháp xuất một trong ba verdict \texttt{TRUE}, \texttt{FALSE} hoặc \texttt{UNKNOWN}.
 \end{itemize}
 
 Ví dụ dưới đây trích trực tiếp bản ghi tham chiếu của câu thứ 3 trong \path{arithmetic/p0016.py} (\textit{``Before every execution of line 5, 2 * avg equals a + b.''}):
@@ -135,10 +135,21 @@ python tools/score_cot_behavior.py \
   --satlm "$exp/satlm_250/predictions.json"
 \end{lstlisting}
 
+Để chạy lại pipeline đề xuất với cổng đối chiếu nghĩa bỏ phiếu đa số 2/3 bằng ba mô hình độc lập (hỗ trợ cấu hình endpoint riêng qua \texttt{COT\_JUDGE\_N\_BASE\_URL} và \texttt{COT\_JUDGE\_N\_API\_KEY}):
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Lệnh chạy pipeline với cổng đối chiếu nghĩa bỏ phiếu đa số 2/3}]
+python tools/run_cot_pilot.py \
+  --joint-cot --loop-target-invariants \
+  --judge-model Qwen3.8-27B --judge-model DeepSeek-V4-Flash \
+  --judge-model Gemma-4-31B-IT --rpm 8 \
+  --out-dir results/behavior_250_majority
+\end{lstlisting}
+
 Chi tiết các lệnh chạy mới (gồm cấu hình biến môi trường API và tham số cho từng adapter ETF, ReFEree, G-Eval và SatLM) được ghi tại:
 \begin{itemize}
     \item \path{benchmarks/behavior_250/reachability/README.md}
     \item \path{benchmarks/behavior_250/reachability/satlm_250/README.md}
+    \item \path{benchmarks/behavior_250/semantic_vote_250/README.md}
 \end{itemize}
 
 \chapter{Mẫu Nhắc lệnh}

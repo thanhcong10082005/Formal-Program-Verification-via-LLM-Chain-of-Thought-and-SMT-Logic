@@ -45,7 +45,7 @@ Nhóm chương trình & \makecell[r]{Số chương\\trình} & \makecell[r]{Câu 
 
 Cả sáu đối chứng đều được cấu hình theo cùng quy ước khả đạt (một câu chỉ nhận \texttt{TRUE} khi dòng đích khả đạt và thuộc tính đúng tại mọi lần ghé; dòng không khả đạt hoặc có vi phạm nhận \texttt{FALSE}) và dùng cùng mô hình MiniCPM:
 \begin{itemize}
-    \item \textbf{Proposed.} Dùng biểu thức ứng viên sinh kèm câu, đối chiếu nghĩa và có thể dịch lại câu khi cần. Biểu thức được chấp nhận đi qua Cổng neo AST, kiểm chứng bằng hai truy vấn Z3 kèm chứng minh đích trong vòng lặp, và kiểm tra phản ví dụ bằng CPython. Kết quả \texttt{VERIFIED} ánh xạ thành \texttt{TRUE}; \texttt{COUNTEREXAMPLE} đã xác nhận replay và \texttt{UNREACHABLE} ánh xạ thành \texttt{FALSE}; các trạng thái thiếu bằng chứng còn lại ánh xạ thành \texttt{UNKNOWN}.
+    \item \textbf{Proposed.} Dùng MiniCPM sinh câu mô tả kèm biểu thức ứng viên và dịch ngược sang tiếng Anh, sau đó áp dụng cổng đối chiếu nghĩa hai chiều theo cơ chế bỏ phiếu đa số 2/3 bằng ba mô hình độc lập (\texttt{Qwen3.8-27B}, \texttt{DeepSeek-V4-Flash} và \texttt{Gemma-4-31B-IT}; dùng streaming trần 4.096 token, với \texttt{reasoning\_effort=low} cho Qwen và DeepSeek) và yêu cầu dịch lại độc lập khi cần. Biểu thức được duyệt đi qua Cổng neo AST, kiểm chứng bằng hai truy vấn Z3 kèm chứng minh đích trong vòng lặp, và kiểm tra phản ví dụ bằng CPython. Kết quả \texttt{VERIFIED} ánh xạ thành \texttt{TRUE}; \texttt{COUNTEREXAMPLE} đã xác nhận replay và \texttt{UNREACHABLE} ánh xạ thành \texttt{FALSE}; các trạng thái thiếu bằng chứng còn lại ánh xạ thành \texttt{UNKNOWN}.
     \item \textbf{LLM judge trực tiếp.} MiniCPM chấm câu dựa trên mã nguồn đánh số dòng, miền đầu vào và quy ước khả đạt.
     \item \textbf{LLM judge kèm trace.} Cùng mô hình chấm với thông tin bổ sung là vết thực thi CPython trên một số đầu vào lấy mẫu cố định.
     \item \textbf{ETF điều chỉnh} \cite{maharaj2025etf}. Dùng hướng dẫn kiểm tra thực thể từ mã công bố, ánh xạ tên trong câu qua AST Python và tổng hợp verdict ở cấp câu.
@@ -79,7 +79,7 @@ Tỷ lệ đúng trên toàn tập chấm dùng chung mẫu số cho mọi phư�
 Phương pháp & Đúng & Sai & \makecell{Chưa\\kết luận} &
 \makecell{Đúng /\\644} & \makecell{Bao\\phủ} & \makecell{Đúng khi\\kết luận} & \makecell{Bác bỏ /\\17 nhánh chết} \\
 \midrule
-\textbf{Proposed} & \textbf{594} & \textbf{6} & 44 & \textbf{92,2\%} & 93,2\% & \textbf{99,0\%} & \textbf{17 / 17} \\
+\textbf{Proposed} & \textbf{591} & \textbf{1} & 52 & \textbf{91,8\%} & 91,9\% & \textbf{99,8\%} & \textbf{17 / 17} \\
 LLM judge kèm trace & 482 & 145 & 17 & 74,8\% & 97,4\% & 76,9\% & 3 / 17 \\
 LLM judge trực tiếp & 469 & 172 & 3 & 72,8\% & 99,5\% & 73,2\% & 7 / 17 \\
 ReFEree điều chỉnh & 448 & 175 & 21 & 69,6\% & 96,7\% & 71,9\% & 4 / 17 \\
@@ -90,7 +90,7 @@ G-Eval điều chỉnh & 397 & 169 & 78 & 61,6\% & 87,9\% & 70,1\% & 1 / 17 \\
 \end{tabular}
 \end{table}
 
-Proposed chấm đúng \textbf{594/644} câu (92,2\%), cao hơn 112 câu so với đối chứng tốt nhất là LLM judge kèm trace (482/644, 74,8\%). Proposed đưa ra 600 kết luận, trong đó 594 đúng (độ đúng khi kết luận đạt \textbf{99,0\%}), chỉ sai 6 câu. Các đối chứng còn lại có số câu sai từ 145 đến 186 câu. Hình \ref{fig:benchmark-bar-chart} minh họa trực quan sự chênh lệch giữa tỷ lệ đúng toàn tập và độ đúng khi kết luận của bảy phương pháp.
+Proposed chấm đúng \textbf{591/644} câu (91,8\%), cao hơn 109 câu so với đối chứng tốt nhất là LLM judge kèm trace (482/644, 74,8\%). Proposed đưa ra 592 kết luận, trong đó 591 đúng (độ đúng khi kết luận đạt \textbf{99,8\%}), chỉ sai đúng 1 câu và không có bất kỳ trường hợp báo đúng nhầm nào. Các đối chứng còn lại có số câu sai từ 145 đến 186 câu. Hình \ref{fig:benchmark-bar-chart} minh họa trực quan sự chênh lệch giữa tỷ lệ đúng toàn tập và độ đúng khi kết luận của bảy phương pháp.
 
 \begin{figure}[htbp]
 \centering
@@ -104,7 +104,7 @@ Proposed chấm đúng \textbf{594/644} câu (92,2\%), cao hơn 112 câu so vớ
 
     % Data: row / label / acc_all / acc_decided
     \foreach \y/\lbl/\acc/\dec in {
-        7/Proposed/92.2/99.0,
+        7/Proposed/91.8/99.8,
         6/LLM judge + trace/74.8/76.9,
         5/LLM judge trực tiếp/72.8/73.2,
         4/ReFEree điều chỉnh/69.6/71.9,
@@ -143,7 +143,7 @@ Proposed chấm đúng \textbf{594/644} câu (92,2\%), cao hơn 112 câu so vớ
 \toprule
 Phương pháp & \makecell[r]{\texttt{arithmetic}\\(76)} & \makecell[r]{\texttt{conditionals}\\(109)} & \makecell[r]{\texttt{loops}\\(385)} & \makecell[r]{\texttt{unreachable}\\(74)} & \makecell[r]{\textbf{Tổng}\\\textbf{(644)}} \\
 \midrule
-\textbf{Proposed} & \textbf{73} (96,1\%) & \textbf{100} (91,7\%) & \textbf{350} (90,9\%) & \textbf{71} (95,9\%) & \textbf{594} \\
+\textbf{Proposed} & 69 (90,8\%) & \textbf{101} (92,7\%) & \textbf{353} (91,7\%) & \textbf{68} (91,9\%) & \textbf{591} \\
 LLM judge kèm trace & 66 (86,8\%) & 93 (85,3\%) & 261 (67,8\%) & 62 (83,8\%) & 482 \\
 LLM judge trực tiếp & 64 (84,2\%) & 90 (82,6\%) & 256 (66,5\%) & 59 (79,7\%) & 469 \\
 ReFEree điều chỉnh & 71 (93,4\%) & 81 (74,3\%) & 233 (60,5\%) & 63 (85,1\%) & 448 \\
@@ -154,24 +154,46 @@ G-Eval điều chỉnh & 57 (75,0\%) & 80 (73,4\%) & 211 (54,8\%) & 49 (66,2\%) 
 \end{tabular}
 \end{table}
 
-Proposed dẫn đầu trên cả bốn nhóm bài toán, đặc biệt tạo cách biệt lớn nhất ở nhóm \texttt{loops} (\textbf{350/385}, đạt 90,9\% so với 67,8\% của LLM judge kèm trace và chỉ 46,5\% của SatLM điều chỉnh). Điều này phản ánh trực tiếp lợi thế của việc dựng quan hệ chuyển trạng thái độc lập từ AST kết hợp chứng minh bất biến vòng lặp và Z3/Spacer, thay vì để LLM tự suy luận diễn biến vòng lặp hoặc tự viết công thức SMT-LIB2.
+Proposed dẫn đầu trên các nhóm có điều kiện, vòng lặp và nhánh chết, đặc biệt tạo cách biệt lớn nhất ở nhóm \texttt{loops} (\textbf{353/385}, đạt 91,7\% so với 67,8\% của LLM judge kèm trace và chỉ 46,5\% của SatLM điều chỉnh). Riêng ở nhóm \texttt{arithmetic}, Proposed đạt 69/76 với \textbf{0 câu sai} (7 câu dừng an toàn ở \texttt{UNKNOWN} tại cổng đối chiếu nghĩa), trong khi ReFEree đạt 71/76 nhưng vẫn mắc lỗi chấm sai trên các câu còn lại. Kết quả phản ánh trực tiếp lợi thế của việc dựng quan hệ chuyển trạng thái độc lập từ AST kết hợp chứng minh bất biến vòng lặp và Z3/Spacer, thay vì để LLM tự suy luận diễn biến vòng lặp hoặc tự viết công thức SMT-LIB2.
 
 \subsection{Phát hiện mô tả sai, nhánh chết và so sánh với SatLM (RQ2, RQ3, RQ4)}
 
-Trên 189 câu có nhãn \texttt{FALSE}, Proposed bác bỏ đúng \textbf{182/189} câu (gồm \textbf{165/172} câu có phản ví dụ thực thi và \textbf{17/17} câu không khả đạt nhờ truy vấn khả đạt của Giao thức Hai truy vấn Z3) và để lại 7 câu chưa kết luận. Ngược lại, dù đã được nhắc rõ quy ước khả đạt trong prompt, các đối chứng dùng LLM thuần chỉ bác bỏ được từ 1/17 (G-Eval) đến 7/17 (LLM judge trực tiếp) câu trên nhánh chết.
+Trên 189 câu có nhãn \texttt{FALSE}, Proposed bác bỏ đúng \textbf{183/189} câu (gồm \textbf{166/172} câu có phản ví dụ thực thi và \textbf{17/17} câu không khả đạt nhờ truy vấn khả đạt của Giao thức Hai truy vấn Z3), để lại 6 câu chưa kết luận và không có trường hợp nào chấm nhầm thành \texttt{TRUE}. Ngược lại, dù đã được nhắc rõ quy ước khả đạt trong prompt, các đối chứng dùng LLM thuần chỉ bác bỏ được từ 1/17 (G-Eval) đến 7/17 (LLM judge trực tiếp) câu trên nhánh chết.
 
-Đối chứng \textbf{SatLM điều chỉnh} (dịch trực tiếp sang SMT-LIB2) đạt 397/644 (61,6\%) và bác bỏ được 12/17 câu không khả đạt, nhưng chỉ bác bỏ đúng 50/172 câu có phản ví dụ (trong đó 16 câu bị mã hóa sai dẫn tới gán nhầm \texttt{UNREACHABLE} dù tham chiếu tìm thấy lần ghé vi phạm). Chênh lệch lớn nhất giữa Proposed và SatLM nằm ở nhóm chương trình vòng lặp: Proposed chấm đúng \textbf{350/385} câu so với \textbf{179/385} của SatLM, cho thấy việc dựng quan hệ trạng thái độc lập từ AST và kiểm chứng bất biến giúp tránh sai lệch do LLM tự mã hóa SMT.
+Đối chứng \textbf{SatLM điều chỉnh} (dịch trực tiếp sang SMT-LIB2) đạt 397/644 (61,6\%) và bác bỏ được 12/17 câu không khả đạt, nhưng chỉ bác bỏ đúng 50/172 câu có phản ví dụ (trong đó 16 câu bị mã hóa sai dẫn tới gán nhầm \texttt{UNREACHABLE} dù tham chiếu tìm thấy lần ghé vi phạm). Chênh lệch lớn nhất giữa Proposed và SatLM nằm ở nhóm chương trình vòng lặp: Proposed chấm đúng \textbf{353/385} câu so với \textbf{179/385} của SatLM, cho thấy việc dựng quan hệ trạng thái độc lập từ AST và kiểm chứng bất biến giúp tránh sai lệch do LLM tự mã hóa SMT.
 
-\subsection{Lỗi của Proposed và trường hợp chưa kết luận (RQ2)}
+\subsection{Khảo sát cắt bỏ cổng đối chiếu nghĩa Tầng 1}
+\label{sec:ablation_semantic_gate}
 
-Đáng chú ý, \textbf{cả 6 lỗi của Proposed đều là bác bỏ nhầm câu có nhãn \texttt{TRUE}}, đều nằm trong nhóm \texttt{loops}, và \textbf{100\% bắt nguồn từ sai lệch dịch ở Tầng 1} (không có lỗi nào phát sinh từ bộ kiểm chứng hình thức ở Tầng 2):
+Để đánh giá vai trò của cơ chế bỏ phiếu đa số 2/3 bằng ba mô hình độc lập ở Tầng 1, nhóm tiến hành thí nghiệm cắt bỏ so sánh cấu hình đề xuất với biến thể dùng chính mô hình sinh (MiniCPM) làm judge đơn tự chấm trên cùng 644 câu và cùng bản dịch ban đầu. Bảng \ref{tab:semantic-gate-ablation} tổng hợp kết quả đối chiếu giữa hai cấu hình cổng.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{So sánh cắt bỏ cổng đối chiếu nghĩa Tầng 1 trên cùng 644 câu}
+\label{tab:semantic-gate-ablation}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Cấu hình cổng Tầng 1 & Đúng & Sai & \makecell{Chưa\\kết luận} & \makecell{Bao\\phủ} & \makecell{Đúng khi\\kết luận} & \makecell{Báo đúng\\nhầm} & \makecell{Bác bỏ\\nhầm} \\
+\midrule
+\textbf{Bỏ phiếu 2/3 (Đề xuất)} & 591 (91,8\%) & \textbf{1} & 52 & 91,9\% & \textbf{99,8\%} & \textbf{0} & \textbf{1} \\
+Judge đơn (MiniCPM tự chấm) & 594 (92,2\%) & 6 & 44 & 93,2\% & 99,0\% & 0 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả cho thấy cả hai cấu hình đều giữ 0 ca báo đúng nhầm và phát hiện đầy đủ 17/17 nhánh chết nhờ Tầng 2. Tuy nhiên, khi dùng chính mô hình sinh làm judge đơn, thiên kiến tự chấm khiến cổng đối chiếu để lọt 6 bản dịch sai ở nhóm \texttt{loops} (3 lỗi dịch cụm \textit{``the condition is false''} thành hằng \texttt{False} và 3 lỗi đảo hoặc đánh rơi phủ định trong mệnh đề kéo theo). Ngược lại, cổng bỏ phiếu 2/3 với ba mô hình độc lập chặn được 5/6 trường hợp này ngay tại Tầng 1 (trong đó \path{loops/p0068.py} được kích hoạt dịch lại độc lập và chứng minh đúng \texttt{TRUE}, còn 4 ca \path{loops/p0031.py}, \path{loops/p0062.py}, \path{loops/p0110.py} và \path{loops/p0111.py} dừng an toàn ở \texttt{UNKNOWN}). Đánh đổi giữa hai cấu hình là rõ ràng và có kiểm soát: độ bao phủ giảm nhẹ 1,3 điểm phần trăm (5 câu chỉ cổng 2/3 chấm đúng, 8 câu chỉ judge đơn chấm đúng), đổi lại số lỗi giảm từ 6 xuống 1 và độ đúng khi kết luận đạt \textbf{99,8\%}.
+
+\subsection{Phân tích lỗi còn lại và trường hợp chưa kết luận (RQ2)}
+
+Với thiết kế đề xuất, \textbf{lỗi duy nhất còn lại trong toàn bộ 644 câu} là một trường hợp bác bỏ nhầm câu có nhãn \texttt{TRUE} ở nhóm \texttt{loops} (\path{loops/p0094.py}, câu 1), và bắt nguồn hoàn toàn từ sai lệch dịch ở Tầng 1 (0 lỗi phát sinh từ bộ kiểm chứng hình thức Tầng 2 và 0 ca báo đúng nhầm):
 \begin{itemize}
-    \item \textbf{3 lỗi dịch cụm ``the condition is false'' thành hằng \texttt{False}} (\path{loops/p0031.py}, \path{loops/p0094.py}, \path{loops/p0111.py}): Khi câu CoT có dạng điều kiện kéo theo về phủ định điều kiện vòng lặp (ví dụ \textit{``if \texttt{\_initial\_x} equals 0 and \texttt{n} is greater than 0 then the condition is false''}), Tầng 1 dịch vế sau thành hằng \texttt{False} thay vì phủ định biểu thức guard tại dòng đích.
-    \item \textbf{3 lỗi đảo hoặc đánh rơi phủ định trong mệnh đề kéo theo} (\path{loops/p0062.py}, \path{loops/p0068.py}, \path{loops/p0110.py}): Chẳng hạn ở \path{loops/p0068.py} (dòng 7), câu mô tả yêu cầu đẳng thức \texttt{m == a} phải sai khi \texttt{m < a}, nhưng biểu thức ứng viên lại là \texttt{(not (m < a)) or m == a} (đánh rơi phép phủ định ở vế kết luận) và vẫn lọt qua bước đối chiếu nghĩa bằng LLM.
+    \item Trong \path{loops/p0094.py}, câu CoT nguồn mô tả \textit{``Before every execution of line 5, if \texttt{\_initial\_i} equals zero and \texttt{\_initial\_j} equals zero then the condition is false.''}, nhưng biểu thức ứng viên dịch vế kết luận thành hằng \texttt{False} thay vì phủ định biểu thức điều kiện vòng lặp tại dòng 5. Tại cổng đối chiếu nghĩa, \texttt{DeepSeek-V4-Flash} bỏ phiếu từ chối, song \texttt{Qwen3.8-27B} và \texttt{Gemma-4-31B-IT} cùng chấp nhận (2/3 phiếu). Tầng 2 sau đó kiểm chứng chính xác biểu thức sai này, tìm ra phản ví dụ chạy lại được trên CPython và bác bỏ câu.
 \end{itemize}
-Tầng 2 sau đó kiểm chứng chính xác biểu thức sai đó, tìm ra phản ví dụ chạy lại được trên CPython và bác bỏ câu. Phân tích này khẳng định độ tin cậy của Tầng 2, đồng thời chỉ ra điểm nghẽn chính cần cải thiện nằm ở bước dịch và đối chiếu phủ định của Tầng 1.
+Phân tích này khẳng định độ tin cậy của Tầng 2 (không mắc bất kỳ lỗi chứng minh hay bác bỏ sai nào trên 644 câu), đồng thời cho thấy điểm nghẽn duy nhất còn lại nằm ở bước nhận diện và dịch ngữ nghĩa câu điều kiện chứa cụm quy chiếu điều kiện vòng lặp ở Tầng 1.
 
-Trong 44 câu chưa kết luận (\texttt{UNKNOWN}) của Proposed, 35 câu dừng chủ động ở bước tiền xử lý và đối chiếu nghĩa Tầng 1 (khi hai chiều kéo theo hoặc bản dịch thay thế chưa đạt), 6 câu nhận \texttt{UNKNOWN\_TIMEOUT} do hết giới hạn giải hoặc vòng lặp phức tạp chưa chứng minh được, và 3 câu nhận \texttt{UNSUPPORTED} tại Cổng neo AST.
+Trong 52 câu chưa kết luận (\texttt{UNKNOWN}) của Proposed, 44 câu dừng chủ động ở Tầng 1 (38 câu không vượt qua cổng bỏ phiếu đối chiếu nghĩa 2/3 và 6 câu không có biểu thức khởi tạo hợp lệ) và 8 câu dừng ở Tầng 2 (do hết giới hạn giải Z3/vòng lặp phức tạp chưa chứng minh được hoặc biểu thức ngoài phạm vi mô hình hóa tại Cổng neo AST).
 
 \subsection{Ví dụ minh họa trên dữ liệu thực tế}
 
@@ -198,5 +220,5 @@ Câu CoT thứ ba mô tả: \textit{``Before every execution of line 8, \texttt{
 \begin{itemize}
     \item \textbf{Miền và dạng câu.} Kết quả áp dụng cho tập con Python, đầu vào số nguyên có chặn $[-12,12]$ và câu theo mẫu nêu rõ vị trí. Nhiều câu trên cùng một chương trình có thể phụ thuộc lẫn nhau. Các tỷ lệ là thống kê mô tả của tập này.
     \item \textbf{Nhãn tham chiếu.} CPython kiểm tra vị từ tham chiếu trên miền hữu hạn. Độ tin cậy của nhãn còn phụ thuộc vào cách diễn giải câu thành vị từ tham chiếu.
-    \item \textbf{Cấu hình đối chứng.} ETF, ReFEree, G-Eval và SatLM được điều chỉnh cho bài toán chấm câu mô tả hành vi kèm quy ước khả đạt và dùng cùng mô hình MiniCPM. Phép so sánh đo hiệu quả toàn pipeline và chưa tách riêng hiệu quả từng khâu đối chiếu nghĩa, bất biến hoặc replay.
+    \item \textbf{Cấu hình đối chứng.} ETF, ReFEree, G-Eval và SatLM được điều chỉnh cho bài toán chấm câu mô tả hành vi kèm quy ước khả đạt và dùng cùng mô hình MiniCPM. Ngoài thí nghiệm cắt bỏ cổng đối chiếu nghĩa ở Mục \ref{sec:ablation_semantic_gate}, các cặp câu dịch ngược hiện chưa có nhãn độ khớp độc lập do con người rà soát, và đóng góp riêng của từng khâu ở Tầng 2 (bất biến vòng lặp, replay) chưa được tách riêng trên tập này.
 \end{itemize}

@@ -99,9 +99,9 @@ Giai đoạn này là hiện thực bước đầu của Tầng 1, áp dụng ch
 }
 \end{lstlisting}
 
-Hệ thống giữ nguyên câu nguồn. Một lượt sửa cú pháp có thể được yêu cầu nếu biểu thức ứng viên không được hỗ trợ. Biểu thức được dịch ngược sang ngôn ngữ tự nhiên. LLM kiểm tra hai chiều kéo theo giữa phần thuộc tính của câu nguồn và câu dịch ngược, trên trạng thái số nguyên tùy ý. Bộ kiểm tra yêu cầu giữ biến, phép so sánh, phủ định và các điều kiện. Với mẫu câu phủ định guard mà hệ thống nhận diện được, Z3 kiểm tra thêm tương đương giữa biểu thức và phủ định guard lấy từ AST.
+Hệ thống giữ nguyên câu nguồn. Một lượt sửa cú pháp có thể được yêu cầu nếu biểu thức ứng viên không được hỗ trợ. Biểu thức được dịch ngược sang ngôn ngữ tự nhiên (không cung cấp mã nguồn) để đối chiếu với phần thuộc tính của câu nguồn trên trạng thái số nguyên tùy ý. Để tránh thiên kiến tự chấm khi cùng một mô hình vừa dịch vừa duyệt, cổng đối chiếu nghĩa áp dụng cơ chế \textbf{bỏ phiếu đa số 2/3 trên ba LLM chấm độc lập} (khác mô hình sinh). Mỗi mô hình chấm độc lập bốn tiêu chí: kéo theo thuận, kéo theo nghịch, bảo toàn cực tính phủ định và bảo toàn phạm vi điều kiện; phản hồi lỗi hoặc chưa chắc không được tính là phiếu đồng ý. Bản dịch chỉ được duyệt khi có ít nhất 2/3 mô hình xác nhận đạt cả bốn tiêu chí. Với mẫu câu phủ định guard mà hệ thống nhận diện được, Z3 kiểm tra thêm tương đương giữa biểu thức và phủ định guard lấy từ AST.
 
-Nếu ứng viên chưa đạt, hệ thống yêu cầu dịch lại từ câu nguồn mà không cung cấp biểu thức cũ hay trạng thái thực thi, rồi áp dụng lại các phép kiểm tương ứng cho bản dịch thay thế. Nếu vẫn thiếu căn cứ đối chiếu hoặc câu nằm ngoài phạm vi mô tả trạng thái, kết quả ở cấp câu là \texttt{UNKNOWN}. Đối chiếu hai chiều do LLM thực hiện là phép kiểm thực nghiệm về nghĩa.
+Nếu ứng viên ban đầu chưa vượt qua cổng 2/3, hệ thống yêu cầu dịch lại từ câu nguồn mà không cung cấp biểu thức cũ hay trạng thái thực thi, rồi áp dụng lại đúng quy trình dịch ngược và bỏ phiếu 2/3 cho bản dịch thay thế. Nếu vẫn thiếu căn cứ đối chiếu hoặc câu nằm ngoài phạm vi mô tả trạng thái, kết quả ở cấp câu là \texttt{UNKNOWN}. Đối chiếu hai chiều bằng hội đồng LLM là phép kiểm thực nghiệm về nghĩa, tách biệt với cơ sở tính toán tin cậy (TCB) ở Tầng 2.
 
 \section{Giai đoạn 4: Cổng neo AST (Anchor Gate)}
 \label{sec:anchor_gate}

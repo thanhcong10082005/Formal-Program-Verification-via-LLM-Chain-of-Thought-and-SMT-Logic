@@ -45,7 +45,8 @@ Hình \ref{fig:repo_tree} trình bày cây thư mục tổ chức mã nguồn c�
 \texttt{\textbackslash-- \textbf{benchmarks/behavior\_250/}} & \textcolor{codegreen}{\# Dữ liệu câu, nhãn và kết quả 7 phương pháp} \\
 \texttt{\ \ \ \ |-- inputs/, reference/} & \textcolor{codegray}{\# Câu nguồn cố định và vị từ tham chiếu} \\
 \texttt{\ \ \ \ |-- predictions/, metrics/} & \textcolor{codegray}{\# Dự đoán và điểm tổng hợp} \\
-\texttt{\ \ \ \ \textbackslash-- reachability/} & \textcolor{codegray}{\# Thí nghiệm 644 câu kèm SatLM (satlm\_250/)} \\
+\texttt{\ \ \ \ |-- reachability/} & \textcolor{codegray}{\# Thí nghiệm 644 câu kèm SatLM (satlm\_250/)} \\
+\texttt{\ \ \ \ \textbackslash-- semantic\_vote\_250/} & \textcolor{codegray}{\# Kết quả cổng đối chiếu 2/3 (report.json)} \\
 \end{tabular}
 \end{minipage}}
 \caption{Cấu trúc cây thư mục mã nguồn và dữ liệu benchmark của dự án}
@@ -86,7 +87,7 @@ Hàm \texttt{replay\_counterexample} khởi chạy chương trình trong tiến 
 \section{Hiện thực benchmark và đối chứng}
 \label{sec:baselines_implementation}
 
-\path{tools/run_cot_pilot.py} điều phối sinh câu, đối chiếu nghĩa và gọi \path{core/pipeline.py} với biểu thức được giữ lại. Kết quả ghi câu nguồn, số dòng, các biểu thức ứng viên, quyết định đối chiếu và bằng chứng trong \path{predictions/proposed.json}.
+\path{tools/run_cot_pilot.py} điều phối sinh câu, cổng đối chiếu nghĩa hai chiều và gọi \path{core/pipeline.py} với biểu thức được duyệt. Cổng đối chiếu nghĩa hỗ trợ cấu hình hội đồng ba mô hình độc lập qua ba cờ \texttt{--judge-model} (bỏ phiếu đa số 2/3 trên đủ bốn tiêu chí, lưu chi tiết phiếu của từng mô hình; phản hồi lỗi hoặc chưa chắc không tính là phiếu đồng ý) và cho phép cấu hình endpoint tương thích OpenAI riêng cho từng mô hình qua biến môi trường \texttt{COT\_JUDGE\_N\_BASE\_URL} và \texttt{COT\_JUDGE\_N\_API\_KEY}. Giao diện \path{src/astverifier/baselines/llm.py} hỗ trợ chế độ streaming với trần 4.096 token và tham số \texttt{reasoning\_effort=low}; khi một lô (batch) trả về JSON thiếu hoặc sai cấu trúc, runner tự động chuyển sang thử lại từng cặp câu một. Kết quả ghi câu nguồn, số dòng, các biểu thức ứng viên, phiếu đối chiếu và bằng chứng kiểm chứng trong tệp báo cáo JSON.
 
 \path{tools/run_cot_behavior_baselines.py} chạy hai LLM judge với cùng mã nguồn, câu và miền đầu vào. Bản có trace cung cấp trạng thái CPython từ một số đầu vào. \path{tools/run_etf_cot_baseline.py} dùng prompt từ phiên bản ETF đã ghim và ánh xạ tên qua AST Python. \path{tools/run_cot_referee.py} lấy tiêu chí ReFEree và rubric G-Eval từ bản phát hành upstream. \path{tools/run_satlm_cot_baseline.py} dùng LLM dịch trực tiếp chương trình và câu mô tả sang SMT-LIB2 rồi kiểm tra bằng Z3. Các adapter trả một verdict cho mỗi cặp định danh chương trình và câu.
 
@@ -100,10 +101,10 @@ Benchmark runner bắt ngoại lệ tại bước xử lý từng chương trìn
 \section{Kiểm thử hệ thống}
 \label{sec:testing_quality_assurance}
 
-Hệ thống duy trì bộ kiểm thử tự động gồm \textbf{136 bài kiểm thử Pytest} chia thành sáu nhóm chuyên biệt:
+Hệ thống duy trì bộ kiểm thử tự động gồm \textbf{148 bài kiểm thử Pytest} chia thành sáu nhóm chuyên biệt:
 \begin{itemize}
-    \item \textbf{Kiểm thử đối chiếu nghĩa Tầng 1 (\texttt{test\_cot\_pilot\_alignment.py}):} Kiểm tra bộ lọc định dạng câu, sửa cú pháp, đối chiếu kéo theo hai chiều, phát hiện sai cực tính phủ định và kiểm tra tương đương phủ định guard bằng Z3.
+    \item \textbf{Kiểm thử đối chiếu nghĩa Tầng 1 (\texttt{test\_cot\_pilot\_alignment.py}):} Kiểm tra bộ lọc định dạng câu, sửa cú pháp, đối chiếu kéo theo hai chiều, cơ chế bỏ phiếu đa số 2/3 trên ba mô hình độc lập, thử lại từng cặp khi JSON lỗi, phát hiện sai cực tính phủ định và kiểm tra tương đương phủ định guard bằng Z3.
     \item \textbf{Kiểm thử bất biến và vòng lặp (\texttt{test\_cot\_invariants.py}):} Xác minh các đích ở đầu và thân vòng lặp, lần kiểm tra cuối của điều kiện \texttt{while} và phản ví dụ xuất hiện sau nhiều lần lặp (chẳng hạn lần ghé thứ 102).
     \item \textbf{Kiểm thử hồi quy pipeline (\texttt{test\_regressions.py}, \texttt{test\_extensions.py}):} Kiểm tra Cổng neo AST, phép giao phạm vi biến sau \texttt{if/else}, Giao thức Hai truy vấn Z3, replay CPython và xử lý an toàn khi gặp cấu trúc ngoài phạm vi mô hình hóa.
-    \item \textbf{Kiểm thử giao diện mô hình, chỉ số và hợp đồng (\texttt{test\_llm\_client\_and\_metrics.py}, \texttt{test\_baselines.py}):} Kiểm tra lớp \texttt{LLMClient}, tính toàn vẹn tính toán chỉ số và tính độc lập kiến trúc giữa các mô-đun đối chứng với gói \texttt{core/}.
+    \item \textbf{Kiểm thử giao diện mô hình, chỉ số và hợp đồng (\texttt{test\_llm\_client\_and\_metrics.py}, \texttt{test\_baselines.py}):} Kiểm tra lớp \texttt{LLMClient} (bao gồm streaming, \texttt{reasoning\_effort} và cấu hình endpoint riêng cho từng judge), tính toàn vẹn tính toán chỉ số và tính độc lập kiến trúc giữa các mô-đun đối chứng với gói \texttt{core/}.
 \end{itemize}
