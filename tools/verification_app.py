@@ -1,0 +1,403 @@
+"""Serve the local verification workbench."""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import os
+from contextlib import suppress
+from functools import cache
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Lock
+from time import perf_counter
+
+from run_cot_pilot import (
+    MODEL,
+    ROOT,
+    confirmed_status,
+    gather,
+    integer_bounds,
+    load_dotenv,
+    make_model_client,
+    score,
+)
+
+from astverifier.core.invariants import LoopInvariantGenerator
+from astverifier.core.pipeline import run_pipeline
+from astverifier.shared.expressions import (
+    ALLOWED_BINOPS,
+    ALLOWED_BOOLOPS,
+    ALLOWED_BUILTINS,
+    ALLOWED_COMPARATORS,
+    ALLOWED_EXPR_TYPES,
+    ALLOWED_UNARYOPS,
+)
+
+WEB = Path(__file__).with_name("verification_web")
+STATIC = {
+    "/": ("index.html", "text/html"),
+    "/app.js": ("app.js", "text/javascript"),
+    "/styles.css": ("styles.css", "text/css"),
+}
+SAMPLES = {
+    "unreachable/p0020.py": "Điều kiện rẽ nhánh",
+    "loops/p0120.py": "Trạng thái trong vòng lặp",
+    "arithmetic/p0029.py": "Phép chia nguyên",
+}
+MAX_SOURCE = 12_000
+MAX_REQUEST = 128_000
+ANALYSIS_LOCK = Lock()
+STATEMENTS = (
+    ast.Assign,
+    ast.AugAssign,
+    ast.If,
+    ast.While,
+    ast.For,
+    ast.Assert,
+    ast.Return,
+    ast.Break,
+    ast.Continue,
+    ast.Pass,
+)
+SUPPORTED_NODES = (
+    ast.Module,
+    ast.FunctionDef,
+    ast.arguments,
+    ast.arg,
+    ast.Load,
+    ast.Store,
+    *STATEMENTS,
+    *ALLOWED_EXPR_TYPES,
+    *ALLOWED_BINOPS,
+    *ALLOWED_BOOLOPS,
+    *ALLOWED_COMPARATORS,
+    *ALLOWED_UNARYOPS,
+)
+
+
+def parse_program(source):
+    if not isinstance(source, str) or not source.strip() or len(source) > MAX_SOURCE:
+        raise ValueError(f"Nhập mã Python từ 1 đến {MAX_SOURCE:,} ký tự.")
+    try:
+        tree = ast.parse(source)
+        compile(tree, "<editor>", "exec")
+    except SyntaxError as exc:
+        raise ValueError(f"Lỗi cú pháp ở dòng {exc.lineno}. {exc.msg}") from exc
+
+    if len(tree.body) != 1 or not isinstance(tree.body[0], ast.FunctionDef):
+        raise ValueError("Nhập đúng một hàm Python ở cấp mô-đun.")
+    function = tree.body[0]
+    args = function.args
+    if (
+        function.decorator_list
+        or function.returns
+        or getattr(function, "type_params", ())
+        or args.posonlyargs
+        or args.kwonlyargs
+        or args.vararg
+        or args.kwarg
+        or args.defaults
+        or any(arg.annotation for arg in args.args)
+        or function.name in ALLOWED_BUILTINS
+    ):
+        raise ValueError(
+            "Dùng hàm Python đơn giản với tham số nguyên và không có giá trị mặc định."
+        )
+
+    nodes = list(ast.walk(tree))
+    if len(nodes) > 800:
+        raise ValueError("Chương trình vượt quá kích thước hỗ trợ của bản demo.")
+    for node in nodes:
+        if not isinstance(node, SUPPORTED_NODES) or (
+            isinstance(node, ast.FunctionDef) and node is not function
+        ):
+            raise ValueError(
+                f"Cú pháp chưa được hỗ trợ ở dòng {getattr(node, 'lineno', '?')} "
+                f"({type(node).__name__})."
+            )
+        if isinstance(node, ast.Call) and (
+            not isinstance(node.func, ast.Name) or node.func.id not in ALLOWED_BUILTINS
+        ):
+            raise ValueError(f"Lời gọi hàm ở dòng {node.lineno} nằm ngoài tập hỗ trợ.")
+        name = getattr(node, "id", getattr(node, "arg", getattr(node, "name", "")))
+        if name == "locals" or name.startswith("__"):
+            raise ValueError(f"Tên {name!r} nằm ngoài tập hỗ trợ.")
+    return [arg.arg for arg in args.args]
+
+
+def evidence(predicate, concrete, parameters):
+    if concrete:
+        return {
+            "method": "concrete",
+            "inputs": concrete["input"],
+            "state": concrete.get("state"),
+            "visit": concrete.get("visit"),
+        }
+    counterexample = predicate.get("counterexample") or {}
+    if counterexample.get("replay_verdict") is not True:
+        return None
+    model = counterexample["z3_model"]
+    return {
+        "method": "replay",
+        "inputs": {name: model[name] for name in parameters if name in model},
+        "state": counterexample.get("replay_failing_state"),
+        "visit": counterexample.get("replay_iteration_count"),
+    }
+
+
+def claim_view(key, sentence, expression, verdict, predicate, parameters, **extra):
+    anchor = predicate.get("anchor") or {}
+    return {
+        "id": key,
+        "sentence": sentence,
+        "expression": expression,
+        "verdict": verdict,
+        "solver_status": predicate.get("status"),
+        "reason": predicate.get("reason"),
+        "node_ids": anchor.get("node_ids", []),
+        "anchor_lines": anchor.get("source_lines", [])
+        if anchor.get("has_grounding")
+        else [],
+        "witness": evidence(predicate, extra.pop("concrete", None), parameters),
+        **extra,
+    }
+
+
+def behavior_claims(data, parameters):
+    claims = []
+    for key, row in data["rows"].items():
+        alternate = "alternate_predicate" in row or (
+            row.get("alternate_nli_pass") and not row.get("nli_pass")
+        )
+        predicate = row.get("alternate_predicate" if alternate else "predicate") or {}
+        expression = row.get("blind_expression" if alternate else "expression")
+        if expression is None:
+            expression = (
+                data.get("blind", {}).get(key)
+                if alternate
+                else row.get("initial_expression")
+            )
+        judgment = row.get("alternate_nli" if alternate else "nli") or {}
+        aligned = row.get("alternate_nli_pass" if alternate else "nli_pass")
+        claims.append(
+            claim_view(
+                key,
+                row["sentence"],
+                expression,
+                row.get("text_with_fix", "UNDECIDED"),
+                predicate,
+                parameters,
+                proposed_line=row.get("line"),
+                aligned=aligned,
+                alignment_reason=judgment.get("reason"),
+                unsupported_reason=row.get("unsupported_reason"),
+                concrete=row.get("concrete_witness"),
+            )
+        )
+    return claims
+
+
+@cache
+def saved_samples():
+    path = ROOT / "benchmarks/behavior_250/predictions/proposed.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    samples = []
+    for program, title in SAMPLES.items():
+        source = (ROOT / "dataset_250" / program).read_text(encoding="utf-8")
+        params = [arg.arg for arg in ast.parse(source).body[0].args.args]
+        samples.append(
+            {
+                "id": program,
+                "title": title,
+                "source": source,
+                "result": {
+                    "mode": "saved",
+                    "model": data["model"],
+                    "domain": data["input_domain"],
+                    "claims": behavior_claims(data["programs"][program], params),
+                },
+            }
+        )
+    return samples
+
+
+@cache
+def configured_client():
+    url = os.environ.get("TOKENLAB_BASE_URL")
+    key = os.environ.get("TOKENLAB_API_KEY")
+    if url and key:
+        return make_model_client(MODEL, url, key, rpm=10)
+    return None
+
+
+def analyze(source, mode, client):
+    params = parse_program(source)
+    start = perf_counter()
+    invariants = LoopInvariantGenerator(use_llm=False)
+    if mode == "live":
+        data = gather(client, "editor.py", None, source=source, joint_cot=True)
+        if data["stage_errors"]:
+            raise RuntimeError("The model did not complete all requested stages.")
+        score(
+            data,
+            source=source,
+            loop_target_invariants=True,
+            invariant_generator=invariants,
+        )
+        claims = behavior_claims(data, params)
+    else:
+        result = run_pipeline(
+            source,
+            program_id="editor.py",
+            do_replay=True,
+            enable_feedback=False,
+            precondition=integer_bounds(params) or "True",
+            invariant_generator=invariants,
+        )
+        if result.rejected_by_subset:
+            raise ValueError(result.subset_rejection_reason)
+        claims = []
+        for item in result.claim_results:
+            raw = item.status.value
+            verdict = raw if raw == "UNREACHABLE" else confirmed_status(item)
+            predicate = item.model_dump(mode="json")
+            line = next(iter(item.anchor.source_lines), None)
+            claims.append(
+                claim_view(
+                    item.claim_id,
+                    f"assert {item.claim_text}",
+                    item.claim_text,
+                    verdict,
+                    predicate,
+                    params,
+                    proposed_line=line,
+                )
+            )
+    return {
+        "mode": mode,
+        "model": MODEL if mode == "live" else None,
+        "domain": [-12, 12],
+        "elapsed_seconds": round(perf_counter() - start, 2),
+        "claims": claims,
+    }
+
+
+class AppHandler(BaseHTTPRequestHandler):
+    def respond(self, body, content_type, status=HTTPStatus.OK):
+        self.send_response(status)
+        self.send_header("Content-Type", f"{content_type}; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+        )
+        self.end_headers()
+        self.wfile.write(body)
+
+    def json_response(self, payload, status=HTTPStatus.OK):
+        self.respond(
+            json.dumps(payload, ensure_ascii=False).encode(), "application/json", status
+        )
+
+    def check_host(self):
+        port = self.server.server_port
+        if self.headers.get("Host") in {f"localhost:{port}", f"127.0.0.1:{port}"}:
+            return True
+        self.json_response(
+            {"error": "App chỉ phục vụ trên máy này."}, HTTPStatus.FORBIDDEN
+        )
+        return False
+
+    def do_GET(self):
+        if not self.check_host():
+            return
+        if self.path == "/api/demo":
+            self.json_response(
+                {
+                    "samples": saved_samples(),
+                    "live_available": configured_client() is not None,
+                }
+            )
+        elif self.path in STATIC:
+            filename, mime = STATIC[self.path]
+            self.respond((WEB / filename).read_bytes(), mime)
+        else:
+            self.json_response(
+                {"error": "Đường dẫn không tồn tại."}, HTTPStatus.NOT_FOUND
+            )
+
+    def do_POST(self):
+        if not self.check_host():
+            return
+        if self.path != "/api/analyze":
+            self.json_response(
+                {"error": "Đường dẫn không tồn tại."}, HTTPStatus.NOT_FOUND
+            )
+            return
+        if self.headers.get_content_type() != "application/json":
+            self.json_response(
+                {"error": "Yêu cầu phải ở dạng JSON."},
+                HTTPStatus.UNSUPPORTED_MEDIA_TYPE,
+            )
+            return
+        try:
+            size = int(self.headers.get("Content-Length", 0))
+            if not 0 < size <= MAX_REQUEST:
+                raise ValueError("Kích thước yêu cầu không hợp lệ.")
+            payload = json.loads(self.rfile.read(size))
+            if not isinstance(payload, dict) or payload.get("mode") not in (
+                "live",
+                "asserts",
+            ):
+                raise ValueError("Chế độ phân tích không hợp lệ.")
+            mode = payload["mode"]
+            client = configured_client() if mode == "live" else None
+            if mode == "live" and client is None:
+                raise ValueError(
+                    "Cần TOKENLAB_BASE_URL và TOKENLAB_API_KEY để sinh claim trực tiếp."
+                )
+        except (ValueError, RecursionError) as exc:
+            self.json_response({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            return
+
+        if not ANALYSIS_LOCK.acquire(blocking=False):
+            self.json_response(
+                {"error": "Một lượt phân tích đang chạy."}, HTTPStatus.CONFLICT
+            )
+            return
+        try:
+            result = analyze(payload.get("source"), mode, client)
+        except ValueError as exc:
+            self.json_response({"error": str(exc)}, HTTPStatus.UNPROCESSABLE_ENTITY)
+        except Exception as exc:
+            self.log_error("Analysis failed (%s)", type(exc).__name__)
+            self.json_response(
+                {
+                    "error": "Pipeline chưa trả được kết quả. Hãy thử lại hoặc mở kết quả mẫu."
+                },
+                HTTPStatus.BAD_GATEWAY,
+            )
+        else:
+            self.json_response(result)
+        finally:
+            ANALYSIS_LOCK.release()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    load_dotenv()
+    with ThreadingHTTPServer(("127.0.0.1", args.port), AppHandler) as server:
+        print(f"http://127.0.0.1:{server.server_port}", flush=True)
+        with suppress(KeyboardInterrupt):
+            server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

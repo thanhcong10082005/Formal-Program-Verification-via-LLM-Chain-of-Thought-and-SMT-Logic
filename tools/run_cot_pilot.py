@@ -276,6 +276,7 @@ def gather(
     program,
     output,
     *,
+    source=None,
     natural_cot=False,
     guided_cot=False,
     value_cot=False,
@@ -286,14 +287,15 @@ def gather(
     judge_endpoints=(),
     judge_profiles=None,
 ):
+    """Generate and align claims with optional on-disk benchmark checkpoints."""
     judges = {} if judge_clients is None else judge_clients
     profiles = {} if judge_profiles is None else judge_profiles
     if judges:
         validate_judge_models(judges)
         if legacy_alignment:
             raise ValueError("Majority voting requires strict semantic alignment")
-    path = output / (program.replace("/", "_") + ".json")
-    stages = json.loads(path.read_text()) if path.exists() else {}
+    path = None if output is None else output / (program.replace("/", "_") + ".json")
+    stages = json.loads(path.read_text()) if path is not None and path.exists() else {}
     judge_config = {
         "models": list(judges),
         "endpoints": list(judge_endpoints),
@@ -323,7 +325,8 @@ def gather(
         generation_stage = "guided_sentences" if guided_cot else "natural_sentences"
     if (generation_stages - {generation_stage}) & stages.keys():
         raise ValueError("Use a new output directory for a different generation prompt")
-    source = ((ROOT / "dataset_250") / program).read_text()
+    if source is None:
+        source = ((ROOT / "dataset_250") / program).read_text()
     tree = ast.parse(source)
     lines = {
         node.lineno
@@ -358,8 +361,9 @@ def gather(
             if request is not None:
                 result["request"] = request
             stages[name] = result
-            save(path, stages)
-            print(program, name, len(result["data"]), flush=True)
+            if path is not None:
+                save(path, stages)
+                print(program, name, len(result["data"]), flush=True)
         data = stages[name]["data"]
         return {key: data[key] for key in ids if key in data}
 
@@ -723,7 +727,14 @@ def confirmed_status(item):
 
 
 def verify_claim(
-    source, program, bounds, line, expression, *, loop_target_invariants=True
+    source,
+    program,
+    bounds,
+    line,
+    expression,
+    *,
+    loop_target_invariants=True,
+    invariant_generator=None,
 ):
     result = run_pipeline(
         source,
@@ -733,6 +744,7 @@ def verify_claim(
         use_llm=False,
         enable_feedback=False,
         enable_loop_target_invariants=loop_target_invariants,
+        invariant_generator=invariant_generator,
         do_replay=True,
     )
     return next(
@@ -763,11 +775,16 @@ def concrete_search(source, node_id, expression):
     return None
 
 
-def score(data, *, loop_target_invariants=False):
+def integer_bounds(parameters):
+    return " and ".join(f"(-12 <= {name} and {name} <= 12)" for name in parameters)
+
+
+def score(data, *, loop_target_invariants=False, source=None, invariant_generator=None):
     program = data["program"]
-    source = ((ROOT / "dataset_250") / program).read_text()
+    if source is None:
+        source = ((ROOT / "dataset_250") / program).read_text()
     (fn,) = ast.parse(source).body
-    bounds = " and ".join(f"(-12 <= {a.arg} and {a.arg} <= 12)" for a in fn.args.args)
+    bounds = integer_bounds(a.arg for a in fn.args.args)
     strict = data.get("strict_alignment", False)
     for key, row in data["rows"].items():
         row["text_nli_only"] = row["text_with_fallback"] = row["text_with_fix"] = (
@@ -799,6 +816,7 @@ def score(data, *, loop_target_invariants=False):
                 row["line"],
                 expression,
                 loop_target_invariants=loop_target_invariants,
+                invariant_generator=invariant_generator,
             )
         if item is not None:
             row["predicate"] = item.model_dump(mode="json")
@@ -822,6 +840,7 @@ def score(data, *, loop_target_invariants=False):
                 row["line"],
                 expression,
                 loop_target_invariants=loop_target_invariants,
+                invariant_generator=invariant_generator,
             )
             if item is not None:
                 row["alternate_predicate"] = item.model_dump(mode="json")

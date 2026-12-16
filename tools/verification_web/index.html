@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AST Verifier — Kiểm chứng chương trình</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">{ }</span> AST Verifier</div>
+      <div class="engine">Python <span>·</span> AST <span>·</span> Z3</div>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Kiểm chứng chương trình</h1>
+        <p>Đối chiếu mô tả hành vi với mã Python bằng AST và SMT.</p>
+      </div>
+      <label class="sample-field" for="samples">
+        Chương trình mẫu
+        <select id="samples" disabled></select>
+      </label>
+    </div>
+
+    <div class="workspace">
+      <section class="editor-panel" aria-labelledby="editor-title">
+        <div class="editor-header">
+          <div class="panel-heading">
+            <h2 id="editor-title">Mã nguồn</h2>
+            <span id="filename" class="filename">editor.py</span>
+          </div>
+          <div class="actions">
+            <select id="mode" aria-label="Chế độ phân tích" disabled>
+              <option value="live">LLM + Z3</option>
+              <option value="asserts">Assert + Z3</option>
+            </select>
+            <button id="analyze" type="button" class="primary" disabled>
+              <span class="run-icon" aria-hidden="true">▶</span><span id="button-label">Phân tích code</span>
+            </button>
+          </div>
+        </div>
+        <div class="code-area">
+          <div id="gutter" aria-hidden="true"><div id="gutter-lines"></div></div>
+          <div class="code-input">
+            <div id="backdrop" aria-hidden="true"><div id="code-lines"></div></div>
+            <textarea id="editor" aria-label="Mã nguồn Python" spellcheck="false" autocapitalize="off"
+              autocomplete="off" autocorrect="off" wrap="off" readonly></textarea>
+          </div>
+        </div>
+        <div class="editor-footer">
+          <span id="editor-message">Đang tải chương trình mẫu…</span>
+          <span id="domain">Số nguyên: [−12, 12]</span>
+        </div>
+      </section>
+
+      <section class="results-panel" aria-labelledby="results-title" aria-busy="true">
+        <div class="results-header">
+          <div class="results-title-row">
+            <h2 id="results-title">Kết quả kiểm chứng</h2>
+            <div class="result-actions">
+              <button id="restore-sample" type="button" hidden>Mở kết quả đã lưu</button>
+              <span id="origin" class="origin" hidden></span>
+            </div>
+          </div>
+          <div id="summary" class="summary"></div>
+        </div>
+        <div id="empty" class="empty" role="status">Đang tải kết quả benchmark…</div>
+        <div id="claims" class="claims" aria-label="Danh sách claim"></div>
+        <section id="details" class="details" aria-labelledby="details-title" hidden>
+          <h3 id="details-title">Bằng chứng</h3>
+          <div id="evidence"></div>
+          <details id="technical">
+            <summary>Chi tiết kiểm chứng</summary>
+            <dl id="technical-fields"></dl>
+          </details>
+        </section>
+      </section>
+    </div>
+    <div id="announcement" class="visually-hidden" role="status"></div>
+  </main>
+</body>
+</html>
