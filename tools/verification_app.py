@@ -15,6 +15,7 @@ from threading import Lock
 from time import perf_counter
 
 from run_cot_pilot import (
+    JOINT_GENERATION_STAGE,
     MODEL,
     ROOT,
     confirmed_status,
@@ -233,22 +234,53 @@ def configured_client():
     return None
 
 
-def analyze(source, mode, client):
+STAGE_LABELS = {
+    JOINT_GENERATION_STAGE: "LLM sinh claim và biểu thức Python",
+    "repair": "Sửa cú pháp biểu thức",
+    "reverse": "Dịch ngược biểu thức thành mô tả",
+    "strict_nli": "Đối chiếu ngữ nghĩa",
+    "strict_blind_translation": "Dịch lại các claim cần kiểm tra thêm",
+    "strict_alternate_reverse": "Dịch ngược biểu thức mới",
+    "strict_alternate_nli": "Đối chiếu lại ngữ nghĩa",
+}
+
+
+def analyze(source, mode, client, emit=None):
+    def progress(**event):
+        if emit:
+            emit(event)
+
+    progress(step="Kiểm tra cú pháp và dựng AST")
     params = parse_program(source)
     start = perf_counter()
     invariants = LoopInvariantGenerator(use_llm=False)
     if mode == "live":
-        data = gather(client, "editor.py", None, source=source, joint_cot=True)
+        data = gather(
+            client,
+            "editor.py",
+            None,
+            source=source,
+            joint_cot=True,
+            on_stage=lambda name: progress(step=STAGE_LABELS[name]),
+            on_generated=lambda texts: progress(sentences=texts),
+        )
         if data["stage_errors"]:
             raise RuntimeError("The model did not complete all requested stages.")
-        score(
-            data,
-            source=source,
-            loop_target_invariants=True,
-            invariant_generator=invariants,
-        )
-        claims = behavior_claims(data, params)
+        claims = []
+        rows = data["rows"]
+        for index, (key, row) in enumerate(rows.items(), 1):
+            progress(step=f"Kiểm chứng claim {index}/{len(rows)}")
+            single = {**data, "rows": {key: row}}
+            score(
+                single,
+                source=source,
+                loop_target_invariants=True,
+                invariant_generator=invariants,
+            )
+            claims.extend(behavior_claims(single, params))
+            progress(claim=claims[-1])
     else:
+        progress(step="Kiểm chứng các assert bằng Z3")
         result = run_pipeline(
             source,
             program_id="editor.py",
@@ -371,21 +403,45 @@ class AppHandler(BaseHTTPRequestHandler):
             )
             return
         try:
-            result = analyze(payload.get("source"), mode, client)
-        except ValueError as exc:
-            self.json_response({"error": str(exc)}, HTTPStatus.UNPROCESSABLE_ENTITY)
-        except Exception as exc:
-            self.log_error("Analysis failed (%s)", type(exc).__name__)
-            self.json_response(
-                {
-                    "error": "Pipeline chưa trả được kết quả. Hãy thử lại hoặc mở kết quả mẫu."
-                },
-                HTTPStatus.BAD_GATEWAY,
-            )
-        else:
-            self.json_response(result)
+            self.run_analysis(payload.get("source"), mode, client)
+        except (BrokenPipeError, ConnectionResetError):
+            return
         finally:
             ANALYSIS_LOCK.release()
+
+    def send_event(self, event):
+        self.wfile.write((json.dumps(event, ensure_ascii=False) + "\n").encode())
+        self.wfile.flush()
+
+    def run_analysis(self, source, mode, client):
+        streaming = self.headers.get("Accept") == "application/x-ndjson"
+        if streaming:
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+        try:
+            result = analyze(
+                source, mode, client, self.send_event if streaming else None
+            )
+        except (BrokenPipeError, ConnectionResetError):
+            raise
+        except ValueError as exc:
+            result = {"error": str(exc)}
+            status = HTTPStatus.UNPROCESSABLE_ENTITY
+        except Exception as exc:
+            self.log_error("Analysis failed (%s)", type(exc).__name__)
+            result = {
+                "error": "Pipeline chưa trả được kết quả. Hãy thử lại hoặc mở kết quả mẫu."
+            }
+            status = HTTPStatus.BAD_GATEWAY
+        else:
+            status = HTTPStatus.OK
+        if streaming:
+            self.send_event({"result": result} if status == HTTPStatus.OK else result)
+        else:
+            self.json_response(result, status)
 
 
 def main():

@@ -172,12 +172,10 @@ function renderResults({ jump = false } = {}) {
   }
   claims.replaceChildren();
   summary.replaceChildren();
-  empty.hidden = Boolean(result?.claims.length);
+  empty.hidden = state.busy || Boolean(result?.claims.length);
   empty.classList.toggle("error", Boolean(state.error));
   if (!empty.hidden) {
-    empty.textContent = state.error || (state.busy
-      ? (mode.value === "live" ? "Đang sinh claim, đối chiếu nghĩa và kiểm chứng…" : "Đang kiểm chứng các assert…")
-      : result ? (state.liveAvailable
+    empty.textContent = state.error || (result ? (state.liveAvailable
         ? "Chưa có câu lệnh assert. Thêm assert hoặc chọn chế độ LLM + Z3."
         : "Chưa có câu lệnh assert. Thêm assert để kiểm chứng.")
         : "Mã nguồn đã thay đổi. Bấm Phân tích code để cập nhật kết quả.");
@@ -239,18 +237,60 @@ function setBusy(busy) {
   el("results-title").closest("section").setAttribute("aria-busy", String(busy));
 }
 
+function showProgress(event) {
+  if (event.step) {
+    el("steps").append(element("li", event.step));
+    el("announcement").textContent = event.step;
+  }
+  if (event.sentences) {
+    el("preview").replaceChildren(...event.sentences.map((text) => element("li", text)));
+  }
+  if (event.claim) {
+    const item = el("preview").children[Number(event.claim.id) - 1];
+    const info = statusInfo[event.claim.verdict];
+    item.prepend(element("span", info.label, "badge " + info.tone));
+  }
+}
+
+async function streamAnalysis(source) {
+  const response = await fetch("/api/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
+    body: JSON.stringify({ source, mode: mode.value }),
+  });
+  if (!response.ok) throw new Error((await response.json()).error);
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) throw new Error("Kết nối bị ngắt trước khi nhận đủ kết quả.");
+    const lines = (buffer + value).split("\n");
+    buffer = lines.pop();
+    for (const line of lines) {
+      const event = JSON.parse(line);
+      if (event.error) throw new Error(event.error);
+      if (event.result) return event.result;
+      showProgress(event);
+    }
+  }
+}
+
 async function runAnalysis() {
   if (state.busy || analyze.disabled) return;
   const source = editor.value;
   state.error = "";
   setBusy(true);
   renderResults();
+  el("steps").replaceChildren();
+  el("preview").replaceChildren();
+  el("progress").hidden = false;
+  const start = performance.now();
+  el("elapsed").textContent = "0 s";
+  const timer = setInterval(() => {
+    el("elapsed").textContent = Math.floor((performance.now() - start) / 1000) + " s";
+  }, 1000);
   try {
-    state.result = await request("/api/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ source, mode: mode.value }),
-    });
+    state.result = await streamAnalysis(source);
     state.source = source;
     state.selected = null;
     el("announcement").textContent = "Đã phân tích " + state.result.claims.length + " claim.";
@@ -258,6 +298,8 @@ async function runAnalysis() {
     state.error = error.message;
     el("announcement").textContent = state.error;
   } finally {
+    clearInterval(timer);
+    el("progress").hidden = true;
     setBusy(false);
     renderResults({ jump: true });
   }

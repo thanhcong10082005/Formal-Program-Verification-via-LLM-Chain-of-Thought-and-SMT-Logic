@@ -147,6 +147,21 @@ h2 { font-size: 17px; font-weight: 720; letter-spacing: -.02em; }
 h3 { font-size: 14px; margin-bottom: 8px; }
 .empty { color: var(--muted); font-size: 14px; padding: 19px 17px 26px; line-height: 1.55; }
 .empty.error { color: #912f21; }
+#progress { padding: 0 17px 15px; font-size: 13px; }
+.progress-title { display: flex; justify-content: space-between; align-items: center; }
+#elapsed { font: 12px var(--mono); color: var(--muted); }
+#steps, #preview { margin: 8px 0 0; padding: 0; list-style: none; }
+#steps li { display: flex; gap: 9px; align-items: center; color: var(--muted); line-height: 1.9; }
+#steps li::before { content: "✓"; width: 12px; color: #32794b; }
+#steps li:last-child { color: var(--ink); font-weight: 650; }
+#steps li:last-child::before {
+  content: ""; width: 9px; height: 9px; border: 2px solid #c7d8c6;
+  border-top-color: #305f45; border-radius: 50%; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #steps li:last-child::before { animation: none; } }
+#preview li { padding: 9px 0; border-top: 1px solid var(--border); line-height: 1.5; overflow-wrap: anywhere; }
+#preview .badge { margin-right: 7px; }
 #evidence { font-size: 13px; line-height: 1.45; }
 #evidence p + p { margin-top: 5px; }
 .predicate { display: block; margin-bottom: 8px; color: #244a35; }

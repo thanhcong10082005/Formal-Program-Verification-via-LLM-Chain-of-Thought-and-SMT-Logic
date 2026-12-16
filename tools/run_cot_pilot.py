@@ -277,6 +277,8 @@ def gather(
     output,
     *,
     source=None,
+    on_stage=None,
+    on_generated=None,
     natural_cot=False,
     guided_cot=False,
     value_cot=False,
@@ -350,6 +352,8 @@ def gather(
         request_text = prompt + json.dumps(ids) if judge is not None else prompt
         request = hashlib.sha256(request_text.encode()).hexdigest() if judges else None
         if not cached or "error" in cached or cached.get("request") != request:
+            if on_stage:
+                on_stage(name)
             if judge is None:
                 result = ask(client, prompt, key, ids, attempts, validate=validate)
             else:
@@ -565,6 +569,8 @@ def gather(
         )
         if joint_cot and len(initial) != len(step_ids):
             raise ValueError("Expected three source sentences with paired expressions")
+        if joint_cot and on_generated:
+            on_generated([initial[key]["text"] for key in step_ids])
     rows = {}
     invalid = {}
     for key, item in initial.items():
