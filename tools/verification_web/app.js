@@ -178,7 +178,7 @@ function renderResults({ jump = false } = {}) {
     empty.textContent = state.error || (result ? (state.liveAvailable
         ? "Chưa có câu lệnh assert. Thêm assert hoặc chọn chế độ LLM + Z3."
         : "Chưa có câu lệnh assert. Thêm assert để kiểm chứng.")
-        : "Mã nguồn đã thay đổi. Bấm Phân tích code để cập nhật kết quả.");
+        : "Mã nguồn đã thay đổi. Bấm ▶ để cập nhật kết quả.");
   }
   const counts = new Map(Object.keys(statusInfo).map((key) => [key, 0]));
   for (const claim of result?.claims ?? []) {
@@ -233,7 +233,6 @@ async function request(path, options) {
 function setBusy(busy) {
   state.busy = busy;
   analyze.disabled = mode.disabled = samples.disabled = editor.readOnly = busy;
-  el("button-label").textContent = busy ? "Đang phân tích…" : "Phân tích code";
   el("results-title").closest("section").setAttribute("aria-busy", String(busy));
 }
 

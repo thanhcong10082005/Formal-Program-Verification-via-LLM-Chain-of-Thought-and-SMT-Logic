@@ -151,6 +151,8 @@ def evidence(predicate, concrete, parameters):
 
 def claim_view(key, sentence, expression, verdict, predicate, parameters, **extra):
     anchor = predicate.get("anchor") or {}
+    if verdict == "UNDECIDED" and predicate.get("status") == "UNREACHABLE":
+        verdict = "UNREACHABLE"
     return {
         "id": key,
         "sentence": sentence,
@@ -293,8 +295,6 @@ def analyze(source, mode, client, emit=None):
             raise ValueError(result.subset_rejection_reason)
         claims = []
         for item in result.claim_results:
-            raw = item.status.value
-            verdict = raw if raw == "UNREACHABLE" else confirmed_status(item)
             predicate = item.model_dump(mode="json")
             line = next(iter(item.anchor.source_lines), None)
             claims.append(
@@ -302,7 +302,7 @@ def analyze(source, mode, client, emit=None):
                     item.claim_id,
                     f"assert {item.claim_text}",
                     item.claim_text,
-                    verdict,
+                    confirmed_status(item),
                     predicate,
                     params,
                     proposed_line=line,

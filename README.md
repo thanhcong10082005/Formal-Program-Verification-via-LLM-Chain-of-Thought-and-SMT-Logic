@@ -24,7 +24,7 @@ benchmark Proposed và có thể mở ngay khi offline.
 - **Assert + Z3** kiểm chứng các câu lệnh `assert` trong editor, có thể chạy offline.
 
 Bản demo nhận một hàm Python thuộc tập cú pháp được pipeline hỗ trợ, với từng
-tham số là số nguyên trong `[-12, 12]`. Bấm **Phân tích code** hoặc dùng
+tham số là số nguyên trong `[-12, 12]`. Bấm **▶** hoặc dùng
 `Ctrl+Enter` / `⌘+Enter` trong editor để chạy.
 
 Benchmark khẳng định cũ nằm trên nhánh `archive/assert-benchmark-250`.
