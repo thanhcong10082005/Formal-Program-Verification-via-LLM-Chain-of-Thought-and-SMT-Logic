@@ -1,5 +1,7 @@
 import json
 import sys
+from queue import Empty, Queue
+from threading import Lock, Thread
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -10,10 +12,11 @@ ROOT = Path(__file__).resolve().parent
 TOOLS = ROOT / "tools"
 sys.path[:0] = [str(ROOT / "src"), str(TOOLS)]
 
-from verification_app import MAX_REQUEST, WEB, analyze, saved_samples
+from verification_app import MAX_REQUEST, WEB, analyze, configured_client, saved_samples
 
 app = FastAPI(title="AST Verifier")
 DEMO_ASSERT = "def f(x):\n    assert x > 0\n    return x\n"
+ANALYSIS_LOCK = Lock()
 
 
 def normalize(source: str) -> str:
@@ -26,7 +29,7 @@ def event(payload: dict) -> str:
 
 @app.get("/api/demo")
 def demo():
-    return {"samples": saved_samples(), "live_available": False}
+    return {"samples": saved_samples(), "live_available": configured_client() is not None}
 
 
 @app.post("/api/analyze")
@@ -40,8 +43,13 @@ async def run(request: Request):
     except (ValueError, RecursionError):
         return JSONResponse({"error": "Yêu cầu cần ở dạng JSON hợp lệ."}, status_code=400)
 
-    if not isinstance(payload, dict) or payload.get("mode") != "asserts":
-        return JSONResponse({"error": "Chọn chế độ Assert + Z3."}, status_code=400)
+    if not isinstance(payload, dict) or payload.get("mode") not in ("asserts", "live"):
+        return JSONResponse({"error": "Chọn chế độ Assert + Z3 hoặc LLM + Z3."}, status_code=400)
+
+    mode = payload["mode"]
+    client = configured_client() if mode == "live" else None
+    if mode == "live" and client is None:
+        return JSONResponse({"error": "Chưa cấu hình kết nối TokenLab."}, status_code=503)
 
     submitted = payload.get("source")
     trusted_source = None
@@ -55,17 +63,38 @@ async def run(request: Request):
             {"error": "Chọn một mẫu đã lưu hoặc dùng ca assert đã chuẩn bị."}, status_code=422
         )
 
-    def stream():
-        yield event({"step": "Kiểm tra cú pháp và dựng AST"})
-        yield event({"step": "Kiểm chứng assert bằng Z3"})
+    if not ANALYSIS_LOCK.acquire(blocking=False):
+        return JSONResponse({"error": "Một lượt phân tích đang chạy. Hãy thử lại sau."}, status_code=409)
+
+    events = Queue()
+
+    def process():
         try:
-            result = analyze(trusted_source, "asserts", None)
-        except ValueError as exc:
-            yield event({"error": str(exc)})
+            result = analyze(trusted_source, mode, client, emit=events.put)
+            events.put({"result": result})
+        except ValueError:
+            events.put({"error": "Mẫu này chưa được hỗ trợ để kiểm chứng."})
         except Exception:
-            yield event({"error": "Chưa nhận được kết quả kiểm chứng. Hãy mở mẫu đã lưu."})
-        else:
-            yield event({"result": result})
+            events.put({"error": "Chưa hoàn tất kiểm chứng. Kiểm tra kết nối mô hình hoặc mở mẫu đã lưu."})
+        finally:
+            ANALYSIS_LOCK.release()
+
+    try:
+        Thread(target=process, daemon=True).start()
+    except Exception:
+        ANALYSIS_LOCK.release()
+        raise
+
+    def stream():
+        while True:
+            try:
+                message = events.get(timeout=10)
+            except Empty:
+                yield event({})
+                continue
+            yield event(message)
+            if "result" in message or "error" in message:
+                return
 
     return StreamingResponse(
         stream(),
