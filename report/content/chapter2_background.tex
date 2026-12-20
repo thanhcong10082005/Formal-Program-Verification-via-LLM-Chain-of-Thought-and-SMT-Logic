@@ -123,11 +123,13 @@ Mỗi nút AST được trình phân tích cú pháp gắn kèm siêu dữ liệ
 Để phục vụ việc neo (anchoring) các khẳng định toán học của mô hình trí tuệ nhân tạo vào đúng thành phần cú pháp mà không bị nhầm lẫn giữa các cấu trúc giống nhau, hệ thống đề xuất một chuẩn định danh nút chính tắc, gọi là \texttt{NodeId}.
 
 \begin{definition}[Canonical NodeId]
-Cho nút câu lệnh $v \in \text{AST}$. Định danh chính tắc $\text{NodeId}(v)$ là một chuỗi ký tự xác định đơn ánh từ bộ năm thuộc tính: tên hàm bao ngoài ($\text{func}$, hoặc \texttt{<module>} ở cấp mô-đun), loại nút cú pháp ($\text{Kind}$), dòng bắt đầu ($\text{lineno}$), độ lệch cột bắt đầu tính theo byte UTF-8 ($\text{col\_offset}$), và chỉ số phân biệt ($\text{discriminator}$, mặc định $0$):
-\begin{equation}
-\text{NodeId}(v) = \text{func}(v)\text{@}\text{Kind}(v)\text{:L}\text{lineno}(v)\text{:C}\text{col\_offset}(v)\#\text{discriminator}(v)
-\end{equation}
-Ví dụ: Một câu lệnh gán tại dòng 4, cột 4 trong hàm \texttt{main} có định danh là \texttt{main@Assign:L4:C4\#0}; một câu lệnh \texttt{assert} tại dòng 5, cột 4 trong hàm \texttt{main} có định danh là \texttt{main@Assert:L5:C4\#0}.
+Với mỗi nút câu lệnh $v$, hệ thống ghép năm thành phần để tạo định danh \texttt{NodeId}. Các thành phần lần lượt là tên hàm chứa nút (hoặc \texttt{<module>}), loại nút, số dòng, độ lệch cột tính theo byte UTF-8 và chỉ số phân biệt các nút trùng vị trí (mặc định bằng 0). Ví dụ, trong hàm \texttt{main} có hai nút ở cột 4 như sau.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Phép gán ở dòng 4 & \texttt{main@Assign:L4:C4\#0}\\
+Lệnh \texttt{assert} ở dòng 5 & \texttt{main@Assert:L5:C4\#0}
+\end{tabular}
+\end{center}
 \end{definition}
 
 Tính tất định của \texttt{NodeId} bảo đảm rằng mọi lượt phân tích trên cùng bản mã nguồn luôn tạo ra đúng một khóa tham chiếu duy nhất cho từng câu lệnh, phục vụ đối chiếu nhất quán giữa chuỗi lý luận, biểu thức kiểm chứng và AST.
@@ -221,10 +223,10 @@ Theo Định lý \ref{thm:vacuous_hazard}, có thể dùng thêm truy vấn kh�
 \section{Bất biến Vòng lặp và Kỹ thuật \texorpdfstring{$k$}{k}-Induction}
 \label{sec:loop_invariants_k_induction}
 
-Vòng lặp là nguồn gốc gây ra sự bùng nổ vô hạn của không gian trạng thái trong các chương trình máy tính. Để chứng minh một thuộc tính giữ nguyên sau một số lần lặp tùy ý mà không thể duỗi vòng lặp đầy đủ, việc tìm kiếm một \textit{Bất biến vòng lặp} (Loop Invariant) là giải pháp toán học duy nhất.
+Khi chưa biết trước số lần lặp, một cách chứng minh tính chất an toàn là tìm một \emph{bất biến vòng lặp}. Bất biến mô tả tính chất giữ đúng tại đầu mỗi lượt, kể cả lần kiểm tra điều kiện khiến vòng lặp kết thúc.
 
 \subsection{Điều kiện của Bất biến Quy nạp (Inductive Invariant)}
-Cho vòng lặp có dạng \texttt{while Guard do Body}, với tiền điều kiện trước vòng lặp là $\text{Pre}$ và hậu điều kiện mong muốn sau vòng lặp là $\text{Post}$. Một vị ngữ $I(s)$ được gọi là một \textit{Bất biến Quy nạp} (Inductive Invariant) nếu nó thỏa mãn ba điều kiện kiểm chứng (Verification Conditions -- VC):
+Xét vòng lặp \texttt{while Guard do Body} với tiền điều kiện $\text{Pre}$ và hậu điều kiện $\text{Post}$. Hai nghĩa vụ đầu tiên xác lập $I$ là một bất biến quy nạp. Nghĩa vụ thứ ba kiểm tra xem $I$ có đủ mạnh để suy ra hậu điều kiện khi thoát vòng lặp hay không~\cite{hoare1969axiomatic}.
 
 \begin{enumerate}
     \item \textbf{Điều kiện Khởi tạo (Initiation / Base Step):} Bất biến phải đúng tại trạng thái khởi tạo ngay trước khi bước vào vòng lặp:
@@ -244,21 +246,21 @@ Cho vòng lặp có dạng \texttt{while Guard do Body}, với tiền điều ki
 \end{enumerate}
 
 \subsection{Kỹ thuật \texorpdfstring{$k$}{k}-Induction}
-Trong thực tế, rất nhiều thuộc tính an toàn của vòng lặp là đúng đắn trên mọi vết thực thi khả đạt nhưng lại \textbf{không quy nạp được trong 1 bước} ($k=1$), do không gian trạng thái giả định bao gồm cả những trạng thái không khả đạt làm vi phạm bước bảo toàn.
+Một tính chất có thể đúng trên mọi trạng thái khả đạt nhưng không quy nạp được trong một bước. Bước bảo toàn có thể thất bại ở một trạng thái thỏa tính chất mà chương trình không bao giờ đi tới.
 
-Kỹ thuật $k$-induction làm suy yếu giả thiết quy nạp bằng cách xem xét một chuỗi gồm $k$ bước lặp liên tiếp:
+Với $k\geq 1$, kỹ thuật $k$-induction xét các trạng thái liên tiếp nối với nhau bởi quan hệ chuyển hợp lệ. Ở bước quy nạp, ta giả sử thuộc tính đúng tại $k$ trạng thái $s_0,\ldots,s_{k-1}$ và chứng minh nó đúng tại $s_k$~\cite{beyer2015kinduction}.
 \begin{itemize}
-    \item \textbf{Trường hợp Cơ sở ($k$-Base Case):} Chứng minh thuộc tính đúng trong tất cả các bước lặp từ $0$ đến $k-1$:
+    \item \textbf{Cơ sở.} Chứng minh thuộc tính đúng tại từng trạng thái có thể đạt được sau từ $0$ đến $k-1$ lần thực thi thân vòng lặp.
     \begin{equation}
     \bigwedge_{i=0}^{k-1} \Big( \text{Pre}(s_0) \land \bigwedge_{j=0}^{i-1} (T_{\text{body}}(s_j, s_{j+1}) \land \text{Guard}(s_j)) \implies \text{Property}(s_i) \Big)
     \end{equation}
-    \item \textbf{Bước Quy nạp ($k$-Inductive Step):} Giả sử thuộc tính đã đúng liên tục trong $k$ bước lặp liên tiếp, chứng minh rằng nó bắt buộc phải đúng ở bước lặp thứ $k$:
+    \item \textbf{Bước quy nạp.} Xét một đoạn thực thi gồm $k$ bước chuyển, trong đó trạng thái đầu đoạn không nhất thiết là trạng thái khởi tạo.
     \begin{equation}
     \left( \bigwedge_{i=0}^{k-1} \text{Property}(s_i) \land \bigwedge_{i=0}^{k-1} (T_{\text{body}}(s_i, s_{i+1}) \land \text{Guard}(s_i)) \right) \implies \text{Property}(s_k)
     \end{equation}
 \end{itemize}
 
-Nếu cả hai điều kiện trên được solver chứng minh là thỏa mãn, ta kết luận thuộc tính an toàn đúng đắn trên mọi số lần lặp của vòng lặp.
+Cần chứng minh cả hai công thức đúng với mọi phép gán. Ta kiểm tra điều này bằng cách yêu cầu bộ giải tìm phản ví dụ cho từng công thức. Nếu cả hai phủ định đều cho kết quả \texttt{UNSAT}, thuộc tính đúng tại mọi lần kiểm tra điều kiện vòng lặp có thể đạt được.
 
 \section{Lý thuyết SMT và bộ giải Z3}
 \label{sec:smt_and_z3}
@@ -278,7 +280,7 @@ Tập con toán học cốt lõi mà đề tài tập trung giải quyết là \
 \text{Term} \ t &::= c \mid x \mid c \cdot x \mid t_1 + t_2 \mid t_1 - t_2 \\
 \text{Formula} \ \phi &::= t_1 = t_2 \mid t_1 \le t_2 \mid t_1 < t_2 \mid \neg \phi \mid \phi_1 \land \phi_2 \mid \phi_1 \lor \phi_2
 \end{align}
-Trong đó $c \in \mathbb{Z}$ là các hằng số nguyên, và $x \in \mathcal{V}$ là các biến nhận giá trị nguyên. Ngoài ra, bộ mã hóa còn dùng trực tiếp các ký hiệu \texttt{div} và \texttt{mod} của lý thuyết \texttt{Ints} cho phép chia sàn và lấy dư với số chia nguyên hằng khác $0$ (hai ký hiệu này nằm ngoài cú pháp chuẩn \texttt{QF\_LIA}, nhưng với hằng $c > 0$ có thể quy về ràng buộc tuyến tính $x = c q + r \land 0 \le r < c$).
+Trong đó $c\in\mathbb{Z}$ là hằng số và $x\in\mathcal{V}$ là biến nguyên. Bộ mã hóa còn dùng \texttt{div} và \texttt{mod} của lý thuyết \texttt{Ints} ngoài cú pháp chuẩn \texttt{QF\_LIA}. Với số chia cố định $c>0$, các ràng buộc tuyến tính $x=cq+r$ và $0\leq r<c$ xác định thương $q$ và số dư $r$. Khi $c<0$, quy ước về số dư của SMT-LIB khác Python~\cite{tinelliInts,pythonExpressions}. Phụ lục~\ref{app:safe_subset_grammar} trình bày giới hạn tương ứng.
 
 Đặc tính lý thuyết quan trọng của QF-LIA:
 \begin{itemize}
@@ -302,11 +304,9 @@ Kỹ thuật gợi mở Chuỗi lý luận (Chain-of-Thought Prompting) \cite{we
 \begin{equation}
 P(\text{Answer} \mid \text{Prompt}) = \sum_{\text{Trace}} P(\text{Answer} \mid \text{Trace}, \text{Prompt}) \cdot P(\text{Trace} \mid \text{Prompt})
 \end{equation}
-Trong bài toán phân tích chương trình, CoT cho phép mô hình mô phỏng lại từng bước tính toán: giải thích dòng lệnh đang làm gì, biến $x$ nhận giá trị bao nhiêu sau phép tính, và rẽ theo nhánh nào.
-
-Tuy nhiên, như đã phân tích, các bước CoT này hoàn toàn không có ràng buộc ngữ nghĩa hình thức bắt buộc. Mô hình có thể ``lý luận'' ra một bước chuyển trạng thái không hề tồn tại trong mã, hoặc ngộ nhận một điều kiện biên. Do đó, việc cấu trúc hóa CoT thành các bản ghi JSON có lược đồ chặt chẽ và gắn kết từng bước với AST là chìa khóa để thuần hóa LLM thành một công cụ sinh giả thuyết hữu ích.
+Khi phân tích chương trình, một bước CoT có thể mô tả giá trị biến hoặc nhánh được chọn. Mô hình có thể bỏ sót điều kiện biên. Gắn từng câu với một nút AST giúp kiểm tra phát biểu tại đúng vị trí trong mã.
 
 \section{Độ đo cho đánh giá theo câu}
 \label{sec:metrics_definition}
 
-Một phương pháp có thể chấp nhận câu, bác bỏ câu hoặc chưa kết luận. Trên các câu có nhãn tham chiếu xác định, ba đại lượng cần phân biệt là số câu dự đoán đúng, số câu dự đoán sai và số câu phương pháp để lại. Tỷ lệ đúng trên toàn tập chấm dùng cả ba nhóm trong mẫu số. Độ bao phủ đo tỷ lệ có kết luận. Độ đúng khi kết luận tính trên các phán quyết đúng hoặc sai. Chương \ref{ch:evaluation} trình bày công thức và mẫu số cụ thể.
+Tỷ lệ đúng trên tập chấm dùng mọi câu có nhãn tham chiếu xác định. Độ bao phủ là tỷ lệ câu có kết luận. Độ đúng khi kết luận chỉ tính trên các câu được chấp nhận hoặc bác bỏ. Chương~\ref{ch:evaluation} nêu công thức và mẫu số cụ thể.

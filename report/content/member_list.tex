@@ -6,10 +6,12 @@
 \noindent
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|l|c|p{5.6cm}|c|}
+\setstretch{1.1}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{|c|l|c|>{\raggedright\arraybackslash}X|c|}
 \hline
-\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nội dung công việc phụ trách} & \textbf{Hoàn thành} \\
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Công việc phụ trách} & \textbf{Hoàn thành} \\
 \hline 
 1 & Hứa Thanh Tâm & 2313026 & 
 - Trưởng nhóm, chủ trì thiết kế kiến trúc hệ thống.\newline
@@ -20,16 +22,16 @@
 2 & Nguyễn Thành Công & 2310373 & 
 - Thiết kế Giao thức Hai truy vấn Z3 (Reachability \& Validity).\newline
 - Tích hợp Z3 Solver, xây dựng Proof Obligations cho QF-LIA.\newline
-- Hiện thực mô-đun Replay phản ví dụ trong sandbox CPython.\newline
+- Hiện thực cơ chế chạy lại phản ví dụ trong tiến trình con CPython.\newline
 - Xây dựng Retrospective Feedback Loop và Loop Invariant. & 100\% \\
 \hline 
 3 & Huỳnh A Dũng & 2310545 & 
-- Xây dựng và chuẩn hóa bộ benchmark mô tả hành vi (\texttt{behavior\_250}, 644 câu chấm trên 250 chương trình).\newline
-- Hiện thực và tích hợp 6 đối chứng cấp câu (LLM judge, ETF, ReFEree, G-Eval, SatLM).\newline
+- Chuẩn hóa 750 câu từ 250 chương trình, trong đó 644 câu thuộc 245 chương trình có nhãn xác định.\newline
+- Tích hợp 6 đối chứng gồm 2 LLM judge, ETF, ReFEree, G-Eval và SatLM.\newline
 - Xây dựng quy trình gán nhãn tham chiếu và chấm chỉ số (Đúng/644, Bao phủ, Đúng khi kết luận).\newline
-- Thực hiện kiểm thử Pytest (136 tests) và soạn thảo báo cáo. & 100\% \\
+- Chạy 148 bài kiểm thử Pytest và soạn thảo báo cáo. & 100\% \\
 \hline
-\end{tabular}
+\end{tabularx}
 \end{center}
 \vspace{10pt}
 \noindent\textit{Bảng phân công nhiệm vụ và khối lượng hoàn thành của thành viên nhóm đề tài.}

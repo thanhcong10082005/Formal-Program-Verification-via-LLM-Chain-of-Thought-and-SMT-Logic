@@ -1,28 +1,30 @@
 \chapter{Phương pháp Đề xuất}
 \label{ch:method}
 
-Chương này trình bày chi tiết và toàn diện về mặt toán học cũng như thuật toán của phương pháp nghiên cứu đề xuất: \textbf{Kiến trúc Kiểm chứng Neuro-Symbolic Neo Cú pháp Trừu tượng (AST-Anchored Neuro-Symbolic Verification Framework)}. Phương pháp được thiết kế theo triết lý phân tách nghiêm ngặt giữa bộ sinh đề xuất không tin cậy (LLM) và bộ khung kiểm chứng hình thức đáng tin cậy (AST, Trusted Symbolic Executor, Z3 Solver, và CPython Runtime).
+Phương pháp kiểm tra từng câu mô tả hành vi tại một vị trí trong mã Python. Hai câu hỏi cần trả lời là biểu thức có giữ đúng nghĩa của câu nguồn hay không và chương trình có thỏa biểu thức đó tại mọi lần ghé vị trí đích hay không.
 
 \section{Tổng quan Kiến trúc Hệ thống}
 \label{sec:architecture_overview}
 
-Mã nguồn và câu mô tả gặp nhau ở cổng neo AST. Kiến trúc tổng thể gồm hai tầng tách biệt: \textbf{Tầng 1} (Khối B -- hiện thực bước đầu cho các câu CoT có cấu trúc độc lập) chuyển đổi và đối chiếu nghĩa giữa câu nguồn với biểu thức logic ứng viên; \textbf{Tầng 2} (các Khối A, C và D -- đã hoàn thiện cho tập con Python được mô hình hóa) dựng mô hình chương trình, neo biểu thức vào AST, kiểm chứng bằng hai truy vấn Z3 và xác nhận phản ví dụ trên CPython. Hình \ref{fig:system_architecture} trình bày chi tiết luồng xử lý của pipeline.
+Hình~\ref{fig:system_architecture} mô tả luồng xử lý của thí nghiệm chính. Tầng 1 đối chiếu nghĩa giữa câu nguồn và biểu thức ứng viên. Tầng 2 phân tích mã nguồn, neo biểu thức vào AST, kiểm tra khả đạt và tìm phản ví dụ. Chương trình đánh giá tổng hợp kết quả kiểm chứng cùng bằng chứng thực thi cụ thể để đưa ra phán quyết cho câu nguồn.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/proposed-architecture.pdf}
-\caption{Pipeline kiểm chứng đề xuất: mô hình hóa chương trình, đối chiếu nghĩa giữa câu CoT và biểu thức, neo claim vào một câu lệnh AST, kiểm chứng bằng hai truy vấn Z3 và xác nhận phản ví dụ trên CPython. Các nhánh sửa cú pháp, dịch thay thế và thiếu bằng chứng được thể hiện riêng.}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/proposed-architecture.pdf}
+\caption{Từ câu mô tả đến phán quyết cuối trong cấu hình bỏ phiếu 2/3}
 \label{fig:system_architecture}
 \end{figure}
 
 \section{Phạm vi Cú pháp được Mô hình hóa và Kiểm tra Biểu thức}
 \label{sec:safe_subset}
 
-Hệ thống không áp dụng một bộ lọc từ chối toàn chương trình ở đầu vào, mà phân tích trực tiếp mã nguồn bằng \texttt{ast.parse} và xử lý giới hạn ngôn ngữ tại đúng tầng tương ứng:
+Hệ thống phân tích mã bằng \texttt{ast.parse} và kiểm tra riêng câu lệnh của chương trình với biểu thức cần kiểm chứng.
 \begin{enumerate}
-    \item \textbf{Phạm vi câu lệnh được trình thực thi ký hiệu mô hình hóa:} \texttt{FunctionDef} (có thể kèm chú thích kiểu \texttt{int}, \texttt{bool} hoặc \texttt{None}), \texttt{Assign}, \texttt{AugAssign} (\texttt{+=}, \texttt{-=}, cũng như nhân/chia sàn/lấy dư với hằng phù hợp), \texttt{If}, \texttt{While}, \texttt{For} trên \texttt{range} (gồm cả dạng \texttt{range(start, stop, step)}), \texttt{Break}, \texttt{Continue}, \texttt{Pass}, \texttt{Return} và \texttt{Assert}. Khi gặp cấu trúc chưa hỗ trợ trên một đường thực thi, bộ thực thi ký hiệu ghi nhận độ bao phủ chưa đầy đủ (dẫn tới \texttt{UNKNOWN\_TIMEOUT} nếu không có phản ví dụ xác nhận được) thay vì loại bỏ toàn bộ chương trình từ đầu.
-    \item \textbf{Kiểm tra biểu thức khẳng định (\texttt{shared/expressions.py}):} Hàm \texttt{validate\_expression} kiểm tra các biểu thức dùng trong claim ở bước đối chiếu nghĩa và Cổng neo AST. Các cấu trúc được chấp nhận gồm hằng số nguyên $\mathbb{Z}$, Boolean và \texttt{None}, tên biến, toán tử một ngôi (\texttt{-}, \texttt{not}), phép cộng, trừ, nhân với ít nhất một toán hạng nguyên hằng, chia sàn (\texttt{//}) và lấy dư (\texttt{\%}) với số chia nguyên hằng khác $0$, biểu thức điều kiện (\texttt{IfExp}), toán tử logic (\texttt{and}, \texttt{or}), phép so sánh và các lời gọi hàm tích hợp trong \texttt{ALLOWED\_BUILTINS} (\texttt{abs}, \texttt{min}, \texttt{max}, \texttt{range}, \texttt{len}). Biểu thức ngoài phạm vi (như số thực, chuỗi, danh sách hoặc phép nhân hai biến ký hiệu $x \cdot y$) bị từ chối với nhãn \texttt{UNSUPPORTED}. Mục \ref{sec:smt_and_z3} phân biệt các biểu thức số học được mã hóa với cú pháp \texttt{QF\_LIA} chuẩn.
+    \item \textbf{Câu lệnh của chương trình.} Bộ thực thi xử lý các hàm đơn lẻ, lệnh gán và gán kết hợp, rẽ nhánh \texttt{if}, vòng lặp \texttt{while} và \texttt{for} trên \texttt{range}. Việc xử lý \texttt{break}, \texttt{continue}, \texttt{return} và \texttt{assert} phụ thuộc vào vị trí đích và cơ chế kiểm chứng vòng lặp. Mục~\ref{sec:loop_invariant_synthesis_method} nêu các giới hạn của bước quy nạp.
+    \item \textbf{Biểu thức cần kiểm chứng.} Trong \path{shared/expressions.py}, hàm \path{validate_expression} kiểm tra hằng số nguyên, Boolean, \texttt{None}, tên biến, phép toán số học tuyến tính, so sánh, phép logic, biểu thức điều kiện và một số lời gọi hàm như \texttt{abs}, \texttt{min}, \texttt{max}, \texttt{range}, \texttt{len}. Phép nhân cần ít nhất một toán hạng nguyên hằng. Phép chia sàn và lấy dư cần số chia nguyên hằng khác 0.
 \end{enumerate}
+
+Việc qua bộ kiểm tra cú pháp chưa đủ để kết luận bộ thực thi mã hóa đúng mọi cách dùng của toán tử. Trong lệnh gán, cần giới hạn số chia ở hằng dương và dùng \texttt{and}, \texttt{or} trên điều kiện Boolean. Phụ lục~\ref{app:safe_subset_grammar} minh họa các trường hợp sai khác với CPython.
 
 \section{Giai đoạn 1: Định danh AST Canonical và Phân tích Phạm vi Biến}
 \label{sec:ast_canonicalization}
@@ -41,12 +43,12 @@ Hệ thống xây dựng Bảng Phạm vi Ký hiệu (Lexical Scope Table) $\mat
 
 \subsection{Vị trí quan sát trạng thái}
 
-Vị trí neo xác định câu lệnh mà trước đó biểu thức được đánh giá, kể cả khi cùng một dòng được ghé nhiều lần trong vòng lặp. Bộ kiểm chứng có thể xử lý \texttt{assert} trong mã nguồn. Benchmark hiện tại tính điểm trên câu mô tả cố định và biểu thức mà câu đó đề cập.
+Vị trí neo xác định trạng thái ngay trước khi thực thi câu lệnh, kể cả khi chương trình ghé cùng một dòng nhiều lần. Khi đích là \texttt{assert}, hệ thống kiểm tra biểu thức trước khi lệnh đó có thể phát sinh ngoại lệ. Với đích nằm sau một \texttt{assert} thất bại, mô hình đường đi có thể bỏ qua việc chương trình đã dừng. Phụ lục~\ref{app:safe_subset_grammar} nêu ví dụ.
 
 \section{Giai đoạn 2: Thực thi Ký hiệu Đáng tin cậy (Trusted Symbolic Execution)}
 \label{sec:trusted_symbolic_execution}
 
-Mô-đun \texttt{TrustedSymbolicExecutor} là trái tim toán học của TCB, chịu trách nhiệm chuyển hóa mã nguồn thành hệ phương trình ràng buộc ngữ nghĩa hoàn chỉnh.
+Bộ thực thi \path{TrustedSymbolicExecutor} dựng quan hệ giữa trạng thái trước và sau câu lệnh. Độ chính xác của quan hệ này phụ thuộc vào cách mô hình hóa phép toán và độ bao phủ các đường đi.
 
 \subsection{Quy tắc Chuyển đổi SSA và Môi trường Biến}
 Trạng thái ký hiệu tại một điểm thực thi được đặc trưng bởi hàm phiên bản biến $\sigma: \mathcal{V} \rightarrow \mathbb{N}$ và ánh xạ giá trị ký hiệu $\mathcal{E}: \mathcal{V}_{\text{SSA}} \rightarrow \text{Expr}_{\text{SMT}}$.
@@ -54,12 +56,15 @@ Trạng thái ký hiệu tại một điểm thực thi được đặc trưng b
 Với mỗi câu lệnh cú pháp $v$, bộ thực thi sinh ra một \textit{Quan hệ Chuyển trạng thái Nút} (Node Transition Relation) $T_v(s, s')$ theo các quy tắc toán học:
 
 \begin{enumerate}
-    \item \textbf{Câu lệnh Gán Biến ($x = e$):}
-    \begin{align}
-    \text{Tăng chỉ số:} \quad & k_{\text{new}} = \sigma(x) + 1, \quad \sigma' = \sigma[x \mapsto k_{\text{new}}] \\
-    \text{Ràng buộc chuyển tiếp:} \quad & T_v(s, s') \equiv \Big( x^{(k_{\text{new}})} = \text{Eval}(e, \sigma) \Big) \land \bigwedge_{y \in \mathcal{V} \setminus \{x\}} (y^{(\sigma'(y))} = y^{(\sigma(y))})
-    \end{align}
-    Mọi biến khác không bị thay đổi giữ nguyên giá trị qua phép đồng nhất.
+    \item \textbf{Câu lệnh gán $x=e$.} Gọi $k=\sigma(x)+1$ là chỉ số mới của $x$ và $\sigma'=\sigma[x\mapsto k]$. Khi đó
+    \begin{equation}
+    \begin{aligned}
+    T_v(s,s') \equiv {} & \bigl(x^{(k)} = \operatorname{Eval}(e,\sigma)\bigr) \\
+    & {}\land \bigwedge_{y\in\mathcal{V}\setminus\{x\}}
+        \bigl(y^{(\sigma'(y))}=y^{(\sigma(y))}\bigr).
+    \end{aligned}
+    \end{equation}
+    Các biến khác giữ nguyên giá trị.
 
     \item \textbf{Khối Rẽ nhánh Điều kiện (\texttt{if $B$ then $C_{\text{then}}$ else $C_{\text{else}}$}):}
     Giả sử trạng thái trước khi rẽ nhánh là $\sigma_0$.
@@ -67,7 +72,7 @@ Với mỗi câu lệnh cú pháp $v$, bộ thực thi sinh ra một \textit{Qua
         \item Thực thi nhánh Then dưới tiền đề $\text{Guard}_{\text{then}} \equiv \text{Eval}(B, \sigma_0)$, thu được trạng thái biến $\sigma_1$.
         \item Thực thi nhánh Else dưới tiền đề $\text{Guard}_{\text{else}} \equiv \neg \text{Eval}(B, \sigma_0)$, thu được trạng thái biến $\sigma_2$.
     \end{itemize}
-    Tại điểm hội tụ sau khối lệnh \texttt{if}, với mỗi biến $z \in \mathcal{V}$ bị cập nhật trong ít nhất một nhánh, một phiên bản mới $z^{(\sigma'(z))}$ được sinh ra với điều kiện chuyển tiếp ITE:
+    Có thể biểu diễn hai nhánh ở điểm hội tụ bằng phép chọn \texttt{ite}. Với biến $z$ đã xác định ở cả hai nhánh, phương trình tương đương là
     \begin{equation}
     z^{(\sigma'(z))} = \text{ite}\Big(\text{Eval}(B, \sigma_0), \; z^{(\sigma_1(z))}, \; z^{(\sigma_2(z))}\Big)
     \end{equation}
@@ -99,7 +104,7 @@ Giai đoạn này là hiện thực bước đầu của Tầng 1, áp dụng ch
 }
 \end{lstlisting}
 
-Hệ thống giữ nguyên câu nguồn. Một lượt sửa cú pháp có thể được yêu cầu nếu biểu thức ứng viên không được hỗ trợ. Biểu thức được dịch ngược sang ngôn ngữ tự nhiên (không cung cấp mã nguồn) để đối chiếu với phần thuộc tính của câu nguồn trên trạng thái số nguyên tùy ý. Để tránh thiên kiến tự chấm khi cùng một mô hình vừa dịch vừa duyệt, cổng đối chiếu nghĩa áp dụng cơ chế \textbf{bỏ phiếu đa số 2/3 trên ba LLM chấm độc lập} (khác mô hình sinh). Mỗi mô hình chấm độc lập bốn tiêu chí: kéo theo thuận, kéo theo nghịch, bảo toàn cực tính phủ định và bảo toàn phạm vi điều kiện; phản hồi lỗi hoặc chưa chắc không được tính là phiếu đồng ý. Bản dịch chỉ được duyệt khi có ít nhất 2/3 mô hình xác nhận đạt cả bốn tiêu chí. Với mẫu câu phủ định guard mà hệ thống nhận diện được, Z3 kiểm tra thêm tương đương giữa biểu thức và phủ định guard lấy từ AST.
+Hệ thống giữ nguyên câu nguồn. Nếu cú pháp ứng viên chưa hợp lệ, mô hình có một lượt sửa. Sau đó, mô hình dịch ngược biểu thức sang tiếng Anh mà không xem mã nguồn. Trong thí nghiệm chính, ba mô hình khác mô hình sinh đối chiếu câu nguồn và bản dịch ngược trên các trạng thái nguyên tùy ý. Mỗi mô hình đánh giá bốn tiêu chí gồm kéo theo thuận, kéo theo nghịch, bảo toàn cực tính phủ định và bảo toàn phạm vi điều kiện. Cổng yêu cầu ít nhất hai phiếu xác nhận đủ bốn tiêu chí. Phản hồi lỗi hoặc không chắc chắn không được tính là phiếu đồng ý. Với các mẫu phủ định điều kiện được nhận diện, Z3 còn kiểm tra tính tương đương giữa ứng viên và phủ định của điều kiện lấy từ AST.
 
 Nếu ứng viên ban đầu chưa vượt qua cổng 2/3, hệ thống yêu cầu dịch lại từ câu nguồn mà không cung cấp biểu thức cũ hay trạng thái thực thi, rồi áp dụng lại đúng quy trình dịch ngược và bỏ phiếu 2/3 cho bản dịch thay thế. Nếu vẫn thiếu căn cứ đối chiếu hoặc câu nằm ngoài phạm vi mô tả trạng thái, kết quả ở cấp câu là \texttt{UNKNOWN}. Đối chiếu hai chiều bằng hội đồng LLM là phép kiểm thực nghiệm về nghĩa, tách biệt với cơ sở tính toán tin cậy (TCB) ở Tầng 2.
 
@@ -145,23 +150,23 @@ Khi kết quả là \texttt{SAT}, hệ thống lấy mô hình để xây dựng
     \draw[arrow] (claim) -- (q1);
     \draw[arrow] (q1) -- node[above, font=\scriptsize] {UNSAT} (unreach);
     \draw[arrow] (q1) -- node[right, font=\scriptsize] {SAT} (q2);
-    \draw[arrow] (q2) -- node[above, font=\scriptsize] {SAT (Vi phạm)} (ce);
-    \draw[arrow] (q2) -- node[right, font=\scriptsize] {UNSAT (An toàn)} (ver);
+    \draw[arrow] (q2) -- node[above, font=\scriptsize] {SAT} (ce);
+    \draw[arrow] (q2) -- node[right, font=\scriptsize] {UNSAT} (ver);
 \end{tikzpicture}
 \caption{Hai truy vấn trên một đường đi $\pi$ khi Z3 trả kết quả SAT hoặc UNSAT}
 \label{fig:two_query_flowchart}
 \end{figure}
 
 \subsection{Tổng hợp theo claim}
-Nếu mọi đường được xét đều vô nghiệm ở truy vấn khả đạt, hệ thống kết luận \texttt{UNREACHABLE} khi đã bao phủ đầy đủ các đường tới nút đích. Nếu ít nhất một đường có nghiệm và truy vấn thứ hai vô nghiệm trên mọi đường có nghiệm, hệ thống có thể kết luận \texttt{VERIFIED} khi độ bao phủ đầy đủ hoặc khi có bản tóm lược vòng lặp đủ để bảo đảm độ bao phủ. Khi chỉ có một tiền tố duỗi vòng lặp hữu hạn và chưa đủ bằng chứng, hệ thống trả về \texttt{UNKNOWN\_TIMEOUT}.
+Khi tất cả đường đi tới đích đã được bao phủ và truy vấn khả đạt trên từng đường đều vô nghiệm, kết quả là \texttt{UNREACHABLE}. Để kết luận \texttt{VERIFIED}, bộ kiểm chứng cần ít nhất một đường khả đạt trong mô hình và truy vấn tìm vi phạm phải vô nghiệm trên mọi đường khả đạt. Việc áp dụng kết quả này cho chương trình thực phụ thuộc vào giả thiết bao phủ ở Mục~\ref{sec:tcb_soundness}. Nếu bộ kiểm chứng ghi nhận một tiền tố duỗi vòng chưa đủ và không có bằng chứng bổ sung, nó trả \texttt{UNKNOWN\_TIMEOUT}.
 
 \section{Giai đoạn 6: Tổng hợp và Kiểm chứng Bất biến Vòng lặp Quy nạp}
 \label{sec:loop_invariant_synthesis_method}
 
-Đối với các chương trình chứa vòng lặp không thể xác định cận lặp tĩnh, việc duỗi vòng lặp sẽ dẫn đến kết quả \texttt{UNKNOWN\_TIMEOUT}. Để đạt được kết luận \texttt{VERIFIED} đầy đủ, mô-đun \texttt{LoopInvariantGenerator} kích hoạt quy trình sinh và kiểm chứng bất biến:
+Mô-đun \path{LoopInvariantGenerator} tìm bất biến khi duỗi vòng có chặn chưa đủ để suy ra tính chất tại đích. Bộ kiểm chứng xét từng ứng viên qua các bước sau.
 
 \begin{enumerate}
-    \item \textbf{Đề xuất Ứng viên Bất biến (Candidate Proposal):} Trích xuất trạng thái trước vòng lặp, biểu thức Guard, và thân vòng lặp. Yêu cầu LLM đóng vai trò là một chuyên gia toán học, đề xuất từ 1 đến 3 biểu thức ứng viên bất biến $I_1, I_2, I_3 \in \text{QF-LIA}$. Song song với LLM, hệ thống luôn sinh sẵn các mẫu bất biến tương đối (relational) theo dạng $(x \geq 0)$, $(x \leq y)$ để bảo đảm cơ chế hoạt động khi không có khoá API.
+    \item \textbf{Sinh ứng viên.} Từ trạng thái đầu vòng, điều kiện và thân vòng lặp, hệ thống sinh các mẫu quan hệ như $x\geq 0$ và $x\leq y$. API tổng quát còn cho phép LLM đề xuất thêm ứng viên khi được cấu hình. Mọi ứng viên đều phải qua kiểm tra bằng Z3 trước khi được dùng trong bản tóm lược.
     \item \textbf{Kiểm chứng Tính Khởi tạo:} Với mỗi ứng viên $I$, thiết lập truy vấn Z3:
     \begin{equation}
     \Phi_{\text{init}} \equiv \text{Precondition}(s_0) \land \neg I(s_0)
@@ -177,50 +182,52 @@ Nếu mọi đường được xét đều vô nghiệm ở truy vấn khả đ�
 \end{enumerate}
 
 \textbf{Phạm vi hiện thực.}
-Bước quy nạp được mã hoá ký hiệu cho mọi thân vòng lặp thuộc phân đoạn số học nguyên tuyến tính (QF-LIA), bao gồm các phép gán tuyến tính tổng quát ($x \leftarrow e$ với $e$ là tổ hợp tuyến tính của các biến và hằng số, phép chia nguyên/chia lấy dư cho hằng số), các phép cập nhật gán kết hợp (\texttt{+=}, \texttt{-=}), cũng như các cấu trúc rẽ nhánh có điều kiện \texttt{if/else} lồng nhau (được hợp nhất trạng thái bằng toán tử chọn $\text{ite}(\text{cond}, s_{\text{then}}, s_{\text{else}})$ của Z3). Ngược lại, một thân vòng lặp chứa lệnh nhảy làm thay đổi luồng điều khiển sớm (\texttt{break}, \texttt{continue}, \texttt{return}), vòng lặp lồng nhau, hoặc phép toán phi tuyến giữa hai biến sẽ bị từ chối mã hoá. Trong các trường hợp đó, ứng viên bất biến bị loại bỏ và hệ thống giữ nguyên phán quyết \texttt{UNKNOWN\_TIMEOUT}. Thiết kế này bảo đảm tính \emph{đúng đắn} (soundness): chỉ khi bước quy nạp thực sự được chứng minh bằng Z3 thì bất biến mới được hợp nhất vào quan hệ trạng thái, tránh việc một mệnh đề hằng đúng (tautology) làm sai lệch phán quyết.
+Bước quy nạp hỗ trợ các phép gán tuyến tính, cập nhật \texttt{+=}, \texttt{-=} và rẽ nhánh \texttt{if/else} trong thân vòng lặp. Lệnh nhảy sớm, vòng lặp lồng nhau và phép nhân giữa hai biến có thể khiến bộ mã hóa từ chối thân vòng. Khi đó, hệ thống không dùng ứng viên này để tóm lược vòng lặp. Việc chứng minh bất biến và việc bảo đảm bản tóm lược bao phủ mọi đường tới đích là hai nghĩa vụ riêng.
 
 \textbf{Đưa bất biến vào giao thức hai truy vấn.}
-Bộ thực thi tóm lược một vòng \texttt{while} ở cấp thân hàm khi đã liệt kê đầy đủ đường vào vòng lặp. Gọi $G_{\mathrm{entry}}(s_0)$ là tuyển của các điều kiện đường vào, $B$ là điều kiện lặp, $I$ là hội các bất biến đã chứng minh và $G_{\mathrm{target}}$ là điều kiện rẽ nhánh từ cửa thoát đến vị trí neo. Các biến không đổi trong vòng lặp giữ giá trị tại đầu vòng. Ký hiệu ràng buộc này là $E_{\mathrm{unchanged}}(s_0,s)$.
+Xét một vòng \texttt{while} ở cấp thân hàm và đích nằm sau vòng lặp. Gọi $G_{\mathrm{entry}}(s_0)$ là tuyển các điều kiện đường vào vòng lặp, $B$ là điều kiện lặp, $I$ là hội các bất biến đã chứng minh và $G_{\mathrm{target}}$ là điều kiện từ cửa thoát tới vị trí neo. Ràng buộc $E_{\mathrm{unchanged}}(s_0,s)$ giữ giá trị các biến không đổi trong vòng. Với các đường qua đầu vòng và không có phép gán từ cửa thoát tới đích, quan hệ cần xây dựng là
 \begin{equation}
 R_{\mathrm{summary}}(s_0,s) =
 G_{\mathrm{entry}}(s_0) \land E_{\mathrm{unchanged}}(s_0,s) \land I(s)
 \land \neg B(s) \land G_{\mathrm{target}}(s)
 \end{equation}
-Hệ thống chỉ dùng bản tóm lược khi đoạn từ cửa thoát đến vị trí neo có thể được mô hình hóa bằng các điều kiện rẽ nhánh mà không đổi trạng thái. Nếu đoạn này có phép gán hoặc cấu trúc chưa hỗ trợ, pipeline giữ phân tích có chặn. Khi đó, một phản ví dụ được CPython xác nhận vẫn cho phép kết luận \texttt{COUNTEREXAMPLE}. Khi chưa có bằng chứng và độ bao phủ còn thiếu, pipeline trả \texttt{UNKNOWN\_TIMEOUT}.
+Nếu có đường bỏ qua cả câu lệnh \texttt{while}, quan hệ tại đích phải lấy thêm tuyển với quan hệ của từng đường đó. Trong phiên bản thực nghiệm, hàm \path{_invariant_assisted_paths} ở \path{core/pipeline.py} lấy điều kiện từ đường vào vòng đầu tiên rồi áp dụng bản tóm lược cho tất cả các đường tới đích. Với vòng lặp nằm trong một nhánh \texttt{if}, thao tác này có thể loại mất đường bỏ qua vòng lặp. Mục~\ref{sec:verifier_outcomes} phân tích một trường hợp cụ thể.
 
 
 \textbf{Đích ở đầu hoặc thân vòng lặp.}
-Benchmark bật \texttt{enable\_loop\_target\_invariants}. Backend có đường kiểm chứng riêng cho câu lệnh đích thuộc vòng lặp. Nó xét trạng thái đầu vòng, quan hệ chuyển qua mỗi lượt và các guard trên đường đến đích. Với đích là guard của vòng lặp, cần xét cả lần kiểm tra điều kiện cuối cùng. Backend dùng quy nạp hoặc Z3/Spacer khi mã hóa phù hợp. Nếu chưa chứng minh được và chưa có phản ví dụ chạy lại được, phán quyết có thể giữ ở trạng thái chưa kết luận.
+Thí nghiệm bật tùy chọn kiểm chứng các đích trong vòng lặp. Bộ kiểm chứng xét trạng thái đầu vòng, quan hệ chuyển qua từng lượt và điều kiện để tới đích. Nếu đích là dòng \texttt{while}, lần kiểm tra cuối khi điều kiện sai cũng là một lần ghé. Bước này có thể dùng quy nạp hoặc Z3/Spacer để xác định khả đạt và kiểm tra thuộc tính.
 
-\section{Giai đoạn 7: Replay Phản ví dụ trên CPython và Tổng hợp Verdict}
+\section{Giai đoạn 7 -- Kiểm tra trên CPython và tổng hợp phán quyết}
 \label{sec:replay_and_retrospective_feedback}
 
-Khi Z3 phát ra phán quyết \texttt{COUNTEREXAMPLE}, hệ thống kích hoạt tầng kiểm tra chéo thực nghiệm trên trình thông dịch CPython trước khi chốt kết quả cho câu nguồn.
+Khi Z3 tìm thấy một mô hình vi phạm, bộ kiểm chứng chuyển các giá trị đầu vào sang CPython để xác nhận phản ví dụ trước khi bác bỏ câu nguồn.
 
-\subsection{Cơ chế Replay trong Sandbox CPython}
+\subsection{Chạy lại phản ví dụ trong tiến trình con CPython}
 Thuật toán trích xuất các giá trị gán của biến đầu vào từ mô hình Z3 $\mathcal{M}$:
 \begin{equation}
 \mathbf{x}_{\text{concrete}} = \{ v \mapsto \mathcal{M}.\text{eval}(v_{\text{initial}}).\text{as\_long}() \}
 \end{equation}
 
-Hệ thống sinh một kịch bản kiểm thử độc lập (test harness) và khởi chạy trong một tiến trình con CPython biệt lập với môi trường runtime:
+Hệ thống tạo một chương trình kiểm thử, chạy nó trong tiến trình con CPython có giới hạn thời gian và theo dõi trạng thái ngay trước dòng đích.
 \begin{itemize}
-    \item \textbf{Replay thành công (\texttt{replay = True}):} Tiến trình CPython tới vị trí neo và xác nhận biểu thức claim sai tại đó. Với claim trích từ một câu lệnh \texttt{assert}, điều này tương ứng với vi phạm assertion tại vị trí đó.
-    \item \textbf{Replay thất bại (\texttt{replay = False}):} Lượt chạy không xác nhận được vi phạm, chẳng hạn vì không đến vị trí neo hoặc hết thời gian. Hệ thống hạ xuống \texttt{UNKNOWN\_TIMEOUT} nếu có đường đi chưa được bao phủ đầy đủ. Trong trường hợp còn lại, hệ thống giữ \texttt{COUNTEREXAMPLE} kèm cờ replay thất bại.
+    \item \textbf{Xác nhận được vi phạm.} Nếu CPython tới đúng vị trí neo và biểu thức sai tại đó, trường \path{replay_verdict} nhận giá trị \texttt{True}.
+    \item \textbf{Chưa xác nhận được vi phạm.} Nếu lượt chạy không tới đích hoặc hết thời gian, mô hình do Z3 cung cấp chưa đủ để bác bỏ câu. Khi hệ thống phát hiện đường đi chưa được bao phủ, trạng thái có thể chuyển thành \texttt{UNKNOWN\_TIMEOUT}.
 \end{itemize}
 
-\subsection{Phản hồi và verdict của câu nguồn}
+\subsection{Kiểm tra bổ sung và phán quyết cho câu nguồn}
 
-Lượt benchmark tắt vòng phản hồi sửa claim sau phản ví dụ của API tổng quát. Phản hồi dùng để yêu cầu sửa cú pháp hoặc dịch lại ở bước đối chiếu nghĩa, trước lúc gửi biểu thức tới backend. Một phản ví dụ xác nhận được hoặc kết luận không khả đạt (\texttt{UNREACHABLE}) là bằng chứng để bác bỏ câu nguồn (\texttt{FALSE}). Với một số phán quyết đã chứng minh, hết thời gian hoặc có phản ví dụ chưa xác nhận, runner kiểm tra thêm bằng thực thi cụ thể có chặn. Khi tìm thấy vi phạm tại đúng neo, lần chạy cụ thể đó cung cấp phản ví dụ. Nếu không đủ bằng chứng, kết quả cho câu nguồn là \texttt{UNKNOWN}.
+Trong thí nghiệm, hệ thống chỉ sửa cú pháp hoặc dịch lại ở Tầng 1. Sau khi kiểm chứng, chương trình đánh giá giữ nguyên câu nguồn và biểu thức đã chọn. Với kết quả \texttt{VERIFIED}, \texttt{UNKNOWN\_TIMEOUT} hoặc phản ví dụ chưa xác nhận, hàm \path{concrete_search} thử tối đa 40 bộ đầu vào từ tích Descartes của dãy $(0,-1,1,-12,12)$ cho mỗi tham số.
+
+Nếu một lượt chạy tới đúng nút và làm sai biểu thức, hệ thống bác bỏ câu, kể cả khi kết quả ban đầu là \texttt{VERIFIED}. Nếu thử mẫu chưa phát hiện vi phạm, hệ thống giữ kết quả đã có. Bản thân việc thử mẫu không chứng minh một thuộc tính đúng trên toàn miền. Một phản ví dụ đã xác nhận hoặc bằng chứng dòng đích không khả đạt dẫn tới \texttt{FALSE}. Các câu còn kết quả \texttt{VERIFIED} nhận \texttt{TRUE}. Khi thiếu bằng chứng, phán quyết là \texttt{UNKNOWN}.
 
 \section{Cơ sở Tính toán Tin cậy (TCB) và Phân tích Tính Đúng đắn (Soundness)}
 \label{sec:tcb_soundness}
 
-\begin{definition}[Trusted Computing Base -- TCB]
-Cơ sở tính toán tin cậy của hệ thống kiểm chứng bao gồm: (1) Trình phân tích cú pháp Python chuẩn (\texttt{ast}); (2) Bộ thực thi ký hiệu SSA; (3) Cổng neo Anchor Gate cùng bộ kiểm tra biểu thức (\texttt{shared/expressions.py}); (4) Trình giải Z3 SMT; và (5) Trình thông dịch CPython.
+\begin{definition}[Cơ sở tính toán tin cậy]
+Các thành phần ảnh hưởng trực tiếp đến tính đúng đắn của việc kiểm chứng gồm trình phân tích cú pháp Python, bộ thực thi ký hiệu SSA, cổng neo AST, bộ kiểm tra biểu thức, bộ giải Z3 và trình thông dịch CPython.
 \end{definition}
 
-\begin{theorem}[Tính đúng đắn tương đối của nghĩa vụ kiểm chứng]
+\begin{theorem}[Tính đúng đắn tương đối]
 Giả sử công thức trạng thái bao phủ mọi lần thực thi cụ thể đạt đến vị trí neo dưới tiền điều kiện đã công bố. Giả sử $C(s)$ biểu diễn đúng khẳng định tại vị trí đó và bộ giải trả kết quả đúng. Nếu truy vấn tìm vi phạm vô nghiệm trên mọi đường đi có nghiệm, thì khẳng định đúng tại mọi lần thực thi cụ thể đạt đến vị trí neo.
 \end{theorem}
 
@@ -228,4 +235,4 @@ Giả sử công thức trạng thái bao phủ mọi lần thực thi cụ th�
 Giả sử có một lần thực thi đạt đến vị trí neo nhưng vi phạm $C$. Theo giả thiết bao phủ, lần thực thi này cho một phép gán thỏa mãn $R_\pi \land A_\pi$ đối với ít nhất một đường đi $\pi$. Vì lần thực thi vi phạm $C$, phép gán đó cũng thỏa mãn $\neg C(s)$. Khi đó truy vấn tìm vi phạm trên $\pi$ có nghiệm, mâu thuẫn với giả thiết.
 \end{proof}
 
-Lập luận này áp dụng cho claim được kiểm tra và phụ thuộc vào độ bao phủ của mô hình, cách diễn giải tiền điều kiện và độ chính xác của phép dịch. Với đường đi được xấp xỉ, nghiệm của công thức khả đạt chỉ chứng minh khả đạt trong mô hình.
+Định lý chỉ áp dụng cho biểu thức đã neo. Để suy ra nhãn \texttt{TRUE} cho câu nguồn, còn cần bản dịch giữ đúng nghĩa và có ít nhất một lần thực thi thực sự tới đích. Nếu quan hệ trạng thái chỉ là xấp xỉ trên, nghiệm của truy vấn khả đạt có thể là một trạng thái không thể xảy ra trong chương trình. Nếu mô hình bỏ sót đường đi, giả thiết bao phủ của định lý không còn được bảo đảm.

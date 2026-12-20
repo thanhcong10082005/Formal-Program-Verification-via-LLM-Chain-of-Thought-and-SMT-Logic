@@ -7,10 +7,10 @@
 \subsection{Tập dữ liệu CoT và nhãn tham chiếu}
 \label{sec:datasets}
 
-Bộ dữ liệu thực nghiệm gồm hai lớp tách biệt:
+Thí nghiệm sử dụng một tập chương trình Python và một tập câu mô tả hành vi sinh từ các chương trình đó.
 \begin{enumerate}
     \item \textbf{Tập chương trình nguồn (\texttt{dataset\_250}):} Gồm 250 hàm Python thuộc tập con được mô hình hóa, phân chia thành 4 nhóm bài toán: số học (\texttt{arithmetic}, 30 chương trình), rẽ nhánh (\texttt{conditionals}, 40 chương trình), vòng lặp (\texttt{loops}, 150 chương trình) và nhánh chết (\texttt{unreachable}, 30 chương trình). Mỗi tham số đầu vào được xét trên miền số nguyên có chặn $[-12,12]$.
-    \item \textbf{Tập câu CoT đánh giá (\texttt{behavior\_250}):} MiniCPM-V-4.7-35B-A3B nhận mã nguồn đánh số dòng và sinh các \emph{câu CoT có cấu trúc độc lập} dạng \texttt{Before every execution of line L, ...} mô tả trạng thái biến ngay trước mọi lần thực thi dòng $L$ (tương ứng với phạm vi hiện thực bước đầu của Tầng 1), kèm biểu thức ứng viên. Tập câu nguồn được cố định trước khi chấm; cả bảy phương pháp đánh giá cùng một tập câu, cùng mã nguồn và cùng miền đầu vào $[-12,12]$.
+    \item \textbf{Tập câu CoT (\texttt{behavior\_250}).} MiniCPM-V-4.7-35B-A3B nhận mã nguồn đánh số dòng và sinh ba câu độc lập cho mỗi chương trình, kèm biểu thức ứng viên. Mỗi câu theo mẫu \texttt{Before every execution of line L, ...} mô tả trạng thái ngay trước mọi lần thực thi dòng $L$. Cả bảy phương pháp nhận cùng tập 750 câu, cùng mã nguồn và cùng miền đầu vào.
 \end{enumerate}
 
 Quy trình tạo nhãn tham chiếu chuẩn hóa vị từ độc lập từ câu tiếng Anh và vị trí dòng trong mã, không phụ thuộc vào biểu thức hay phán quyết của Proposed. Bộ gán nhãn dùng CPython quan sát trạng thái ngay trước dòng đích trên miền $[-12,12]$:
@@ -19,24 +19,26 @@ Quy trình tạo nhãn tham chiếu chuẩn hóa vị từ độc lập từ câ
     \item Nhãn \texttt{FALSE}: xảy ra một trong hai trường hợp: (i) có ít nhất một lần ghé làm sai vị từ (\texttt{COUNTEREXAMPLE}), hoặc (ii) đã xét hết miền nhưng dòng đích không bao giờ được ghé (\texttt{UNREACHABLE}).
 \end{itemize}
 
-Sau khi lọc bỏ các câu không chuẩn hóa được vị từ tham chiếu hoặc không đủ điều kiện xác lập nhãn trên miền đầu vào, tập đánh giá gồm \textbf{644 câu CoT} có nhãn tham chiếu \texttt{TRUE}/\texttt{FALSE}: \textbf{455 câu \texttt{TRUE}} và \textbf{189 câu \texttt{FALSE}} (gồm 172 câu có phản ví dụ thực thi và 17 câu nằm trên nhánh không khả đạt). Bảng \ref{tab:cot-dataset-distribution} trình bày phân bố 644 câu CoT theo bốn nhóm chương trình; trong đó nhóm \texttt{loops} chiếm tỷ trọng lớn nhất (385/644 câu, 59,8\%). Toàn bộ bảng so sánh và chỉ số trong chương này tính trên tập 644 câu này.
+Trong 750 câu nguồn, \textbf{644 câu thuộc 245 chương trình} có nhãn xác định và được đưa vào tập chấm. Có 455 câu \texttt{TRUE} và 189 câu \texttt{FALSE}. Trong nhóm thứ hai, 172 câu có phản ví dụ và 17 câu có dòng đích không khả đạt. Bảng~\ref{tab:cot-dataset-distribution} phân biệt số chương trình nguồn với số chương trình còn ít nhất một câu được chấm. Nhóm \texttt{loops} chiếm 385/644 câu (59,8\%).
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{5pt}
-\caption{Phân bố 250 chương trình nguồn và 644 câu CoT theo nhóm bài toán và nhãn tham chiếu}
+\setlength{\tabcolsep}{4pt}
+\caption{Số chương trình và phân bố nhãn tham chiếu theo nhóm}
 \label{tab:cot-dataset-distribution}
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Nhóm chương trình & \makecell[r]{Số chương\\trình} & \makecell[r]{Câu CoT\\\texttt{TRUE}} & \makecell[r]{\texttt{FALSE}\\(phản ví dụ)} & \makecell[r]{\texttt{FALSE}\\(nhánh chết)} & \makecell[r]{Tổng\\câu CoT} \\
+ & \multicolumn{2}{c}{Chương trình} & \multicolumn{4}{c}{Câu có nhãn xác định} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Nhóm & Nguồn & \makecell[r]{Có câu\\được chấm} & \texttt{TRUE} & \makecell[r]{\texttt{FALSE}\\Phản ví dụ} & \makecell[r]{\texttt{FALSE}\\Không khả đạt} & Tổng \\
 \midrule
-\texttt{arithmetic} & 30 & 68 & 8 & 0 & 76 \\
-\texttt{conditionals} & 40 & 86 & 20 & 3 & 109 \\
-\texttt{loops} & 150 & 238 & 140 & 7 & 385 \\
-\texttt{unreachable} & 30 & 63 & 4 & 7 & 74 \\
+\texttt{arithmetic}   & 30 & 29 & 68 & 8 & 0 & 76 \\
+\texttt{conditionals} & 40 & 40 & 86 & 20 & 3 & 109 \\
+\texttt{loops}        & 150 & 147 & 238 & 140 & 7 & 385 \\
+\texttt{unreachable}  & 30 & 29 & 63 & 4 & 7 & 74 \\
 \midrule
-\textbf{Tổng cộng} & \textbf{250} & \textbf{455} & \textbf{172} & \textbf{17} & \textbf{644} \\
+\textbf{Tổng} & \textbf{250} & \textbf{245} & \textbf{455} & \textbf{172} & \textbf{17} & \textbf{644} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -44,15 +46,15 @@ Nhóm chương trình & \makecell[r]{Số chương\\trình} & \makecell[r]{Câu 
 \paragraph*{Kiểm tra chất lượng và phạm vi của bộ dữ liệu.}
 Nhóm đã đối chiếu định danh của 250 chương trình và 750 câu nguồn giữa danh sách chương trình, tệp câu và tệp nhãn tham chiếu. Mã SHA-256 tính lại từ tập câu khớp với mã lưu trong bản ghi nhãn. Vị từ tham chiếu được chuẩn hóa từ câu gốc và vị trí dòng đích, với 20 trường hợp hiệu chỉnh thủ công được lưu để rà soát. Khi chạy lại quy trình gán nhãn bằng CPython, kết quả khớp với hồ sơ đã lưu trên cả 750 câu, kể cả các trạng thái \texttt{UNKNOWN}. Kiểm tra riêng 172 phản ví dụ xác nhận cả 172 đều ghé đúng dòng đích, tái hiện trạng thái đã ghi và làm sai vị từ tham chiếu.
 
-Trong 106 câu giữ nhãn \texttt{UNKNOWN} và nằm ngoài tập tính điểm, 57 câu chưa có vị từ tham chiếu, 29 câu phát sinh lỗi khi đánh giá vị từ và 20 câu có lượt duyệt đầu vào chưa hoàn tất. Tệp nguồn, vị từ và bằng chứng thực thi được lưu theo định danh chương trình--câu để có thể kiểm tra lại từng nhãn (Phụ lục~\ref{app:data_schemas}).
+Trong 106 câu có nhãn tham chiếu \texttt{UNKNOWN}, 57 câu chưa có vị từ tham chiếu, 29 câu phát sinh lỗi khi đánh giá vị từ và 20 câu chưa duyệt hết miền. Năm chương trình có cả ba câu thuộc nhóm này. Các câu trên được loại trước khi tính điểm. Những câu có nhãn tham chiếu xác định nhưng phương pháp trả \texttt{UNKNOWN} vẫn nằm trong mẫu số 644.
 
 Các nhãn mô tả hành vi trên miền số nguyên $[-12,12]$ và phụ thuộc vào cách chuẩn hóa nghĩa của câu nguồn thành vị từ. Vì vậy, các chỉ số phản ánh hiệu năng trên 644 câu có nhãn xác định, theo mẫu câu có vị trí dòng do MiniCPM sinh. Tổng quát hóa sang đầu vào ngoài miền này, câu CoT tự do hoặc câu sinh bởi mô hình khác cần được đánh giá riêng.
 
 \subsection{Phương pháp và đối chứng}
 
-Cả sáu đối chứng đều được cấu hình theo cùng quy ước khả đạt (một câu chỉ nhận \texttt{TRUE} khi dòng đích khả đạt và thuộc tính đúng tại mọi lần ghé; dòng không khả đạt hoặc có vi phạm nhận \texttt{FALSE}) và dùng cùng mô hình MiniCPM:
+Cả bảy phương pháp áp dụng cùng quy ước khả đạt. Mỗi câu chỉ được chấp nhận khi có đầu vào đưa chương trình tới dòng đích và thuộc tính đúng ở mọi lần ghé. Sáu đối chứng đều dùng MiniCPM.
 \begin{itemize}
-    \item \textbf{Proposed.} Dùng MiniCPM sinh câu mô tả kèm biểu thức ứng viên và dịch ngược sang tiếng Anh, sau đó áp dụng cổng đối chiếu nghĩa hai chiều theo cơ chế bỏ phiếu đa số 2/3 bằng ba mô hình độc lập (\texttt{Qwen3.8-27B}, \texttt{DeepSeek-V4-Flash} và \texttt{Gemma-4-31B-IT}; dùng streaming trần 4.096 token, với \texttt{reasoning\_effort=low} cho Qwen và DeepSeek) và yêu cầu dịch lại độc lập khi cần. Biểu thức được duyệt đi qua Cổng neo AST, kiểm chứng bằng hai truy vấn Z3 kèm chứng minh đích trong vòng lặp, và kiểm tra phản ví dụ bằng CPython. Kết quả \texttt{VERIFIED} ánh xạ thành \texttt{TRUE}; \texttt{COUNTEREXAMPLE} đã xác nhận replay và \texttt{UNREACHABLE} ánh xạ thành \texttt{FALSE}; các trạng thái thiếu bằng chứng còn lại ánh xạ thành \texttt{UNKNOWN}.
+    \item \textbf{Proposed.} MiniCPM sinh câu và biểu thức, sau đó dịch ngược biểu thức sang tiếng Anh. Ba mô hình Qwen3.8-27B, DeepSeek-V4-Flash và Gemma-4-31B-IT đối chiếu nghĩa theo quy tắc 2/3. Nếu cần, hệ thống dịch lại độc lập. Biểu thức được duyệt đi qua bước neo AST, kiểm chứng bằng Z3 và kiểm tra cụ thể trên CPython. Phán quyết cuối áp dụng quy tắc ở Mục~\ref{sec:replay_and_retrospective_feedback}.
     \item \textbf{LLM judge trực tiếp.} MiniCPM chấm câu dựa trên mã nguồn đánh số dòng, miền đầu vào và quy ước khả đạt.
     \item \textbf{LLM judge kèm trace.} Cùng mô hình chấm với thông tin bổ sung là vết thực thi CPython trên một số đầu vào lấy mẫu cố định.
     \item \textbf{ETF} \cite{maharaj2025etf}. Dùng hướng dẫn kiểm tra thực thể từ mã công bố, ánh xạ tên trong câu qua AST Python và tổng hợp verdict ở cấp câu.
@@ -63,13 +65,13 @@ Cả sáu đối chứng đều được cấu hình theo cùng quy ước khả
 
 \subsection{Chỉ số}
 
-Gọi $D$ là số câu chấm đúng, $S$ là số câu chấm sai, $U$ là số câu phương pháp chưa kết luận (\texttt{UNKNOWN}) và $N=D+S+U=644$. Đề tài báo cáo ba chỉ số:
+Gọi $D$, $S$ và $U$ lần lượt là số câu chấm đúng, chấm sai và chưa kết luận. Mỗi phương pháp được đánh giá trên $N=D+S+U=644$ câu.
 \begin{align*}
-\text{Tỷ lệ đúng trên toàn tập chấm} &= \frac{D}{N}, &
-\text{Độ bao phủ} &= \frac{D+S}{N}, &
+\text{Tỷ lệ đúng trên tập chấm} &= \frac{D}{N}, \\
+\text{Độ bao phủ} &= \frac{D+S}{N}, \\
 \text{Độ đúng khi kết luận} &= \frac{D}{D+S}.
 \end{align*}
-Tỷ lệ đúng trên toàn tập chấm dùng chung mẫu số cho mọi phương pháp. Hai chỉ số còn lại cho thấy mức độ đánh đổi giữa việc đưa ra kết luận và độ tin cậy của các kết luận đó. Bên cạnh đó, chương này báo cáo riêng số câu bác bỏ đúng trên nhóm 17 câu không khả đạt.
+Chỉ số thứ ba chỉ xét các câu đã có phán quyết \texttt{TRUE} hoặc \texttt{FALSE}. Chương này còn báo cáo số câu bị bác bỏ đúng trong 17 câu có dòng đích không khả đạt.
 
 \section{Kết quả trên cùng tập câu (RQ1)}
 \label{sec:overall_benchmark_results}
@@ -77,14 +79,14 @@ Tỷ lệ đúng trên toàn tập chấm dùng chung mẫu số cho mọi phư�
 
 \begin{table}[htbp]
 \centering
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \caption{Kết quả đánh giá trên 644 câu mô tả hành vi}
 \label{tab:cot-behavior-comparison}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 Phương pháp & Đúng & Sai & \makecell{Chưa\\kết luận} &
-\makecell{Đúng /\\644} & \makecell{Bao\\phủ} & \makecell{Đúng khi\\kết luận} & \makecell{Bác bỏ /\\17 nhánh chết} \\
+\makecell{Đúng /\\644} & \makecell{Bao\\phủ} & \makecell{Đúng khi\\kết luận} & \makecell{Bác bỏ / 17 câu\\không khả đạt} \\
 \midrule
 \textbf{Proposed} & \textbf{591} & \textbf{1} & 52 & \textbf{91,8\%} & 91,9\% & \textbf{99,8\%} & \textbf{17 / 17} \\
 LLM judge kèm trace & 482 & 145 & 17 & 74,8\% & 97,4\% & 76,9\% & 3 / 17 \\
@@ -97,11 +99,11 @@ G-Eval & 397 & 169 & 78 & 61,6\% & 87,9\% & 70,1\% & 1 / 17 \\
 \end{tabular}
 \end{table}
 
-Proposed chấm đúng \textbf{591/644} câu (91,8\%), cao hơn 109 câu so với đối chứng tốt nhất là LLM judge kèm trace (482/644, 74,8\%). Proposed đưa ra 592 kết luận, trong đó 591 đúng (độ đúng khi kết luận đạt \textbf{99,8\%}), chỉ sai đúng 1 câu và không có bất kỳ trường hợp báo đúng nhầm nào. Các đối chứng còn lại có số câu sai từ 145 đến 186 câu. Hình \ref{fig:benchmark-bar-chart} minh họa trực quan sự chênh lệch giữa tỷ lệ đúng toàn tập và độ đúng khi kết luận của bảy phương pháp.
+Proposed chấm đúng \textbf{591/644} câu (91,8\%), nhiều hơn 109 câu so với LLM judge kèm vết thực thi (482/644, 74,8\%), đối chứng có nhiều câu đúng nhất. Trong 592 phán quyết cuối của Proposed, có 408 câu được chấp nhận đúng, 183 câu bị bác bỏ đúng và một câu bị bác bỏ nhầm. Độ đúng khi kết luận là \textbf{591/592} (99,8\%). Hình~\ref{fig:benchmark-bar-chart} so sánh hai tỷ lệ trên từng phương pháp.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=0.078cm, y=0.68cm, font=\scriptsize]
+\begin{tikzpicture}[x=0.093cm, y=0.78cm, font=\footnotesize]
     % Gridlines
     \foreach \x in {0,20,40,60,80,100} {
         \draw[gray!25, dashed] (\x, 0.3) -- (\x, 7.6);
@@ -121,9 +123,9 @@ Proposed chấm đúng \textbf{591/644} câu (91,8\%), cao hơn 109 câu so vớ
     } {
         \node[left, anchor=east] at (-1.5, \y) {\lbl};
         \fill[blue!65!black] (0, \y+0.03) rectangle (\acc, \y+0.33);
-        \node[right, font=\tiny, blue!65!black] at (\acc+0.6, \y+0.18) {\acc\%};
+        \node[right, font=\scriptsize, blue!65!black] at (\acc+0.6, \y+0.18) {\acc\%};
         \fill[teal!65!black] (0, \y-0.31) rectangle (\dec, \y-0.01);
-        \node[right, font=\tiny, teal!65!black] at (\dec+0.6, \y-0.16) {\dec\%};
+        \node[right, font=\scriptsize, teal!65!black] at (\dec+0.6, \y-0.16) {\dec\%};
     }
 
     % Legend
@@ -132,13 +134,13 @@ Proposed chấm đúng \textbf{591/644} câu (91,8\%), cao hơn 109 câu so vớ
     \fill[teal!65!black] (54, 8.05) rectangle (58, 8.32);
     \node[right] at (58.5, 8.18) {Độ đúng khi kết luận};
 \end{tikzpicture}
-\caption{So sánh tỷ lệ đúng toàn tập và độ đúng khi kết luận của bảy phương pháp trên 644 câu}
+\caption{Tỷ lệ đúng trên tập chấm và độ đúng khi kết luận của bảy phương pháp}
 \label{fig:benchmark-bar-chart}
 \end{figure}
 
 \subsection{Phân tích chi tiết theo từng nhóm bài toán (RQ1, RQ4)}
 
-Để làm rõ nguồn gốc chênh lệch hiệu năng, Bảng \ref{tab:cot-by-category} phân rã số câu chấm đúng của bảy phương pháp theo bốn nhóm chương trình của \texttt{dataset\_250}.
+Bảng~\ref{tab:cot-by-category} trình bày số câu đúng của từng phương pháp theo bốn nhóm chương trình.
 
 \begin{table}[htbp]
 \centering
@@ -153,7 +155,7 @@ Phương pháp & \makecell[r]{\texttt{arithmetic}\\(76)} & \makecell[r]{\texttt{
 \textbf{Proposed} & 69 (90,8\%) & \textbf{101} (92,7\%) & \textbf{353} (91,7\%) & \textbf{68} (91,9\%) & \textbf{591} \\
 LLM judge kèm trace & 66 (86,8\%) & 93 (85,3\%) & 261 (67,8\%) & 62 (83,8\%) & 482 \\
 LLM judge trực tiếp & 64 (84,2\%) & 90 (82,6\%) & 256 (66,5\%) & 59 (79,7\%) & 469 \\
-ReFEree& 71 (93,4\%) & 81 (74,3\%) & 233 (60,5\%) & 63 (85,1\%) & 448 \\
+ReFEree & \textbf{71} (93,4\%) & 81 (74,3\%) & 233 (60,5\%) & 63 (85,1\%) & 448 \\
 ETF & 38 (50,0\%) & 86 (78,9\%) & 240 (62,3\%) & 58 (78,4\%) & 422 \\
 SatLM & 66 (86,8\%) & 90 (82,6\%) & 179 (46,5\%) & 62 (83,8\%) & 397 \\
 G-Eval & 57 (75,0\%) & 80 (73,4\%) & 211 (54,8\%) & 49 (66,2\%) & 397 \\
@@ -161,24 +163,26 @@ G-Eval & 57 (75,0\%) & 80 (73,4\%) & 211 (54,8\%) & 49 (66,2\%) & 397 \\
 \end{tabular}
 \end{table}
 
-Proposed dẫn đầu trên các nhóm có điều kiện, vòng lặp và nhánh chết, đặc biệt tạo cách biệt lớn nhất ở nhóm \texttt{loops} (\textbf{353/385}, đạt 91,7\% so với 67,8\% của LLM judge kèm trace và chỉ 46,5\% của SatLM). Riêng ở nhóm \texttt{arithmetic}, Proposed đạt 69/76 với \textbf{0 câu sai} (7 câu dừng an toàn ở \texttt{UNKNOWN} tại cổng đối chiếu nghĩa), trong khi ReFEree đạt 71/76 nhưng vẫn mắc lỗi chấm sai trên các câu còn lại. Kết quả phản ánh trực tiếp lợi thế của việc dựng quan hệ chuyển trạng thái độc lập từ AST kết hợp chứng minh bất biến vòng lặp và Z3/Spacer, thay vì để LLM tự suy luận diễn biến vòng lặp hoặc tự viết công thức SMT-LIB2.
+Proposed chấm đúng nhiều câu nhất ở các nhóm rẽ nhánh, vòng lặp và nhánh chết. Trên nhóm vòng lặp, Proposed chấm đúng 353/385 câu (91,7\%), LLM judge kèm vết thực thi đúng 261/385 (67,8\%) và SatLM đúng 179/385 (46,5\%). Ở nhóm số học, Proposed có 69 câu đúng, 0 câu sai và 7 câu chưa kết luận tại cổng đối chiếu nghĩa. ReFEree có 71 câu đúng, 3 câu sai và 2 câu chưa kết luận.
 
 \subsection{Phát hiện mô tả sai, nhánh chết và so sánh với SatLM (RQ2, RQ3, RQ4)}
 
-Trên 189 câu có nhãn \texttt{FALSE}, Proposed bác bỏ đúng \textbf{183/189} câu (gồm \textbf{166/172} câu có phản ví dụ thực thi và \textbf{17/17} câu không khả đạt nhờ truy vấn khả đạt của Giao thức Hai truy vấn Z3), để lại 6 câu chưa kết luận và không có trường hợp nào chấm nhầm thành \texttt{TRUE}. Ngược lại, dù đã được nhắc rõ quy ước khả đạt trong prompt, các đối chứng dùng LLM thuần chỉ bác bỏ được từ 1/17 (G-Eval) đến 7/17 (LLM judge trực tiếp) câu trên nhánh chết.
+Trong 189 câu có nhãn \texttt{FALSE}, Proposed bác bỏ đúng \textbf{183 câu}, gồm 166/172 câu có phản ví dụ và 17/17 câu có dòng đích không khả đạt. Sáu câu còn lại nhận \texttt{UNKNOWN}. Không có câu nào trong nhóm này bị chấp nhận nhầm ở đầu ra cuối.
 
-Đối chứng \textbf{SatLM} (dịch trực tiếp sang SMT-LIB2) đạt 397/644 (61,6\%) và bác bỏ được 12/17 câu không khả đạt, nhưng chỉ bác bỏ đúng 50/172 câu có phản ví dụ (trong đó 16 câu bị mã hóa sai dẫn tới gán nhầm \texttt{UNREACHABLE} dù tham chiếu tìm thấy lần ghé vi phạm). Chênh lệch lớn nhất giữa Proposed và SatLM nằm ở nhóm chương trình vòng lặp: Proposed chấm đúng \textbf{353/385} câu so với \textbf{179/385} của SatLM, cho thấy việc dựng quan hệ trạng thái độc lập từ AST và kiểm chứng bất biến giúp tránh sai lệch do LLM tự mã hóa SMT.
+Mười bảy câu không khả đạt ứng với 16 vị trí dòng trong 13 chương trình. Chẳng hạn, hai câu đầu của \path{loops/p0025.py} cùng mô tả trạng thái trước dòng 14. Khi chạy lại bộ kiểm chứng trên các biểu thức đã lưu, 10 câu được xác định không khả đạt bằng cách xét các đường đi có chặn, 7 câu còn lại bằng Z3/Spacer. Các đối chứng dùng LLM thuần bác bỏ đúng từ 1/17 câu (G-Eval) đến 7/17 câu (LLM judge trực tiếp).
 
-\subsection{Khảo sát cắt bỏ cổng đối chiếu nghĩa Tầng 1}
+SatLM chấm đúng 397/644 câu (61,6\%), trong đó có 12/17 câu không khả đạt. Trong 172 câu có phản ví dụ tham chiếu, SatLM trả \texttt{FALSE} cho 50 câu. Chỉ 34 câu có trạng thái \texttt{COUNTEREXAMPLE}. Với 16 câu còn lại, SatLM trả \texttt{UNREACHABLE} dù CPython đã ghi nhận lần ghé vi phạm. Như vậy, hai phương pháp có thể cùng đưa ra nhãn đúng nhưng khác nhau về bằng chứng. Chênh lệch lớn nhất giữa Proposed và SatLM nằm ở nhóm vòng lặp (174 câu). So sánh này đánh giá hai hệ thống trọn vẹn, chưa tách riêng đóng góp của neo AST hay bất biến.
+
+\subsection{So sánh hai cấu hình đối chiếu nghĩa ở Tầng 1}
 \label{sec:ablation_semantic_gate}
 
-Để đánh giá vai trò của cơ chế bỏ phiếu đa số 2/3 bằng ba mô hình độc lập ở Tầng 1, nhóm tiến hành thí nghiệm cắt bỏ so sánh cấu hình đề xuất với biến thể dùng chính mô hình sinh (MiniCPM) làm judge đơn tự chấm trên cùng 644 câu và cùng bản dịch ban đầu. Bảng \ref{tab:semantic-gate-ablation} tổng hợp kết quả đối chiếu giữa hai cấu hình cổng.
+Bảng~\ref{tab:semantic-gate-ablation} so sánh hai cấu hình trên cùng câu nguồn và cùng bản dịch ban đầu. Một cấu hình dùng chính MiniCPM để đối chiếu nghĩa. Cấu hình đề xuất dùng ba mô hình khác với quy tắc bỏ phiếu 2/3.
 
 \begin{table}[htbp]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\caption{So sánh cắt bỏ cổng đối chiếu nghĩa Tầng 1 trên cùng 644 câu}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\caption{So sánh hai cấu hình đối chiếu nghĩa trên 644 câu}
 \label{tab:semantic-gate-ablation}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -190,25 +194,29 @@ Judge đơn (MiniCPM tự chấm) & 594 (92,2\%) & 6 & 44 & 93,2\% & 99,0\% & 0 
 \end{tabular}
 \end{table}
 
-Kết quả cho thấy cả hai cấu hình đều giữ 0 ca báo đúng nhầm và phát hiện đầy đủ 17/17 nhánh chết nhờ Tầng 2. Tuy nhiên, khi dùng chính mô hình sinh làm judge đơn, thiên kiến tự chấm khiến cổng đối chiếu để lọt 6 bản dịch sai ở nhóm \texttt{loops} (3 lỗi dịch cụm \textit{``the condition is false''} thành hằng \texttt{False} và 3 lỗi đảo hoặc đánh rơi phủ định trong mệnh đề kéo theo). Ngược lại, cổng bỏ phiếu 2/3 với ba mô hình độc lập chặn được 5/6 trường hợp này ngay tại Tầng 1 (trong đó \path{loops/p0068.py} được kích hoạt dịch lại độc lập và chứng minh đúng \texttt{TRUE}, còn 4 ca \path{loops/p0031.py}, \path{loops/p0062.py}, \path{loops/p0110.py} và \path{loops/p0111.py} dừng an toàn ở \texttt{UNKNOWN}). Đánh đổi giữa hai cấu hình là rõ ràng và có kiểm soát: độ bao phủ giảm nhẹ 1,3 điểm phần trăm (5 câu chỉ cổng 2/3 chấm đúng, 8 câu chỉ judge đơn chấm đúng), đổi lại số lỗi giảm từ 6 xuống 1 và độ đúng khi kết luận đạt \textbf{99,8\%}.
+Cả hai cấu hình đều bác bỏ đúng 17/17 câu không khả đạt và không chấp nhận nhầm câu sai ở đầu ra cuối. Sáu lỗi của cấu hình MiniCPM tự chấm đều thuộc nhóm vòng lặp. Trong sáu câu này, cấu hình 2/3 dịch lại và chấm đúng một câu ở \path{loops/p0068.py}, chưa kết luận bốn câu và vẫn bác bỏ nhầm một câu ở \path{loops/p0094.py}.
 
-\subsection{Phân tích lỗi còn lại và trường hợp chưa kết luận (RQ2)}
+Trên toàn tập, có 5 câu chỉ cấu hình 2/3 chấm đúng và 8 câu chỉ MiniCPM chấm đúng. Khi chuyển sang bỏ phiếu, số lỗi giảm từ 6 xuống 1, số câu đúng giảm từ 594 xuống 591 và độ bao phủ giảm $8/644$, tương đương khoảng 1,24 điểm phần trăm. Độ đúng khi kết luận tăng từ 99,0\% lên 99,8\%. Do cả mô hình chấm, số phiếu và các lượt dịch lại đều có thể thay đổi, thí nghiệm chưa tách được ảnh hưởng riêng của thiên kiến tự chấm.
 
-Với thiết kế đề xuất, \textbf{lỗi duy nhất còn lại trong toàn bộ 644 câu} là một trường hợp bác bỏ nhầm câu có nhãn \texttt{TRUE} ở nhóm \texttt{loops} (\path{loops/p0094.py}, câu 1), và bắt nguồn hoàn toàn từ sai lệch dịch ở Tầng 1 (0 lỗi phát sinh từ bộ kiểm chứng hình thức Tầng 2 và 0 ca báo đúng nhầm):
-\begin{itemize}
-    \item Trong \path{loops/p0094.py}, câu CoT nguồn mô tả \textit{``Before every execution of line 5, if \texttt{\_initial\_i} equals zero and \texttt{\_initial\_j} equals zero then the condition is false.''}, nhưng biểu thức ứng viên dịch vế kết luận thành hằng \texttt{False} thay vì phủ định biểu thức điều kiện vòng lặp tại dòng 5. Tại cổng đối chiếu nghĩa, \texttt{DeepSeek-V4-Flash} bỏ phiếu từ chối, song \texttt{Qwen3.8-27B} và \texttt{Gemma-4-31B-IT} cùng chấp nhận (2/3 phiếu). Tầng 2 sau đó kiểm chứng chính xác biểu thức sai này, tìm ra phản ví dụ chạy lại được trên CPython và bác bỏ câu.
-\end{itemize}
-Phân tích này khẳng định độ tin cậy của Tầng 2 (không mắc bất kỳ lỗi chứng minh hay bác bỏ sai nào trên 644 câu), đồng thời cho thấy điểm nghẽn duy nhất còn lại nằm ở bước nhận diện và dịch ngữ nghĩa câu điều kiện chứa cụm quy chiếu điều kiện vòng lặp ở Tầng 1.
+\subsection{Phân tích lỗi và các câu chưa kết luận (RQ2)}
+\label{sec:verifier_outcomes}
 
-Trong 52 câu chưa kết luận (\texttt{UNKNOWN}) của Proposed, 44 câu dừng chủ động ở Tầng 1 (38 câu không vượt qua cổng bỏ phiếu đối chiếu nghĩa 2/3 và 6 câu không có biểu thức khởi tạo hợp lệ) và 8 câu dừng ở Tầng 2 (do hết giới hạn giải Z3/vòng lặp phức tạp chưa chứng minh được hoặc biểu thức ngoài phạm vi mô hình hóa tại Cổng neo AST).
+\paragraph*{Bác bỏ nhầm do dịch sai điều kiện.}
+Câu 1 của \path{loops/p0094.py} là phán quyết cuối duy nhất sai. Gọi $A$ là điều kiện hai giá trị đầu vào \texttt{\_initial\_i} và \texttt{\_initial\_j} đều bằng 0. Dòng 5 là lệnh \texttt{if not} $A$, còn vòng \texttt{while} bắt đầu ở dòng 7. Câu nguồn nói rằng khi $A$ đúng, điều kiện của \texttt{if} là sai. Mệnh đề cần kiểm tra là $A\Rightarrow\neg(\neg A)$. Bản dịch lại dùng $A\Rightarrow\mathrm{False}$. DeepSeek-V4-Flash từ chối bản dịch nhưng Qwen3.8-27B và Gemma-4-31B-IT chấp nhận. Phản ví dụ mà Z3 tìm được khi $A$ đúng bác bỏ biểu thức đã dịch, dẫn đến bác bỏ nhầm câu nguồn.
+
+\paragraph*{Kết luận ban đầu được sửa nhờ thực thi cụ thể.}
+Câu 3 của \path{loops/p0091.py} khẳng định $y>0$ trước dòng 7. Cả ba mô hình chấp nhận bản dịch này. Trong chương trình, vòng \texttt{while} nằm trong nhánh \texttt{if y > 0}. Khi tóm lược vòng lặp, bộ kiểm chứng áp điều kiện vào nhánh cho cả đường bỏ qua vòng lặp và trả \texttt{VERIFIED}. Với đầu vào $(0,0)$, CPython bỏ qua nhánh đó và tới dòng 7 với $y=0$. Bước kiểm tra bổ sung ghi nhận vi phạm ngay lần ghé đầu tiên, nên phán quyết cuối là \texttt{FALSE}, khớp nhãn tham chiếu. Trường hợp này cho thấy số lỗi ở đầu ra cuối chưa phản ánh đầy đủ lỗi của riêng bộ kiểm chứng.
+
+\paragraph*{Các câu chưa kết luận.}
+Trong 52 câu nhận \texttt{UNKNOWN}, 44 câu dừng ở Tầng 1, gồm 38 câu chưa qua cổng đối chiếu nghĩa và 6 câu thiếu biểu thức ban đầu hợp lệ. Tám câu còn lại dừng ở Tầng 2 do giới hạn của bước neo biểu thức hoặc thiếu bằng chứng khi kiểm chứng vòng lặp.
 
 \subsection{Ví dụ minh họa trên dữ liệu thực tế}
 
-\paragraph{Ví dụ 1: Phản ví dụ tái hiện được trên CPython (\texttt{arithmetic/p0016.py}).}
-Trong \path{arithmetic/p0016.py}, câu thứ ba mô tả rằng trước dòng 5, $2\cdot\texttt{avg}=\texttt{a}+\texttt{b}$. Biểu thức dùng để kiểm tra là \texttt{2 * avg == a + b}. Với đầu vào \texttt{\_initial\_a = 1}, \texttt{\_initial\_b = 0}, CPython tính \texttt{avg = 0} vì phép chia lấy phần nguyên ở dòng 4. Ngay trước dòng 5, vế trái bằng 0 và vế phải bằng 1. Z3 trả về phản ví dụ và CPython replay xác nhận vi phạm tại dòng 5, dẫn tới phán quyết \texttt{FALSE}.
+\paragraph*{Ví dụ 1. Phản ví dụ tái hiện được trên CPython.}
+Câu 3 của \path{arithmetic/p0016.py} khẳng định $2\cdot\mathrm{avg}=a+b$ trước dòng 5. Với $a=1$ và $b=0$, phép chia sàn ở dòng 4 cho $\mathrm{avg}=0$. Khi tới dòng 5, vế trái bằng 0 còn vế phải bằng 1. CPython xác nhận phản ví dụ từ Z3, nên câu nhận phán quyết \texttt{FALSE}.
 
-\paragraph{Ví dụ 2: Phát hiện nhánh chết mà cả sáu đối chứng bỏ sót (\texttt{unreachable/p0009.py}).}
-Xét đoạn mã nguồn của \path{unreachable/p0009.py}:
+\paragraph*{Ví dụ 2. Dòng không khả đạt mà cả sáu đối chứng bỏ sót.}
+Xét câu thứ ba của \path{unreachable/p0009.py} và đoạn mã sau.
 \begin{lstlisting}[language=Python, caption={Mã nguồn mẫu \texttt{unreachable/p0009.py} minh họa vai trò của Truy vấn Khả đạt}]
 def main(_initial_x):
     x = _initial_x
@@ -219,7 +227,7 @@ def main(_initial_x):
     if ax < 0:
         assert ax == -1
 \end{lstlisting}
-Câu CoT thứ ba mô tả: \textit{``Before every execution of line 8, \texttt{ax} is non-negative.''} (biểu thức \texttt{ax >= 0}). Vì hai nhánh ở dòng 3--6 luôn gán $\texttt{ax} = |x| \ge 0$, điều kiện \texttt{ax < 0} ở dòng 7 không bao giờ thỏa và dòng 8 hoàn toàn không khả đạt. Trên câu này, \textbf{cả sáu đối chứng} (hai LLM judge, ETF, ReFEree, G-Eval và SatLM) đều nhìn vào tính chất toàn cục $\texttt{ax} \ge 0$ và chấm sai thành \texttt{TRUE}. Ngược lại, Proposed thực hiện Truy vấn 1 (Reachability) của Giao thức Hai truy vấn Z3 trên cả hai đường đi tới dòng 8, đều thu được \texttt{UNSAT}, từ đó kết luận chính xác \texttt{UNREACHABLE} $\rightarrow$ \texttt{FALSE}.
+Câu nguồn khẳng định \texttt{ax} không âm trước mỗi lần thực thi dòng 8. Sau hai nhánh ở dòng 3--6, ta có $\mathrm{ax}=|x|\geq 0$. Vì vậy, điều kiện ở dòng 7 luôn sai và không có lần ghé dòng 8. Cả sáu đối chứng đều trả \texttt{TRUE}. Truy vấn khả đạt của Proposed trả \texttt{UNSAT} trên cả hai đường tới dòng 8. Kết quả \texttt{UNREACHABLE} được quy đổi thành \texttt{FALSE}.
 
 \section{Giới hạn và khả năng tái lập}
 \label{sec:threats_to_validity}
@@ -227,5 +235,6 @@ Câu CoT thứ ba mô tả: \textit{``Before every execution of line 8, \texttt{
 \begin{itemize}
     \item \textbf{Miền và dạng câu.} Kết quả áp dụng cho tập con Python, đầu vào số nguyên có chặn $[-12,12]$ và câu theo mẫu nêu rõ vị trí. Nhiều câu trên cùng một chương trình có thể phụ thuộc lẫn nhau. Các tỷ lệ là thống kê mô tả của tập này.
     \item \textbf{Nhãn tham chiếu.} CPython kiểm tra vị từ tham chiếu trên miền hữu hạn. Độ tin cậy của nhãn còn phụ thuộc vào cách diễn giải câu thành vị từ tham chiếu.
-    \item \textbf{Cấu hình đối chứng.} ETF, ReFEree, G-Eval và SatLM được điều chỉnh cho bài toán chấm câu mô tả hành vi kèm quy ước khả đạt và dùng cùng mô hình MiniCPM. Ngoài thí nghiệm cắt bỏ cổng đối chiếu nghĩa ở Mục \ref{sec:ablation_semantic_gate}, các cặp câu dịch ngược hiện chưa có nhãn độ khớp độc lập do con người rà soát, và đóng góp riêng của từng khâu ở Tầng 2 (bất biến vòng lặp, replay) chưa được tách riêng trên tập này.
+    \item \textbf{Cấu hình đối chứng.} Nhóm điều chỉnh ETF, ReFEree, G-Eval và SatLM theo định nghĩa khả đạt chung. Các cặp câu dịch ngược chưa có nhãn tương đương ngữ nghĩa độc lập do con người rà soát. Mục~\ref{sec:ablation_semantic_gate} so sánh hai cấu hình Tầng 1. Đóng góp riêng của từng bước ở Tầng 2 và bước kiểm tra bổ sung chưa được đo bằng thí nghiệm cắt bỏ.
+    \item \textbf{Tái lập.} Lượt bỏ phiếu đầu tiên cho 589 câu đúng, 0 câu sai và 55 câu chưa kết luận. Nhóm thử lại 16 chương trình có lỗi phản hồi API mà phiếu thiếu có thể làm thay đổi kết quả bỏ phiếu. Bảng~\ref{tab:cot-behavior-comparison} sử dụng kết quả sau lượt thử lại. Phụ lục~\ref{app:data_schemas} hướng dẫn chấm lại từ dữ liệu lưu.
 \end{itemize}

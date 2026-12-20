@@ -5,24 +5,28 @@
 \label{sec:conclusion_summary}
 \label{sec:contributions_highlight}
 
-Đồ án hướng tới mục tiêu kiểm chứng tính đúng đắn logic của chuỗi lý luận CoT bằng ngôn ngữ tự nhiên của LLM theo kiến trúc hai tầng: chuyển đổi câu CoT sang biểu thức logic (kèm cổng đối chiếu nghĩa hai chiều bằng hội đồng ba LLM độc lập bỏ phiếu đa số 2/3), rồi kiểm chứng hình thức biểu thức đó. Trong phạm vi hiện thực hiện tại, nhóm đã \textbf{hoàn thiện tầng kiểm chứng biểu thức hình thức} (neo AST, thực thi ký hiệu SSA, hai truy vấn Z3 kèm bất biến vòng lặp/Spacer và replay phản ví dụ trên CPython) và \textbf{hiện thực bước đầu tầng chuyển đổi} cho các câu CoT có cấu trúc độc lập gắn vị trí dòng. Dữ liệu đánh giá gồm câu gốc, biểu thức tham chiếu, nhãn \texttt{TRUE}/\texttt{FALSE}, phiếu đối chiếu của ba mô hình độc lập và dự đoán của bảy phương pháp.
+Đề tài xây dựng quy trình kiểm tra từng câu CoT mô tả trạng thái chương trình Python tại một dòng xác định. Tầng 1 dịch và đối chiếu nghĩa của câu với biểu thức Python. Tầng 2 neo biểu thức vào AST, thực thi ký hiệu, kiểm tra bằng Z3 và chạy lại phản ví dụ trên CPython. Chương trình đánh giá kết hợp kết quả này với bước kiểm tra cụ thể bổ sung.
 
-Trên 644 câu mô tả hành vi, phương pháp đề xuất chấm đúng 591 câu (91,8\%), chỉ sai 1 câu và chưa kết luận 52 câu, không có trường hợp báo đúng nhầm nào và phát hiện chính xác cả 17/17 câu trên nhánh không khả đạt. Độ bao phủ đạt 91,9\% và độ đúng trên các câu đã kết luận đạt 99,8\% (cao hơn biến thể judge đơn tự chấm ở mức 99,0\% với 6 lỗi). Đối chứng có nhiều câu đúng nhất là LLM judge kèm trace với 482/644 câu (74,8\%, độ đúng khi kết luận 76,9\%).
+Trong 750 câu từ 250 chương trình, 644 câu thuộc 245 chương trình có nhãn tham chiếu xác định. Với cấu hình bỏ phiếu 2/3, hệ thống chấm đúng 591 câu (91,8\%), sai 1 câu và chưa kết luận 52 câu. Độ bao phủ đạt 91,9\% và độ đúng khi kết luận đạt 99,8\%. Hệ thống bác bỏ cả 17 câu có dòng đích không khả đạt. Trong sáu đối chứng, LLM judge kèm vết thực thi chấm đúng nhiều nhất với 482 câu (74,8\%).
+
+Ở đầu ra cuối, không có câu sai nào được chấp nhận. Câu đúng duy nhất bị bác bỏ nhầm xuất phát từ lỗi dịch điều kiện \texttt{if} ở dòng 5 của \path{loops/p0094.py}. Ở \path{loops/p0091.py}, bước chạy cụ thể đã sửa một phán quyết \texttt{VERIFIED} ban đầu. Vì vậy, độ đúng 99,8\% tính trên 592 phán quyết cuối của toàn hệ thống.
 
 \section{Giới hạn}
 \label{sec:limitations}
 
-Các giới hạn chính của hiện thực hiện tại tập trung ở ba nhóm sau:
+Khi diễn giải kết quả, cần lưu ý ba giới hạn.
 \begin{itemize}
-    \item \textbf{Tầng 1 (chuyển đổi và đối chiếu nghĩa CoT):} Đây là giới hạn lớn nhất hiện nay. Hệ thống mới xử lý được các câu CoT có cấu trúc độc lập nêu rõ dòng lệnh, chưa hỗ trợ phân rã đoạn CoT văn xuôi tự do gồm nhiều câu phụ thuộc chéo hay ẩn vị trí dòng. Dù cổng bỏ phiếu đa số 2/3 bằng ba LLM độc lập đã khống chế phần lớn sai lệch dịch, vẫn còn 1 trường hợp bác bỏ nhầm câu đúng ở câu điều kiện chứa cụm quy chiếu điều kiện vòng lặp.
-    \item \textbf{Tầng 2 (vòng lặp, rẽ nhánh và tập con ngôn ngữ):} Bộ kiểm chứng chỉ mô hình hóa tập con Python số học nguyên tuyến tính (\texttt{QF\_LIA} kèm \texttt{div}/\texttt{mod} với hằng số khác $0$) cho các hàm đơn lẻ, không hỗ trợ kiểu phức hợp hay đệ quy. Với vòng lặp, bước chứng minh bất biến quy nạp từ chối thân vòng lặp chứa lệnh nhảy sớm (\texttt{break}, \texttt{continue}, \texttt{return}), vòng lặp lồng nhau hoặc phép toán phi tuyến giữa hai biến, và chỉ tóm lược sau cửa thoát khi không có phép gán mới tới vị trí neo (Mục~\ref{sec:loop_invariant_synthesis_method}). Với rẽ nhánh, phân tích phạm vi biến lấy phép giao giữa hai nhánh \texttt{if/else}, và bộ liệt kê đường đi bị giới hạn ở \texttt{max\_paths = 256}, \texttt{max\_depth = 40} (Mục~\ref{sec:safety_fault_tolerance}). Khi gặp các giới hạn này, hệ thống bảo toàn tính đúng đắn bằng cách trả \texttt{UNSUPPORTED} hoặc \texttt{UNKNOWN\_TIMEOUT}.
-    \item \textbf{Phạm vi thực nghiệm:} Đánh giá hiện tại mới khảo sát một mô hình sinh, một mẫu prompt cố định và miền tham số nguyên có chặn $[-12, 12]$.
+    \item \textbf{Diễn giải câu nguồn.} Hệ thống xử lý từng câu độc lập có số dòng. Việc phân rã đoạn văn, giải tham chiếu chéo và xác định vị trí ẩn vẫn là các bài toán mở. Hai phiếu đồng ý vẫn có thể chấp nhận một bản dịch sai.
+    \item \textbf{Mô hình chương trình.} Việc tóm lược vòng lặp có thể loại nhầm đường đi bỏ qua vòng lặp. Giới hạn số đường cũng có thể làm mất nhánh mà không phát hiện được thiếu sót này (Mục~\ref{sec:safety_fault_tolerance}). Phụ lục~\ref{app:safe_subset_grammar} chỉ ra các trường hợp phép toán hoặc luồng điều khiển khác với CPython. Kiểm tra thêm một số đầu vào chỉ phát hiện được sai lệch khi các đầu vào đó bộc lộ vi phạm.
+    \item \textbf{Phạm vi đánh giá.} Thí nghiệm sử dụng một mô hình sinh, một mẫu câu và miền tham số nguyên $[-12,12]$. Các tỷ lệ được tính trên những câu có nhãn tham chiếu xác định.
 \end{itemize}
 
 \section{Hướng phát triển và kế hoạch giai đoạn kế tiếp}
 \label{sec:future_work}
 
-Ở giai đoạn kế tiếp, nhóm dự kiến mở rộng Tầng~1 từ các câu độc lập có số dòng sang các đoạn lập luận chuỗi (CoT) viết tự do về mã Python. Đầu vào là mã nguồn và đoạn lập luận của mô hình ngôn ngữ. Hệ thống cần tách đoạn thành các phát biểu có thể kiểm chứng, xác định biến hoặc điều kiện được nhắc đến và suy ra dòng đích cho từng phát biểu. Kế hoạch dự kiến kéo dài 15 tuần tính từ khi bắt đầu giai đoạn, với các công việc thể hiện ở Hình~\ref{fig:next-phase-gantt}.
+Cần kiểm thử hồi quy các ca ở Mục~\ref{sec:verifier_outcomes} và Phụ lục~\ref{app:safe_subset_grammar}, ưu tiên giữ riêng đường bỏ qua vòng lặp và phát hiện các đường bị cắt.
+
+Hình~\ref{fig:next-phase-gantt} trình bày kế hoạch 15 tuần để mở rộng Tầng~1 từ câu độc lập có số dòng sang đoạn lập luận viết tự do về mã Python.
 
 \begin{figure}[H]
     \centering
@@ -33,17 +37,17 @@ Các giới hạn chính của hiện thực hiện tại tập trung ở ba nh�
 
 \begin{itemize}
     \item \textbf{Khảo sát và chốt phạm vi (tuần 1--2).}
-    Rà soát các lỗi dịch nghĩa và xác định dòng đích, nhất là trường hợp phát biểu nhắc đến một điều kiện đã nêu ở câu trước. Trong đợt thử nghiệm đầu, nhóm dùng tập con Python mà bộ kiểm chứng hiện tại hỗ trợ. Đầu ra là quy tắc tách phát biểu, gán dòng đích, ghi vị từ tham chiếu và đánh dấu trường hợp mơ hồ.
+    Rà soát lỗi dịch và tham chiếu chéo. Xây dựng quy tắc tách câu, gán dòng, ghi vị từ và đánh dấu trường hợp mơ hồ trên tập con Python hiện có.
 
     \item \textbf{Xây dựng bộ dữ liệu tham chiếu (tuần 2--5).}
-    Thu thập các đoạn CoT nhiều câu có tham chiếu chéo hoặc không ghi số dòng. Người gán nhãn rà soát độc lập từng phát biểu, dòng đích và vị từ tương ứng, rồi đối chiếu để xử lý bất đồng. Nhóm chia dữ liệu theo chương trình để tạo một tập phát triển và một tập kiểm thử riêng.
+    Thu thập CoT nhiều câu. Gán nhãn độc lập và xử lý bất đồng về dòng đích, vị từ. Tách tập phát triển và tập kiểm thử theo chương trình.
 
     \item \textbf{Mở rộng Tầng~1 (tuần 5--8).}
-    Xây dựng mô-đun tách đoạn văn thành từng phát biểu, giải tham chiếu biến và điều kiện, rồi tìm dòng đích dựa trên AST và phạm vi biến. Mỗi kết quả lưu đoạn văn nguồn, vị từ Python và vị trí neo đề xuất để có thể truy lại lời giải thích ban đầu.
+    Tách phát biểu, giải tham chiếu biến và điều kiện, tìm dòng đích qua AST và phạm vi biến. Lưu đoạn nguồn, vị từ Python và vị trí neo.
 
     \item \textbf{Tích hợp và kiểm thử (tuần 8--11).}
-    Áp dụng cổng đối chiếu nghĩa cho các vị từ đã trích xuất và chuyển những phát biểu có vị từ cùng neo hợp lệ sang bộ kiểm chứng hiện có. Khi nghĩa hoặc vị trí vẫn mơ hồ, hệ thống trả \texttt{UNKNOWN}. Nhóm chạy kiểm thử hồi quy trên tập câu có cấu trúc của giai đoạn hiện tại để phát hiện thay đổi ngoài dự kiến.
+    Đối chiếu nghĩa rồi kiểm chứng các vị từ có neo hợp lệ. Giữ \texttt{UNKNOWN} cho trường hợp mơ hồ và chạy lại tập câu có cấu trúc.
 
     \item \textbf{Đánh giá và bàn giao (tuần 12--15).}
-    Trên tập kiểm thử riêng, đo tỷ lệ gắn đúng dòng, độ bao phủ (tỷ lệ phát biểu có phán quyết) và độ đúng trong số phán quyết đã đưa ra. Trên cùng các mẫu có nhãn, chạy bộ kiểm chứng với đầu vào do hệ thống trích xuất và với vị từ, dòng đích do người gán nhãn cung cấp để xác định lỗi phát sinh ở khâu nào. Đầu ra gồm nguyên mẫu tích hợp, bộ dữ liệu có nhãn và báo cáo thực nghiệm.
+    Đo tỷ lệ gắn đúng dòng, độ bao phủ và độ đúng khi kết luận trên tập kiểm thử. So sánh với kết quả dùng vị từ và dòng do người gán nhãn cung cấp. Bàn giao nguyên mẫu, dữ liệu và báo cáo.
 \end{itemize}

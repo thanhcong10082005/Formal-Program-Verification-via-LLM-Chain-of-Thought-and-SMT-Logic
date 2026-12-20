@@ -1,89 +1,89 @@
 \appendix
 
-\chapter{Đặc tả Văn phạm Tập con Python được Mô hình hóa}
+\chapter{Phạm vi mô hình hóa Python và giới hạn ngữ nghĩa}
 \label{app:safe_subset_grammar}
 
-Phụ lục này cung cấp đặc tả ngữ pháp rút gọn theo dạng Chuẩn Backus-Naur Mở rộng (Extended Backus-Naur Form -- EBNF) của tập con Python được trình thực thi ký hiệu và bộ kiểm tra biểu thức hỗ trợ, cùng bảng ánh xạ ngữ nghĩa tương ứng sang lý thuyết SMT.
+Văn phạm rút gọn dưới đây mô tả các dạng cú pháp chính mà hệ thống tiếp nhận. Khả năng chứng minh một biểu thức còn phụ thuộc vào cách bộ thực thi mã hóa từng phép toán, đường đi và vị trí neo.
 
 \section{Ngữ pháp EBNF}
-\begin{lstlisting}[language=Python, caption={Văn phạm EBNF rút gọn của tập con Python được mô hình hóa}]
+\begin{singlespace}
+\begin{lstlisting}[columns=fullflexible,numbers=none,basicstyle=\ttfamily\footnotesize,caption={Văn phạm EBNF rút gọn của tập con Python}]
 program      ::= function_def | stmt_list
 function_def ::= "def" NAME "(" [param_list] ")" ["->" type] ":" suite
 param_list   ::= param ("," param)*
 param        ::= NAME [":" type]
 type         ::= "int" | "bool" | "None"
-
-stmt_list    ::= stmt+
-stmt         ::= simple_stmt | compound_stmt
-
-simple_stmt  ::= (assign_stmt | augassign_stmt | assert_stmt | return_stmt | break_stmt | continue_stmt | pass_stmt) NEWLINE
-compound_stmt::= if_stmt | while_stmt | for_stmt
-
-assign_stmt  ::= NAME "=" expr
-augassign_stmt::= NAME ("+=" | "-=") expr
+suite        ::= NEWLINE INDENT stmt_list DEDENT
+stmt_list    ::= (simple_stmt NEWLINE | if_stmt | while_stmt | for_stmt)+
+simple_stmt  ::= assign_stmt | assert_stmt | "return" [expr]
+               | "break" | "continue" | "pass"
+assign_stmt  ::= NAME ("=" | "+=" | "-=" | "*=" | "//=" | "%=") expr
 assert_stmt  ::= "assert" bexpr ["," STRING]
-return_stmt  ::= "return" [expr]
-break_stmt   ::= "break"
-continue_stmt::= "continue"
-pass_stmt    ::= "pass"
-
-if_stmt      ::= "if" bexpr ":" suite ("elif" bexpr ":" suite)* ["else" ":" suite]
+if_stmt      ::= "if" bexpr ":" suite ("elif" bexpr ":" suite)*
+                 ["else" ":" suite]
 while_stmt   ::= "while" bexpr ":" suite
 for_stmt     ::= "for" NAME "in" "range" "(" range_args ")" ":" suite
-suite        ::= NEWLINE INDENT stmt_list DEDENT
-
 range_args   ::= expr | expr "," expr ["," ["-"] INT_LITERAL]
 
 expr         ::= term (("+" | "-") term)*
 term         ::= factor (("*" | "//" | "%") factor)*
-factor       ::= ["+" | "-"] atom
+factor       ::= ["-"] atom
 atom         ::= INT_LITERAL | NAME | "(" expr ")"
-
 bexpr        ::= bterm ("or" bterm)*
 bterm        ::= bfactor ("and" bfactor)*
 bfactor      ::= "not" bfactor | comp_expr | "(" bexpr ")" | "True" | "False"
 comp_expr    ::= expr comp_op expr
 comp_op      ::= "==" | "!=" | "<" | "<=" | ">" | ">="
-
 INT_LITERAL  ::= "0" | [1-9][0-9]*
 NAME         ::= [a-zA-Z_][a-zA-Z0-9_]*
 \end{lstlisting}
-Trong quy tắc \texttt{term}, phép nhân yêu cầu ít nhất một toán hạng là hằng số nguyên, còn phép chia sàn (\texttt{//}) và lấy dư (\texttt{\%}) yêu cầu số chia là hằng số nguyên khác $0$.
+\end{singlespace}
+Trong \texttt{term}, phép nhân cần ít nhất một toán hạng nguyên hằng. Với phép chia sàn và lấy dư, bộ kiểm tra cú pháp yêu cầu số chia là hằng số nguyên khác 0.
 
-\section{Bảng Ánh xạ Ngữ nghĩa sang Lý thuyết SMT}
-Bảng \ref{tab:semantic_mapping_smt} mô tả quy tắc dịch tương đương từ các cấu trúc cú pháp Python được hỗ trợ sang các toán tử của logic SMT-LIB2 trong Z3.
+\clearpage
+\section{Ánh xạ sang SMT và điều kiện áp dụng}
+Trong Bảng~\ref{tab:semantic_mapping_smt}, $E(e)$ là mã hóa SMT của $e$ và $x'$ là giá trị sau phép gán. Với $c>0$, \texttt{div} và \texttt{mod} tương ứng với chia sàn và lấy dư của Python~\cite{tinelliInts,pythonExpressions}.
 
 \begin{table}[H]
 \centering
 \footnotesize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|l|l|l|}
-\hline
-\textbf{Cấu trúc Python} & \textbf{Biểu thức SMT-LIB2 Tương đương} & \textbf{Ngữ nghĩa Toán học} \\
-\hline
-\texttt{x = e} & \texttt{(= x\_new [[e]])} & Phép gán SSA (Phiên bản mới) \\
-\texttt{x += e} & \texttt{(= x\_new (+ x\_old [[e]]))} & Gán kết hợp tăng \\
-\texttt{x -= e} & \texttt{(= x\_new (- x\_old [[e]]))} & Gán kết hợp giảm \\
-\texttt{e1 + e2} & \texttt{(+ [[e1]] [[e2]])} & Phép cộng số nguyên đại số \\
-\texttt{e1 - e2} & \texttt{(- [[e1]] [[e2]])} & Phép trừ số nguyên đại số \\
-\texttt{c * x} & \texttt{(* c x)} & Nhân vô hướng với hằng số $c \in \mathbb{Z}$ \\
-\texttt{x // c} & \texttt{(div x c)} nếu $c>0$ & Với $c<0$ dùng \texttt{(div (- x) (- c))} \\
-\texttt{x \% c} & \texttt{(mod x c)} nếu $c>0$ & Với $c<0$ dùng \texttt{(- (mod (- x) (- c)))} \\
-\texttt{e1 == e2} & \texttt{(= [[e1]] [[e2]])} & Quan hệ đồng nhất \\
-\texttt{e1 != e2} & \texttt{(not (= [[e1]] [[e2]]))} & Quan hệ bất đẳng \\
-\texttt{e1 < e2} & \texttt{(< [[e1]] [[e2]])} & Quan hệ thứ tự nghiêm ngặt \\
-\texttt{e1 <= e2} & \texttt{(<= [[e1]] [[e2]])} & Quan hệ thứ tự không nghiêm ngặt \\
-\texttt{b1 and b2} & \texttt{(ite truth(b1) b2 b1)} & Chọn toán hạng theo chân trị \\
-\texttt{b1 or b2} & \texttt{(ite truth(b1) b1 b2)} & Chọn toán hạng theo chân trị \\
-\texttt{not b} & \texttt{(not [[b]])} & Phủ định logic Boolean \\
-\texttt{if B ...} & \texttt{(ite [[B]] path\_then path\_else)} & Hội tụ luồng điều khiển SSA \\
-\hline
-\end{tabular}
-\caption{Bảng ánh xạ ngữ nghĩa giữa tập con Python được mô hình hóa và SMT-LIB2}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Python & Ràng buộc hoặc biểu thức & Điều kiện áp dụng \\
+\midrule
+\texttt{x = e}    & $x'=E(e)$                  & Gán cho biến đơn. \\
+\texttt{x += e}   & $x'=x+E(e)$                & Dùng giá trị cũ của $x$. \\
+\texttt{x -= e}   & $x'=x-E(e)$                & Dùng giá trị cũ của $x$. \\
+\texttt{x + y}, \texttt{x - y} & $x+y$, $x-y$ & Hai toán hạng nguyên. \\
+\texttt{c * x}    & $c\cdot x$                  & $c$ là hằng số nguyên. \\
+\texttt{x // c}   & \texttt{(div x c)}          & $c$ nguyên, cố định và dương. \\
+\texttt{x \% c}   & \texttt{(mod x c)}          & $c$ nguyên, cố định và dương. \\
+\texttt{x == y}, \texttt{x != y} & $x=y$, $x\ne y$ & Cùng kiểu giá trị. \\
+\texttt{x < y}, \texttt{x <= y} & $x<y$, $x\leq y$ & So sánh số nguyên. \\
+\texttt{p and q}  & $p\land q$                 & Hai toán hạng Boolean. \\
+\texttt{p or q}   & $p\lor q$                  & Hai toán hạng Boolean. \\
+\texttt{not p}    & $\neg p$                   & $p$ là điều kiện Boolean. \\
+\texttt{if B ...} & $\operatorname{ite}(B,x_1,x_2)$ & $x$ xác định ở cả hai nhánh. \\
+\bottomrule
+\end{tabularx}
+\caption{Các phép toán và điều kiện để áp dụng ánh xạ sang SMT}
 \label{tab:semantic_mapping_smt}
 \end{table}
 
-Trong bảng, \texttt{truth} giữ nguyên toán hạng Boolean và kiểm tra khác 0 đối với số nguyên. Bộ mã hóa biểu diễn Boolean bằng 0 hoặc 1 khi các toán hạng Boolean và số nguyên được trộn trong một phép chọn. Các phép chia và lấy dư yêu cầu số chia là hằng số khác 0.
+\section{Các trường hợp cần thận trọng}
+\label{sec:semantics_limits}
+
+Các ví dụ ngoài tập chấm dùng $x\in[-12,12]$ và đích là dòng \texttt{return}. Kết quả dưới đây được ghi trước khi thử thêm đầu vào.
+
+\paragraph*{Số chia âm.}
+Khi $c<0$, Python tương ứng với $\operatorname{div}(-x,-c)$ và $-\operatorname{mod}(-x,-c)$. Bộ thực thi lại dùng trực tiếp \texttt{div} và \texttt{mod} trong lệnh gán. Sau \texttt{y = x \% -2}, nó trả \texttt{VERIFIED} cho $y\geq 0$, dù với $x=1$ Python cho $y=-1$.
+
+\paragraph*{Giá trị trả về của phép logic.}
+Python trả về một trong hai toán hạng của \texttt{and} và \texttt{or}~\cite{pythonExpressions}. Bộ thực thi ký hiệu chuyển các toán hạng sang Boolean. Với \texttt{y = x or 2}, bộ kiểm chứng chấp nhận $y=1$, trong khi CPython cho $y=2$ khi $x=0$.
+
+\paragraph*{Lệnh dừng thực thi và tiền điều kiện.}
+Lệnh \texttt{assert x != x} luôn dừng chương trình, nhưng bộ kiểm chứng vẫn chấp nhận $x=x$ tại dòng trả về sau đó. Trong một hàm khác, sau \texttt{x = x + 1}, việc áp lại $x\leq 12$ tại đích loại mất đầu vào 12, khi đó $x=13$ (Mục~\ref{sec:two_query_protocol}).
 
 \chapter{Cấu trúc Dữ liệu và Hướng dẫn Tái lập}
 \label{app:data_schemas}
@@ -91,14 +91,15 @@ Trong bảng, \texttt{truth} giữ nguyên toán hạng Boolean và kiểm tra k
 
 \section{Cấu trúc tệp benchmark và bản ghi mẫu}
 
-Trong thư mục \path{benchmarks/behavior_250/}, dữ liệu được tổ chức thành ba nhóm tệp chính:
+Các đường dẫn dưới đây tính từ thư mục \path{benchmarks/behavior_250/}.
 \begin{itemize}
-    \item \path{inputs/sentences.json}: nhóm các câu CoT nguồn cố định theo định danh chương trình và chỉ số câu (\texttt{"1"}, \texttt{"2"}, \texttt{"3"}).
-    \item \path{reference/expressions.json} và \path{reachability/reference_labels.json}: lưu vị từ tham chiếu độc lập, nhãn tham chiếu (\texttt{TRUE} hoặc \texttt{FALSE}, kèm lý do \texttt{COUNTEREXAMPLE} hoặc \texttt{UNREACHABLE}), số lần ghé dòng đích, phản ví dụ xác nhận (nếu có) và mã băm SHA-256 của tập câu nguồn.
-    \item \path{reachability/predictions/}, \path{reachability/satlm_250/predictions.json} và \path{semantic_vote_250/report.json}: lưu dự đoán theo cùng định danh chương trình--câu (gồm chi tiết phiếu của ba mô hình đối chiếu nghĩa); mỗi phương pháp xuất một trong ba verdict \texttt{TRUE}, \texttt{FALSE} hoặc \texttt{UNKNOWN}.
+    \item \path{inputs/sentences.json} lưu 750 câu nguồn theo định danh chương trình và chỉ số câu.
+    \item \path{reference/expressions.json} lưu vị từ tham chiếu. Tệp \path{reference/overrides.json} ghi 20 trường hợp hiệu chỉnh thủ công. Tệp \path{reachability/reference_labels.json} lưu nhãn, lý do, số lần ghé, bằng chứng có sẵn và mã băm của tập câu. Nhãn \texttt{UNKNOWN} ở đây được loại trước khi chấm.
+    \item Kết quả của các đối chứng nằm trong \path{reachability/predictions/} và tệp \path{reachability/satlm_250/predictions.json}. Tệp \path{predictions/proposed.json} chứa các biểu thức và bằng chứng kiểm chứng của cấu hình MiniCPM tự chấm.
+    \item \path{semantic_vote_250/report.json} lưu phiếu đối chiếu và phán quyết của cả hai cấu hình. Trường \texttt{old} là kết quả tự chấm, \path{new_first_pass} là kết quả bỏ phiếu trước lượt thử lại, còn \texttt{new} là kết quả cuối dùng cho phương pháp đề xuất.
 \end{itemize}
 
-Ví dụ dưới đây trích trực tiếp bản ghi tham chiếu của câu thứ 3 trong \path{arithmetic/p0016.py} (\textit{``Before every execution of line 5, 2 * avg equals a + b.''}):
+Dưới đây là các trường chính trong bản ghi tham chiếu của câu 3 thuộc \path{arithmetic/p0016.py}. Phản ví dụ của bộ gán nhãn có thể dùng đầu vào khác phản ví dụ của Z3 ở Chương~\ref{ch:evaluation}. Cả hai đều phải làm sai cùng vị từ tại dòng 5.
 
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Bản ghi nhãn tham chiếu mẫu trích từ \texttt{reachability/reference\_labels.json}}]
 {
@@ -117,40 +118,57 @@ Ví dụ dưới đây trích trực tiếp bản ghi tham chiếu của câu th
 }
 \end{lstlisting}
 
-\section{Hướng dẫn chấm lại ngoại tuyến và tái lập}
+\section{Chấm lại ngoại tuyến và tái lập thực nghiệm}
+\label{sec:offline_rescoring}
 
-Sau khi cài đặt gói (\texttt{python -m pip install -e '.[dev]'}), lệnh sau chấm lại toàn bộ 7 phương pháp trên 644 câu từ các tệp dự đoán đã lưu mà không cần gọi API:
+\subsection{Chấm lại các dự đoán đã lưu}
 
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Lệnh chấm lại ngoại tuyến bảng kết quả Chương 6}]
-bench=benchmarks/behavior_250
-exp="$bench/reachability"
-mkdir -p results
-python tools/score_cot_behavior.py \
-  "$exp/predictions/judges.json" "$bench/reference/expressions.json" \
-  results/reachability_scores.json \
-  --precomputed-labels "$exp/reference_labels.json" \
-  --etf "$exp/predictions/etf.json" \
-  --referee "$exp/predictions/referee.json" \
-  --geval "$exp/predictions/geval.json" \
-  --satlm "$exp/satlm_250/predictions.json"
+Chạy các lệnh sau từ thư mục gốc dự án trong môi trường Python từ 3.11 trở lên. Sau khi cài các gói phụ thuộc, bước chấm lại sử dụng dữ liệu đã lưu và không cần khóa API.
+
+\begin{lstlisting}[numbers=none,columns=fullflexible,upquote=true,caption={Chấm lại các bảng kết quả của Chương~\ref{ch:evaluation}}]
+python -m pip install -e '.[dev]'
+python report/reproduce.py
 \end{lstlisting}
 
-Để chạy lại pipeline đề xuất với cổng đối chiếu nghĩa bỏ phiếu đa số 2/3 bằng ba mô hình độc lập (hỗ trợ cấu hình endpoint riêng qua \texttt{COT\_JUDGE\_N\_BASE\_URL} và \texttt{COT\_JUDGE\_N\_API\_KEY}):
+Công cụ ghép từng dự đoán của \path{reachability/predictions/judges.json} với phần tử tương ứng trong danh sách \texttt{outcomes} của \path{semantic_vote_250/report.json}. Khóa ghép là cặp \texttt{(program, step)}. Chương trình kiểm tra khóa trùng hoặc thiếu, nội dung câu, nhãn tham chiếu và sự trùng khớp giữa cột \texttt{proposed} gốc với \texttt{old}. Sau đó chương trình dùng \texttt{new} cho cột đề xuất trong bản ghép tạm và gọi \path{tools/score_cot_behavior.py}.
 
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Lệnh chạy pipeline với cổng đối chiếu nghĩa bỏ phiếu đa số 2/3}]
+Dòng \texttt{proposed} phải có 591 câu đúng, 1 câu sai và 52 câu chưa kết luận. Dòng \texttt{single} của MiniCPM tự chấm có các số tương ứng là 594, 6 và 44. Với các câu không khả đạt, trường trung gian \path{new_verifier_status} có thể ghi \texttt{UNDECIDED}. Phán quyết \texttt{new} đã áp dụng quy ước khả đạt, nên cả 17 câu này được chấm là \texttt{FALSE}.
+
+\subsection{Tạo lại nhãn tham chiếu bằng CPython}
+
+Có thể kiểm tra riêng bước tạo nhãn bằng lệnh dưới đây. Thư mục đầu ra cần tồn tại trước khi chạy. Giới hạn 390.625 tương ứng với $25^4$ bộ đầu vào cho hàm bốn tham số.
+
+\begin{lstlisting}[numbers=none,columns=fullflexible,upquote=true,caption={Gán nhãn lại từ câu nguồn và các hiệu chỉnh đã lưu}]
+bench=benchmarks/behavior_250
+mkdir -p results/reference_check
+python tools/label_cot_reference.py "$bench/inputs/sentences.json" \
+  results/reference_check --overrides "$bench/reference/overrides.json" \
+  --input-limit 390625
+\end{lstlisting}
+
+Để kiểm tra, so sánh các vị từ trong \path{reference.json} với tệp gốc \path{reference/expressions.json}. Các nhãn trong \path{reference_labels.json} phải khớp với bản lưu ở \path{reachability/reference_labels.json}. Kết quả gồm 455 câu \texttt{TRUE}, 189 câu \texttt{FALSE} và 106 câu \texttt{UNKNOWN}.
+
+\clearpage
+\subsection{Phạm vi kiểm tra lại từ dữ liệu lưu}
+
+Hồ sơ lưu đủ dự đoán cho 750 câu, trong đó 644 câu đủ điều kiện tính điểm. Muốn kiểm chứng lại một biểu thức trên CPython, cần có bản dịch cụ thể. Trong 592 câu có kết luận của cấu hình 2/3, có 590 câu dùng biểu thức ban đầu đã lưu. Khi đối chiếu các biểu thức này bằng CPython trên miền đánh giá, cả 590 kết quả đều khớp phán quyết cuối cho biểu thức tương ứng.
+
+Hai câu còn lại là câu 2 của \path{loops/p0068.py} và câu 2 của \path{loops/p0072.py}. Hồ sơ bỏ phiếu lưu các phiếu cho bản dịch thay thế và phán quyết cuối nhưng thiếu nội dung hai biểu thức thay thế. Do đó, có thể đối chiếu nhãn cuối của hai câu này nhưng chưa thể chạy lại chính xác bước kiểm chứng biểu thức từ các tệp đã lưu.
+
+\subsection{Chạy một lượt sinh câu mới}
+
+Đặt \path{TOKENLAB_BASE_URL} và \path{TOKENLAB_API_KEY} trong môi trường rồi chọn thư mục đầu ra mới. Ba mô hình đối chiếu có thể dùng dịch vụ riêng theo cấu hình ở Mục~\ref{sec:baselines_implementation}. Cờ \texttt{-{}-program-ids} chỉ định đủ 250 chương trình. Nếu bỏ cờ này, công cụ chỉ chạy sáu chương trình mặc định.
+
+\begin{lstlisting}[numbers=none,columns=fullflexible,upquote=true,caption={Chạy mới trên 250 chương trình với cổng bỏ phiếu 2/3}]
 python tools/run_cot_pilot.py \
+  --program-ids dataset_250/program_ids_250.json \
   --joint-cot --loop-target-invariants \
   --judge-model Qwen3.8-27B --judge-model DeepSeek-V4-Flash \
   --judge-model Gemma-4-31B-IT --rpm 8 \
   --out-dir results/behavior_250_majority
 \end{lstlisting}
 
-Chi tiết các lệnh chạy mới (gồm cấu hình biến môi trường API và tham số cho từng adapter ETF, ReFEree, G-Eval và SatLM) được ghi tại:
-\begin{itemize}
-    \item \path{benchmarks/behavior_250/reachability/README.md}
-    \item \path{benchmarks/behavior_250/reachability/satlm_250/README.md}
-    \item \path{benchmarks/behavior_250/semantic_vote_250/README.md}
-\end{itemize}
+Lượt chạy này có thể sinh câu và bản dịch khác với bộ dữ liệu đã lưu. Muốn so sánh trên tập mới, cần tạo nhãn tham chiếu và chạy các đối chứng trên chính tập câu đó. Hướng dẫn cho từng đối chứng nằm trong \path{reachability/README.md} và \path{reachability/satlm_250/README.md}. Tệp \path{semantic_vote_250/README.md} mô tả lượt bỏ phiếu và thử lại của thí nghiệm đã công bố.
 
 \chapter{Mẫu Nhắc lệnh}
 \label{app:prompt_templates}
@@ -204,12 +222,12 @@ Missing a line in sampled traces does not establish that it is unreachable.
 \chapter{Các Ví dụ Minh họa}
 \label{app:case_studies}
 
-Phụ lục này dùng ba chương trình nhỏ để minh họa toàn bộ luồng từ câu CoT có cấu trúc đến lập nghĩa vụ chứng minh, kiểm tra bất biến, tái hiện phản ví dụ và phát hiện nhánh chết.
+Ba chương trình dưới đây dùng để minh họa cách lập nghĩa vụ kiểm chứng và giải thích phán quyết. Đây là các ví dụ viết riêng, nằm ngoài tập chấm của Chương~\ref{ch:evaluation}. Bộ đọc tiền điều kiện phân biệt chữ hoa và chữ thường. Chú thích trong mã dùng từ khóa \texttt{precondition} viết thường.
 
 \section{Ca Nghiên cứu 1: Kiểm chứng Vòng lặp với Bất biến Quy nạp}
 \begin{lstlisting}[language=Python, caption={Mã nguồn bài toán loop\_sum\_safe}]
 def loop_sum(n: int) -> int:
-    # Precondition: n >= 0
+    # precondition: n >= 0
     s = 0
     i = 0
     while i < n:
@@ -238,7 +256,7 @@ def loop_sum(n: int) -> int:
 \section{Ca Nghiên cứu 2: Phát hiện Phản ví dụ và Tái hiện trên CPython}
 \begin{lstlisting}[language=Python, caption={Mã nguồn bài toán bước nhảy step\_two\_buggy}]
 def step_two(n: int) -> int:
-    # Precondition: n >= 0
+    # precondition: n >= 0
     x = 0
     while x < n:
         x = x + 2
@@ -262,7 +280,7 @@ def step_two(n: int) -> int:
 \section{Ca Nghiên cứu 3: Ngăn chặn Chứng minh Rỗng trên Nhánh Chết}
 \begin{lstlisting}[language=Python, caption={Mã nguồn chứa nhánh chết unfeasible\_branch}]
 def dead_code_demo(a: int):
-    # Precondition: True
+    # precondition: True
     if a > 10:
         if a < 5:
             # Nhanh chet: a > 10 and a < 5 la vo nghiem
