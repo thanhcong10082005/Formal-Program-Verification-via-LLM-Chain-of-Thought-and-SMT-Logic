@@ -19,7 +19,31 @@ Các giới hạn chính của hiện thực hiện tại tập trung ở ba nh�
     \item \textbf{Phạm vi thực nghiệm:} Đánh giá hiện tại mới khảo sát một mô hình sinh, một mẫu prompt cố định và miền tham số nguyên có chặn $[-12, 12]$.
 \end{itemize}
 
-\section{Hướng phát triển}
+\section{Hướng phát triển và kế hoạch giai đoạn kế tiếp}
 \label{sec:future_work}
 
-Ưu tiên hàng đầu trong hướng phát triển tiếp theo là \textbf{hoàn thiện Tầng 1 cho CoT ngôn ngữ tự nhiên tự do}: xây dựng mô-đun phân rã chuỗi lập luận văn xuôi thành các khẳng định trạng thái nguyên tử, giải tham chiếu biến/ngữ cảnh giữa các bước liên tiếp và tự động suy luận vị trí dòng AST tương ứng khi câu không nêu sẵn số dòng. Bên cạnh đó, có thể đánh giá riêng chất lượng dịch nghĩa của Tầng 1 bằng nhãn do nhiều người rà soát độc lập, mở rộng thí nghiệm sang nhiều mô hình sinh và mẫu prompt khác nhau, đồng thời đo đóng góp riêng của từng khâu (đối chiếu nghĩa, bất biến vòng lặp, replay) trên cùng tập câu cố định.
+Ở giai đoạn kế tiếp, nhóm dự kiến mở rộng Tầng~1 từ các câu độc lập có số dòng sang các đoạn lập luận chuỗi (CoT) viết tự do về mã Python. Đầu vào là mã nguồn và đoạn lập luận của mô hình ngôn ngữ. Hệ thống cần tách đoạn thành các phát biểu có thể kiểm chứng, xác định biến hoặc điều kiện được nhắc đến và suy ra dòng đích cho từng phát biểu. Kế hoạch dự kiến kéo dài 15 tuần tính từ khi bắt đầu giai đoạn, với các công việc thể hiện ở Hình~\ref{fig:next-phase-gantt}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/gantt-giai-doan-ke-tiep.png}
+    \caption{Sơ đồ Gantt dự kiến cho giai đoạn kế tiếp của đề tài}
+    \label{fig:next-phase-gantt}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Khảo sát và chốt phạm vi (tuần 1--2).}
+    Rà soát các lỗi dịch nghĩa và xác định dòng đích, nhất là trường hợp phát biểu nhắc đến một điều kiện đã nêu ở câu trước. Trong đợt thử nghiệm đầu, nhóm dùng tập con Python mà bộ kiểm chứng hiện tại hỗ trợ. Đầu ra là quy tắc tách phát biểu, gán dòng đích, ghi vị từ tham chiếu và đánh dấu trường hợp mơ hồ.
+
+    \item \textbf{Xây dựng bộ dữ liệu tham chiếu (tuần 2--5).}
+    Thu thập các đoạn CoT nhiều câu có tham chiếu chéo hoặc không ghi số dòng. Người gán nhãn rà soát độc lập từng phát biểu, dòng đích và vị từ tương ứng, rồi đối chiếu để xử lý bất đồng. Nhóm chia dữ liệu theo chương trình để tạo một tập phát triển và một tập kiểm thử riêng.
+
+    \item \textbf{Mở rộng Tầng~1 (tuần 5--8).}
+    Xây dựng mô-đun tách đoạn văn thành từng phát biểu, giải tham chiếu biến và điều kiện, rồi tìm dòng đích dựa trên AST và phạm vi biến. Mỗi kết quả lưu đoạn văn nguồn, vị từ Python và vị trí neo đề xuất để có thể truy lại lời giải thích ban đầu.
+
+    \item \textbf{Tích hợp và kiểm thử (tuần 8--11).}
+    Áp dụng cổng đối chiếu nghĩa cho các vị từ đã trích xuất và chuyển những phát biểu có vị từ cùng neo hợp lệ sang bộ kiểm chứng hiện có. Khi nghĩa hoặc vị trí vẫn mơ hồ, hệ thống trả \texttt{UNKNOWN}. Nhóm chạy kiểm thử hồi quy trên tập câu có cấu trúc của giai đoạn hiện tại để phát hiện thay đổi ngoài dự kiến.
+
+    \item \textbf{Đánh giá và bàn giao (tuần 12--15).}
+    Trên tập kiểm thử riêng, đo tỷ lệ gắn đúng dòng, độ bao phủ (tỷ lệ phát biểu có phán quyết) và độ đúng trong số phán quyết đã đưa ra. Trên cùng các mẫu có nhãn, chạy bộ kiểm chứng với đầu vào do hệ thống trích xuất và với vị từ, dòng đích do người gán nhãn cung cấp để xác định lỗi phát sinh ở khâu nào. Đầu ra gồm nguyên mẫu tích hợp, bộ dữ liệu có nhãn và báo cáo thực nghiệm.
+\end{itemize}
