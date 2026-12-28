@@ -109,3 +109,17 @@ def terminal_event(result):
         "data": {},
         "result": result,
     }
+
+
+def error_event(message, previous=None):
+    previous = previous or {}
+    return {
+        "schema_version": 1,
+        "run_id": previous.get("run_id"),
+        "seq": previous.get("seq", 0) + 1,
+        "type": "error",
+        "stage": previous.get("stage", "prepare"),
+        "status": "failed",
+        "data": {"label": message},
+        "error": message,
+    }

@@ -16,7 +16,7 @@ Giữ frontend HTML/CSS/JavaScript, API và danh sách mã nguồn được phé
 1. **0:00–0:30:** mở mẫu “Điều kiện rẽ nhánh”. Chỉ mã đầu vào, miền [-12, 12] và nguồn “Hồ sơ đã lưu”. Nêu: “Đầu ra là kết luận cho từng phát biểu kèm điểm neo và bằng chứng có thể xem lại.”
 2. **0:30–1:45:** bấm **Về đầu**, dùng **Tiếp** qua câu, biểu thức và neo. Tại sự kiện trace bấm **Phát**, tốc độ 1× hoặc 0,5×. Dừng ở dòng vi phạm để chỉ bảng biến và giá trị hai vế. Nêu: “Đây là trạng thái trước dòng tô sáng. Với đầu vào phản ví dụ, phép so sánh này sai; Python đã tái hiện vi phạm.” Có thể mở nhật ký để nhảy tới đúng frame.
 3. **1:45–2:30:** bấm **Về kết quả**, chọn phát biểu không khả đạt. Nêu: “Điểm neo này không thể tới được trong mô hình và miền đang xét, nên không có trace thực thi đi tới nó. Hồ sơ cũ thiếu lịch sử truy vấn gốc, hệ thống không dựng lại các kết quả SAT/UNSAT.”
-4. **2:30–3:35:** chọn **LLM + Z3**, bấm ▶. Quan sát trạng thái thật, câu LLM, đối chiếu, neo, Q1/Q2 và kết luận. Có thể dừng trình bày trong lúc máy chủ tiếp tục chạy. Nêu cấu hình judge đơn. Nếu chờ quá 30–40 giây, sau khi lượt kết thúc/lỗi dùng **Mở kết quả đã lưu** và chỉ rõ nguồn dự phòng; trong lúc request còn chạy vẫn có thể xem lại các sự kiện đã nhận.
+4. **2:30–3:35:** chọn **LLM + Z3**, bấm ▶. Quan sát trạng thái thật, câu LLM, đối chiếu, neo, Q1/Q2 và kết luận. Có thể dừng trình bày trong lúc máy chủ tiếp tục chạy. Nêu cấu hình judge đơn. Nếu chờ quá 30–40 giây, dùng **Mở kết quả đã lưu** hoặc chọn mẫu khác và chỉ rõ nguồn dự phòng. Lượt cũ vẫn chạy, dữ liệu trả muộn không ghi đè hồ sơ đang xem; nút phân tích tạm khóa tới khi lượt cũ kết thúc để tránh phát sinh thêm request.
 5. **3:35–4:00:** **Về kết quả**, chọn một phát biểu và kết lại bằng đầu vào–vị trí kiểm tra–bằng chứng–kết luận. Không cần mở thêm mẫu vòng lặp nếu thiếu thời gian.
 
 ## Kiểm thử
@@ -24,7 +24,7 @@ Giữ frontend HTML/CSS/JavaScript, API và danh sách mã nguồn được phé
 ```powershell
 python -m pytest tests/pipeline tests/baselines -q
 node --test tests/web/timeline.test.cjs
-# Cách chạy toàn bộ 9 test frontend: tests/web/README.md
+# Cách chạy toàn bộ 10 test frontend: tests/web/README.md
 python report/reproduce.py
 ```
 

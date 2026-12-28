@@ -16,7 +16,7 @@ const labels = {
   replay: "Chạy lại phản ví dụ bằng CPython", concrete_search: "Tìm vi phạm bổ sung bằng chạy cụ thể",
   trace: "Thu trace CPython", evidence: "Bằng chứng thực thi",
 };
-const state = { samples: [], source: "", result: null, selected: null, busy: false, error: "", liveAvailable: false,
+const state = { samples: [], source: "", result: null, selected: null, busy: false, requestActive: false, error: "", liveAvailable: false,
   events: [], seen: new Set(), runId: null, playhead: -1, playing: false, follow: true, token: 0, code: null,
   mode: "saved", claimNodes: new Map(), lastVariables: {} };
 function element(tag, value, className) {
@@ -101,7 +101,8 @@ function renderDetails(claim, result) {
 
 function claimLines(claim) { return claim.anchor_lines?.length ? claim.anchor_lines : claim.proposed_line == null ? [] : [claim.proposed_line]; }
 function setBusy(busy) {
-  state.busy = busy; analyze.disabled = mode.disabled = samples.disabled = editor.readOnly = busy;
+  state.busy = busy; analyze.disabled = busy || state.requestActive;
+  mode.disabled = editor.readOnly = busy; samples.disabled = false;
   el("results-title").closest("section").setAttribute("aria-busy", String(busy));
 }
 function resetSession() {
@@ -220,7 +221,8 @@ function render() {
   }));
   el("provenance").textContent = state.result?.provenance || (state.mode === "live" ? "MiniCPM trực tiếp; judge đơn, không dùng bỏ phiếu 2/3." : "Assert lấy từ mã Python; không gọi LLM.");
   el("session-source").textContent = origins[state.mode];
-  el("live-status").textContent = state.busy ? "Máy chủ đang chạy · " + eventText(state.events.at(-1)) : state.error || "Đã nhận xong dữ liệu";
+  el("live-status").textContent = state.busy ? "Máy chủ đang chạy · " + eventText(state.events.at(-1))
+    : state.error || (state.requestActive ? "Đang xem hồ sơ dự phòng · lượt trước vẫn đang chạy ở máy chủ" : "Đã nhận xong dữ liệu");
   el("live-status").classList.toggle("error", Boolean(state.error));
   el("step-position").textContent = `Bước ${Math.max(0, state.playhead + 1)} / ${state.events.length}` + (state.follow ? " · Theo dõi mới nhất" : " · Xem lại");
   el("play-pause").textContent = state.playing ? "Ⅱ Dừng" : "▶ Phát"; el("play-pause").setAttribute("aria-pressed", String(state.playing));
@@ -231,7 +233,7 @@ function render() {
   el("summary").replaceChildren(...Object.entries(counts).map(([v, n]) => element("span", n + " " + statusInfo[v].label.toLowerCase(), statusInfo[v].tone)));
   el("empty").hidden = Boolean(view.claims.size);
   el("empty").textContent = state.error || (!matching ? "Mã đã thay đổi. Chạy lại trên mẫu được duyệt để nhận bằng chứng mới." : "Chọn Tiếp để theo dõi phát biểu và điểm neo.");
-  el("restore-sample").hidden = state.busy || state.mode === "saved" || samples.value === "";
+  el("restore-sample").hidden = state.mode === "saved" || samples.value === "";
   el("editor-message").textContent = editor.value.trimEnd().split("\n").length + " dòng"; el("progress").hidden = true;
 }
 function seek(index, selected = null) {
@@ -239,23 +241,23 @@ function seek(index, selected = null) {
   state.selected = selected; state.manualSelection = Boolean(selected); render(); el("announcement").textContent = eventText(state.events[state.playhead]);
 }
 function loadSample(index) {
-  if (state.busy) return; const sample = state.samples[index]; if (!sample) return;
+  const sample = state.samples[index]; if (!sample) return;
   resetSession(); state.mode = "saved"; state.source = sample.source; editor.value = sample.source; state.result = sample.result; el("filename").textContent = sample.id;
   for (const event of sample.result.events || []) receive(event);
   receive({ schema_version: 1, run_id: state.runId, seq: (sample.result.events?.at(-1)?.seq || 0) + 1, type: "result", stage: "conclusion", status: "completed", data: {} });
-  state.selected = sample.result.claims.find(c => c.verdict === "COUNTEREXAMPLE")?.id; state.manualSelection = true; render();
+  state.selected = sample.result.claims.find(c => c.verdict === "COUNTEREXAMPLE")?.id; state.manualSelection = true; setBusy(false); render();
 }
 async function runAnalysis() {
-  if (state.busy || analyze.disabled) return;
+  if (state.requestActive || state.busy || analyze.disabled) return;
   const source = editor.value; resetSession(); state.manualSelection = false; state.source = source; state.mode = mode.value;
-  const token = state.token; setBusy(true); render();
+  const token = state.token; state.requestActive = true; setBusy(true); render();
   try {
     const response = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" }, body: JSON.stringify({ source, mode: state.mode }) });
     if (!response.ok) throw new Error((await response.json()).error || "Máy chủ từ chối lượt phân tích.");
     const result = await T.readStream(response.body, e => { if (token === state.token && source === state.source) receive(e); });
     if (token !== state.token) return; state.result = result; el("announcement").textContent = "Đã hoàn tất " + result.claims.length + " phát biểu.";
   } catch (error) { if (token === state.token) { state.error = error.message; el("announcement").textContent = state.error; } }
-  finally { if (token === state.token) { setBusy(false); render(); } }
+  finally { state.requestActive = false; setBusy(false); render(); }
 }
 el("first-step").addEventListener("click", () => seek(0));
 el("previous-step").addEventListener("click", () => seek(state.playhead - 1));

@@ -52,7 +52,10 @@ const VerificationTimeline = (() => {
     function line(value) {
       if (!value.trim()) return;
       const event = JSON.parse(value);
-      if (event.error) throw new Error(event.error);
+      if (event.error) {
+        if (event.schema_version === 1) receive(event);
+        throw new Error(event.error);
+      }
       if (event.result) result = event.result;
       receive(event);
     }

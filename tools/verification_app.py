@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
-from verification_timeline import Timeline, terminal_event
+from verification_timeline import Timeline, error_event, terminal_event
 
 from run_cot_pilot import (
     JOINT_GENERATION_STAGE,
@@ -449,10 +449,13 @@ class AppHandler(BaseHTTPRequestHandler):
             ANALYSIS_LOCK.release()
 
     def send_event(self, event):
+        if "seq" in event:
+            self._event_meta = event
         self.wfile.write((json.dumps(event, ensure_ascii=False) + "\n").encode())
         self.wfile.flush()
 
     def run_analysis(self, source, mode, client):
+        self._event_meta = {}
         streaming = self.headers.get("Accept") == "application/x-ndjson"
         if streaming:
             self.send_response(HTTPStatus.OK)
@@ -478,7 +481,7 @@ class AppHandler(BaseHTTPRequestHandler):
         else:
             status = HTTPStatus.OK
         if streaming:
-            self.send_event(terminal_event(result) if status == HTTPStatus.OK else result)
+            self.send_event(terminal_event(result) if status == HTTPStatus.OK else error_event(result["error"], self._event_meta))
         else:
             self.json_response(result, status)
 

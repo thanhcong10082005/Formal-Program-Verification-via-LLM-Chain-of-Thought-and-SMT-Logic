@@ -13,7 +13,7 @@ TOOLS = ROOT / "tools"
 sys.path[:0] = [str(ROOT / "src"), str(TOOLS)]
 
 from verification_app import MAX_REQUEST, WEB, analyze, configured_client, saved_samples
-from verification_timeline import terminal_event
+from verification_timeline import error_event, terminal_event
 
 app = FastAPI(title="AST Verifier")
 DEMO_ASSERT = "def f(x):\n    assert x > 0\n    return x\n"
@@ -68,15 +68,21 @@ async def run(request: Request):
         return JSONResponse({"error": "Một lượt phân tích đang chạy. Hãy thử lại sau."}, status_code=409)
 
     events = Queue()
+    previous = {}
+
+    def send(message):
+        previous.clear()
+        previous.update(message)
+        events.put(message)
 
     def process():
         try:
-            result = analyze(trusted_source, mode, client, emit=events.put)
+            result = analyze(trusted_source, mode, client, emit=send)
             events.put(terminal_event(result))
         except ValueError:
-            events.put({"error": "Mẫu này chưa được hỗ trợ để kiểm chứng."})
+            events.put(error_event("Mẫu này chưa được hỗ trợ để kiểm chứng.", previous))
         except Exception:
-            events.put({"error": "Chưa hoàn tất kiểm chứng. Kiểm tra kết nối mô hình hoặc mở mẫu đã lưu."})
+            events.put(error_event("Chưa hoàn tất kiểm chứng. Kiểm tra kết nối mô hình hoặc mở mẫu đã lưu.", previous))
         finally:
             ANALYSIS_LOCK.release()
 

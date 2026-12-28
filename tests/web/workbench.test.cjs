@@ -78,3 +78,19 @@ test('HTTP 409, 422 and 503 are shown without stale witness', { skip: !JSDOM }, 
     assert.equal(h.doc.getElementById('details').hidden, true); h.close();
   }
 });
+test('switching to fallback while live runs ignores late evidence and does not cancel or rerun', { skip: !JSDOM }, async () => {
+  let controller;
+  const h = await harness(() => ({ ok: true, body: new ReadableStream({ start(c) { controller = c; } }) }));
+  h.doc.getElementById('analyze').click(); await tick();
+  assert.equal(h.doc.getElementById('restore-sample').hidden, false);
+  h.doc.getElementById('restore-sample').click();
+  assert.match(h.doc.getElementById('session-source').textContent, /Hồ sơ/);
+  assert.equal(h.doc.getElementById('analyze').disabled, true);
+  const savedCount = h.eval('state.events.length');
+  controller.enqueue(new TextEncoder().encode(JSON.stringify({schema_version:1,run_id:'old-run',seq:1,type:'result',stage:'conclusion',status:'completed',data:{},result:{claims:[]}})+'\n'));
+  controller.close(); await tick();
+  assert.equal(h.eval('state.events.length'), savedCount);
+  assert.equal(h.doc.querySelectorAll('.claim').length, 3);
+  assert.equal(h.doc.getElementById('analyze').disabled, false);
+  assert.equal(h.calls(), 1); h.close();
+});
