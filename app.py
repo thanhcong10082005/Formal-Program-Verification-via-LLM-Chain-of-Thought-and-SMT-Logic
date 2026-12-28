@@ -13,6 +13,7 @@ TOOLS = ROOT / "tools"
 sys.path[:0] = [str(ROOT / "src"), str(TOOLS)]
 
 from verification_app import MAX_REQUEST, WEB, analyze, configured_client, saved_samples
+from verification_timeline import terminal_event
 
 app = FastAPI(title="AST Verifier")
 DEMO_ASSERT = "def f(x):\n    assert x > 0\n    return x\n"
@@ -71,7 +72,7 @@ async def run(request: Request):
     def process():
         try:
             result = analyze(trusted_source, mode, client, emit=events.put)
-            events.put({"result": result})
+            events.put(terminal_event(result))
         except ValueError:
             events.put({"error": "Mẫu này chưa được hỗ trợ để kiểm chứng."})
         except Exception:

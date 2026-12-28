@@ -40,6 +40,15 @@ from .obligations import build_obligations, run_reachability, run_validity
 
 log = logging.getLogger(__name__)
 
+
+def _observe(callback, **event):
+    """Optional instrumentation must never change a verification result."""
+    if callback is not None:
+        try:
+            callback(event)
+        except Exception:
+            log.warning("Verification observer failed", exc_info=True)
+
 BASELINE_AST_ANCHORED = "AST_ANCHORED"
 
 
@@ -81,6 +90,7 @@ def run_pipeline(
     invariant_generator=None,
     precondition: str | None = None,
     feedback_on_asserts: bool = True,
+    on_event=None,
 ) -> ProgramResult:
     """Run the Core Proposed Method on a single source.
 
@@ -202,6 +212,14 @@ def run_pipeline(
         llm_claims.append(llm_error)
 
     raw_claims = static_claims + llm_claims
+    for claim in raw_claims:
+        _observe(on_event, type="claim_candidate", stage="claims", status="completed",
+                 claim_id=claim.claim_id, data={"expression": claim.expr_source,
+                 "sentence": claim.expr_source, "proposed_line": claim.source_line})
+        _observe(on_event, type="anchor", stage="anchor", status="completed",
+                 claim_id=claim.claim_id, data={"line": claim.source_line,
+                 "node_id": claim.anchor.as_string() if claim.anchor else None,
+                 "binding_status": claim.status})
     claims = [claim for claim in raw_claims if claim.status == "ANCHORED"]
     rejected_claims = [
         claim
@@ -233,6 +251,7 @@ def run_pipeline(
                 precondition=precondition,
                 feedback_on_asserts=feedback_on_asserts,
                 enable_loop_target_invariants=enable_invariants and enable_loop_target_invariants,
+                on_event=on_event,
             )
         )
 
@@ -258,6 +277,10 @@ def run_pipeline(
         )
 
     # Roll up to a ProgramResult
+    for item in claim_results:
+        _observe(on_event, type="backend_result", stage="verify", status="completed",
+                 claim_id=item.claim_id, data={"solver_status": item.status.value,
+                 "reason": item.reason})
     return _roll_up(
         claims=claim_results,
         program_id=program_id,
@@ -682,6 +705,7 @@ def _process_claim(
     precondition: str | None = None,
     feedback_on_asserts: bool = True,
     enable_loop_target_invariants: bool = True,
+    on_event=None,
 ) -> ClaimResult:
     """Run the target-specific reachability and validity queries for a claim."""
     reachability_list = list(reachabilities or [])
@@ -724,6 +748,8 @@ def _process_claim(
         and not target_within_loop
         and any(not item.complete for item in reachability_list)
     ):
+        _observe(on_event, type="stage", stage="invariant", status="running", claim_id=claim.claim_id,
+                 data={"method": "inductive_invariant"})
         reachability_list, invariant_verification = _invariant_assisted_paths(
             claim=claim,
             executor=executor,
@@ -732,8 +758,13 @@ def _process_claim(
             invariant_generator=invariant_generator,
             precondition=precondition,
         )
+        _observe(on_event, type="stage", stage="invariant", status="completed", claim_id=claim.claim_id,
+                 data={"method": "inductive_invariant", "valid": bool(invariant_verification and invariant_verification.is_valid)})
 
-    for reachability in reachability_list:
+    for path_index, reachability in enumerate(reachability_list, 1):
+        def query(stage, status, **data):
+            _observe(on_event, type="solver_query", stage=stage, status=status,
+                     claim_id=claim.claim_id, path_id=f"path-{path_index}", data=data)
         try:
             obligation = build_obligations(
                 claim,
@@ -758,10 +789,13 @@ def _process_claim(
                 reason=f"claim could not be translated in target state: {exc}",
             )
 
+        query("reachability", "running")
         r_kind, r_elapsed, _ = run_reachability(obligation)
+        query("reachability", "completed", solver_status=r_kind.upper(), duration_ms=(r_elapsed or 0) * 1000)
         if r_elapsed is not None:
             reach_ms += r_elapsed * 1000
         if r_kind == "unsat":
+            query("validity", "skipped", reason="Đường này không tới được điểm neo (Q1 UNSAT).")
             continue
         if r_kind == "unknown":
             return ClaimResult(
@@ -774,7 +808,9 @@ def _process_claim(
             )
 
         reachable_paths += 1
+        query("validity", "running")
         v_kind, v_elapsed, v_model = run_validity(obligation)
+        query("validity", "completed", solver_status=v_kind.upper(), duration_ms=(v_elapsed or 0) * 1000)
         if v_elapsed is not None:
             valid_ms += v_elapsed * 1000
         if v_kind == "unknown":
@@ -803,6 +839,7 @@ def _process_claim(
                 failing_reachability=reachability,
                 precondition=precondition,
                 feedback_on_asserts=feedback_on_asserts,
+                on_event=on_event,
             )
 
     if target_within_loop:
@@ -813,6 +850,7 @@ def _process_claim(
                 anchor_info,
                 precondition=precondition,
                 do_replay=do_replay,
+                on_event=on_event,
             )
             if invariant_result is not None:
                 return invariant_result
@@ -891,12 +929,16 @@ def _process_claim(
     )
 
 
-def _prove_loop_target_claim(source, claim, anchor_info, *, precondition, do_replay):
+def _prove_loop_target_claim(source, claim, anchor_info, *, precondition, do_replay, on_event=None):
     from ..shared.prover import VERDICT_INCONCLUSIVE, prove_loop_target
 
+    _observe(on_event, type="stage", stage="loop_proof", status="running", claim_id=claim.claim_id,
+             data={"method": "loop_target_prover"})
     proof = prove_loop_target(
         source, claim.anchor_node, claim.expr_node, precondition=precondition
     )
+    _observe(on_event, type="stage", stage="loop_proof", status="completed", claim_id=claim.claim_id,
+             data={"method": "loop_target_prover", "verdict": proof.verdict, "reason": proof.reason})
     if proof.verdict == VERDICT_INCONCLUSIVE:
         return None
     status = StatusEnum(proof.verdict)
@@ -904,7 +946,10 @@ def _prove_loop_target_claim(source, claim, anchor_info, *, precondition, do_rep
     if status == StatusEnum.COUNTEREXAMPLE:
         if proof.witness is None or not do_replay:
             return None
+        _observe(on_event, type="stage", stage="replay", status="running", claim_id=claim.claim_id, data={})
         replay = _replay_with_model(source, proof.witness, claim)
+        _observe(on_event, type="stage", stage="replay", status="completed", claim_id=claim.claim_id,
+                 data={"confirmed": replay.success})
         if not replay.success:
             return None
         counterexample = CounterexampleInfo(
@@ -941,13 +986,17 @@ def _counterexample_result(
     failing_reachability: Reachability | None = None,
     precondition: str | None = None,
     feedback_on_asserts: bool = True,
+    on_event=None,
 ) -> ClaimResult:
     """Build the COUNTEREXAMPLE result, optionally running the feedback loop."""
     counterexample = _counterexample_from_model(model, claim)
     replay_verdict: bool | None = None
 
     if do_replay and counterexample.z3_model:
+        _observe(on_event, type="stage", stage="replay", status="running", claim_id=claim.claim_id, data={})
         replay = _replay_with_model(source, counterexample.z3_model, claim)
+        _observe(on_event, type="stage", stage="replay", status="completed", claim_id=claim.claim_id,
+                 data={"confirmed": replay.success})
         replay_verdict = replay.success
         counterexample.replay_verdict = replay_verdict
         counterexample.replay_output = replay.output_repr

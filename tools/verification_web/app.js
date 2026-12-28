@@ -1,25 +1,24 @@
 "use strict";
-
-const el = (id) => document.getElementById(id);
-const editor = el("editor");
-const samples = el("samples");
-const mode = el("mode");
-const analyze = el("analyze");
+const el = id => document.getElementById(id);
+const editor = el("editor"), samples = el("samples"), mode = el("mode"), analyze = el("analyze");
+const T = VerificationTimeline;
 const statusInfo = {
-  VERIFIED: { label: "Đã chứng minh", tone: "pass" },
-  COUNTEREXAMPLE: { label: "Có phản ví dụ", tone: "fail" },
-  UNDECIDED: { label: "Chưa kết luận", tone: "pending" },
-  UNREACHABLE: { label: "Không khả đạt", tone: "unreachable" },
+  VERIFIED: { label: "Đã chứng minh", tone: "pass" }, COUNTEREXAMPLE: { label: "Có phản ví dụ", tone: "fail" },
+  UNDECIDED: { label: "Chưa kết luận", tone: "pending" }, UNREACHABLE: { label: "Không khả đạt", tone: "unreachable" },
+  PENDING: { label: "Đang kiểm tra", tone: "pending" },
 };
-const originLabels = {
-  saved: "Kết quả đã lưu",
-  live: "Phân tích trực tiếp",
-  asserts: "Kiểm chứng assert",
+const origins = { saved: "Hồ sơ đã lưu", live: "LLM + Z3 trực tiếp", asserts: "Assert + Z3 trực tiếp" };
+const labels = {
+  running: "Đang xử lý", completed: "Đã xử lý", skipped: "Bỏ qua", failed: "Chưa hoàn tất",
+  prepare: "Chuẩn bị", claims: "Tạo phát biểu", anchor: "Gắn vào mã", verify: "Kiểm tra", conclusion: "Bằng chứng và kết luận",
+  reachability: "Q1 · Điểm neo có thể tới được?", validity: "Q2 · Có trạng thái vi phạm?",
+  invariant: "Kiểm chứng bất biến quy nạp", loop_proof: "Điểm đích vòng lặp · Spacer / bất biến",
+  replay: "Chạy lại phản ví dụ bằng CPython", concrete_search: "Tìm vi phạm bổ sung bằng chạy cụ thể",
+  trace: "Thu trace CPython", evidence: "Bằng chứng thực thi",
 };
-const state = {
-  samples: [], source: "", result: null, selected: null, busy: false, error: "", liveAvailable: false,
-};
-
+const state = { samples: [], source: "", result: null, selected: null, busy: false, error: "", liveAvailable: false,
+  events: [], seen: new Set(), runId: null, playhead: -1, playing: false, follow: true, token: 0, code: null,
+  mode: "saved", claimNodes: new Map(), lastVariables: {} };
 function element(tag, value, className) {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -43,51 +42,6 @@ function highlightSyntax(line, node) {
     cursor = match.index + match[0].length;
   }
   node.append(line.slice(cursor));
-}
-
-function visibleResult() {
-  return !state.busy && !state.error && editor.value === state.source ? state.result : null;
-}
-
-function claimLines(claim) {
-  if (claim.anchor_lines.length) return claim.anchor_lines;
-  return claim.proposed_line == null ? [] : [claim.proposed_line];
-}
-
-function renderEditor({ jump = false } = {}) {
-  const code = document.createDocumentFragment();
-  const gutter = document.createDocumentFragment();
-  const claims = visibleResult()?.claims ?? [];
-  const selected = claims.find((claim) => claim.id === state.selected);
-  const selectedLines = selected ? claimLines(selected) : [];
-  const marked = new Set(claims.flatMap(claimLines));
-  editor.value.split("\n").forEach((line, index) => {
-    const number = index + 1;
-    const display = element("div", "", "code-line");
-    const lineNumber = element("span", number, "line-number");
-    if (marked.has(number)) lineNumber.dataset.claims = "";
-    if (selectedLines.includes(number)) {
-      const tone = statusInfo[selected.verdict].tone;
-      display.classList.add("active", tone);
-      lineNumber.classList.add("active", tone);
-      if (!selected.anchor_lines.length) display.classList.add("proposed");
-      display.dataset.line = number;
-    }
-    highlightSyntax(line, display);
-    code.append(display);
-    gutter.append(lineNumber);
-  });
-  el("code-lines").replaceChildren(code);
-  el("gutter-lines").replaceChildren(gutter);
-  if (jump && selectedLines.length) {
-    const row = parseFloat(getComputedStyle(editor).lineHeight);
-    const top = 17 + (selectedLines[0] - 1) * row;
-    if (top < editor.scrollTop || top + row > editor.scrollTop + editor.clientHeight) {
-      editor.scrollTop = Math.max(0, top - row * 2);
-    }
-    editor.scrollLeft = 0;
-  }
-  syncScroll();
 }
 
 function appendBinding(list, label, values, emptyLabel) {
@@ -144,210 +98,199 @@ function renderDetails(claim, result) {
   el("technical").hidden = !technical.childElementCount;
 }
 
-function selectClaim(claim, result, { jump = true } = {}) {
-  state.selected = claim?.id ?? null;
-  for (const button of el("claims").children) {
-    button.setAttribute("aria-pressed", String(button.dataset.id === state.selected));
-  }
-  el("technical").open = false;
-  renderDetails(claim, result);
-  renderEditor({ jump });
-  if (claim && jump) {
-    const line = claimLines(claim)[0];
-    el("announcement").textContent = statusInfo[claim.verdict].label + (line ? " · Dòng " + line : "");
-  }
-}
 
-function renderResults({ jump = false } = {}) {
-  const result = visibleResult();
-  const claims = el("claims");
-  const summary = el("summary");
-  const origin = el("origin");
-  const empty = el("empty");
-  origin.hidden = !result;
-  el("restore-sample").hidden = state.busy || result?.mode === "saved" || samples.value === "";
-  if (result) {
-    const elapsed = result.elapsed_seconds;
-    origin.textContent = originLabels[result.mode] + (elapsed == null ? "" : " · " + elapsed + " s");
-  }
-  claims.replaceChildren();
-  summary.replaceChildren();
-  empty.hidden = state.busy || Boolean(result?.claims.length);
-  empty.classList.toggle("error", Boolean(state.error));
-  if (!empty.hidden) {
-    empty.textContent = state.error || (result ? (state.liveAvailable
-        ? "Chưa có câu lệnh assert. Thêm assert hoặc chọn chế độ LLM + Z3."
-        : "Chưa có câu lệnh assert. Thêm assert để kiểm chứng.")
-        : "Mã nguồn đã thay đổi. Bấm ▶ để cập nhật kết quả.");
-  }
-  const counts = new Map(Object.keys(statusInfo).map((key) => [key, 0]));
-  for (const claim of result?.claims ?? []) {
-    const info = statusInfo[claim.verdict];
-    counts.set(claim.verdict, counts.get(claim.verdict) + 1);
-    const button = element("button", "", "claim");
-    button.type = "button";
-    button.dataset.id = claim.id;
-    const meta = element("span", "", "claim-meta");
-    const lines = claimLines(claim);
-    const location = !lines.length ? "Chưa có điểm neo"
-      : (claim.anchor_lines.length ? "Dòng " : "Dòng đề xuất ") + lines.join(", ");
-    meta.append(element("span", info.label, "badge " + info.tone), element("span", location, "location"));
-    button.append(meta, element("span", claim.sentence, "claim-text"));
-    button.addEventListener("click", () => selectClaim(claim, result));
-    claims.append(button);
-  }
-  for (const [verdict, count] of counts) {
-    if (count) summary.append(element("span", count + " " + statusInfo[verdict].label.toLowerCase(), statusInfo[verdict].tone));
-  }
-  const selected = result?.claims.find((claim) => claim.id === state.selected)
-    ?? result?.claims.find((claim) => claim.verdict === "COUNTEREXAMPLE")
-    ?? result?.claims[0];
-  selectClaim(selected, result, { jump });
-  el("editor-message").textContent = !state.error && !state.busy && editor.value !== state.source
-    ? "Mã chưa được phân tích" : editor.value.trimEnd().split("\n").length + " dòng";
-  const [lower, upper] = result?.domain ?? [-12, 12];
-  el("domain").textContent = "Số nguyên: [" + String(lower).replace("-", "−") + ", " + upper + "]";
-}
-
-function loadSample(index) {
-  const sample = state.samples[index];
-  if (!sample) return;
-  state.source = sample.source;
-  state.result = sample.result;
-  state.selected = null;
-  state.error = "";
-  editor.value = state.source;
-  editor.scrollTop = 0;
-  editor.scrollLeft = 0;
-  el("filename").textContent = sample.id;
-  renderResults();
-}
-
-async function request(path, options) {
-  const response = await fetch(path, options);
-  const payload = await response.json();
-  if (!response.ok) throw new Error(payload.error || "Không kết nối được máy chủ phân tích.");
-  return payload;
-}
-
+function claimLines(claim) { return claim.anchor_lines?.length ? claim.anchor_lines : claim.proposed_line == null ? [] : [claim.proposed_line]; }
 function setBusy(busy) {
-  state.busy = busy;
-  analyze.disabled = mode.disabled = samples.disabled = editor.readOnly = busy;
+  state.busy = busy; analyze.disabled = mode.disabled = samples.disabled = editor.readOnly = busy;
   el("results-title").closest("section").setAttribute("aria-busy", String(busy));
 }
-
-function showProgress(event) {
-  if (event.step) {
-    el("steps").append(element("li", event.step));
-    el("announcement").textContent = event.step;
-  }
-  if (event.sentences) {
-    el("preview").replaceChildren(...event.sentences.map((text) => element("li", text)));
-  }
-  if (event.claim) {
-    const item = el("preview").children[Number(event.claim.id) - 1];
-    const info = statusInfo[event.claim.verdict];
-    item.prepend(element("span", info.label, "badge " + info.tone));
-  }
+function resetSession() {
+  state.token++; state.events = []; state.seen = new Set(); state.runId = null; state.playhead = -1;
+  state.playing = false; state.follow = true; state.selected = null; state.result = null; state.error = "";
+  state.claimNodes.clear(); el("claims").replaceChildren(); el("event-history").replaceChildren(); state.lastVariables = {};
 }
-
-async function streamAnalysis(source) {
-  const response = await fetch("/api/analyze", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
-    body: JSON.stringify({ source, mode: mode.value }),
+function eventText(e) {
+  if (!e) return "Chọn một bước để xem diễn giải.";
+  const d = e.data || {};
+  if (e.type === "trace_frame") {
+    const operators = { Eq: "=", NotEq: "≠", Lt: "<", LtE: "≤", Gt: ">", GtE: "≥" }, c = d.comparison;
+    return `CPython · Trước dòng ${d.line} · lần ghé ${d.visit}`
+      + (c ? ` · ${c.left} ${operators[c.operator] || c.operator} ${c.right}` : "")
+      + (d.predicate_result == null ? "" : d.predicate_result ? " → Đúng" : " → SAI tại điểm neo");
+  }
+  if (e.type === "claim_final") return statusInfo[d.verdict].label + " · " + d.sentence;
+  if (e.type === "backend_result") return "Kết quả backend ban đầu: " + d.solver_status + ". " + (d.reason || "");
+  if (e.type === "claim_candidate") return "Phát biểu: " + (d.sentence || d.expression);
+  if (e.type === "anchor") return d.node_id ? "Neo vào dòng " + d.line + " · " + d.node_id : "Không có điểm neo hợp lệ.";
+  if (e.type === "sentences") return "LLM đã trả " + (d.sentences || []).length + " phát biểu; chờ đối chiếu và kiểm chứng.";
+  if (e.type === "result") return "Đã hoàn tất. Chọn phát biểu hoặc xem lại từng bước.";
+  if (e.type === "trace") return d.note;
+  return (d.label || labels[e.stage] || e.step || e.stage) + " · " + (labels[e.status] || e.status)
+    + (d.solver_status ? " · " + d.solver_status : "") + (d.reason ? ". " + d.reason : "")
+    + (d.violation_found != null ? (d.violation_found ? " · Tìm thấy vi phạm" : " · Không tìm thấy vi phạm trong các đầu vào đã thử") : "")
+    + (d.confirmed != null ? (d.confirmed ? " · Đã tái hiện vi phạm" : " · Chưa tái hiện vi phạm") : "") + (d.verdict ? " · " + d.verdict : "");
+}
+function receive(event) {
+  if (!T.accept(event, state.seen, state.runId)) return;
+  state.runId ||= event.run_id;
+  for (const e of T.expand(event)) {
+    state.events.push(e); const index = state.events.length - 1, li = element("li", "");
+    const button = element("button", String(index + 1) + " · " + eventText(e)); button.type = "button";
+    button.addEventListener("click", () => seek(index)); li.append(button); el("event-history").append(li);
+  }
+  if (state.follow) state.playhead = state.events.length - 1;
+  render();
+}
+function renderEditor(claim, frame) {
+  if (state.code !== editor.value) {
+    state.code = editor.value; el("code-lines").replaceChildren(); el("gutter-lines").replaceChildren();
+    editor.value.split("\n").forEach((line, i) => {
+      const row = element("div", "", "code-line"); row.dataset.line = i + 1; highlightSyntax(line, row);
+      el("code-lines").append(row); el("gutter-lines").append(element("span", i + 1, "line-number"));
+    });
+  }
+  const lines = frame ? [frame.line] : claim ? claimLines(claim) : [];
+  [...el("code-lines").children].forEach((row, i) => {
+    const active = lines.includes(i + 1);
+    row.className = "code-line" + (active ? " active " + (frame ? "trace-active" : statusInfo[claim.verdict].tone) : "");
+    el("gutter-lines").children[i].className = "line-number" + (active ? " active" : "");
   });
-  if (!response.ok) throw new Error((await response.json()).error);
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  let buffer = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) throw new Error("Kết nối bị ngắt trước khi nhận đủ kết quả.");
-    const lines = (buffer + value).split("\n");
-    buffer = lines.pop();
-    for (const line of lines) {
-      const event = JSON.parse(line);
-      if (event.error) throw new Error(event.error);
-      if (event.result) return event.result;
-      showProgress(event);
+  if (frame) {
+    const h = parseFloat(getComputedStyle(editor).lineHeight), top = (frame.line - 1) * h;
+    if (top < editor.scrollTop || top + h > editor.scrollTop + editor.clientHeight) editor.scrollTop = Math.max(0, top - h * 2);
+  }
+  syncScroll();
+}
+function renderVariables(claim, frame) {
+  const values = frame?.locals || claim?.witness?.state; el("variable-state").hidden = !values;
+  if (!values) { state.lastVariables = {}; return; }
+  el("variables-title").textContent = frame ? `Trạng thái TRƯỚC dòng ${frame.line} · lần ghé ${frame.visit}` : "Trạng thái vi phạm tại điểm neo";
+  const host = el("variables"), keep = new Set(Object.keys(values));
+  for (const node of [...host.children]) if (!keep.has(node.dataset.name)) node.remove();
+  for (const [name, value] of Object.entries(values)) {
+    let node = [...host.children].find(n => n.dataset.name === name);
+    if (!node) { node = element("span", "", "variable"); node.dataset.name = name; host.append(node); }
+    node.textContent = name + " = " + value;
+    node.classList.toggle("changed", name in state.lastVariables && state.lastVariables[name] !== value);
+  }
+  state.lastVariables = { ...values };
+  el("trace-note").textContent = frame ? "Con trỏ và bảng biến cùng thời điểm trước khi thực thi dòng tô sáng."
+    : claim?.trace?.note || "Hồ sơ này chưa có trace theo từng dòng.";
+  if (claim?.trace?.truncated) el("trace-note").textContent += " Trace có giới hạn 150 frame / 128 KiB; không nối tắt các bước bị cắt.";
+}
+function renderClaims(view) {
+  for (const [id, node] of state.claimNodes) if (!view.claims.has(id)) { node.remove(); state.claimNodes.delete(id); }
+  for (const [id, claim] of view.claims) {
+    let button = state.claimNodes.get(id);
+    if (!button) {
+      button = element("button", "", "claim"); button.type = "button"; button.dataset.id = id;
+      const meta = element("span", "", "claim-meta"); meta.append(element("span", "", "badge"), element("span", "", "location"));
+      button.append(meta, element("span", "", "claim-text"));
+      button.addEventListener("click", () => {
+        const index = state.events.findLastIndex(e => String(e.claim_id) === id && e.type === "claim_final");
+        if (index >= 0) seek(index, id); else { state.selected = id; state.manualSelection = true; render(); }
+      });
+      state.claimNodes.set(id, button); el("claims").append(button);
     }
+    const info = statusInfo[claim.verdict]; button.firstChild.firstChild.textContent = info.label;
+    button.firstChild.firstChild.className = "badge " + info.tone;
+    button.firstChild.lastChild.textContent = claimLines(claim).length ? "Dòng " + claimLines(claim).join(", ") : "Chưa có điểm neo";
+    button.lastChild.textContent = claim.sentence || claim.expression;
+    button.setAttribute("aria-pressed", String(id === state.selected));
   }
 }
-
+function render() {
+  const matching = editor.value === state.source, view = T.reduce(matching ? state.events : [], matching ? state.playhead : -1);
+  if (!view.claims.has(state.selected)) state.selected = view.active || view.claims.keys().next().value;
+  if (view.current?.claim_id != null && !state.manualSelection) state.selected = String(view.current.claim_id);
+  const claim = view.claims.get(String(state.selected));
+  renderClaims(view); renderDetails(claim, state.result || {}); renderEditor(claim, view.frame); renderVariables(claim, view.frame);
+  for (const item of el("pipeline-stages").children) {
+    const status = view.stages[item.dataset.stage]; item.dataset.status = status || "pending";
+    item.classList.toggle("current", Boolean(view.current) && item.dataset.stage === T.group(view.current.stage));
+    item.querySelector("small").textContent = status ? labels[status] : state.mode === "saved" && item.dataset.stage === "verify" ? "Không có lịch sử" : "Chưa có dữ liệu";
+  }
+  el("step-title").textContent = view.current?.type === "trace_frame" ? "Phát lại CPython · trước dòng" : labels[view.current?.stage] || "Từng bước kiểm chứng";
+  el("step-description").textContent = eventText(view.current);
+  el("query-results").replaceChildren(...[...view.queries.values()].filter(e => String(e.claim_id) === String(state.selected)).map(e => {
+    const d = e.data, suffix = e.stage === "validity" && d.solver_status === "UNSAT" ? " · Đường này không có vi phạm; chờ kết luận tổng hợp."
+      : e.stage === "validity" && d.solver_status === "SAT" ? " · Có ứng viên vi phạm; cần xác nhận Python."
+      : e.stage === "reachability" && d.solver_status === "SAT" ? " · Đường này tới được điểm neo." : "";
+    return element("p", "Lần " + e.attempt + " · " + e.path_id + " · " + eventText(e) + suffix, "query " + e.status);
+  }));
+  el("provenance").textContent = state.result?.provenance || (state.mode === "live" ? "MiniCPM trực tiếp; judge đơn, không dùng bỏ phiếu 2/3." : "Assert lấy từ mã Python; không gọi LLM.");
+  el("session-source").textContent = origins[state.mode];
+  el("live-status").textContent = state.busy ? "Máy chủ đang chạy · " + eventText(state.events.at(-1)) : state.error || "Đã nhận xong dữ liệu";
+  el("live-status").classList.toggle("error", Boolean(state.error));
+  el("step-position").textContent = `Bước ${Math.max(0, state.playhead + 1)} / ${state.events.length}` + (state.follow ? " · Theo dõi mới nhất" : " · Xem lại");
+  el("play-pause").textContent = state.playing ? "Ⅱ Dừng" : "▶ Phát"; el("play-pause").setAttribute("aria-pressed", String(state.playing));
+  el("previous-step").disabled = state.playhead <= 0 || !matching;
+  el("next-step").disabled = state.playhead >= state.events.length - 1 || !matching;
+  el("first-step").disabled = el("play-pause").disabled = el("last-step").disabled = !state.events.length || !matching;
+  const counts = {}; for (const c of view.claims.values()) counts[c.verdict] = (counts[c.verdict] || 0) + 1;
+  el("summary").replaceChildren(...Object.entries(counts).map(([v, n]) => element("span", n + " " + statusInfo[v].label.toLowerCase(), statusInfo[v].tone)));
+  el("empty").hidden = Boolean(view.claims.size);
+  el("empty").textContent = state.error || (!matching ? "Mã đã thay đổi. Chạy lại trên mẫu được duyệt để nhận bằng chứng mới." : "Chọn Tiếp để theo dõi phát biểu và điểm neo.");
+  el("restore-sample").hidden = state.busy || state.mode === "saved" || samples.value === "";
+  el("editor-message").textContent = editor.value.trimEnd().split("\n").length + " dòng"; el("progress").hidden = true;
+}
+function seek(index, selected = null) {
+  state.playhead = Math.max(0, Math.min(index, state.events.length - 1)); state.follow = false; state.playing = false;
+  state.selected = selected; state.manualSelection = Boolean(selected); render(); el("announcement").textContent = eventText(state.events[state.playhead]);
+}
+function loadSample(index) {
+  if (state.busy) return; const sample = state.samples[index]; if (!sample) return;
+  resetSession(); state.mode = "saved"; state.source = sample.source; editor.value = sample.source; state.result = sample.result; el("filename").textContent = sample.id;
+  for (const event of sample.result.events || []) receive(event);
+  receive({ schema_version: 1, run_id: state.runId, seq: (sample.result.events?.at(-1)?.seq || 0) + 1, type: "result", stage: "conclusion", status: "completed", data: {} });
+  state.selected = sample.result.claims.find(c => c.verdict === "COUNTEREXAMPLE")?.id; state.manualSelection = true; render();
+}
 async function runAnalysis() {
   if (state.busy || analyze.disabled) return;
-  const source = editor.value;
-  state.error = "";
-  setBusy(true);
-  renderResults();
-  el("steps").replaceChildren();
-  el("preview").replaceChildren();
-  el("progress").hidden = false;
-  const start = performance.now();
-  el("elapsed").textContent = "0 s";
-  const timer = setInterval(() => {
-    el("elapsed").textContent = Math.floor((performance.now() - start) / 1000) + " s";
-  }, 1000);
+  const source = editor.value; resetSession(); state.manualSelection = false; state.source = source; state.mode = mode.value;
+  const token = state.token; setBusy(true); render();
   try {
-    state.result = await streamAnalysis(source);
-    state.source = source;
-    state.selected = null;
-    el("announcement").textContent = "Đã phân tích " + state.result.claims.length + " claim.";
-  } catch (error) {
-    state.error = error.message;
-    el("announcement").textContent = state.error;
-  } finally {
-    clearInterval(timer);
-    el("progress").hidden = true;
-    setBusy(false);
-    renderResults({ jump: true });
-  }
+    const response = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" }, body: JSON.stringify({ source, mode: state.mode }) });
+    if (!response.ok) throw new Error((await response.json()).error || "Máy chủ từ chối lượt phân tích.");
+    const result = await T.readStream(response.body, e => { if (token === state.token && source === state.source) receive(e); });
+    if (token !== state.token) return; state.result = result; el("announcement").textContent = "Đã hoàn tất " + result.claims.length + " phát biểu.";
+  } catch (error) { if (token === state.token) { state.error = error.message; el("announcement").textContent = state.error; } }
+  finally { if (token === state.token) { setBusy(false); render(); } }
 }
-
+el("first-step").addEventListener("click", () => seek(0));
+el("previous-step").addEventListener("click", () => seek(state.playhead - 1));
+el("next-step").addEventListener("click", () => seek(state.playhead + 1));
+el("last-step").addEventListener("click", () => { state.playing = false; state.follow = true; state.manualSelection = false; state.playhead = state.events.length - 1; render(); });
+let playbackTimer;
+function schedulePlayback() {
+  clearTimeout(playbackTimer); if (!state.playing) return;
+  playbackTimer = setTimeout(() => {
+    if (!state.playing) return;
+    if (state.playhead < state.events.length - 1) { state.playhead++; state.manualSelection = false; render(); }
+    else if (!state.busy) { state.playing = false; render(); }
+    schedulePlayback();
+  }, Number(el("playback-speed").value));
+}
+el("play-pause").addEventListener("click", () => {
+  state.playing = !state.playing; state.follow = false; state.manualSelection = false;
+  if (state.playing && state.playhead === state.events.length - 1 && !state.busy) state.playhead = 0;
+  render(); schedulePlayback();
+});
+el("playback-speed").addEventListener("change", schedulePlayback);
 editor.addEventListener("scroll", syncScroll);
-editor.addEventListener("input", () => {
-  state.error = "";
-  const matchingSample = state.samples.findIndex((sample) => sample.source === editor.value);
-  samples.value = matchingSample < 0 ? "" : String(matchingSample);
-  el("filename").textContent = matchingSample < 0 ? "editor.py" : state.samples[matchingSample].id;
-  renderResults();
-});
-editor.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-    event.preventDefault();
-    runAnalysis();
-  }
-});
+editor.addEventListener("input", () => { state.playing = false; state.error = ""; const i = state.samples.findIndex(s => s.source === editor.value); samples.value = i < 0 ? "" : String(i); render(); });
+editor.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runAnalysis(); } });
 samples.addEventListener("change", () => loadSample(Number(samples.value)));
 el("restore-sample").addEventListener("click", () => loadSample(Number(samples.value)));
 analyze.addEventListener("click", runAnalysis);
-
 async function initialize() {
   try {
-    const data = await request("/api/demo");
-    state.samples = data.samples;
-    state.liveAvailable = data.live_available;
-    const custom = element("option", "Mã đang chỉnh sửa");
-    custom.disabled = true;
-    custom.value = "";
-    const options = state.samples.map((sample, index) => {
-      const option = element("option", sample.title);
-      option.value = index;
-      return option;
-    });
-    samples.replaceChildren(custom, ...options);
-    samples.value = "0";
-    const live = mode.querySelector('[value="live"]');
-    live.disabled = !data.live_available;
-    if (!data.live_available) live.textContent += " (cần API)";
-    mode.value = data.live_available ? "live" : "asserts";
-    setBusy(false);
-    loadSample(0);
-  } catch (error) {
-    state.error = error.message;
-    el("results-title").closest("section").setAttribute("aria-busy", "false");
-    renderResults();
-  }
+    const response = await fetch("/api/demo"); if (!response.ok) throw new Error("Không tải được hồ sơ mẫu.");
+    const data = await response.json(); state.samples = data.samples; state.liveAvailable = data.live_available;
+    const custom = element("option", "Mã đang chỉnh sửa"); custom.value = ""; custom.disabled = true;
+    samples.replaceChildren(custom, ...data.samples.map((s, i) => { const option = element("option", s.title); option.value = i; return option; }));
+    samples.value = "0"; mode.querySelector('[value="live"]').disabled = !data.live_available;
+    mode.value = data.live_available ? "live" : "asserts"; setBusy(false); loadSample(0);
+  } catch (error) { state.error = error.message; render(); }
 }
-
 initialize();

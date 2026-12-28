@@ -13,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
+from verification_timeline import Timeline, terminal_event
 
 from run_cot_pilot import (
     JOINT_GENERATION_STAGE,
@@ -41,6 +42,7 @@ WEB = Path(__file__).with_name("verification_web")
 STATIC = {
     "/": ("index.html", "text/html"),
     "/app.js": ("app.js", "text/javascript"),
+    "/timeline.js": ("timeline.js", "text/javascript"),
     "/styles.css": ("styles.css", "text/css"),
 }
 SAMPLES = {
@@ -211,6 +213,16 @@ def saved_samples():
     for program, title in SAMPLES.items():
         source = (ROOT / "dataset_250" / program).read_text(encoding="utf-8")
         params = [arg.arg for arg in ast.parse(source).body[0].args.args]
+        claims = behavior_claims(data["programs"][program], params)
+        timeline = Timeline()
+        timeline.add(type="run_started", data={"mode": "saved", "label": "Hồ sơ đã lưu; không có lịch sử truy vấn Z3/LLM của lượt gốc."})
+        for claim in claims:
+            timeline.add(type="claim_candidate", stage="claims", claim_id=claim["id"], data=claim)
+            timeline.add(type="anchor", stage="anchor", claim_id=claim["id"],
+                         data={"line": next(iter(claim["anchor_lines"]), None), "node_id": next(iter(claim["node_ids"]), None),
+                               "label": "Điểm neo trong hồ sơ đã lưu"})
+            timeline.evidence(source, claim)
+            timeline.add(type="claim_final", stage="conclusion", claim_id=claim["id"], data=claim)
         samples.append(
             {
                 "id": program,
@@ -220,7 +232,9 @@ def saved_samples():
                     "mode": "saved",
                     "model": data["model"],
                     "domain": data["input_domain"],
-                    "claims": behavior_claims(data["programs"][program], params),
+                    "claims": claims,
+                    "events": timeline.events,
+                    "provenance": "Hồ sơ đã lưu, judge đơn. Trace được tái chạy bằng CPython từ witness; không có lịch sử truy vấn của lượt gốc.",
                 },
             }
         )
@@ -248,41 +262,60 @@ STAGE_LABELS = {
 
 
 def analyze(source, mode, client, emit=None):
-    def progress(**event):
-        if emit:
-            emit(event)
+    timeline = Timeline(emit)
 
-    progress(step="Kiểm tra cú pháp và dựng AST")
+    def progress(**event):
+        timeline.add(data={"label": event.get("step", "")}, **event)
+
+    timeline.add(type="run_started", status="running", data={"mode": mode, "domain": [-12, 12], "label": "Kiểm tra cú pháp và dựng AST"})
     params = parse_program(source)
+    timeline.add(stage="prepare", data={"label": "Cú pháp hợp lệ; miền số nguyên [-12, 12]"})
     start = perf_counter()
     invariants = LoopInvariantGenerator(use_llm=False)
     if mode == "live":
+        def llm_stage(name):
+            timeline.add(stage=name, status="running", step=STAGE_LABELS[name], data={"label": STAGE_LABELS[name]})
+
         data = gather(
             client,
             "editor.py",
             None,
             source=source,
             joint_cot=True,
-            on_stage=lambda name: progress(step=STAGE_LABELS[name]),
-            on_generated=lambda texts: progress(sentences=texts),
+            on_stage=llm_stage,
+            on_stage_end=lambda name, status: timeline.add(stage=name, status=status, data={"label": STAGE_LABELS[name]}),
+            on_generated=lambda texts: timeline.add(type="sentences", stage="claims", sentences=texts, data={"sentences": texts}),
         )
         if data["stage_errors"]:
+            timeline.add(stage="claims", status="failed", data={"label": "LLM chưa hoàn tất tất cả các bước"})
             raise RuntimeError("The model did not complete all requested stages.")
         claims = []
         rows = data["rows"]
         for index, (key, row) in enumerate(rows.items(), 1):
             progress(step=f"Kiểm chứng claim {index}/{len(rows)}")
+            timeline.add(type="claim_candidate", stage="claims", claim_id=key,
+                         data={"sentence": row["sentence"], "expression": row.get("expression"), "proposed_line": row.get("line")})
+
+            def observe(event):
+                if event["type"] == "claim_candidate":
+                    event = {**event, "data": {**event["data"], "sentence": row["sentence"]}}
+                timeline.add(**event)
+
             single = {**data, "rows": {key: row}}
             score(
                 single,
                 source=source,
                 loop_target_invariants=True,
                 invariant_generator=invariants,
+                on_event=observe,
             )
             claims.extend(behavior_claims(single, params))
-            progress(claim=claims[-1])
+            # The sentence in the pilot row is authoritative; core sees only predicates.
+            timeline.add(type="claim_candidate", stage="claims", claim_id=key, data=claims[-1])
+            timeline.evidence(source, claims[-1])
+            timeline.add(type="claim_final", stage="conclusion", claim_id=key, data=claims[-1], claim=claims[-1])
     else:
-        progress(step="Kiểm chứng các assert bằng Z3")
+        timeline.add(stage="claims", status="skipped", data={"label": "Lấy phát biểu từ assert; không gọi LLM"})
         result = run_pipeline(
             source,
             program_id="editor.py",
@@ -290,6 +323,7 @@ def analyze(source, mode, client, emit=None):
             enable_feedback=False,
             precondition=integer_bounds(params) or "True",
             invariant_generator=invariants,
+            on_event=lambda event: timeline.add(**event),
         )
         if result.rejected_by_subset:
             raise ValueError(result.subset_rejection_reason)
@@ -308,12 +342,17 @@ def analyze(source, mode, client, emit=None):
                     proposed_line=line,
                 )
             )
+            timeline.evidence(source, claims[-1])
+            timeline.add(type="claim_final", stage="conclusion", claim_id=item.claim_id, data=claims[-1], claim=claims[-1])
     return {
         "mode": mode,
         "model": MODEL if mode == "live" else None,
         "domain": [-12, 12],
         "elapsed_seconds": round(perf_counter() - start, 2),
         "claims": claims,
+        "events": timeline.events,
+        "provenance": ("MiniCPM trực tiếp; đối chiếu nghĩa bằng judge đơn, không dùng bỏ phiếu 2/3."
+                       if mode == "live" else "Đọc assert trực tiếp từ mã; Z3 và CPython, không gọi LLM."),
     }
 
 
@@ -439,7 +478,7 @@ class AppHandler(BaseHTTPRequestHandler):
         else:
             status = HTTPStatus.OK
         if streaming:
-            self.send_event({"result": result} if status == HTTPStatus.OK else result)
+            self.send_event(terminal_event(result) if status == HTTPStatus.OK else result)
         else:
             self.json_response(result, status)
 

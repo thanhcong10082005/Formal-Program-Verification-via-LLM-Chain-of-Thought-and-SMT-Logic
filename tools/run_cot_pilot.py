@@ -279,6 +279,7 @@ def gather(
     source=None,
     on_stage=None,
     on_generated=None,
+    on_stage_end=None,
     natural_cot=False,
     guided_cot=False,
     value_cot=False,
@@ -365,6 +366,8 @@ def gather(
             if request is not None:
                 result["request"] = request
             stages[name] = result
+            if on_stage_end:
+                on_stage_end(name, "failed" if "error" in result else "completed")
             if path is not None:
                 save(path, stages)
                 print(program, name, len(result["data"]), flush=True)
@@ -741,6 +744,7 @@ def verify_claim(
     *,
     loop_target_invariants=True,
     invariant_generator=None,
+    on_event=None,
 ):
     result = run_pipeline(
         source,
@@ -752,6 +756,7 @@ def verify_claim(
         enable_loop_target_invariants=loop_target_invariants,
         invariant_generator=invariant_generator,
         do_replay=True,
+        on_event=on_event,
     )
     return next(
         (v for v in result.claim_results if v.claim_id.startswith("llm_claim_")), None
@@ -785,7 +790,7 @@ def integer_bounds(parameters):
     return " and ".join(f"(-12 <= {name} and {name} <= 12)" for name in parameters)
 
 
-def score(data, *, loop_target_invariants=False, source=None, invariant_generator=None):
+def score(data, *, loop_target_invariants=False, source=None, invariant_generator=None, on_event=None):
     program = data["program"]
     if source is None:
         source = ((ROOT / "dataset_250") / program).read_text()
@@ -793,6 +798,11 @@ def score(data, *, loop_target_invariants=False, source=None, invariant_generato
     bounds = integer_bounds(a.arg for a in fn.args.args)
     strict = data.get("strict_alignment", False)
     for key, row in data["rows"].items():
+        attempt = 1
+
+        def observe(event):
+            if on_event and str(event.get("claim_id", "")).startswith("llm_claim_"):
+                on_event({**event, "claim_id": key, "attempt": attempt})
         row["text_nli_only"] = row["text_with_fallback"] = row["text_with_fix"] = (
             "UNDECIDED"
         )
@@ -823,6 +833,7 @@ def score(data, *, loop_target_invariants=False, source=None, invariant_generato
                 expression,
                 loop_target_invariants=loop_target_invariants,
                 invariant_generator=invariant_generator,
+                on_event=observe,
             )
         if item is not None:
             row["predicate"] = item.model_dump(mode="json")
@@ -839,6 +850,7 @@ def score(data, *, loop_target_invariants=False, source=None, invariant_generato
             if not row.get("alternate_nli_pass"):
                 continue
             expression = row["blind_expression"]
+            attempt = 2
             item = verify_claim(
                 source,
                 program,
@@ -847,6 +859,7 @@ def score(data, *, loop_target_invariants=False, source=None, invariant_generato
                 expression,
                 loop_target_invariants=loop_target_invariants,
                 invariant_generator=invariant_generator,
+                on_event=observe,
             )
             if item is not None:
                 row["alternate_predicate"] = item.model_dump(mode="json")
@@ -862,7 +875,13 @@ def score(data, *, loop_target_invariants=False, source=None, invariant_generato
                 )
             )
         ):
+            if on_event:
+                on_event({"type": "stage", "stage": "concrete_search", "status": "running", "claim_id": key,
+                          "attempt": attempt, "data": {"backend_status": item.status.value}})
             witness = concrete_search(source, item.anchor.node_ids[0], expression)
+            if on_event:
+                on_event({"type": "stage", "stage": "concrete_search", "status": "completed", "claim_id": key,
+                          "attempt": attempt, "data": {"violation_found": witness is not None}})
             if witness is not None:
                 row["concrete_witness"] = witness
                 row["text_with_fix"] = "COUNTEREXAMPLE"

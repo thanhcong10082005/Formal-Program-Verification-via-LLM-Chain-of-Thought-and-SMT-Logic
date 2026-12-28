@@ -33,6 +33,8 @@ class ReplayResult:
     failing_variable_state: dict[str, int] | None = None
     failing_iteration_count: int = 0
     trace_log: list[str] = field(default_factory=list)
+    frames: list[dict] = field(default_factory=list)
+    trace_truncated: bool = False
 
 
 def _build_replay_script(
@@ -42,6 +44,7 @@ def _build_replay_script(
     target_line: int | None = None,
     claim_expression: str | None = None,
     capture_state: bool = False,
+    capture_trace: bool = False,
 ) -> str:
     # Filter inputs to int only; raise if anything else sneaks in.
     safe_inputs = {k: int(v) for k, v in inputs.items()}
@@ -51,11 +54,16 @@ def _build_replay_script(
     capture_flag = "True" if capture_state else "False"
     return textwrap.dedent(
         f"""\
-        import json, sys
+        import ast, json, sys
         inputs = json.loads({payload!r})
         target_line = json.loads({target_payload!r})
         claim_expression = json.loads({claim_payload!r})
         capture_state = {capture_flag}
+        capture_trace = {capture_trace!r}
+        frames = []
+        visits = {{}}
+        trace_bytes = 0
+        trace_truncated = False
         trace_state = {{
             "reached": False,
             "claim_false": False,
@@ -66,10 +74,33 @@ def _build_replay_script(
         }}
 
         def trace(frame, event, arg):
+            global trace_bytes, trace_truncated
             if (
                 event == "line"
                 and frame.f_code.co_name == {func_name!r}
             ):
+                if capture_trace:
+                    line = frame.f_lineno
+                    visits[line] = visits.get(line, 0) + 1
+                    item = {{"index": len(frames), "line": line, "visit": visits[line],
+                            "phase": "before_line", "locals": {{k: v for k, v in frame.f_locals.items()
+                            if type(v) in (int, bool) and len(k) <= 80 and (type(v) is bool or v.bit_length() <= 256)}}}}
+                    if line == target_line and claim_expression:
+                        try:
+                            item["predicate_result"] = bool(eval(claim_expression, frame.f_globals, frame.f_locals))
+                            expr = ast.parse(claim_expression, mode="eval").body
+                            if isinstance(expr, ast.Compare) and len(expr.ops) == 1:
+                                operands = [expr.left, expr.comparators[0]]
+                                values = [eval(compile(ast.Expression(o), "<operand>", "eval"), frame.f_globals, frame.f_locals) for o in operands]
+                                item["comparison"] = {{"left": repr(values[0])[:80], "right": repr(values[1])[:80], "operator": type(expr.ops[0]).__name__}}
+                        except Exception:
+                            pass
+                    size = len(json.dumps(item).encode("utf-8"))
+                    if len(frames) < 150 and trace_bytes + size <= 128 * 1024:
+                        frames.append(item)
+                        trace_bytes += size
+                    else:
+                        trace_truncated = True
                 # Approximate iteration count: count line visits in the loop body
                 # by tracking same-line revisits.
                 if frame.f_lineno == target_line and target_line is not None:
@@ -142,6 +173,8 @@ def _build_replay_script(
                 "failing_state": trace_state["failing_state"],
                 "iteration": trace_state["iteration"],
                 "log": trace_state["log"][:50],
+                "frames": frames,
+                "trace_truncated": trace_truncated,
             }}))
             sys.exit(0)
         if targeted and not trace_state["reached"]:
@@ -159,6 +192,8 @@ def _build_replay_script(
             "failing_state": trace_state["failing_state"],
             "iteration": trace_state["iteration"],
             "log": trace_state["log"][:50],
+            "frames": frames,
+            "trace_truncated": trace_truncated,
         }}))
         sys.exit(1)
         """
@@ -174,6 +209,7 @@ def replay_counterexample(
     target_line: int | None = None,
     claim_expression: str | None = None,
     capture_state: bool = False,
+    capture_trace: bool = False,
 ) -> ReplayResult:
     """Replay inputs and, when supplied, check a claim at its target line.
 
@@ -188,6 +224,7 @@ def replay_counterexample(
         target_line=target_line,
         claim_expression=claim_expression,
         capture_state=capture_state,
+        capture_trace=capture_trace,
     )
     t0 = time.perf_counter()
     tmp_path: str | None = None
@@ -226,6 +263,8 @@ def replay_counterexample(
                     failing_variable_state=failing_state,
                     failing_iteration_count=iter_count,
                     trace_log=trace_log,
+                    frames=result.get("frames", []),
+                    trace_truncated=result.get("trace_truncated", False),
                 )
             return ReplayResult(
                 success=False,
@@ -236,6 +275,8 @@ def replay_counterexample(
                 failing_variable_state=failing_state,
                 failing_iteration_count=iter_count,
                 trace_log=trace_log,
+                frames=result.get("frames", []),
+                trace_truncated=result.get("trace_truncated", False),
             )
         return ReplayResult(
             success=False,

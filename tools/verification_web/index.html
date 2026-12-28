@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AST Verifier — Kiểm chứng chương trình</title>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/timeline.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -26,6 +27,27 @@
       </label>
     </div>
 
+    <section class="timeline-panel" aria-label="Theo dõi và phát lại từng bước">
+      <div class="timeline-heading"><strong id="session-source">Đang tải hồ sơ…</strong><span id="live-status"></span></div>
+      <p id="provenance"></p>
+      <ol id="pipeline-stages" class="pipeline-stages">
+        <li data-stage="prepare">1 · Chuẩn bị <small>Chưa có dữ liệu</small></li>
+        <li data-stage="claims">2 · Tạo phát biểu <small>Chưa có dữ liệu</small></li>
+        <li data-stage="anchor">3 · Gắn vào mã <small>Chưa có dữ liệu</small></li>
+        <li data-stage="verify">4 · Kiểm tra <small>Chưa có dữ liệu</small></li>
+        <li data-stage="conclusion">5 · Bằng chứng <small>Chưa có dữ liệu</small></li>
+      </ol>
+      <div class="playback-controls">
+        <button id="first-step" type="button" title="Về bước đầu">Về đầu</button>
+        <button id="previous-step" type="button">← Trước</button>
+        <button id="play-pause" type="button" aria-pressed="false">▶ Phát</button>
+        <button id="next-step" type="button">Tiếp →</button>
+        <label>Tốc độ <select id="playback-speed"><option value="1400">0,5×</option><option value="700" selected>1×</option><option value="350">2×</option></select></label>
+        <button id="last-step" type="button">Về kết quả</button>
+        <span id="step-position"></span>
+      </div>
+      <p class="playback-note">Dừng chỉ tạm dừng trình bày; máy chủ vẫn tiếp tục phân tích. Xem lại không gọi API.</p>
+    </section>
     <div class="workspace">
       <section class="editor-panel" aria-labelledby="editor-title">
         <div class="editor-header">
@@ -55,6 +77,11 @@
           <span id="editor-message">Đang tải chương trình mẫu…</span>
           <span id="domain">Số nguyên: [−12, 12]</span>
         </div>
+        <section id="variable-state" class="variable-state" hidden aria-label="Trạng thái biến">
+          <h3 id="variables-title">Trạng thái trước dòng</h3>
+          <div id="variables"></div>
+          <p id="trace-note"></p>
+        </section>
       </section>
 
       <section class="results-panel" aria-labelledby="results-title" aria-busy="true">
@@ -68,6 +95,11 @@
           </div>
           <div id="summary" class="summary"></div>
         </div>
+        <section id="step-explanation" class="step-explanation" aria-label="Giải thích bước hiện tại">
+          <h3 id="step-title">Từng bước kiểm chứng</h3>
+          <p id="step-description"></p>
+          <div id="query-results"></div>
+        </section>
         <div id="progress" hidden>
           <div class="progress-title"><strong>Tiến độ phân tích</strong><span id="elapsed"></span></div>
           <ol id="steps"></ol>
@@ -83,6 +115,7 @@
             <dl id="technical-fields"></dl>
           </details>
         </section>
+        <details class="event-log"><summary>Nhật ký sự kiện thật</summary><ol id="event-history"></ol></details>
       </section>
     </div>
     <div id="announcement" class="visually-hidden" role="status"></div>
