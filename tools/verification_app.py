@@ -40,6 +40,7 @@ from astverifier.shared.expressions import (
 
 WEB = Path(__file__).with_name("verification_web")
 STATIC = {
+    "/favicon.svg": ("favicon.svg", "image/svg+xml"),
     "/": ("index.html", "text/html"),
     "/app.js": ("app.js", "text/javascript"),
     "/timeline.js": ("timeline.js", "text/javascript"),
