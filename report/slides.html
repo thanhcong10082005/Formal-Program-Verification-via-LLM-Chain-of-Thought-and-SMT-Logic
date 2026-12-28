@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Báo cáo Đồ án Chuyên ngành (CO4029) — HCMUT</title>
+<style>
+  :root {
+    --navy: #164F86;
+    --blue: #0B63A8;
+    --ink: #111827;
+    --muted: #4B5563;
+    --line: #CBD5E1;
+    --line-light: #E2E8F0;
+    --tint: #F4F7FA;
+    --hi-row: #EAF2FA;
+    --bar-muted: #94A3B8;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #1F2937;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--tint);
+    color: var(--navy);
+    padding: 1px 4px;
+  }
+
+  #viewport {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  #deck {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    transform-origin: center center;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    display: none;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 46px 88px 54px 88px;
+  }
+
+  .slide.active { display: flex; flex-direction: column; }
+
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    object-fit: fill;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .slide > *:not(.slide-bg):not(.page-num) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-num {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    z-index: 2;
+  }
+
+  .slide-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.1px;
+    line-height: 1.2;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--navy);
+    text-transform: uppercase;
+  }
+
+  /* Cover layout */
+  .cover-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 84px 36px 58px 36px;
+  }
+  .cover-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.26;
+    margin-bottom: 16px;
+    max-width: 1040px;
+  }
+  .cover-subtitle {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 24px;
+  }
+  .cover-course {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.25px;
+    margin-bottom: 14px;
+  }
+  .cover-meta {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .cover-meta strong { color: var(--ink); font-weight: 600; }
+  .cover-date {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* Clean 2-column layout */
+  .two-col {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 52px;
+    position: relative;
+  }
+  .two-col::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 8px;
+    left: 50%;
+    width: 1px;
+    background: var(--line);
+    transform: translateX(-50%);
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+  }
+  .col-head {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .col-sub {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* Academic flat code block (LaTeX listings style) */
+  .code-block {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 15.5px;
+    line-height: 1.6;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    white-space: pre;
+  }
+  .code-block .cm { color: #64748B; }
+  .code-block .kw { color: var(--navy); font-weight: 700; }
+
+  .plain-item {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .plain-item strong { color: var(--navy); font-weight: 700; }
+
+  /* Bottom takeaway / core question (clean editorial rule, no heavy box) */
+  .takeaway {
+    margin-top: 20px;
+    padding: 14px 0 4px 18px;
+    border-left: 3px solid var(--navy);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .takeaway strong { color: var(--navy); font-weight: 700; }
+
+  .core-line {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px solid var(--navy);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .core-line strong { color: var(--navy); font-weight: 700; }
+
+  /* Lists */
+  .bullet-group {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .bullet-group > li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 17.5px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  .bullet-group > li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--navy);
+    font-size: 14px;
+  }
+  .bullet-lead {
+    display: block;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 3px;
+    font-size: 18px;
+  }
+  .sub-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 3px;
+  }
+  .sub-list li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .sub-list li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+  .sub-list li strong { color: var(--ink); font-weight: 600; }
+
+  /* Academic Rounded Table (all 4 corners rounded, clean horizontal dividers) */
+  table.acad-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 16px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.acad-table thead tr {
+    background: var(--tint);
+  }
+  table.acad-table th {
+    color: var(--navy);
+    font-weight: 700;
+    padding: 12px 14px;
+    text-align: center;
+    background: var(--tint);
+    border-bottom: 1.5px solid var(--navy);
+  }
+  table.acad-table th:first-child { text-align: left; border-top-left-radius: 8px; }
+  table.acad-table th:last-child { border-top-right-radius: 8px; }
+  table.acad-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line-light);
+    text-align: center;
+    color: var(--ink);
+  }
+  table.acad-table td:first-child { text-align: left; font-weight: 600; }
+  table.acad-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  table.acad-table tbody tr:last-child td:first-child { border-bottom-left-radius: 8px; }
+  table.acad-table tbody tr:last-child td:last-child { border-bottom-right-radius: 8px; }
+  table.acad-table tbody tr.hi {
+    background: var(--hi-row);
+  }
+  table.acad-table tbody tr.hi td {
+    color: var(--navy);
+    font-weight: 700;
+    background: var(--hi-row);
+  }
+
+  /* Flat Stat Strip (no rounded cards, no rainbow colors) */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    margin-bottom: 24px;
+  }
+  .stat-item {
+    padding: 0 20px;
+    border-right: 1px solid var(--line);
+  }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { border-right: none; padding-right: 0; }
+  .stat-val {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .stat-lbl {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .stat-det {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Architecture split (Slide 5) */
+  .arch-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .arch-img-wrap {
+    height: 510px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arch-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .step-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .step-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .step-item:first-child { padding-top: 0; }
+  .step-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .step-item h4 {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .step-item p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* Walkthrough Flow (Slide 6) */
+  .trace-input {
+    background: var(--tint);
+    border-left: 3px solid var(--navy);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .trace-input strong { color: var(--navy); }
+  .flow-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 2px solid var(--navy);
+    border-bottom: 2px solid var(--navy);
+  }
+  .flow-row {
+    display: grid;
+    grid-template-columns: 235px 1fr 270px;
+    gap: 24px;
+    align-items: center;
+    padding: 16px 6px;
+    border-bottom: 1px solid var(--line-light);
+    flex: 1;
+  }
+  .flow-row:last-child { border-bottom: none; background: var(--hi-row); }
+  .flow-step {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+  }
+  .flow-step span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .flow-desc {
+    font-size: 15.5px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  .flow-out {
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    border-left: 1px solid var(--line);
+    padding-left: 18px;
+  }
+  .flow-out strong { color: var(--navy); }
+
+  /* Main Results Chart + Stats (Slide 8) */
+  .results-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    gap: 44px;
+    align-items: stretch;
+  }
+  .chart-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .chart-heading {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 175px 1fr 64px;
+    gap: 14px;
+    align-items: center;
+  }
+  .bar-name {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+    text-align: right;
+  }
+  .bar-row.top .bar-name { color: var(--navy); font-weight: 700; }
+  .bar-track {
+    height: 26px;
+    background: var(--tint);
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--bar-muted);
+  }
+  .bar-row.top .bar-fill { background: var(--navy); }
+  .bar-val {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bar-row.top .bar-val { color: var(--navy); font-weight: 700; }
+
+  .stat-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid var(--line);
+    padding-left: 32px;
+  }
+  .stat-row {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .stat-row:first-child { padding-top: 0; }
+  .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .stat-row .stat-val { font-size: 24px; }
+
+  /* Limitations + Gantt (Slide 11) */
+  .lim-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    margin-bottom: 18px;
+  }
+  .lim-item {
+    padding: 0 20px;
+    border-right: 1px solid var(--line);
+  }
+  .lim-item:first-child { padding-left: 0; }
+  .lim-item:last-child { border-right: none; padding-right: 0; }
+  .lim-item h4 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .lim-item p {
+    font-size: 14px;
+    line-height: 1.42;
+    color: var(--muted);
+  }
+  .gantt-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+  .gantt-wrap img {
+    max-width: 100%;
+    max-height: 395px;
+    object-fit: contain;
+  }
+
+  /* Section / Closing (Slide 12) */
+  .closing-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 16px;
+  }
+  .closing-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .closing-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .closing-list li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 18px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  .closing-list li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--navy);
+    font-size: 14px;
+  }
+  .closing-list li strong { color: var(--navy); }
+  .closing-thanks {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .closing-qa {
+    font-size: 17.5px;
+    color: var(--muted);
+  }
+
+  /* Minimal bottom HUD toolbar */
+  #hud {
+    position: fixed;
+    bottom: 12px;
+    right: 16px;
+    z-index: 100;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: rgba(17, 24, 39, 0.85);
+    padding: 5px 8px;
+    color: #fff;
+    font-size: 12.5px;
+  }
+  #hud button {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: none;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  #hud button:hover { background: rgba(255, 255, 255, 0.25); }
+  #counter { padding: 0 6px; font-weight: 600; }
+
+  #notes-box {
+    position: fixed;
+    bottom: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(920px, 90vw);
+    background: rgba(17, 24, 39, 0.94);
+    color: #F8FAFC;
+    padding: 14px 18px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    display: none;
+    z-index: 95;
+  }
+  #notes-box.open { display: block; }
+
+  body.grid-mode { overflow: auto; background: #1F2937; }
+  body.grid-mode #viewport { display: block; height: auto; padding: 32px; }
+  body.grid-mode #deck {
+    width: auto;
+    height: auto;
+    transform: none !important;
+    background: transparent;
+    box-shadow: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+    overflow: visible;
+  }
+  body.grid-mode .slide {
+    position: relative;
+    display: flex;
+    transform-origin: top left;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    zoom: 0.30;
+  }
+  body.grid-mode .slide.active { outline: 8px solid var(--navy); }
+
+  @page { size: 13.333in 7.5in; margin: 0; }
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      width: 1280px !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      overflow: visible !important;
+    }
+    #hud, #notes-box { display: none !important; }
+    #viewport {
+      display: block !important;
+      width: 1280px !important;
+      height: auto !important;
+      padding: 0 !important;
+    }
+    #deck {
+      display: block !important;
+      width: 1280px !important;
+      height: auto !important;
+      transform: none !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+    .slide {
+      position: relative !important;
+      inset: auto !important;
+      width: 1280px !important;
+      height: 720px !important;
+      zoom: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      box-shadow: none !important;
+      outline: none !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      page-break-after: always !important;
+      break-after: page !important;
+    }
+    .slide:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="viewport">
+  <div id="deck">
+
+    <!-- SLIDE 1: TRANG BÌA -->
+    <section class="slide bg-cover active" data-notes="Kính chào Quý Thầy/Cô Hội đồng 8L. Hôm nay nhóm xin trình bày Báo cáo Đồ án Chuyên ngành CO4029. Hiện nay lập trình viên dùng AI rất nhiều để đọc hiểu và review code, nhưng làm sao biết lời giải thích của AI có thực sự đúng với hành vi chương trình? Nhóm xin mở đầu bằng hai tình huống thực tế ngay sau đây.">
+      <div class="cover-wrap">
+        <h1 class="cover-title">KIỂM CHỨNG CHƯƠNG TRÌNH DỰA TRÊN<br>CHUỖI LÝ LUẬN (CHAIN-OF-THOUGHT)</h1>
+        <div class="cover-subtitle">Xác Minh Logic Thông qua Dấu Vết Ngôn Ngữ Tự Nhiên</div>
+        <div class="cover-course">BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH (CO4029) &nbsp;·&nbsp; KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH</div>
+        <div class="cover-meta">
+          GVHD: <strong>TS. Lê Xuân Bách</strong> &nbsp;|&nbsp; Hội đồng 8L: TS. Diệp Thanh Đăng · ThS. Dương Đức Tín · ThS. Trần Thị Ngọc Trâm<br>
+          SVTH: <strong>Hứa Thanh Tâm (2313026) · Nguyễn Thành Công (2310373) · Huỳnh A Dũng (2310545)</strong>
+        </div>
+        <div class="cover-date">TP. Hồ Chí Minh, 12/2026</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 1. ĐẶT VẤN ĐỀ -->
+    <section class="slide bg-content" data-notes="Thực tế hiện nay lập trình viên dùng AI rất nhiều để giải thích code và review PR. Nếu xem mỗi câu giải thích của AI tại dòng L như một assertion ứng viên, ta gặp ngay 2 rủi ro: Ví dụ 1, AI suy diễn nhầm 2*avg == a+b dù phép chia nguyên sai ngay ở test case (1, 0). Ví dụ 2, AI giải thích cả trên nhánh dead code if ax < 0 không bao giờ chạy, nhưng cả 6 phương pháp nền đều bị lừa chấm ĐÚNG. Thay vì nhờ một LLM khác đoán lại, ta cần kiểm chứng tự động bằng AST, SMT và chạy thật CPython — đây cũng là nền tảng để ứng dụng vào kiểm duyệt lời giải thích của trợ lý lập trình AI.">
+      <h2 class="slide-title">1. ĐẶT VẤN ĐỀ: KIỂM CHỨNG LỜI GIẢI THÍCH CODE CỦA AI</h2>
+      <div class="two-col">
+        <div class="col">
+          <div class="col-head">
+            <span>Rủi ro 1: Assertion sai logic ngầm</span>
+            <span class="col-sub">arithmetic/p0016.py</span>
+          </div>
+          <div class="code-block">avg = (a + b) // 2
+<span class="cm"># dòng 5: AI khẳng định 2 * avg == a + b</span></div>
+          <p class="plain-item"><strong>AI giải thích / review:</strong> Xem như <code>assert 2 * avg == a + b</code> luôn đúng trước dòng 5.</p>
+          <p class="plain-item"><strong>Kiểm chứng (FAIL):</strong> Test case phản ví dụ <code>(a = 1, b = 0)</code> cho <code>avg = 0</code>, nhưng <code>2 * 0 != 1</code>.</p>
+        </div>
+        <div class="col">
+          <div class="col-head">
+            <span>Rủi ro 2: Phân tích nhầm dead code</span>
+            <span class="col-sub">unreachable/p0009.py</span>
+          </div>
+          <div class="code-block">ax = abs(x)
+<span class="kw">if</span> ax &lt; 0:
+    <span class="cm"># dòng 8: dead code (không bao giờ chạy)</span></div>
+          <p class="plain-item"><strong>AI giải thích / review:</strong> Khẳng định tính chất biến tại dòng 8 như thể nhánh này có thực thi.</p>
+          <p class="plain-item"><strong>Kiểm chứng (UNREACHABLE):</strong> Vì <code>ax = |x| &gt;= 0</code>, dòng 8 là dead code — nhưng <strong>6/6 baselines đều chấm nhầm ĐÚNG</strong>.</p>
+        </div>
+      </div>
+      <div class="core-line">
+        <strong>Ý tưởng cốt lõi:</strong> Coi mỗi câu giải thích CoT tại dòng L là một <strong>assertion ứng viên</strong> — kiểm chứng tự động bằng <strong>AST + SMT + CPython</strong> và trả về <strong>UNKNOWN</strong> (fail-safe) khi không đủ chắc chắn.
+      </div>
+      <div class="page-num">2</div>
+    </section>
+
+    <!-- SLIDE 3: 1. MỤC TIÊU (RQ1–RQ4) & PHẠM VI -->
+    <section class="slide bg-content" data-notes="Từ hướng tiếp cận kiểm chứng assertion tự động đó, nhóm cụ thể hóa thành 4 câu hỏi nghiên cứu RQ1 đến RQ4 và xác định phạm vi thực nghiệm trên 245 chương trình Python miền [-12, 12] với 644 khẳng định chuẩn CPython.">
+      <h2 class="slide-title">1. MỤC TIÊU NGHIÊN CỨU &amp; PHẠM VI</h2>
+      <div class="two-col">
+        <div class="col">
+          <div class="col-head"><span>4 câu hỏi nghiên cứu (RQ1–RQ4)</span></div>
+          <ul class="bullet-group">
+            <li>
+              <span class="bullet-lead">RQ1 — Hiệu năng tổng thể</span>
+              <ul class="sub-list"><li>Kiến trúc 2 tầng có vượt trội 6 phương pháp nền (LLM judge &amp; SatLM)?</li></ul>
+            </li>
+            <li>
+              <span class="bullet-lead">RQ2 — Độ tin cậy khi ra quyết định</span>
+              <ul class="sub-list"><li>Cơ chế dừng sớm <strong>UNKNOWN</strong> có giữ độ chính xác gần tuyệt đối khi kết luận?</li></ul>
+            </li>
+            <li>
+              <span class="bullet-lead">RQ3 — Vòng lặp &amp; nhánh chết</span>
+              <ul class="sub-list"><li>Hệ thống có xử lý tốt vòng lặp và phát hiện đúng dòng <strong>UNREACHABLE</strong>?</li></ul>
+            </li>
+            <li>
+              <span class="bullet-lead">RQ4 — Vai trò cổng ngữ nghĩa</span>
+              <ul class="sub-list"><li>Bỏ phiếu 2/3 đa mô hình ở Tầng 1 có giảm lỗi tốt hơn tự chấm 1 mô hình?</li></ul>
+            </li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="col-head"><span>Phạm vi &amp; Đóng góp chính</span></div>
+          <ul class="bullet-group">
+            <li>
+              <span class="bullet-lead">Phạm vi thực nghiệm</span>
+              <ul class="sub-list">
+                <li><strong>245 chương trình Python</strong> trên miền số nguyên <code>[-12, 12]</code></li>
+                <li><strong>644 khẳng định CoT</strong> có nhãn chuẩn xác định bởi thực thi CPython</li>
+              </ul>
+            </li>
+            <li>
+              <span class="bullet-lead">3 đóng góp của đồ án</span>
+              <ul class="sub-list">
+                <li><strong>Kiến trúc 2 tầng:</strong> tách kiểm soát dịch (Tầng 1) khỏi kiểm chứng AST/SMT (Tầng 2)</li>
+                <li><strong>Bộ chuẩn <em>behavior_250</em>:</strong> 4 nhóm <em>arithmetic, conditionals, loops, unreachable</em></li>
+                <li><strong>Thực nghiệm đối chiếu:</strong> so sánh 6 baselines và ablation cổng ngữ nghĩa</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="page-num">3</div>
+    </section>
+
+    <!-- SLIDE 4: 2. CÔNG TRÌNH LIÊN QUAN -->
+    <section class="slide bg-content" data-notes="Phần 2 tổng hợp 6 phương pháp đối chứng theo 3 hướng chính: dùng LLM chấm điểm (G-Eval, LLM judge trực tiếp/+trace), kiểm tra nhất quán mô tả mã (ReFEree, ETF), và kết hợp bộ giải (SatLM). Khoảng trống là chưa có hệ thống nào vừa có cổng kiểm soát lỗi dịch (Tầng 1), vừa neo đúng AST, kiểm tra khả năng tới được và hậu kiểm bằng CPython (Tầng 2).">
+      <h2 class="slide-title">2. CÔNG TRÌNH LIÊN QUAN &amp; KHOẢNG TRỐNG</h2>
+      <table class="acad-table">
+        <thead>
+          <tr>
+            <th style="width:22%">Phương pháp</th>
+            <th style="width:42%; text-align:left">Cách thức hoạt động</th>
+            <th style="width:36%; text-align:left">Hạn chế chính / Đánh đổi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>G-Eval (2023)</td><td style="text-align:left">LLM chấm điểm theo rubric và quy đổi nhãn ở cấp câu</td><td style="text-align:left">Chấm theo cảm tính ngôn ngữ, không kiểm chứng mã</td></tr>
+          <tr><td>LLM judge (trực tiếp / + trace)</td><td style="text-align:left">LLM đọc trực tiếp mã nguồn hoặc đọc kèm vết chạy thực tế</td><td style="text-align:left">Phụ thuộc suy luận xác suất, dễ sai ở vòng lặp &amp; nhánh chết</td></tr>
+          <tr><td>ReFEree (2026)</td><td style="text-align:left">Đánh giá tính nhất quán mô tả mã theo tiêu chí tên, kiểu, chức năng</td><td style="text-align:left">Thiết kế cho tóm tắt mã, không neo dòng lệnh hay giải logic</td></tr>
+          <tr><td>ETF (2025)</td><td style="text-align:left">Trích thực thể từ AST mã nguồn, ánh xạ vào mô tả rồi dùng LLM kiểm tra</td><td style="text-align:left">Không có bộ giải hình thức, không kiểm tra khả năng tới được</td></tr>
+          <tr><td>SatLM (2023)</td><td style="text-align:left">LLM dịch trực tiếp cả chương trình và mệnh đề sang SMT-LIB2 cho Z3</td><td style="text-align:left">Thiếu cổng kiểm dịch &amp; neo AST; dễ nhầm CE với nhánh chết</td></tr>
+          <tr class="hi"><td>Đề xuất (2 tầng)</td><td style="text-align:left">Cổng dịch ngược 2/3 + Neo AST, Reachability, Z3 &amp; chạy thật CPython</td><td style="text-align:left">Có bằng chứng &amp; dừng UNKNOWN; đánh đổi độ phủ, chi phí 3 LLM và miền hữu hạn</td></tr>
+        </tbody>
+      </table>
+      <div class="takeaway">
+        <strong>Khoảng trống nghiên cứu:</strong> <em>G-Eval, LLM judge, ReFEree</em> và <em>ETF</em> chủ yếu dựa vào LLM nên không tạo được bằng chứng hình thức; còn <em>SatLM</em> dịch thẳng sang SMT nhưng thiếu cổng kiểm soát lỗi dịch và neo AST tại dòng <code>L</code>.
+      </div>
+      <div class="page-num">4</div>
+    </section>
+
+    <!-- SLIDE 5: 3. KIẾN TRÚC HỆ THỐNG -->
+    <section class="slide bg-content" data-notes="Phần 3 giới thiệu kiến trúc tổng thể 2 tầng. Khẳng định CoT đi qua Tầng 1 để dịch và kiểm định ngữ nghĩa bằng dịch ngược + bỏ phiếu 2/3. Biểu thức đạt chuẩn mới sang Tầng 2 để neo AST, kiểm tra reachability, giải SMT và hậu kiểm CPython thật.">
+      <h2 class="slide-title">3. KIẾN TRÚC HỆ THỐNG ĐỀ XUẤT (2 TẦNG)</h2>
+      <div class="arch-grid">
+        <div class="arch-img-wrap">
+          <img src="figures/proposed_architecture.png" alt="Kiến trúc hệ thống đề xuất 2 tầng" />
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <h4>1. Tầng 1 — Cổng ngữ nghĩa (2/3 Vote)</h4>
+            <p>Chuẩn hóa khẳng định CoT → biểu thức logic → dịch ngược kiểm tra bảo toàn nghĩa. Bỏ phiếu 2/3 trên Qwen3.8-27B, DeepSeek-V4-Flash và Gemma-4-31B-IT.</p>
+          </div>
+          <div class="step-item">
+            <h4>2. Tầng 2 — Neo AST &amp; Giải SMT</h4>
+            <p>Neo biểu thức vào đúng dòng L trên AST chương trình Python. Kiểm tra reachability trước, sau đó giải SMT trên miền [-12, 12].</p>
+          </div>
+          <div class="step-item">
+            <h4>3. Hậu kiểm CPython &amp; Dừng sớm</h4>
+            <p>Thực thi CPython thật để chặn lỗi tóm tắt vòng lặp. Thiếu đồng thuận hoặc vượt giới hạn → trả về <strong>UNKNOWN</strong> an toàn.</p>
+          </div>
+        </div>
+      </div>
+      <div class="page-num">5</div>
+    </section>
+
+    <!-- SLIDE 6: 3. MINH HỌA LUỒNG XỬ LÝ -->
+    <section class="slide bg-content" data-notes="Để thấy rõ hệ thống chạy thực tế như thế nào, ta theo dõi lại đúng ví dụ arithmetic/p0016.py từ Slide 2 đi qua 4 bước. Bước 1 dịch khẳng định sang biểu thức 2*avg == a+b. Bước 2 dịch ngược và 3 mô hình bỏ phiếu 2/3 xác nhận không lệch nghĩa (nếu không đồng thuận sẽ dừng trả UNKNOWN). Bước 3 neo đúng dòng 5 trên AST và xác nhận dòng 5 tới được. Bước 4 giải SMT phủ định tìm ra phản ví dụ (a=1, b=0), chạy thật CPython xác nhận rồi kết luận FALSE (COUNTEREXAMPLE).">
+      <h2 class="slide-title">3. MINH HỌA LUỒNG XỬ LÝ: ARITHMETIC/P0016.PY</h2>
+      <div class="trace-input">
+        <strong>Đầu vào:</strong> Mã nguồn <code>avg = (a + b) // 2</code> &nbsp;·&nbsp; <strong>Khẳng định CoT (dòng 5):</strong> <em>&ldquo;Before every execution of line 5, <code>2 * avg == a + b</code>.&rdquo;</em>
+      </div>
+      <div class="flow-list">
+        <div class="flow-row">
+          <div class="flow-step"><span>Bước 1 · Tầng 1</span>Dịch sang biểu thức logic</div>
+          <div class="flow-desc">Trích xuất mệnh đề tại dòng 5 thành biểu thức hình thức gắn đúng biến của chương trình.</div>
+          <div class="flow-out"><code>2 * avg == a + b</code><br>(gắn tại dòng 5)</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-step"><span>Bước 2 · Tầng 1</span>Dịch ngược &amp; Bỏ phiếu 2/3</div>
+          <div class="flow-desc">Dịch ngược biểu thức sang ngôn ngữ tự nhiên; Qwen3.8, DeepSeek-V4 và Gemma-4 cùng kiểm tra bảo toàn nghĩa.</div>
+          <div class="flow-out"><strong>Đạt đồng thuận (≥ 2/3)</strong><br>Không đạt → dừng <strong>UNKNOWN</strong></div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-step"><span>Bước 3 · Tầng 2</span>Neo AST &amp; Reachability</div>
+          <div class="flow-desc">Neo điều kiện vào đúng vị trí trước dòng 5 trên AST; kiểm tra khả năng đi tới dòng 5 trên miền <code>[-12, 12]</code>.</div>
+          <div class="flow-out"><strong>Reachable</strong><br>Không tới được → <strong>UNREACHABLE</strong></div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-step"><span>Bước 4 · Tầng 2</span>Giải SMT &amp; Hậu kiểm CPython</div>
+          <div class="flow-desc">Phủ định mệnh đề (<code>2 * avg != a + b</code>) để tìm phản ví dụ, sau đó chạy thật trên CPython để xác nhận.</div>
+          <div class="flow-out">Phản ví dụ <code>(a = 1, b = 0)</code><br><strong>→ FALSE (COUNTEREXAMPLE)</strong></div>
+        </div>
+      </div>
+      <div class="page-num">6</div>
+    </section>
+
+    <!-- SLIDE 7: 4. BỘ DỮ LIỆU BEHAVIOR_250 -->
+    <section class="slide bg-content" data-notes="Phần 4 mở đầu với bộ dữ liệu behavior_250 gồm 644 khẳng định CoT có nhãn chuẩn CPython trên 245 chương trình Python (miền [-12, 12]), trong đó nhóm loops chiếm 59,8%. (Nếu hội đồng hỏi về 750 câu gốc: 106 câu không có nhãn chuẩn xác định trên CPython nên được loại khỏi tập chấm.)">
+      <h2 class="slide-title">4. BỘ DỮ LIỆU BEHAVIOR_250 &amp; THIẾT LẬP</h2>
+      <div class="stat-strip">
+        <div class="stat-item">
+          <div class="stat-val">245 CT</div>
+          <div class="stat-lbl">Chương trình chấm điểm</div>
+          <div class="stat-det">Miền số nguyên [-12, 12]</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">644</div>
+          <div class="stat-lbl">Khẳng định chuẩn CPython</div>
+          <div class="stat-det">Sinh bởi MiniCPM-V-4.7-35B</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">455 TRUE</div>
+          <div class="stat-lbl">70,7% khẳng định đúng</div>
+          <div class="stat-det">Nhãn đúng trên toàn miền</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">189 FALSE</div>
+          <div class="stat-lbl">172 CE + 17 Unreachable</div>
+          <div class="stat-det">29,3% khẳng định sai</div>
+        </div>
+      </div>
+      <table class="acad-table">
+        <thead>
+          <tr>
+            <th>Nhóm chương trình</th>
+            <th>TRUE</th>
+            <th>COUNTEREXAMPLE</th>
+            <th>UNREACHABLE</th>
+            <th>Tổng khẳng định</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>arithmetic</td><td>68</td><td>8</td><td>0</td><td>76 (11,8%)</td></tr>
+          <tr><td>conditionals</td><td>86</td><td>20</td><td>3</td><td>109 (16,9%)</td></tr>
+          <tr><td>loops</td><td>238</td><td>140</td><td>7</td><td>385 (59,8%)</td></tr>
+          <tr><td>unreachable</td><td>63</td><td>4</td><td>7</td><td>74 (11,5%)</td></tr>
+          <tr class="hi"><td>Tổng cộng</td><td>455</td><td>172</td><td>17</td><td>644 (100%)</td></tr>
+        </tbody>
+      </table>
+      <div class="takeaway" style="margin-top:22px;">
+        <strong>Thiết lập đánh giá:</strong> Nhãn chuẩn gán khách quan bằng thực thi <strong>CPython</strong> trên <code>[-12, 12]</code> · Chạy đối chiếu cùng lúc <strong>6 phương pháp nền</strong> trên 644 khẳng định · Đo theo <strong>độ chính xác tổng thể</strong>, <strong>độ chính xác khi quyết định</strong>, <strong>độ phủ</strong> và phát hiện <code>UNREACHABLE</code>.
+      </div>
+      <div class="page-num">7</div>
+    </section>
+
+    <!-- SLIDE 8: 4. KẾT QUẢ TỔNG THỂ -->
+    <section class="slide bg-content" data-notes="Kết quả tổng thể trả lời RQ1, RQ2 và RQ3: Đề xuất đạt 91,8% (591/644), vượt baseline tốt nhất LLM judge + trace tới 17 điểm phần trăm. Khi ra quyết định (592 ca), độ chính xác đạt 99,8% với duy nhất 1 lỗi sai, 0 false accept và 17/17 nhánh unreachable.">
+      <h2 class="slide-title">4. KẾT QUẢ TỔNG THỂ TRÊN 644 KHẲNG ĐỊNH</h2>
+      <div class="results-grid">
+        <div class="chart-panel">
+          <div class="chart-heading">Độ chính xác tổng thể (% trên 644 khẳng định)</div>
+          <div class="bar-list">
+            <div class="bar-row top">
+              <div class="bar-name">Đề xuất (2 tầng)</div>
+              <div class="bar-track"><div class="bar-fill" style="width:91.8%"></div></div>
+              <div class="bar-val">91,8%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-name">LLM judge + trace</div>
+              <div class="bar-track"><div class="bar-fill" style="width:74.8%"></div></div>
+              <div class="bar-val">74,8%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-name">LLM judge trực tiếp</div>
+              <div class="bar-track"><div class="bar-fill" style="width:72.8%"></div></div>
+              <div class="bar-val">72,8%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-name">ReFEree</div>
+              <div class="bar-track"><div class="bar-fill" style="width:69.6%"></div></div>
+              <div class="bar-val">69,6%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-name">ETF</div>
+              <div class="bar-track"><div class="bar-fill" style="width:65.5%"></div></div>
+              <div class="bar-val">65,5%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-name">SatLM</div>
+              <div class="bar-track"><div class="bar-fill" style="width:61.6%"></div></div>
+              <div class="bar-val">61,6%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-name">G-Eval</div>
+              <div class="bar-track"><div class="bar-fill" style="width:61.6%"></div></div>
+              <div class="bar-val">61,6%</div>
+            </div>
+          </div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-row">
+            <div class="stat-val">91,8% (591/644)</div>
+            <div class="stat-lbl">Chính xác tổng thể (RQ1)</div>
+            <div class="stat-det">+17,0 đpt so với LLM+trace (74,8%)</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-val">99,8% (591/592)</div>
+            <div class="stat-lbl">Chính xác khi quyết định (RQ2)</div>
+            <div class="stat-det">Chỉ 1 lỗi sai · 52 UNKNOWN (phủ 91,9%)</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-val">0 False Accept</div>
+            <div class="stat-lbl">Không chấp nhận nhầm câu sai</div>
+            <div class="stat-det">408 TRUE đúng · 183 FALSE đúng</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-val">17 / 17</div>
+            <div class="stat-lbl">Phát hiện UNREACHABLE (RQ3)</div>
+            <div class="stat-det">SatLM chỉ đạt 12/17 và hay nhầm CE</div>
+          </div>
+        </div>
+      </div>
+      <div class="page-num">8</div>
+    </section>
+
+    <!-- SLIDE 9: 4. HIỆU NĂNG THEO NHÓM -->
+    <section class="slide bg-content" data-notes="Phân tách theo 4 nhóm cho thấy Đề xuất là phương pháp duy nhất duy trì >90% ổn định ở tất cả các nhóm. Điểm bứt phá nằm ở nhóm loops chiếm gần 60% dữ liệu: Đề xuất đạt 91,7%, vượt LLM+trace 23,9 đpt và vượt SatLM 45,2 đpt.">
+      <h2 class="slide-title">4. HIỆU NĂNG THEO TỪNG NHÓM CHƯƠNG TRÌNH</h2>
+      <table class="acad-table" style="margin-top:10px;">
+        <thead>
+          <tr>
+            <th style="width:26%">Phương pháp</th>
+            <th>arithmetic (76)</th>
+            <th>conditionals (109)</th>
+            <th>loops (385)</th>
+            <th>unreachable (74)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi"><td>Đề xuất (2 tầng)</td><td>90,8% (69)</td><td>92,7% (101)</td><td>91,7% (353)</td><td>91,9% (68)</td></tr>
+          <tr><td>LLM judge + trace</td><td>86,8% (66)</td><td>85,3% (93)</td><td>67,8% (261)</td><td>83,8% (62)</td></tr>
+          <tr><td>ReFEree</td><td>93,4% (71)</td><td>74,3% (81)</td><td>60,5% (233)</td><td>85,1% (63)</td></tr>
+          <tr><td>SatLM</td><td>86,8% (66)</td><td>82,6% (90)</td><td>46,5% (179)</td><td>83,8% (62)</td></tr>
+        </tbody>
+      </table>
+      <div class="takeaway" style="margin-top:34px;">
+        <strong>Điểm bứt phá nằm ở nhóm loops (chiếm ~60% dữ liệu):</strong> Đề xuất duy trì ổn định &gt;90% ở cả 4 nhóm, riêng <em>loops</em> vượt LLM+trace <strong>+23,9 đpt</strong> và vượt SatLM <strong>+45,2 đpt</strong> (chênh 174 câu). ReFEree nhỉnh hơn 2 câu ở <em>arithmetic</em> nhưng tụt sâu khi có vòng lặp.
+      </div>
+      <div class="page-num">9</div>
+    </section>
+
+    <!-- SLIDE 10: 4. ABLATION & PHÂN TÍCH LỖI -->
+    <section class="slide bg-content" data-notes="Thử nghiệm cắt bỏ trả lời RQ4: thay bỏ phiếu 2/3 bằng tự chấm 1 mô hình MiniCPM làm số lỗi tăng gấp 6 lần (1 → 6 lỗi false reject ở loops) trong khi độ phủ chỉ tăng 1,24 đpt. Bên phải là phân tích 1 lỗi duy nhất ở loops/p0094.py và ca hậu kiểm CPython cứu lỗi ở loops/p0091.py.">
+      <h2 class="slide-title">4. ABLATION CỔNG NGỮ NGHĨA &amp; PHÂN TÍCH LỖI</h2>
+      <div class="two-col">
+        <div class="col">
+          <div class="col-head"><span>Ablation Tầng 1 (RQ4)</span></div>
+          <ul class="bullet-group">
+            <li>
+              <span class="bullet-lead">Bỏ phiếu 2/3 (Đề xuất)</span>
+              <ul class="sub-list"><li>591 đúng (91,8%) · <strong>1 sai</strong> · 52 UNKNOWN · <strong>99,8%</strong> khi quyết định</li></ul>
+            </li>
+            <li>
+              <span class="bullet-lead">Tự chấm 1 mô hình (MiniCPM)</span>
+              <ul class="sub-list"><li>594 đúng (92,2%) · <strong>6 sai</strong> · 44 UNKNOWN · 99,0% khi quyết định</li></ul>
+            </li>
+            <li>
+              <span class="bullet-lead">Đánh đổi độ tin cậy – độ phủ</span>
+              <ul class="sub-list"><li>Giảm <strong>6× số lỗi sai</strong> (6 → 1), chỉ hy sinh <strong>1,24 đpt</strong> độ phủ (8/644)</li></ul>
+            </li>
+            <li>
+              <span class="bullet-lead">Phân rã 52 ca UNKNOWN</span>
+              <ul class="sub-list"><li>44 dừng ở Tầng 1 (38 rớt cổng, 6 thiếu biểu thức) · 8 dừng ở Tầng 2</li></ul>
+            </li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="col-head"><span>Lỗi duy nhất &amp; Hậu kiểm cứu lỗi</span></div>
+          <ul class="bullet-group">
+            <li>
+              <span class="bullet-lead">1 lỗi sai duy nhất (loops/p0094.py, claim 1)</span>
+              <ul class="sub-list">
+                <li><strong>Nguyên nhân:</strong> Cấu trúc <code>if not A</code> bị dịch nhầm thành <code>A =&gt; False</code></li>
+                <li><strong>Bỏ phiếu:</strong> Qwen3.8-27B &amp; Gemma-4-31B-IT duyệt nhầm (DeepSeek-V4 từ chối)</li>
+              </ul>
+            </li>
+            <li>
+              <span class="bullet-lead">Hậu kiểm CPython cứu lỗi (loops/p0091.py, claim 3)</span>
+              <ul class="sub-list">
+                <li><strong>Bỏ sót nhánh:</strong> Tóm tắt vòng lặp bỏ nhánh skip <code>if y &gt; 0</code>, ban đầu báo VERIFIED</li>
+                <li><strong>Khắc phục:</strong> CPython chạy thử <code>(0, 0)</code> bắt vi phạm dòng 7 → sửa thành <strong>FALSE</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="page-num">10</div>
+    </section>
+
+    <!-- SLIDE 11: 5. HẠN CHẾ & LỘ TRÌNH 15 TUẦN -->
+    <section class="slide bg-content" data-notes="Phần 5 trình bày 3 hạn chế hiện tại của hệ thống và lộ trình 15 tuần cho giai đoạn Đồ án Tốt nghiệp theo biểu đồ Gantt.">
+      <h2 class="slide-title">5. HẠN CHẾ &amp; KẾ HOẠCH 15 TUẦN KẾ TIẾP</h2>
+      <div class="lim-strip">
+        <div class="lim-item">
+          <h4>Miền dữ liệu hữu hạn</h4>
+          <p>Hiện giới hạn số nguyên [-12, 12]; cần mở rộng kiểu dữ liệu &amp; miền lớn hơn.</p>
+        </div>
+        <div class="lim-item">
+          <h4>Vòng lặp phức tạp</h4>
+          <p>Cần tích hợp sinh bất biến vòng lặp (loop invariant) cho hàm lồng nhau.</p>
+        </div>
+        <div class="lim-item">
+          <h4>Chi phí suy luận Tầng 1</h4>
+          <p>Bỏ phiếu 3 LLM tăng độ trễ; cần định tuyến thích ứng để giảm chi phí.</p>
+        </div>
+      </div>
+      <div class="gantt-wrap">
+        <img src="figures/gantt-giai-doan-ke-tiep.png" alt="Kế hoạch 15 tuần giai đoạn kế tiếp" />
+      </div>
+      <div class="page-num">11</div>
+    </section>
+
+    <!-- SLIDE 12: 5. KẾT LUẬN -->
+    <section class="slide bg-content" data-notes="Tóm lại, đồ án đạt 3 điểm chính: xây dựng thành công pipeline kiểm chứng lõi 2 tầng cùng bộ chuẩn behavior_250; đạt 91,8% tổng thể, 99,8% khi quyết định (0 false accept), dẫn đầu vòng lặp 91,7% và bắt đủ 17/17 nhánh chết; mở ra lộ trình 15 tuần ĐATN mở rộng miền dữ liệu, sinh loop invariant và tối ưu Tầng 1.">
+      <h2 class="slide-title">5. KẾT LUẬN</h2>
+      <ul class="closing-list" style="margin-top:16px; gap:24px;">
+        <li><strong>Đóng góp hệ thống:</strong> Xây dựng pipeline kiểm chứng lõi 2 tầng (Cổng ngữ nghĩa bỏ phiếu 2/3 + Neo AST, kiểm tra Reachability, giải SMT &amp; hậu kiểm CPython) cùng bộ dữ liệu chuẩn <em>behavior_250</em> (245 CT, 644 khẳng định).</li>
+        <li><strong>Hiệu quả xác thực:</strong> Đạt <strong>91,8%</strong> chính xác tổng thể, <strong>99,8%</strong> khi ra quyết định (1/592 lỗi, <strong>0 False Accept</strong>), dẫn đầu trên nhóm vòng lặp (<strong>91,7%</strong>) và phát hiện trọn vẹn <strong>17/17</strong> nhánh chết.</li>
+        <li><strong>Ý nghĩa &amp; Hướng tiếp theo:</strong> Khẳng định tính khả thi của việc kết hợp kiểm soát lỗi dịch với kiểm chứng hình thức làm nền tảng hậu kiểm cho trợ lý lập trình AI; giai đoạn 15 tuần ĐATN sẽ mở rộng miền/kiểu dữ liệu, bổ sung <em>loop invariant</em> và tối ưu chi phí Tầng 1.</li>
+      </ul>
+      <div class="page-num">12</div>
+    </section>
+
+    <!-- SLIDE 13: CẢM ƠN & Q&A -->
+    <section class="slide bg-section" data-notes="Phần trình bày của nhóm đến đây là kết thúc. Xin trân trọng cảm ơn Quý Thầy/Cô Hội đồng 8L đã lắng nghe, và nhóm rất mong nhận được câu hỏi cùng đóng góp ý kiến từ Thầy/Cô.">
+      <div class="closing-wrap" style="text-align:center; align-items:center;">
+        <h2 class="closing-title" style="border-bottom:none; font-size:44px; margin-bottom:14px;">TRÂN TRỌNG CẢM ƠN!</h2>
+        <div class="closing-thanks" style="font-size:23px; margin-bottom:14px;">Cảm ơn Quý Thầy/Cô Hội đồng 8L đã lắng nghe</div>
+        <div class="closing-qa" style="font-size:19px; margin-bottom:32px;">Kính mời Quý Thầy/Cô đặt câu hỏi và đóng góp ý kiến.</div>
+        <div style="font-size:15.5px; color:var(--muted);">Hứa Thanh Tâm (2313026) · Nguyễn Thành Công (2310373) · Huỳnh A Dũng (2310545) &nbsp;|&nbsp; GVHD: TS. Lê Xuân Bách</div>
+      </div>
+      <div class="page-num">13</div>
+    </section>
+
+  </div>
+</div>
+
+<div id="notes-box"></div>
+
+<div id="hud">
+  <button id="btn-prev" title="Slide trước (←)">←</button>
+  <span id="counter">1 / 13</span>
+  <button id="btn-next" title="Slide sau (→)">→</button>
+  <button id="btn-grid" title="Xem lưới (G)">Lưới</button>
+  <button id="btn-notes" title="Ghi chú thuyết trình (N)">Ghi chú</button>
+  <button id="btn-print" title="Xuất PDF 16:9">In PDF</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const deck = document.getElementById('deck');
+  const counter = document.getElementById('counter');
+  const notesBox = document.getElementById('notes-box');
+  let cur = 0;
+
+  function scaleDeck() {
+    if (document.body.classList.contains('grid-mode')) return;
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = `scale(${s})`;
+  }
+
+  function show(idx) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((el, i) => el.classList.toggle('active', i === cur));
+    counter.textContent = `${cur + 1} / ${slides.length}`;
+    notesBox.textContent = slides[cur].dataset.notes || '';
+  }
+
+  document.getElementById('btn-prev').onclick = () => show(cur - 1);
+  document.getElementById('btn-next').onclick = () => show(cur + 1);
+  document.getElementById('btn-grid').onclick = () => {
+    document.body.classList.toggle('grid-mode');
+    scaleDeck();
+  };
+  const bgMap = {
+    'bg-cover': 'figures/hcmut-bg-cover.png',
+    'bg-content': 'figures/hcmut-bg-content.png',
+    'bg-section': 'figures/hcmut-bg-section.png'
+  };
+  slides.forEach((sl) => {
+    for (const [cls, src] of Object.entries(bgMap)) {
+      if (sl.classList.contains(cls)) {
+        const img = document.createElement('img');
+        img.className = 'slide-bg';
+        img.src = src;
+        img.alt = '';
+        sl.insertBefore(img, sl.firstChild);
+        break;
+      }
+    }
+  });
+
+  let wasGrid = false;
+  function prepPrint() {
+    wasGrid = document.body.classList.contains('grid-mode');
+    document.body.classList.remove('grid-mode');
+    deck.style.transform = 'none';
+  }
+  function restorePrint() {
+    if (wasGrid) document.body.classList.add('grid-mode');
+    scaleDeck();
+  }
+  window.addEventListener('beforeprint', prepPrint);
+  window.addEventListener('afterprint', restorePrint);
+
+  document.getElementById('btn-notes').onclick = () => notesBox.classList.toggle('open');
+  document.getElementById('btn-print').onclick = () => {
+    prepPrint();
+    setTimeout(() => window.print(), 50);
+  };
+
+  slides.forEach((sl, i) => {
+    sl.addEventListener('click', () => {
+      if (document.body.classList.contains('grid-mode')) {
+        document.body.classList.remove('grid-mode');
+        show(i);
+        scaleDeck();
+      }
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'g' || e.key === 'G') { document.body.classList.toggle('grid-mode'); scaleDeck(); }
+    else if (e.key === 'n' || e.key === 'N') { notesBox.classList.toggle('open'); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  window.addEventListener('resize', scaleDeck);
+  show(0);
+  scaleDeck();
+</script>
+</body>
+</html>
