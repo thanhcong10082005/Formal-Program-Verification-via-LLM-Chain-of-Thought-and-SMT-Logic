@@ -110,12 +110,16 @@
         <section id="details" class="details" aria-labelledby="details-title" hidden>
           <h3 id="details-title">Bằng chứng</h3>
           <div id="evidence"></div>
-          <details id="technical">
-            <summary>Chi tiết kiểm chứng</summary>
+          <details id="technical" class="inspection-card" open>
+            <summary><span class="section-icon" aria-hidden="true">⌘</span><span>Chi tiết kiểm chứng<small>Điểm neo, đối chiếu nghĩa và kết quả solver</small></span></summary>
             <dl id="technical-fields"></dl>
           </details>
         </section>
-        <details class="event-log"><summary>Nhật ký sự kiện thật</summary><ol id="event-history"></ol></details>
+        <details class="event-log inspection-card" open>
+          <summary><span class="section-icon" aria-hidden="true">≡</span><span>Nhật ký sự kiện thật<small>Từng sự kiện theo thứ tự nhận · bấm để xem lại</small></span><span id="event-count" class="event-count">0 bước</span></summary>
+          <p class="log-note">Nhãn ghi trạng thái tại thời điểm sự kiện được phát. Bước đang xem được đánh dấu trên dòng thời gian.</p>
+          <ol id="event-history"></ol>
+        </details>
       </section>
     </div>
     <div id="announcement" class="visually-hidden" role="status"></div>

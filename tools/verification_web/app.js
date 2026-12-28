@@ -136,7 +136,20 @@ function receive(event) {
   state.runId ||= event.run_id;
   for (const e of T.expand(event)) {
     state.events.push(e); const index = state.events.length - 1, li = element("li", "");
-    const button = element("button", String(index + 1) + " · " + eventText(e)); button.type = "button";
+    li.className = "event-item";
+    li.dataset.status = e.status;
+    const button = element("button", "", "event-button"); button.type = "button";
+    const marker = element("span", String(index + 1), "event-marker"); marker.setAttribute("aria-hidden", "true");
+    const content = element("span", "", "event-content");
+    const meta = element("span", "", "event-meta");
+    const stage = element("span", labels[e.stage] || "Tạo và đối chiếu phát biểu", "event-stage");
+    const status = element("span", labels[e.status] || e.status, "event-status");
+    const icon = element("span", e.status === "running" ? "" : e.status === "skipped" ? "↷" : e.status === "failed" ? "!" : "✓", "event-status-icon");
+    icon.setAttribute("aria-hidden", "true"); status.prepend(icon);
+    meta.append(stage, status);
+    content.append(meta, element("span", eventText(e), "event-description"));
+    const time = element("span", (e.elapsed_ms / 1000).toFixed(1) + " s", "event-time");
+    button.append(marker, content, time);
     button.addEventListener("click", () => seek(index)); li.append(button); el("event-history").append(li);
   }
   if (state.follow) state.playhead = state.events.length - 1;
@@ -205,6 +218,20 @@ function render() {
   if (!view.claims.has(state.selected)) state.selected = view.active || view.claims.keys().next().value;
   if (view.current?.claim_id != null && !state.manualSelection) state.selected = String(view.current.claim_id);
   const claim = view.claims.get(String(state.selected));
+  for (const [index, item] of [...el("event-history").children].entries()) {
+    const current = matching && index === state.playhead;
+    const wasCurrent = item.classList.contains("current");
+    item.classList.toggle("current", current);
+    item.classList.toggle("future", !matching || index > state.playhead);
+    item.classList.toggle("past", matching && index < state.playhead);
+    item.firstChild.setAttribute("aria-current", current ? "step" : "false");
+    if (current && !wasCurrent) {
+      item.classList.remove("event-arrived");
+      void item.offsetWidth;
+      item.classList.add("event-arrived");
+    }
+  }
+  el("event-count").textContent = state.events.length + " bước";
   renderClaims(view); renderDetails(claim, state.result || {}); renderEditor(claim, view.frame); renderVariables(claim, view.frame);
   for (const item of el("pipeline-stages").children) {
     const status = view.stages[item.dataset.stage]; item.dataset.status = status || "pending";

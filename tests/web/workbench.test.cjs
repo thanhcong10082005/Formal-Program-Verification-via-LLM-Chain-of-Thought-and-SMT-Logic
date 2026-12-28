@@ -30,6 +30,10 @@ test('real saved evidence, stable rows, rewind and keyboard controls need no ana
   assert.ok(h.doc.querySelectorAll('.claim').length === 3);
   const row = h.doc.querySelector('.code-line');
   h.doc.getElementById('first-step').click();
+  assert.equal(h.doc.querySelectorAll('.event-item.current').length, 1);
+  assert.equal(h.doc.querySelector('.event-item.current button').getAttribute('aria-current'), 'step');
+  assert.equal(h.doc.querySelector('.event-log').open, true);
+  assert.equal(h.doc.querySelector('.event-log .event-count').textContent, '15 bước');
   assert.equal(h.doc.querySelectorAll('.claim').length, 0);
   h.doc.getElementById('next-step').click();
   assert.equal(h.doc.querySelectorAll('.claim').length, 1);
@@ -39,6 +43,7 @@ test('real saved evidence, stable rows, rewind and keyboard controls need no ana
   assert.match(h.doc.getElementById('variables-title').textContent, /TRƯỚC dòng/);
   assert.ok(h.doc.querySelector('.trace-active'));
   h.doc.getElementById('last-step').click();
+  assert.equal(h.doc.querySelectorAll('.event-item.future').length, 0);
   assert.equal(h.doc.querySelectorAll('.claim').length, 3);
   assert.equal(h.calls(), 0);
   h.close();
