@@ -148,7 +148,7 @@ function receive(event) {
     icon.setAttribute("aria-hidden", "true"); status.prepend(icon);
     meta.append(stage, status);
     content.append(meta, element("span", eventText(e), "event-description"));
-    const time = element("span", (e.elapsed_ms / 1000).toFixed(1) + " s", "event-time");
+    const time = element("span", Number.isFinite(e.elapsed_ms) ? (e.elapsed_ms / 1000).toFixed(1) + " s" : "—", "event-time");
     button.append(marker, content, time);
     button.addEventListener("click", () => seek(index)); li.append(button); el("event-history").append(li);
   }

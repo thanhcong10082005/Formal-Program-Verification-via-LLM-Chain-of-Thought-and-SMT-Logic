@@ -34,6 +34,8 @@ test('real saved evidence, stable rows, rewind and keyboard controls need no ana
   assert.equal(h.doc.querySelector('.event-item.current button').getAttribute('aria-current'), 'step');
   assert.equal(h.doc.querySelector('.event-log').open, true);
   assert.equal(h.doc.querySelector('.event-log .event-count').textContent, '15 bước');
+  assert.equal(h.doc.querySelector('#event-history').textContent.includes('NaN'), false);
+  assert.equal(h.doc.querySelector('#event-history li:last-child .event-time').textContent, '—');
   assert.equal(h.doc.querySelectorAll('.claim').length, 0);
   h.doc.getElementById('next-step').click();
   assert.equal(h.doc.querySelectorAll('.claim').length, 1);
