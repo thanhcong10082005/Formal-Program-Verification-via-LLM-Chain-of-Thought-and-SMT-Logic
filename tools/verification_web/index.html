@@ -7,6 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/timeline.js" defer></script>
+  <script src="/presentation.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -31,23 +32,7 @@
     <section class="timeline-panel" aria-label="Theo dõi và phát lại từng bước">
       <div class="timeline-heading"><strong id="session-source">Đang tải hồ sơ…</strong><span id="live-status"></span></div>
       <p id="provenance"></p>
-      <ol id="pipeline-stages" class="pipeline-stages">
-        <li data-stage="prepare">1 · Chuẩn bị <small>Chưa có dữ liệu</small></li>
-        <li data-stage="claims">2 · Tạo phát biểu <small>Chưa có dữ liệu</small></li>
-        <li data-stage="anchor">3 · Gắn vào mã <small>Chưa có dữ liệu</small></li>
-        <li data-stage="verify">4 · Kiểm tra <small>Chưa có dữ liệu</small></li>
-        <li data-stage="conclusion">5 · Bằng chứng <small>Chưa có dữ liệu</small></li>
-      </ol>
-      <div class="playback-controls">
-        <button id="first-step" type="button" title="Về bước đầu">Về đầu</button>
-        <button id="previous-step" type="button">← Trước</button>
-        <button id="play-pause" type="button" aria-pressed="false">▶ Phát</button>
-        <button id="next-step" type="button">Tiếp →</button>
-        <label>Tốc độ <select id="playback-speed"><option value="1400">0,5×</option><option value="700" selected>1×</option><option value="350">2×</option></select></label>
-        <button id="last-step" type="button">Về kết quả</button>
-        <span id="step-position"></span>
-      </div>
-      <p class="playback-note">Dừng chỉ tạm dừng trình bày; máy chủ vẫn tiếp tục phân tích. Xem lại không gọi API.</p>
+      <div class="view-switch"><span id="view-label">Trình bày từng bước</span><button id="all-results" type="button">Xem toàn bộ kết quả</button><button id="guided-view" type="button" hidden>Trở về trình bày từng bước</button></div>
     </section>
     <div class="workspace">
       <section class="editor-panel" aria-labelledby="editor-title">
@@ -88,7 +73,7 @@
       <section class="results-panel" aria-labelledby="results-title" aria-busy="true">
         <div class="results-header">
           <div class="results-title-row">
-            <h2 id="results-title">Kết quả kiểm chứng</h2>
+            <h2 id="results-title">Trình bày từng bước</h2>
             <div class="result-actions">
               <button id="restore-sample" type="button" hidden>Mở kết quả đã lưu</button>
               <span id="origin" class="origin" hidden></span>
@@ -96,11 +81,25 @@
           </div>
           <div id="summary" class="summary"></div>
         </div>
+        <div id="guided-panel">
+        <div class="claim-navigation"><label for="claim-selector">Phát biểu đang xem</label><select id="claim-selector" aria-label="Chọn phát biểu"></select><span id="claim-position"></span></div>
+        <p id="current-sentence" class="current-sentence"></p>
+        <ol id="pipeline-stages" class="guided-stages" aria-label="Năm giai đoạn trình bày"></ol>
         <section id="step-explanation" class="step-explanation" aria-label="Giải thích bước hiện tại">
           <h3 id="step-title">Từng bước kiểm chứng</h3>
           <p id="step-description"></p>
+          <div id="stage-content"></div>
           <div id="query-results"></div>
+          <div id="trace-controls" class="playback-controls" hidden>
+            <button id="trace-previous" type="button">← Dòng trước</button><button id="trace-play" type="button" aria-pressed="false">▶ Phát trace</button><button id="trace-next" type="button">Dòng tiếp →</button><span id="trace-position"></span>
+          </div>
         </section>
+        <div class="guided-controls playback-controls">
+          <button id="first-step" type="button">Về đầu</button><button id="previous-step" type="button">← Trước</button><button id="play-pause" type="button" aria-pressed="false">▶ Phát các bước</button><button id="next-step" type="button">Tiếp →</button>
+          <label>Tốc độ <select id="playback-speed"><option value="1400">0,5×</option><option value="700" selected>1×</option><option value="350">2×</option></select></label><span id="step-position"></span>
+        </div>
+        <p class="playback-note guided-note">Tiếp chuyển giai đoạn; Phát trace chuyển từng dòng. Dừng chỉ tác động trình bày, không dừng máy chủ.</p>
+        </div>
         <div id="progress" hidden>
           <div class="progress-title"><strong>Tiến độ phân tích</strong><span id="elapsed"></span></div>
           <ol id="steps"></ol>
@@ -111,14 +110,14 @@
         <section id="details" class="details" aria-labelledby="details-title" hidden>
           <h3 id="details-title">Bằng chứng</h3>
           <div id="evidence"></div>
-          <details id="technical" class="inspection-card" open>
-            <summary><span class="section-icon" aria-hidden="true">⌘</span><span>Chi tiết kiểm chứng<small>Điểm neo, đối chiếu nghĩa và kết quả solver</small></span></summary>
-            <dl id="technical-fields"></dl>
-          </details>
         </section>
-        <details class="event-log inspection-card" open>
-          <summary><span class="section-icon" aria-hidden="true">≡</span><span>Nhật ký sự kiện thật<small>Từng sự kiện theo thứ tự nhận · bấm để xem lại</small></span><span id="event-count" class="event-count">0 bước</span></summary>
-          <p class="log-note">Nhãn ghi trạng thái tại thời điểm sự kiện được phát. Bước đang xem được đánh dấu trên dòng thời gian.</p>
+        <details id="technical" class="inspection-card secondary-details">
+          <summary><span class="section-icon" aria-hidden="true">⌘</span><span>Chi tiết kỹ thuật<small>Dữ liệu của phát biểu và giai đoạn đang xem</small></span></summary><dl id="technical-fields"></dl>
+        </details>
+        <details id="query-details" class="inspection-card secondary-details" hidden><summary>Chi tiết từng đường và lần dịch</summary><div id="path-results"></div></details>
+        <details id="raw-log" class="event-log inspection-card">
+          <summary><span class="section-icon" aria-hidden="true">≡</span><span>Nhật ký đầy đủ<small>Chỉ mở khi cần kiểm tra sự kiện kỹ thuật</small></span><span id="event-count" class="event-count">0 sự kiện</span></summary>
+          <p class="log-note">Trong chế độ trình bày, chỉ hiện các sự kiện thuộc claim và giai đoạn đã tới. Xem toàn bộ kết quả để tra cứu mọi sự kiện đã nhận.</p>
           <ol id="event-history"></ol>
         </details>
       </section>
