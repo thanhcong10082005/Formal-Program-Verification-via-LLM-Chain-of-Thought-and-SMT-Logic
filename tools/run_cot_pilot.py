@@ -239,10 +239,10 @@ def streaming_judge_profile(model):
 
 
 def make_model_client(model, base_url, api_key, *, rpm, profile=None, share_with=None):
-    options = profile if profile is not None else {"max_tokens": 1800, "timeout": 65}
+    options = {"max_retries": 2, **(profile if profile is not None else {"max_tokens": 1800, "timeout": 65})}
     return RateLimitedClient(
         OpenAICompatibleClient(
-            base_url=base_url, api_key=api_key, model=model, max_retries=2, **options
+            base_url=base_url, api_key=api_key, model=model, **options
         ),
         rpm=rpm,
         share_with=share_with,

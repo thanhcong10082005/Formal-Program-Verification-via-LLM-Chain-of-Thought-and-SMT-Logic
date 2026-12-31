@@ -15,6 +15,22 @@ from astverifier.baselines.llm import OpenAICompatibleClient, RateLimitedClient
 from verification_failures import ModelResponseError, failure_event
 
 
+def test_production_environment_constructs_client_and_serves_samples(monkeypatch):
+    from verification_app import configured_client
+    configured_client.cache_clear()
+    monkeypatch.setenv("TOKENLAB_BASE_URL", "https://provider.example/v1")
+    monkeypatch.setenv("TOKENLAB_API_KEY", "test-key")
+    try:
+        client = configured_client()
+        assert client._inner.max_retries == 1
+        response = TestClient(web.app).get("/api/demo")
+        assert response.status_code == 200
+        assert response.json()["live_available"] is True
+        assert len(response.json()["samples"]) == 3
+    finally:
+        configured_client.cache_clear()
+
+
 @pytest.mark.parametrize("status,code", [(401, "provider_auth"), (403, "provider_auth"), (429, "provider_rate_limit"), (503, "provider_unavailable"), (404, "provider_request")])
 def test_provider_errors_are_actionable_and_do_not_leak_secrets(status, code, caplog):
     upstream = urllib.error.HTTPError("https://secret.example", status, "SECRET", {}, io.BytesIO(b"SECRET"))
