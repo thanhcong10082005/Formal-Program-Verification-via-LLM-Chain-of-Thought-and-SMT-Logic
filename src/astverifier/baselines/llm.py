@@ -20,6 +20,7 @@ a client. That is what makes the contract test able to run offline.
 from __future__ import annotations
 
 import contextlib
+import copy
 import http.client
 import json
 import re
@@ -241,6 +242,7 @@ class OpenAICompatibleClient:
         response_format: dict[str, str] | None = None,
         stream: bool = False,
         stream_timeout: float | None = None,
+        deadline: float | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -254,7 +256,19 @@ class OpenAICompatibleClient:
         self.response_format = response_format
         self.stream = stream
         self.stream_timeout = stream_timeout
+        self.deadline = deadline
         self._wait_for_attempt: Callable[[], None] | None = None
+
+    def _remaining(self) -> float:
+        remaining = float("inf") if self.deadline is None else self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Live analysis exceeded its time budget")
+        return remaining
+
+    def _sleep(self, seconds: float) -> None:
+        if seconds >= self._remaining():
+            raise TimeoutError("No time remains for another provider retry")
+        time.sleep(seconds)
 
     def complete(
         self,
@@ -294,15 +308,18 @@ class OpenAICompatibleClient:
 
         last_exc: Exception | None = None
         for attempt in range(self.max_retries + 1):
+            self._remaining()
             if self._wait_for_attempt is not None:
                 self._wait_for_attempt()
+            timeout = min(self.timeout, self._remaining())
             req = urllib.request.Request(url, data=body, headers=headers, method="POST")
             try:
                 started = time.monotonic()
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
                     if self.stream:
                         return self._parse_stream(resp, started)
                     raw = resp.read().decode("utf-8")
+                self._remaining()
                 data = json.loads(raw)
                 return self._parse_response(data)
             except urllib.error.HTTPError as exc:
@@ -315,14 +332,14 @@ class OpenAICompatibleClient:
                         f"OpenAI-compatible endpoint HTTP {exc.code}: {detail}"
                     ) from exc
                 delay = self._retry_delay(exc, attempt)
-                time.sleep(delay)
+                self._sleep(delay)
             except (OSError, http.client.HTTPException) as exc:
                 last_exc = exc
                 if attempt >= self.max_retries:
                     raise RuntimeError(
                         f"OpenAI-compatible endpoint connection failed: {exc}"
                     ) from exc
-                time.sleep(self.retry_base_delay * (2**attempt))
+                self._sleep(self.retry_base_delay * (2**attempt))
 
         raise RuntimeError(f"OpenAI-compatible request failed: {last_exc}")
 
@@ -332,6 +349,7 @@ class OpenAICompatibleClient:
         model = self.model
         finished = False
         for line in response:
+            self._remaining()
             if self.stream_timeout is not None and time.monotonic() - started > self.stream_timeout:
                 raise TimeoutError("Completion stream exceeded time limit")
             if not line.startswith(b"data:"):
@@ -425,6 +443,14 @@ class RateLimitedClient:
         if not isinstance(self._inner, OpenAICompatibleClient):
             self._pace()
         return self._inner.complete(prompt, system=system, temperature=temperature)
+
+    def with_deadline(self, deadline: float) -> RateLimitedClient:
+        """Give a web run its own deadline while retaining shared endpoint pacing."""
+        if not isinstance(self._inner, OpenAICompatibleClient):
+            return self
+        inner = copy.copy(self._inner)
+        inner.deadline = deadline
+        return RateLimitedClient(inner, rpm=60.0 / self._min_interval, share_with=self)
 
     def _wait(self) -> None:
         with self._lock:

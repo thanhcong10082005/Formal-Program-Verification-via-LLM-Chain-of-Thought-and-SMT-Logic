@@ -12,6 +12,7 @@ const labels = { running: "Đang xử lý", completed: "Đã xử lý", skipped:
   reachability: "Q1 · Điểm neo có thể tới được?", validity: "Q2 · Có trạng thái vi phạm?",
   invariant: "Bất biến quy nạp", loop_proof: "Prover điểm đích vòng lặp", replay: "Xác nhận bằng CPython", concrete_search: "Kiểm tra cụ thể bổ sung", trace: "Thu trace CPython" };
 const state = { samples: [], source: "", result: null, selected: null, busy: false, requestActive: false, error: "", liveAvailable: false,
+  startedAt: 0,
   events: [], seen: new Set(), runId: null, token: 0, code: null, mode: "saved", view: "guided", step: 0,
   playing: false, tracePlaying: false, frame: 0, lastVariables: {}, model: G.build([]), animationKey: "" };
 function element(tag, value, className) {
@@ -233,7 +234,8 @@ function render() {
   el("guided-panel").hidden = results; el("claims").hidden = !results; el("summary").hidden = !results;
   el("all-results").hidden = results; el("guided-view").hidden = !results;
   el("view-label").textContent = el("results-title").textContent = results ? "Kết quả toàn lượt" : "Trình bày từng bước";
-  el("current-sentence").textContent = model?.candidate?.sentence || (state.mode === "asserts" ? "Đang lấy phát biểu từ assert…" : "Đang chờ LLM trả phát biểu…");
+  el("current-sentence").textContent = model?.candidate?.sentence || (state.error ? "Chưa nhận đủ dữ liệu. Có thể chạy lại hoặc mở kết quả đã lưu."
+    : state.mode === "asserts" ? "Đang lấy phát biểu từ assert…" : "Đang chờ LLM sinh phát biểu…");
   const ids = [...state.model.claims.keys()];
   const selector = el("claim-selector");
   if ([...selector.options].map(o => o.value).join("\n") !== ids.join("\n")) selector.replaceChildren(...ids.map((id, i) => {
@@ -266,6 +268,7 @@ function render() {
     : "Đây là câu đang xét. Bấm Tiếp để xem cách câu được biểu diễn và gắn vào mã; kết luận chưa được công bố.";
   else if (state.step === 1) {
     description = model.anchor?.node_id ? `Điểm neo: dòng ${model.anchor.line}, quan sát trạng thái trước khi thực thi dòng này.`
+      : !model.final ? "LLM đã sinh phát biểu; đang đối chiếu ngữ nghĩa và chuẩn bị điểm neo. Chưa có kết luận kiểm chứng."
       : "Chưa có điểm neo hợp lệ; xem lý do được ghi nhận ở bước Kết luận.";
     if (visible.expression) content.append(element("code", visible.expression, "predicate"));
   } else if (state.step === 2) { description = "Các sự kiện chạy/xong của cùng truy vấn được cập nhật trong một hàng."; renderQueries(model); }
@@ -279,6 +282,10 @@ function render() {
       : "Không có trace khớp đã xác nhận. Bấm Tiếp để đọc bằng chứng cuối và giới hạn của kết quả.");
     if (model.trace?.truncated) content.append(line("Trace bị giới hạn 150 frame / 128 KiB; không nối tắt đoạn bị cắt.", "evidence-note"));
   } else description = model.final ? "Kết luận cuối cho phát biểu đang xét, sau các bước kiểm tra bổ sung đã thực hiện." : "Đang chờ kết luận cuối…";
+  if (state.busy && model) {
+    const running = [...state.model.global.values()].filter(e => e.status === "running").at(-1);
+    if (running) content.append(line((running.data?.label || running.stage) + " · Đang xử lý", "global-progress running"));
+  }
   el("step-description").textContent = description;
   el("details").hidden = !model?.final || !(results || state.step === 4);
   if (!el("details").hidden) renderConclusion(model.final); else el("evidence").replaceChildren();
@@ -291,9 +298,7 @@ function render() {
   el("empty").textContent = state.error || "Chưa nhận được phát biểu để tổng kết.";
   el("session-source").textContent = origins[state.mode];
   el("provenance").textContent = state.result?.provenance || (state.mode === "live" ? "MiniCPM trực tiếp; judge đơn, không dùng bỏ phiếu 2/3." : "Assert lấy từ mã; không gọi LLM.");
-  el("live-status").textContent = state.error || (state.busy ? "Máy chủ đang xử lý · vị trí trình bày được giữ nguyên"
-    : state.requestActive ? "Đang xem dự phòng · lượt trước vẫn chạy trên máy chủ"
-    : "Đã có dữ liệu · tiếp tục bấm Tiếp để xem");
+  renderLiveStatus();
   el("live-status").classList.toggle("error", Boolean(state.error));
   el("step-position").textContent = `Giai đoạn ${state.step + 1}/5`;
   el("previous-step").disabled = state.step === 0 || !matching;
@@ -311,6 +316,14 @@ function render() {
   el("editor-message").textContent = editor.value.trimEnd().split("\n").length + " dòng";
   renderLog();
 }
+function renderLiveStatus() {
+  const elapsed = state.startedAt ? Math.floor((Date.now() - state.startedAt) / 1000) : 0;
+  const running = [...state.model.global.values()].filter(e => e.status === "running").at(-1);
+  el("live-status").textContent = state.error || (state.busy
+    ? `${running?.data?.label || "Máy chủ đang xử lý"} · ${elapsed}s` + (elapsed >= 30 ? " · API đang chậm; có thể mở kết quả đã lưu để tiếp tục demo" : "")
+    : state.requestActive ? "Đang xem dự phòng · lượt trước vẫn chạy trên máy chủ"
+    : "Đã có dữ liệu · tiếp tục bấm Tiếp để xem");
+}
 function seekStep(step) {
   stopPlayback(); state.step = Math.max(0, Math.min(step, 4)); state.frame = 0; collapseDetails(); render();
   el("announcement").textContent = G.stages[state.step];
@@ -325,15 +338,24 @@ function loadSample(index) {
 async function runAnalysis() {
   if (state.requestActive || state.busy || analyze.disabled) return;
   const source = editor.value; resetSession(); state.source = source; state.mode = mode.value;
-  const token = state.token; state.requestActive = true; setBusy(true); render();
+  const token = state.token; state.requestActive = true; state.startedAt = Date.now(); setBusy(true); render();
+  const abort = new AbortController();
+  const deadlineTimer = setTimeout(() => abort.abort(), 260000);
+  const statusTimer = setInterval(() => { if (token === state.token) renderLiveStatus(); }, 1000);
   try {
-    const response = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" }, body: JSON.stringify({ source, mode: state.mode }) });
+    const response = await fetch("/api/analyze", { method: "POST", signal: abort.signal, headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" }, body: JSON.stringify({ source, mode: state.mode }) });
     if (!response.ok) throw new Error((await response.json()).error || "Máy chủ từ chối lượt phân tích.");
     const result = await T.readStream(response.body, event => { if (token === state.token && source === state.source) receive(event); });
     if (token !== state.token) return;
     state.result = result; el("announcement").textContent = "Đã có kết quả; vị trí trình bày giữ nguyên.";
-  } catch (error) { if (token === state.token) { state.error = error.message; el("announcement").textContent = state.error; } }
-  finally { state.requestActive = false; setBusy(false); render(); }
+  } catch (error) { if (token === state.token) {
+    state.error = error.name === "AbortError" ? "Kết nối đã quá thời gian chờ. Hãy chạy lại hoặc mở kết quả đã lưu." : error.message;
+    if (!state.model.error) receive({ schema_version: 1, run_id: state.runId || `transport-${token}`,
+      seq: Math.max(0, ...state.events.map(e => e.seq)) + 1, type: "error", stage: "connection",
+      status: "failed", error: state.error, data: { label: state.error } }, false);
+    el("announcement").textContent = state.error;
+  } }
+  finally { clearTimeout(deadlineTimer); clearInterval(statusTimer); state.requestActive = false; setBusy(false); render(); }
 }
 let playTimer, traceTimer;
 function scheduleSteps() {

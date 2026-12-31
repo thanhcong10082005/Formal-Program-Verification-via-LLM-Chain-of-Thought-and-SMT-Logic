@@ -6,7 +6,20 @@ const GuidedPresentation = (() => {
     const claims = new Map(), global = new Map();
     let error = null, complete = false;
     for (const event of events) {
-      if (event.type === "error") error = event.error || event.data?.label;
+      if (event.type === "sentences") {
+        (event.data?.sentences || event.sentences || []).forEach((sentence, index) => {
+          const id = String(index + 1);
+          if (!claims.has(id)) claims.set(id, { id, candidate: { id, sentence }, anchor: null,
+            queries: new Map(), operations: new Map(), trace: null, final: null, backend: null });
+        });
+      }
+      if (event.type === "error") {
+        error = event.error || event.data?.label;
+        for (const [key, stage] of global) if (stage.status === "running") global.set(key, { ...stage, status: "failed" });
+        for (const claim of claims.values()) for (const operations of [claim.queries, claim.operations]) {
+          for (const [key, stage] of operations) if (stage.status === "running") operations.set(key, { ...stage, status: "failed" });
+        }
+      }
       if (event.type === "result") complete = true;
       if (event.claim_id == null) {
         if (event.type === "stage" || event.type === "run_started") global.set(event.stage, event);

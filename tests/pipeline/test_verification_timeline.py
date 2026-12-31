@@ -157,6 +157,10 @@ def test_fake_llm_exercises_actual_gather_alignment_solver_and_replay():
         "3",
     }
     assert any(e["type"] == "solver_query" for e in result["events"])
+    events = result["events"]
+    assert next(i for i, e in enumerate(events) if e["type"] == "sentences") < next(
+        i for i, e in enumerate(events) if e["stage"] == "reverse"
+    )
     assert "judge" in result["provenance"]
     with pytest.raises(StopIteration):
         next(replies)

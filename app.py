@@ -3,6 +3,7 @@ import sys
 from queue import Empty, Queue
 from threading import Lock, Thread
 from pathlib import Path
+from time import monotonic
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -13,7 +14,8 @@ TOOLS = ROOT / "tools"
 sys.path[:0] = [str(ROOT / "src"), str(TOOLS)]
 
 from verification_app import MAX_REQUEST, WEB, analyze, configured_client, saved_samples
-from verification_timeline import error_event, terminal_event
+from verification_timeline import terminal_event
+from verification_failures import failure_event, RUN_BUDGET_SECONDS, LOG
 
 app = FastAPI(title="AST Verifier")
 DEMO_ASSERT = "def f(x):\n    assert x > 0\n    return x\n"
@@ -69,20 +71,22 @@ async def run(request: Request):
 
     events = Queue()
     previous = {}
+    started = monotonic()
 
     def send(message):
         previous.clear()
         previous.update(message)
         events.put(message)
+        if message.get("type") == "stage":
+            LOG.warning("analysis_stage run=%s stage=%s status=%s elapsed=%.1f",
+                        message.get("run_id"), message.get("stage"), message.get("status"), monotonic() - started)
 
     def process():
         try:
             result = analyze(trusted_source, mode, client, emit=send)
             events.put(terminal_event(result))
-        except ValueError:
-            events.put(error_event("Mẫu này chưa được hỗ trợ để kiểm chứng.", previous))
-        except Exception:
-            events.put(error_event("Chưa hoàn tất kiểm chứng. Kiểm tra kết nối mô hình hoặc mở mẫu đã lưu.", previous))
+        except Exception as exc:
+            events.put(failure_event(exc, previous))
         finally:
             ANALYSIS_LOCK.release()
 
@@ -94,10 +98,13 @@ async def run(request: Request):
 
     def stream():
         while True:
+            if monotonic() - started >= RUN_BUDGET_SECONDS + 5:
+                yield event(failure_event(TimeoutError(), previous))
+                return
             try:
-                message = events.get(timeout=10)
+                message = events.get(timeout=min(10, max(0.01, RUN_BUDGET_SECONDS + 5 - (monotonic() - started))))
             except Empty:
-                yield event({})
+                yield event({"type": "heartbeat", "elapsed_seconds": round(monotonic() - started, 1), "stage": previous.get("stage")})
                 continue
             yield event(message)
             if "result" in message or "error" in message:

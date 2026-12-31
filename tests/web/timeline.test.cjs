@@ -44,3 +44,10 @@ test('interrupted and error streams retain already received history', async () =
     assert.equal(events.length, 1);
   }
 });
+
+test('terminal result completes even when the upstream socket stays open', async () => {
+  let cancelled = false;
+  const stream = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"result":{"claims":[]}}\n')); }, cancel() { cancelled = true; } });
+  assert.deepEqual(await T.readStream(stream, () => {}), { claims: [] });
+  assert.equal(cancelled, true);
+});

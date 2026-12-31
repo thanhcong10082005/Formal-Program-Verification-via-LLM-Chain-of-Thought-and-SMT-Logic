@@ -25,6 +25,26 @@ async function harness(analyzeResponse) {
     close: () => dom.window.close() };
 }
 const opts = { skip: !JSDOM };
+
+test('live sentences render while alignment is still running and errors release UI', opts, async () => {
+  let controller;
+  const h = await harness(() => ({ ok: true, body: new ReadableStream({ start(c) { controller = c; } }) }));
+  h.choose('mode', 'live'); h.click('analyze'); await tick();
+  const send = event => controller.enqueue(new TextEncoder().encode(JSON.stringify({ schema_version: 1, run_id: 'early', ...event }) + '\n'));
+  send({ seq: 1, type: 'sentences', data: { sentences: ['A real generated fact', 'Second fact', 'Third fact'] } });
+  send({ seq: 2, type: 'stage', stage: 'strict_nli', status: 'running', data: { label: 'Đối chiếu ngữ nghĩa' } });
+  await tick();
+  assert.equal(h.doc.getElementById('current-sentence').textContent, 'A real generated fact');
+  assert.match(h.doc.getElementById('live-status').textContent, /Đối chiếu ngữ nghĩa/);
+  assert.equal(h.eval('state.step'), 0);
+  assert.equal(h.doc.getElementById('details').hidden, true);
+  send({ seq: 3, type: 'error', error: 'API mô hình phản hồi quá lâu', data: {} });
+  await tick();
+  assert.match(h.doc.getElementById('live-status').textContent, /quá lâu/);
+  assert.equal(h.doc.getElementById('analyze').disabled, false);
+  assert.equal(h.doc.getElementById('current-sentence').textContent, 'A real generated fact');
+  h.close();
+});
 test('saved run starts at phase one with one sentence, no verdict, witness or raw log', opts, async () => {
   const h = await harness(() => assert.fail('Presentation called API'));
   assert.equal(h.eval('state.step'), 0);

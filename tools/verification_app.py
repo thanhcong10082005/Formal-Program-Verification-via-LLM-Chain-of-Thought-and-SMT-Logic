@@ -12,8 +12,9 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-from time import perf_counter
+from time import perf_counter, monotonic
 from verification_timeline import Timeline, error_event, terminal_event
+from verification_failures import ModelResponseError, RUN_BUDGET_SECONDS, failure_event
 
 from run_cot_pilot import (
     JOINT_GENERATION_STAGE,
@@ -248,7 +249,8 @@ def configured_client():
     url = os.environ.get("TOKENLAB_BASE_URL")
     key = os.environ.get("TOKENLAB_API_KEY")
     if url and key:
-        return make_model_client(MODEL, url, key, rpm=10)
+        return make_model_client(MODEL, url, key, rpm=10,
+                                 profile={"max_tokens": 1800, "timeout": 65, "max_retries": 1})
     return None
 
 
@@ -275,22 +277,27 @@ def analyze(source, mode, client, emit=None):
     start = perf_counter()
     invariants = LoopInvariantGenerator(use_llm=False)
     if mode == "live":
+        if hasattr(client, "with_deadline"):
+            client = client.with_deadline(monotonic() + RUN_BUDGET_SECONDS)
         def llm_stage(name):
             timeline.add(stage=name, status="running", step=STAGE_LABELS[name], data={"label": STAGE_LABELS[name]})
 
-        data = gather(
-            client,
-            "editor.py",
-            None,
-            source=source,
-            joint_cot=True,
-            on_stage=llm_stage,
-            on_stage_end=lambda name, status: timeline.add(stage=name, status=status, data={"label": STAGE_LABELS[name]}),
-            on_generated=lambda texts: timeline.add(type="sentences", stage="claims", sentences=texts, data={"sentences": texts}),
-        )
+        try:
+            data = gather(
+                client,
+                "editor.py",
+                None,
+                source=source,
+                joint_cot=True,
+                on_stage=llm_stage,
+                on_stage_end=lambda name, status: timeline.add(stage=name, status=status, data={"label": STAGE_LABELS[name]}),
+                on_generated=lambda texts: timeline.add(type="sentences", stage="claims", sentences=texts, data={"sentences": texts}),
+            )
+        except ValueError as exc:
+            raise ModelResponseError("Invalid generated claims") from exc
         if data["stage_errors"]:
             timeline.add(stage="claims", status="failed", data={"label": "LLM chưa hoàn tất tất cả các bước"})
-            raise RuntimeError("The model did not complete all requested stages.")
+            raise ModelResponseError("The model did not complete all requested stages.")
         claims = []
         rows = data["rows"]
         for index, (key, row) in enumerate(rows.items(), 1):
@@ -476,9 +483,7 @@ class AppHandler(BaseHTTPRequestHandler):
             status = HTTPStatus.UNPROCESSABLE_ENTITY
         except Exception as exc:
             self.log_error("Analysis failed (%s)", type(exc).__name__)
-            result = {
-                "error": "Pipeline chưa trả được kết quả. Hãy thử lại hoặc mở kết quả mẫu."
-            }
+            result = {"error": failure_event(exc, self._event_meta)["error"]}
             status = HTTPStatus.BAD_GATEWAY
         else:
             status = HTTPStatus.OK

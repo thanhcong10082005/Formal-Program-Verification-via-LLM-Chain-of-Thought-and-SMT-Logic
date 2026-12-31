@@ -5,6 +5,19 @@ const e = (type, data, extra = {}) => ({ type, data, claim_id: 'assert_L2_#4', s
 const candidate = e('claim_candidate', { sentence: 'x is positive', expression: 'x > 0', verdict: 'COUNTEREXAMPLE', witness: { inputs: { x: 0 } } });
 const anchor = e('anchor', { line: 2, node_id: 'node-2' });
 const final = e('claim_final', { id: 'assert_L2_#4', sentence: 'x is positive', expression: 'x > 0', verdict: 'COUNTEREXAMPLE', anchor_lines: [2], node_ids: ['node-2'], witness: { inputs: { x: 0 }, state: { x: 0 } } });
+
+test('generated sentences appear before alignment without inventing predicates or verdicts', () => {
+  const event = { type: 'sentences', data: { sentences: ['first fact', 'second fact', 'third fact'] } };
+  const model = G.build([event]);
+  assert.equal(model.claims.size, 3);
+  const claim = model.claims.get('1');
+  assert.equal(G.visibleClaim(claim, 0).sentence, 'first fact');
+  assert.equal(G.visibleClaim(claim, 0).verdict, 'PENDING');
+  assert.equal(G.ready(claim, 1, false), false);
+  const updated = G.build([event, e('claim_candidate', { sentence: 'first fact', expression: 'x > 0' }, { claim_id: '1' })]);
+  assert.equal(updated.claims.size, 3);
+  assert.equal(updated.claims.get('1').candidate.expression, 'x > 0');
+});
 test('cached final payload never leaks through candidate or earlier phases', () => {
   const claim = G.build([candidate, anchor, final]).claims.values().next().value;
   assert.equal('verdict' in claim.candidate, false);

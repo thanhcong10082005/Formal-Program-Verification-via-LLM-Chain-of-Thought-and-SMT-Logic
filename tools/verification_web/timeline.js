@@ -66,11 +66,16 @@ const VerificationTimeline = (() => {
         const lines = buffer.split("\n");
         buffer = lines.pop();
         lines.forEach(line);
+        if (result) break;
         if (done) { line(buffer); break; }
       }
       if (!result) throw new Error("Kết nối bị ngắt trước khi nhận đủ kết quả. Nhật ký đã nhận vẫn được giữ lại.");
       return result;
-    } finally { reader.releaseLock(); }
+    } finally {
+      // A terminal event is enough; do not wait for a proxy to close the socket.
+      try { await reader.cancel(); } catch (_) { /* Preserve the actual analysis error. */ }
+      reader.releaseLock();
+    }
   }
   return { group, expand, reduce, accept, readStream };
 })();
