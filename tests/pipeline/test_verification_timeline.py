@@ -119,8 +119,9 @@ def test_saved_profiles_have_real_trace_but_do_not_invent_query_history():
         )
 
 
-def test_fake_llm_exercises_actual_gather_alignment_solver_and_replay():
-    source = "def f(x):\n    y = x + 1\n    return y\n"
+@pytest.mark.parametrize("annotation", ["", ": int"])
+def test_fake_llm_exercises_actual_gather_alignment_solver_and_replay(annotation):
+    source = f"def f(x{annotation}):\n    y = x + 1\n    return y\n"
     expressions = {"1": "y == x + 1", "2": "y > 0", "3": "y <= x"}
     texts = {
         k: f"Before every execution of line 3, {v}." for k, v in expressions.items()

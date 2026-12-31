@@ -100,3 +100,20 @@ def test_invalid_model_format_is_not_misreported_as_invalid_source():
 def test_url_error_with_timeout_reason_is_classified_correctly():
     event = failure_event(urllib.error.URLError(TimeoutError()), {})
     assert event["data"]["code"] == "provider_timeout"
+
+
+def test_every_published_demo_sample_is_accepted_including_integer_annotation():
+    from verification_app import saved_samples, parse_program, analyze
+    for sample in saved_samples():
+        assert parse_program(sample["source"])
+    loop = next(s for s in saved_samples() if s["id"] == "loops/p0120.py")
+    result = analyze(loop["source"], "asserts", None)
+    assert result["claims"][0]["verdict"] == "COUNTEREXAMPLE"
+    assert result["claims"][0]["trace"]["confirmed"]
+
+
+@pytest.mark.parametrize("annotation", ["str", "list[int]", "danger()", "'int'"])
+def test_unsupported_annotations_remain_rejected(annotation):
+    from verification_app import parse_program
+    with pytest.raises(ValueError):
+        parse_program(f"def f(x: {annotation}):\n    return x\n")

@@ -97,16 +97,19 @@ def parse_program(source):
         raise ValueError("Nhập đúng một hàm Python ở cấp mô-đun.")
     function = tree.body[0]
     args = function.args
+    def supported_annotation(annotation):
+        return annotation is None or isinstance(annotation, ast.Name) and annotation.id == "int"
+
     if (
         function.decorator_list
-        or function.returns
+        or not supported_annotation(function.returns)
         or getattr(function, "type_params", ())
         or args.posonlyargs
         or args.kwonlyargs
         or args.vararg
         or args.kwarg
         or args.defaults
-        or any(arg.annotation for arg in args.args)
+        or any(not supported_annotation(arg.annotation) for arg in args.args)
         or function.name in ALLOWED_BUILTINS
     ):
         raise ValueError(
