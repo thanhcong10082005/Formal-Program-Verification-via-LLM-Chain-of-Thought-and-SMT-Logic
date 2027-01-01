@@ -87,7 +87,7 @@ function renderCatalog(){
   const cards=el("case-cards");cards.replaceChildren();
   state.samples.filter(s=>s.featured).forEach((sample,index)=>{
     const card=node("button",undefined,"case-card");card.type="button";card.dataset.case=sample.case_id;
-    card.append(node("span","0"+(index+1),"case-number"),node("strong",sample["title_"+state.lang]),node("small",sample["description_"+state.lang]),node("span",sample.line_count+" "+tr("lines")+" · "+sample.parameter_count+" "+tr("inputs"),"case-meta"));
+    card.append(node("span","0"+(index+1),"case-number"),node("strong",sample["title_"+state.lang]),node("small",sample["description_"+state.lang]));
     card.addEventListener("click",()=>chooseCase(sample.case_id));cards.append(card);
   });
   hide("load-status",Boolean(state.samples.length));
