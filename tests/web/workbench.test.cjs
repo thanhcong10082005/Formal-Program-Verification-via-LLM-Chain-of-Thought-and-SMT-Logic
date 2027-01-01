@@ -30,11 +30,54 @@ async function harness(response){
 }
 function visibleControls(doc){
   return [...doc.querySelectorAll('button,select,summary')].filter(n=>{
+    // Logo and the newly requested stage-navigation buttons are navigation,
+    // counted separately from the existing five task controls.
+    if(n.id==='home'||n.hasAttribute('data-stage'))return false;
     for(let p=n;p;p=p.parentElement){if(p.hidden)return false;if(p.tagName==='DETAILS'&&!p.open&&n!==p.querySelector('summary'))return false;}
     return true;
   });
 }
 const opts={skip:!JSDOM};
+
+test('header home returns to examples and stops playback without starting another request',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('stage-1');h.click('play');
+  assert.equal(h.eval('state.playing'),true);
+  assert.match(h.doc.getElementById('home').getAttribute('aria-label'),/Về trang chọn ví dụ.*Back to examples/);
+  h.click('home');const frame=h.eval('state.frame');await tick(60);
+  assert.equal(h.eval('state.playing'),false);assert.equal(h.eval('state.frame'),frame);
+  assert.equal(h.doc.getElementById('catalog').hidden,false);assert.equal(h.doc.getElementById('workspace').hidden,true);
+  assert.equal(h.doc.activeElement.id,'catalog-title');assert.equal(h.calls.length,1);h.close();
+});
+test('stage buttons gate missing evidence and allow direct jumps after verification',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');
+  for(const id of ['stage-1','stage-2']){assert.equal(h.doc.getElementById(id).disabled,true);h.click(id);assert.equal(h.eval('state.phase'),0);}
+  h.eval('setPhase(2)');assert.equal(h.eval('state.phase'),0);
+  h.click('primary');await tick();
+  h.click('stage-2');assert.equal(h.eval('state.phase'),2);assert.match(h.doc.getElementById('verdict').textContent,/COUNTEREXAMPLE/);
+  h.click('stage-0');assert.equal(h.eval('state.phase'),0);assert.equal(h.doc.getElementById('verdict').textContent,'');
+  h.click('stage-1');h.click('play');h.click('stage-0');assert.equal(h.eval('state.playing'),false);
+  assert.equal(h.doc.getElementById('stage-0').getAttribute('aria-pressed'),'true');
+  h.doc.getElementById('stage-0').focus();h.eval('render()');assert.equal(h.doc.activeElement.id,'stage-0');
+  h.chooseCase('loop_synchronized');assert.equal(h.doc.getElementById('stage-2').disabled,true);h.close();
+});
+test('details format structured objects, hide raw JSON and copy the complete hash',opts,async()=>{
+  const h=await harness();let copied;
+  Object.defineProperty(h.dom.window.navigator,'clipboard',{value:{writeText:async value=>{copied=value;}}});
+  h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('stage-2');
+  h.doc.getElementById('technical').open=true;await tick();
+  const content=h.doc.getElementById('technical-fields');
+  assert.match(content.textContent,/Dòng neo \/ Anchor line/);assert.match(content.textContent,/Node ID/);
+  assert.match(content.textContent,/Gọi LLM \/ LLM called/);assert.match(content.textContent,/Không \/ No/);
+  assert.match(content.textContent,/Vừa chạy \/ Fresh/);
+  assert.ok(content.querySelector('.hash-value').textContent.length<64);
+  assert.ok(content.querySelectorAll('.detail-kv').length>=2);
+  for(const raw of h.doc.querySelectorAll('.raw-json')){assert.equal(raw.open,false);assert.ok(raw.querySelector('pre'));}
+  for(const pre of h.doc.querySelectorAll('pre'))assert.ok(pre.closest('.raw-json'));
+  content.querySelector('.copy-hash').click();await tick();assert.equal(copied,demo.samples[0].source_sha256);
+  assert.match(content.querySelector('.copy-hash').textContent,/Đã sao chép/);
+  h.choose('language','en');assert.match(h.doc.getElementById('home').getAttribute('aria-label'),/^Back to examples/);
+  assert.match(h.doc.querySelector('.raw-json summary').textContent,/Raw JSON/);h.close();
+});
 
 test('three approved primary cases; at most five controls; no analysis on page load',opts,async()=>{
   const h=await harness(()=>assert.fail('load called analysis'));

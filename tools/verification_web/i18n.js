@@ -1,6 +1,9 @@
 "use strict";
 const DemoText = (() => {
   const messages = {
+    home:["Về trang chọn ví dụ / Back to examples","Back to examples / Về trang chọn ví dụ"],
+    rawJSON:["Xem JSON gốc / Raw JSON","Raw JSON / Xem JSON gốc"],
+    copy:["Sao chép / Copy","Copy / Sao chép"], copied:["Đã sao chép / Copied","Copied / Đã sao chép"],copyFailed:["Không sao chép được; chọn mã để sao chép.","Copy unavailable; select the hash to copy."],
     title:["Kiểm tra nhận xét của AI","Check an AI explanation"], subtitle:["Một nhận xét. Một dòng mã. Bằng chứng rõ ràng.","One claim. One code location. Evidence you can inspect."],
     choose:["Chọn một ví dụ","Choose an example"], change:["Đổi ví dụ","Change example"], code:["Mã đang xét","Program"], claim:["Nhận xét đang kiểm tra","AI claim"], check:["Kiểm tra lại nhận xét","Verify saved claim"], details:["Chi tiết","Details"],
     intro:["Nhận xét","Claim"], evidence:["Cách kiểm tra","Evidence"], conclusion:["Kết luận","Conclusion"], before:["Trạng thái TRƯỚC dòng","State BEFORE line"], visit:["lần ghé","visit"], line:["dòng","line"], lines:["dòng","lines"], inputs:["đầu vào","inputs"],
