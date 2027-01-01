@@ -7,32 +7,32 @@
 <script src="/timeline.js" defer></script><script src="/presentation.js" defer></script><script src="/i18n.js" defer></script><script src="/app.js" defer></script>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner"><button id="home" class="brand" type="button" aria-label="Về trang chọn ví dụ / Back to examples"><span class="brand-mark" aria-hidden="true">{ }</span> AST Verifier</button><div class="header-tools"><span class="brand-caption">AI explanation checker</span><label class="header-language"><span class="visually-hidden">Ngôn ngữ / Language</span><select id="header-language" aria-label="Ngôn ngữ / Language"><option value="vi">VI</option><option value="en">EN</option></select></label></div></div></header>
+<header class="topbar"><div class="topbar-inner"><button id="home" class="brand" type="button" aria-label="Về trang chọn ví dụ / Back to examples"><span class="brand-mark" aria-hidden="true">{ }</span> AST Verifier</button><div class="header-tools"><label class="header-language"><span class="visually-hidden">Ngôn ngữ / Language</span><select id="header-language" aria-label="Ngôn ngữ / Language"><option value="vi">VI</option><option value="en">EN</option></select></label></div></div></header>
 <main>
-<div class="heading"><div><h1 data-text="title">Kiểm tra nhận xét của AI</h1><p data-text="subtitle">Một nhận xét. Một dòng mã. Bằng chứng rõ ràng.</p></div><button id="change-case" class="quiet" hidden data-text="change">Đổi ví dụ</button></div>
-<section id="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title" data-text="choose">Chọn một ví dụ</h2><div id="case-cards" class="case-cards"></div><p id="load-status" role="status" data-text="load">Đang tải ví dụ…</p></section>
+<div class="heading"><div><h1 data-text="title">Kiểm tra nhận xét của AI</h1><p id="page-guidance"></p></div><button id="change-case" class="quiet" hidden data-text="change">Đổi ví dụ</button></div>
+<section id="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title" class="visually-hidden" data-text="choose">Chọn một ví dụ</h2><div id="case-cards" class="case-cards"></div><p id="load-status" role="status" data-text="load">Đang tải ví dụ…</p></section>
 <div id="workspace" class="workspace" hidden>
-<section class="editor-panel" aria-labelledby="code-title"><div class="editor-header"><h2 id="code-title" data-text="code">Mã đang xét</h2><span id="filename"></span><span id="code-meta"></span></div><div id="code-lines" class="code-lines" role="region" aria-label="Python source code"></div></section>
+<section class="editor-panel" aria-labelledby="code-title"><div class="editor-header"><h2 id="code-title" data-text="code">Mã đang xét</h2><span id="filename"></span></div><div id="code-lines" class="code-lines" role="region" aria-label="Python source code"></div></section>
 <section id="story" class="story" aria-busy="false" aria-labelledby="story-title">
 <div class="story-heading"><span class="eyebrow" id="story-title" data-text="claim">Nhận xét đang kiểm tra</span><span id="claim-position"></span></div>
-<h2 id="sentence-vi" lang="vi"></h2><p id="sentence-en" lang="en"></p><p id="source-badge" class="source-badge"></p>
+<div id="claim-wording" class="claim-wording"><p id="sentence-vi" lang="vi"></p><p id="sentence-en" lang="en"></p></div><div class="claim-context"><p id="source-badge" class="source-badge"></p><p id="scope" class="scope" data-text="domainCompact"></p></div>
 <ol id="story-stages" class="story-stages" aria-label="Presentation stages"></ol>
 <div id="stage-card" class="stage-card">
 <div id="live-status" class="live-status" role="status"></div><p id="step-description"></p><p id="frame-position" class="frame-position" hidden></p>
 <div id="variables" class="variables" hidden></div><div id="facts" class="facts" hidden></div><p id="witness-inputs" class="witness-inputs" hidden></p><div id="method-summary" class="method-summary" hidden></div>
 <div id="conclusion" hidden><h3 id="verdict"></h3><p id="conclusion-help"></p></div></div>
 <div class="story-actions"><button id="previous" class="quiet" hidden></button><button id="play" hidden></button><button id="next" hidden></button><button id="primary" class="primary" disabled data-text="check">Kiểm tra lại nhận xét</button><button id="fallback" hidden data-text="fallback">Xem bản đã lưu</button></div>
-<p id="scope" class="scope" data-text="domain">Phạm vi: tham số nguyên từ −12 đến 12.</p>
+
 </section></div>
 <details id="technical" class="technical"><summary data-text="details">Chi tiết</summary><div class="technical-body">
-<details id="settings-group" class="detail-group" open><summary data-text="configuration">Cấu hình</summary><div class="group-body settings"><div class="settings-grid">
+<details id="settings-group" class="detail-group"><summary data-text="configuration">Cấu hình</summary><div class="group-body settings"><div class="settings-grid">
 <label><span data-text="moreCases">Dự phòng / Cơ bản</span><select id="samples" disabled></select></label>
 <label><span data-text="claimPosition">Nhận xét</span><select id="claim-selector" disabled></select></label>
 <label><span data-text="language">Ngôn ngữ giao diện</span><select id="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label>
 <label><span data-text="speed">Tốc độ minh họa</span><select id="playback-speed"><option value="1400">0,5×</option><option value="700" selected>1×</option><option value="350">2×</option></select></label>
 <label><span data-text="mode">Chế độ nâng cao</span><select id="mode"><option value="verify_saved" data-text="verifyMode">Kiểm chứng nhận xét đã lưu</option><option value="live" data-text="liveMode">Tạo nhận xét mới bằng AI</option><option value="asserts" data-text="assertMode">Kiểm tra assert trong mã</option></select></label>
 </div><div class="advanced-actions"><button id="advanced-run" data-text="runAdvanced" disabled>Chạy chế độ đã chọn</button><button id="restore-sample" data-text="fallback" disabled>Xem bản đã lưu</button></div></div></details>
-<details id="evidence-group" class="detail-group" open><summary data-text="technicalEvidence">Bằng chứng kỹ thuật</summary><div class="group-body"><p id="provenance"></p><dl id="technical-fields"></dl><div id="technical-queries"></div></div></details>
-<details id="log-group" class="detail-group" open><summary data-text="journal">Nhật ký</summary><div class="group-body"><p data-text="logNote">Chỉ hiện dữ liệu thuộc chặng đã tới; kết quả cuối mở ở chặng Kết luận.</p><div id="log-summary" class="log-summary"></div><details id="log-events" class="log-events"><summary data-text="showEvents">Xem từng sự kiện</summary><ol id="event-history"></ol></details></div></details>
+<details id="evidence-group" class="detail-group"><summary data-text="technicalEvidence">Bằng chứng kỹ thuật</summary><div class="group-body"><p id="provenance"></p><dl id="technical-fields"></dl><div id="technical-queries"></div></div></details>
+<details id="log-group" class="detail-group"><summary data-text="journal">Nhật ký</summary><div class="group-body"><p data-text="logNote">Chỉ hiện dữ liệu thuộc chặng đã tới; kết quả cuối mở ở chặng Kết luận.</p><div id="log-summary" class="log-summary"></div><details id="log-events" class="log-events"><summary data-text="showEvents">Xem từng sự kiện</summary><ol id="event-history"></ol></details></div></details>
 </div></details><div id="announcement" class="visually-hidden" role="status"></div>
 </main></body></html>

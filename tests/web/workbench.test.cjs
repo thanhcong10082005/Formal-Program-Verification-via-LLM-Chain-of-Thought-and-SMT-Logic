@@ -41,6 +41,83 @@ function visibleControls(doc){
 }
 const opts={skip:!JSDOM};
 
+test('claim priority and DOM reading order follow VI/EN while preserving both original texts',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');
+  const host=h.doc.getElementById('claim-wording'),vi=h.doc.getElementById('sentence-vi'),en=h.doc.getElementById('sentence-en');
+  const original=[vi.textContent,en.textContent];
+  assert.equal(host.firstElementChild,vi);assert.ok(vi.classList.contains('claim-primary'));assert.equal(vi.getAttribute('role'),'heading');
+  h.choose('header-language','en');assert.equal(host.firstElementChild,en);assert.ok(en.classList.contains('claim-primary'));
+  assert.ok(vi.classList.contains('claim-secondary'));assert.equal(en.getAttribute('role'),'heading');assert.equal(vi.getAttribute('role'),'paragraph');
+  assert.deepEqual([vi.textContent,en.textContent],original);assert.equal(en.lang,'en');assert.equal(vi.lang,'vi');
+  h.choose('language','vi');assert.equal(host.firstElementChild,vi);assert.equal(en.getAttribute('role'),'paragraph');h.close();
+});
+
+test('unreviewed live sentence remains the primary English claim even in VI mode',opts,async()=>{
+  let controller;const h=await harness(()=>({ok:true,body:new ReadableStream({start(c){controller=c;}})}));
+  h.chooseCase('loop_modulo_branches');h.doc.getElementById('technical').open=true;await tick();h.choose('mode','live');h.click('advanced-run');await tick();
+  controller.enqueue(new TextEncoder().encode(JSON.stringify({schema_version:1,run_id:'untranslated',seq:1,type:'sentences',stage:'claims',data:{sentences:['Before every execution of line 9, y equals 99.']}})+'\n'));await tick();
+  assert.equal(h.doc.getElementById('claim-wording').firstElementChild.id,'sentence-en');
+  assert.match(h.doc.getElementById('sentence-vi').textContent,/Chưa có diễn đạt Việt/);
+  h.choose('header-language','en');assert.equal(h.doc.getElementById('claim-wording').firstElementChild.id,'sentence-en');
+  controller.close();await tick();h.close();
+});
+
+test('scope stays with source directly below the claim in both languages, never in the action footer',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');
+  const scope=h.doc.getElementById('scope'),source=h.doc.getElementById('source-badge');
+  assert.equal(scope.parentElement,source.parentElement);assert.equal(scope.parentElement.previousElementSibling.id,'claim-wording');
+  assert.equal(scope.closest('.story-actions'),null);assert.equal(scope.parentElement.nextElementSibling.id,'story-stages');
+  assert.match(scope.textContent,/Phạm vi: tham số nguyên −12…12/);
+  h.choose('header-language','en');assert.match(scope.textContent,/Scope: integer inputs −12…12/);
+  h.click('primary');await tick();h.click('stage-2');assert.equal(h.doc.querySelectorAll('#scope').length,1);assert.equal(scope.parentElement,source.parentElement);h.close();
+});
+
+test('minimal catalogue hides technical controls and keeps only titles and descriptions',opts,async()=>{
+  const h=await harness();assert.equal(h.doc.getElementById('technical').hidden,true);
+  assert.equal(h.doc.querySelector('.brand-caption'),null);assert.equal(h.doc.querySelector('.case-number'),null);
+  assert.equal(h.doc.querySelector('.case-meta'),null);assert.match(h.doc.getElementById('page-guidance').textContent,/Chọn một ví dụ để bắt đầu/);
+  for(const card of h.doc.querySelectorAll('.case-card'))assert.deepEqual([...card.children].map(n=>n.tagName),['STRONG','SMALL']);
+  h.chooseCase('loop_modulo_branches');assert.equal(h.doc.getElementById('technical').hidden,false);
+  assert.equal(h.doc.getElementById('code-meta'),null);assert.equal(h.doc.getElementById('claim-position').textContent,'Nhận xét 2/3');
+  assert.equal(h.doc.getElementById('page-guidance').hidden,true);
+  assert.deepEqual(['settings-group','evidence-group','log-group'].map(id=>h.doc.getElementById(id).open),[true,false,false]);
+  h.click('home');assert.equal(h.doc.getElementById('technical').hidden,true);h.close();
+});
+
+test('single-claim live and assertion runs replace Next claim with Change example',opts,async()=>{
+  for(const mode of ['live','asserts']){
+    const sample=structuredClone(demo.samples[0]);
+    sample.result.events=sample.result.events.filter(e=>e.claim_id==null||String(e.claim_id)==='2');
+    sample.result.claims=sample.result.claims.filter(c=>String(c.id)==='2');
+    for(const e of sample.result.events)if(e.claim_id!=null)e.claim_id='assert_L9_#2';
+    const h=await harness(()=>streamResult(sample,{mode}));h.chooseCase('loop_modulo_branches');h.doc.getElementById('technical').open=true;await tick();h.choose('mode',mode);h.click('advanced-run');await tick();
+    assert.equal(h.doc.getElementById('claim-position').textContent,'');h.click('stage-2');
+    assert.equal(h.doc.getElementById('primary').textContent,'Đổi ví dụ');
+    assert.doesNotMatch(h.doc.getElementById('story').textContent,/assert_L9_#2|Xem nhận xét tiếp theo/);
+    h.doc.getElementById('technical').open=true;await tick();const detail=h.doc.getElementById('technical-fields').textContent;
+    assert.match(detail,/Claim IDassert_L9_#2/);assert.match(detail,/Run ID/);assert.match(detail,/Mã băm nguồn/);
+    h.click('primary');assert.equal(h.doc.getElementById('catalog').hidden,false);assert.equal(h.calls.length,1);h.close();
+  }
+});
+
+test('journal uses neutral stage nouns and singular English event count',opts,async()=>{
+  const h=await harness();h.choose('header-language','en');h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('stage-2');
+  h.doc.getElementById('technical').open=true;await tick();const summary=h.doc.getElementById('log-summary');
+  const counts=[...summary.querySelectorAll('small')].map(n=>n.textContent);
+  assert.ok(counts.includes('1 event'));assert.ok(counts.some(x=>/^[2-9] events$/.test(x)));assert.ok(!counts.includes('1 events'));
+  assert.ok([...summary.querySelectorAll('strong')].some(n=>n.textContent==='Verification'));
+  assert.doesNotMatch([...summary.querySelectorAll('strong')].map(n=>n.textContent).join(' '),/Running|Đang/);
+  const evidence=h.doc.getElementById('evidence-group');evidence.open=false;h.eval('render()');assert.equal(evidence.open,false);
+  h.click('stage-0');assert.deepEqual(['settings-group','evidence-group','log-group'].map(id=>h.doc.getElementById(id).open),[true,false,false]);h.close();
+});
+
+test('autoplay stops on an actual violating frame before a later confirmed frame',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();
+  h.eval('globalThis.traceClaim=modelClaim();traceClaim.trace={confirmed:true,frames:[{line:2,visit:1,locals:{}},{line:9,visit:1,locals:{x:7,y:9},predicate_result:false},{line:9,visit:2,locals:{x:10,y:11},predicate_result:false}]}');
+  h.click('stage-1');h.doc.getElementById('playback-speed').append(new h.dom.window.Option('test','1'));h.choose('playback-speed','1');h.click('play');await tick(60);
+  assert.equal(h.eval('state.frame'),1);assert.equal(h.eval('state.playing'),false);assert.equal(h.eval('state.phase'),1);assert.equal(h.doc.getElementById('verdict').textContent,'');h.close();
+});
+
 test('Next claim and selector browse live/assert runs without resetting evidence or requesting again',opts,async()=>{
   for(const mode of ['live','asserts']){
     const sample=structuredClone(demo.samples[0]);
@@ -98,7 +175,9 @@ test('technical groups toggle independently and journal defaults to stage summar
   const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('stage-2');
   h.doc.getElementById('technical').open=true;await tick();
   for(const id of ['settings-group','evidence-group','log-group'])assert.equal(h.doc.getElementById(id).tagName,'DETAILS');
+  assert.deepEqual(['settings-group','evidence-group','log-group'].map(id=>h.doc.getElementById(id).open),[false,true,false]);
   assert.equal(h.doc.getElementById('log-events').open,false);assert.ok(h.doc.querySelectorAll('#log-summary .log-stage').length>0);
+  for(const id of ['settings-group','evidence-group','log-group'])h.doc.getElementById(id).open=true;
   for(const id of ['settings-group','evidence-group','log-group']){
     const group=h.doc.getElementById(id);group.open=false;h.eval('render()');assert.equal(group.open,false);
     for(const other of ['settings-group','evidence-group','log-group'].filter(k=>k!==id))assert.equal(h.doc.getElementById(other).open,true);
@@ -285,7 +364,7 @@ test('structured upstream failure stops running presentation and can open truthf
   h.chooseCase('loop_modulo_branches');h.click('primary');await tick();
   assert.match(h.doc.getElementById('live-status').textContent,/Dịch vụ AI/);
   assert.equal(h.doc.querySelector('.live-status.running'),null);
-  h.click('fallback');assert.match(h.doc.getElementById('source-badge').textContent,/kết quả đã lưu/);
+  h.click('fallback');assert.match(h.doc.getElementById('source-badge').textContent,/hồ sơ đã lưu/);
   assert.equal(h.doc.getElementById('verdict').textContent,'');h.close();
 });
 test('fallback ignores late responses and preserves the in-flight request lock',opts,async()=>{
@@ -295,7 +374,7 @@ test('fallback ignores late responses and preserves the in-flight request lock',
   h.click('primary');assert.equal(h.eval('state.phase'),1);
   controller.enqueue(new TextEncoder().encode(JSON.stringify({schema_version:1,run_id:'late',seq:1,type:'result',stage:'conclusion',status:'completed',data:{},result:{claims:[]}})+'\n'));controller.close();await tick();
   assert.equal(h.eval('state.events.length'),count);assert.equal(h.eval('state.requestActive'),false);
-  assert.match(h.doc.getElementById('source-badge').textContent,/kết quả đã lưu/);h.close();
+  assert.match(h.doc.getElementById('source-badge').textContent,/hồ sơ đã lưu/);h.close();
 });
 test('technical log is opt-in and does not expose final payloads before Conclusion',opts,async()=>{
   const h=await harness();h.chooseCase('loop_modulo_branches');h.doc.getElementById('technical').open=true;await tick();h.click('restore-sample');
