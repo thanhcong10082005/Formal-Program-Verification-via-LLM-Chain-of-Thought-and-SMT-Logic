@@ -76,6 +76,10 @@ class Timeline:
             )
         ]
         frames = replay.frames[: matches[-1] + 1] if replay.success and matches else []
+        from verification_catalog import predicate_facts
+        for frame in frames:
+            if frame.get("predicate_result") is not None:
+                frame["facts"] = predicate_facts(claim["expression"], frame["locals"])
         size = len(json.dumps(frames).encode("utf-8"))
         if self.trace_bytes + size > 128 * 1024:
             frames = []

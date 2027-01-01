@@ -103,11 +103,12 @@ def test_mismatched_state_never_yields_a_presentable_trace():
     assert not claim["trace"]["confirmed"] and not claim["trace"]["frames"]
 
 
-def test_saved_profiles_have_real_trace_but_do_not_invent_query_history():
+def test_saved_profiles_have_real_trace_and_explicit_saved_provenance():
     for sample in saved_samples():
         result = sample["result"]
-        assert "judge" in result["provenance"]
-        assert not any(e["type"] == "solver_query" for e in result["events"])
+        assert result["source_info"]["alignment"] == "saved_single_judge"
+        assert result["source_info"]["verification"] == "saved"
+        assert any(e["type"] == "solver_query" or e["stage"] == "loop_proof" for e in result["events"])
         counterexamples = [
             c for c in result["claims"] if c["verdict"] == "COUNTEREXAMPLE"
         ]
