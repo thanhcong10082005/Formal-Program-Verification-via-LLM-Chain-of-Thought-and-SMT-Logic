@@ -71,4 +71,16 @@ dl{display:grid;grid-template-columns:150px minmax(0,1fr);font-size:12px;gap:9px
 @media(min-width:1650px){.heading{margin:32px 0 24px}.story{padding:24px;min-height:584px}.stage-card{min-height:224px;padding:0}.story #sentence-vi{font-size:20px}.code-line{font-size:14px;line-height:24px}.case-card{padding:24px}}
 @media(max-width:1050px){.workspace{gap:16px}.story{padding:16px}.story #sentence-vi{font-size:18px}.story #sentence-en{font-size:13px}.story-actions button{font-size:12px}}
 @media(max-width:760px){.heading{margin:24px 0}.heading h1{font-size:26px}.heading p{font-size:15px}.case-cards{gap:16px}.case-card{padding:16px}.workspace{grid-template-columns:1fr}.story{min-height:0}.story #sentence-vi,.story #sentence-en{min-height:0}.stage-card{min-height:224px}.story-actions{grid-template-columns:1fr 1fr 1fr}.story-stages button{font-size:12px}}
+/* Catalogue is centered only while choosing a case; short viewports grow naturally. */
+main.catalog-layout{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-top:32px;padding-bottom:32px}
+.catalog-layout>.heading{margin:0 0 24px}.catalog-layout>#catalog{padding:0}.catalog-layout .case-card{padding:24px;min-height:136px;justify-content:center}
+.claim-wording{margin-top:12px;min-height:112px;display:flex;flex-direction:column;gap:8px}
+.story .claim-wording #sentence-vi,.story .claim-wording #sentence-en{margin:0;min-height:0}
+.story .claim-wording .claim-primary{font-size:20px!important;line-height:1.5!important;font-weight:650;color:var(--ink)}
+.story .claim-wording .claim-secondary{font-size:14px!important;line-height:1.6!important;font-weight:400;color:#59645f}
+.claim-context{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px;min-height:28px}
+.claim-context .source-badge{margin:0;min-height:0;font-size:12px;line-height:1.6}
+.claim-context .scope{margin:0;min-height:0;font-size:12px;line-height:1.6;color:#52634c;background:#edf2e6;padding:4px 8px;border-radius:6px;white-space:normal}
+@media(max-width:1050px){.story .claim-wording .claim-primary{font-size:18px!important}.story .claim-wording .claim-secondary{font-size:13px!important}}
+@media(max-width:760px){main.catalog-layout{padding-top:24px;padding-bottom:24px}.catalog-layout .case-card{min-height:0;padding:20px}.claim-wording{min-height:0}.claim-context{align-items:flex-start;gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

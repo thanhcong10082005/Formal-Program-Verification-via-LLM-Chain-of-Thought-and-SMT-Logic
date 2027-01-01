@@ -22,7 +22,8 @@ function wording(){
   if(candidate){
     if(state.sourceMode==="asserts")return {en:candidate.sentence,vi:state.lang==="vi"?"Điều kiện assert lấy trực tiếp từ mã; không gọi AI.":"Điều kiện lấy từ assert trong mã."};
     const reviewed=Object.values(state.case.claims).find(c=>c.en===candidate.sentence);
-    return {en:candidate.sentence,vi:reviewed?.vi||finalClaim()?.sentence_vi||tr("noTranslation")};
+    const translation=reviewed?.vi||finalClaim()?.sentence_vi;
+    return {en:candidate.sentence,vi:translation||tr("noTranslation"),untranslated:!translation};
   }
   if(state.sourceMode==="verify_saved"||state.sourceMode==="saved")return metadata()||{en:"",vi:""};
   return {en:"",vi:tr(state.sourceMode==="live"?"newAI":"waiting")};
@@ -263,9 +264,18 @@ function render(){
   el("language").value=state.lang;el("header-language").value=state.lang;
   el("home").setAttribute("aria-label",tr("home"));
   hide("catalog",!state.catalog);hide("workspace",state.catalog||!state.case);hide("change-case",state.catalog||!state.case);hide("technical",state.catalog||!state.case);
+  document.querySelector("main").classList.toggle("catalog-layout",state.catalog);
   setText("page-guidance",state.catalog?tr("chooseHelp"):"");hide("page-guidance",!state.catalog);
   renderCatalog();if(!state.case){renderTechnical();return;}
   const words=wording();setText("sentence-vi",words.vi);setText("sentence-en",words.en);hide("sentence-en",!words.en);
+  const englishFirst=Boolean(words.en)&&(state.lang==="en"||words.untranslated);
+  const primary=el(englishFirst?"sentence-en":"sentence-vi"),secondary=el(englishFirst?"sentence-vi":"sentence-en");
+  primary.className="claim-primary";secondary.className="claim-secondary";
+  // Actual DOM order follows reading order, including assistive technology.
+  const wordingHost=el("claim-wording");
+  if(wordingHost.firstElementChild!==primary)wordingHost.replaceChildren(primary,secondary);
+  primary.setAttribute("role","heading");primary.setAttribute("aria-level","2");
+  secondary.setAttribute("role","paragraph");secondary.removeAttribute("aria-level");
   const ids=claimIds(),position=ids.indexOf(String(state.claimId));
   setText("source-badge",sourceText());setText("claim-position",ids.length>1&&position>=0?tr("claimPosition")+" "+(position+1)+"/"+ids.length:"");
   if(!el("story-stages").children.length)["intro","evidence","conclusion"].forEach((name,index)=>{

@@ -1,6 +1,8 @@
 "use strict";
 const DemoText = (() => {
   const messages = {
+    domainCompact:["Phạm vi: tham số nguyên −12…12","Scope: integer inputs −12…12"],
+
     chooseHelp:["Chọn một ví dụ để bắt đầu.","Choose an example to begin."],inspectLocation:["Xét trạng thái trước dòng","Inspect the state before line"],verificationNoun:["Kiểm chứng","Verification"],preparationNoun:["Chuẩn bị","Preparation"],claimsNoun:["Nhận xét AI","AI claims"],
 
     configuration:["Cấu hình","Configuration"],technicalEvidence:["Bằng chứng kỹ thuật","Technical evidence"],journal:["Nhật ký","Event log"],showEvents:["Xem từng sự kiện","Inspect individual events"],eventCount:["sự kiện","events"],eventSingle:["sự kiện","event"],noEvents:["Chưa có sự kiện ở chặng đang xem.","No events at the current presentation stage."],
