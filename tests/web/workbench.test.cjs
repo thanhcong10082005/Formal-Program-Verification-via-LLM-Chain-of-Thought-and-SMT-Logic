@@ -1,172 +1,181 @@
-// Install jsdom outside the repository; see README.md.
-const { test, before } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const { createRequire } = require('node:module');
-const external = process.env.AST_UI_NODE_MODULES;
-const { JSDOM } = external ? createRequire(path.resolve(external, 'package.json'))('jsdom') : { JSDOM: null };
-const root = path.resolve(__dirname, '../../tools/verification_web');
+const {test,before}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const {createRequire}=require('node:module');
+const external=process.env.AST_UI_NODE_MODULES;
+const {JSDOM}=external?createRequire(path.resolve(external,'package.json'))('jsdom'):{JSDOM:null};
+const root=path.resolve(__dirname,'../../tools/verification_web');
 let demo;
-before(async () => { if (JSDOM) demo = await (await fetch(process.env.AST_UI_BASE_URL || 'http://127.0.0.1:8876/api/demo')).json(); });
-const tick = () => new Promise(resolve => setTimeout(resolve, 20));
-async function harness(analyzeResponse) {
-  const dom = new JSDOM(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), { runScripts: 'outside-only', url: 'http://localhost/' });
-  let calls = 0;
-  Object.assign(dom.window, { TextDecoder, TextEncoder, ReadableStream,
-    fetch: async url => url === '/api/demo' ? { ok: true, json: async () => demo } : (calls++, analyzeResponse()),
-  });
-  const context = dom.getInternalVMContext();
-  for (const file of ['timeline.js', 'presentation.js', 'app.js']) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
-  await tick();
-  const doc = dom.window.document;
-  return { dom, doc, calls: () => calls, eval: code => vm.runInContext(code, context),
-    click: id => doc.getElementById(id).click(),
-    choose: (id, value) => { const input = doc.getElementById(id); input.value = value; input.dispatchEvent(new dom.window.Event('change')); },
-    close: () => dom.window.close() };
+before(async()=>{if(JSDOM)demo=await(await fetch(process.env.AST_UI_BASE_URL||'http://127.0.0.1:8876/api/demo')).json();});
+const tick=(ms=25)=>new Promise(r=>setTimeout(r,ms));
+function streamResult(sample,overrides={}){
+  const result=structuredClone(sample.result);result.mode='verify_saved';result.source_info.verification='fresh';Object.assign(result,overrides);
+  const last=result.events.at(-1);
+  const terminal={schema_version:1,run_id:last.run_id,seq:last.seq+1,type:'result',stage:'conclusion',status:'completed',data:{},result};
+  return {ok:true,body:new ReadableStream({start(c){c.enqueue(new TextEncoder().encode([...result.events,terminal].map(e=>JSON.stringify(e)).join('\n')+'\n'));c.close();}})};
 }
-const opts = { skip: !JSDOM };
+async function harness(response){
+  const dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{runScripts:'outside-only',url:'http://localhost/'});
+  const calls=[];
+  Object.assign(dom.window,{TextDecoder,TextEncoder,ReadableStream,fetch:async(url,options)=>url==='/api/demo'?{ok:true,json:async()=>demo}:(calls.push(JSON.parse(options.body)),response?response(calls.at(-1)):streamResult(demo.samples.find(s=>s.case_id===calls.at(-1).case_id)||demo.samples[0]))});
+  const context=dom.getInternalVMContext();
+  for(const file of ['timeline.js','presentation.js','i18n.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
+  await tick();
+  const doc=dom.window.document;
+  return{dom,doc,calls,eval:code=>vm.runInContext(code,context),
+    click:id=>doc.getElementById(id).click(),
+    chooseCase:id=>doc.querySelector('[data-case="'+id+'"]').click(),
+    choose:(id,value)=>{const n=doc.getElementById(id);n.value=value;n.dispatchEvent(new dom.window.Event('change'));},
+    close:()=>dom.window.close()};
+}
+function visibleControls(doc){
+  return [...doc.querySelectorAll('button,select,summary')].filter(n=>{
+    for(let p=n;p;p=p.parentElement){if(p.hidden)return false;if(p.tagName==='DETAILS'&&!p.open&&n!==p.querySelector('summary'))return false;}
+    return true;
+  });
+}
+const opts={skip:!JSDOM};
 
-test('live sentences render while alignment is still running and errors release UI', opts, async () => {
+test('three approved primary cases; at most five controls; no analysis on page load',opts,async()=>{
+  const h=await harness(()=>assert.fail('load called analysis'));
+  assert.deepEqual([...h.doc.querySelectorAll('[data-case]')].map(n=>n.dataset.case),['loop_modulo_branches','loop_delayed_error','loop_synchronized']);
+  assert.ok(visibleControls(h.doc).length<=5);
+  assert.equal(h.doc.getElementById('workspace').hidden,true);
+  assert.equal(h.doc.getElementById('technical').open,false);
+  assert.equal(h.calls.length,0);h.close();
+});
+test('claim starts bilingual and read-only without leaking a cached witness or verdict',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');
+  assert.match(h.doc.getElementById('sentence-vi').textContent,/chia 3 dư 1/);
+  assert.equal(h.doc.getElementById('sentence-en').textContent,demo.samples[0].claims['2'].en);
+  assert.equal(h.doc.querySelector('textarea'),null);
+  assert.equal(h.doc.getElementById('variables').hidden,true);
+  assert.equal(h.doc.getElementById('verdict').textContent,'');
+  assert.ok(visibleControls(h.doc).length<=5);assert.equal(h.calls.length,0);h.close();
+});
+test('default request is verify_saved by trusted IDs; completion stays at stage one',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();
+  assert.deepEqual(h.calls[0],{mode:'verify_saved',case_id:'loop_modulo_branches',claim_id:'2'});
+  assert.equal(h.eval('state.phase'),0);assert.equal(h.doc.getElementById('variables').hidden,true);
+  assert.match(h.doc.getElementById('source-badge').textContent,/Kiểm chứng vừa chạy/);
+  assert.equal(h.doc.getElementById('verdict').textContent,'');
+  assert.equal(h.doc.getElementById('primary').disabled,false);h.close();
+});
+test('one contextual player advances real frames and reveals verdict only on request',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('primary');
+  assert.equal(h.eval('state.phase'),1);
+  const expected=h.eval('frames().length');assert.ok(expected>1);assert.ok(visibleControls(h.doc).length<=5);
+  const row=h.doc.querySelector('.code-line');
+  for(let i=1;i<expected;i++)h.click('next');
+  assert.equal(h.doc.querySelector('.code-line'),row);
+  assert.equal(h.eval('state.phase'),1);
+  assert.match(h.doc.getElementById('step-description').textContent,/làm nhận xét sai/);
+  assert.equal(h.doc.getElementById('verdict').textContent,'');
+  h.click('next');assert.equal(h.eval('state.phase'),2);
+  assert.match(h.doc.getElementById('verdict').textContent,/Tìm thấy phản ví dụ \(COUNTEREXAMPLE\)/);
+  h.click('previous');assert.equal(h.doc.getElementById('verdict').textContent,'');
+  assert.equal(h.eval('state.phase'),1);h.close();
+});
+test('autoplay stops at actual final frame and never publishes final verdict',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_delayed_error');h.click('primary');await tick();h.click('primary');
+  h.doc.getElementById('playback-speed').append(new h.dom.window.Option('test','1'));h.choose('playback-speed','1');h.click('play');
+  await tick(500);
+  assert.equal(h.eval('state.playing'),false);assert.equal(h.eval('state.phase'),1);
+  assert.equal(h.eval('state.frame'),h.eval('frames().length-1'));
+  assert.equal(h.doc.getElementById('verdict').textContent,'');
+  assert.ok(visibleControls(h.doc).length<=5);h.close();
+});
+test('VERIFIED has a real method summary without invented frames or trace buttons',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_synchronized');h.click('primary');await tick();h.click('primary');
+  assert.equal(h.eval('frames().length'),0);assert.equal(h.doc.getElementById('play').hidden,true);
+  assert.equal(h.doc.getElementById('variables').hidden,true);
+  assert.match(h.doc.getElementById('method-summary').textContent,/Đối chiếu quan hệ qua chương trình/);
+  assert.doesNotMatch(h.doc.getElementById('method-summary').textContent,/Loop-target prover|Inductive invariant/);
+  h.click('next');assert.match(h.doc.getElementById('verdict').textContent,/Đã chứng minh \(VERIFIED\)/);h.close();
+});
+test('English interface retains Vietnamese wording and bilingual professional verdicts',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');
+  h.doc.getElementById('technical').open=true;await tick();h.choose('language','en');
+  assert.equal(h.doc.documentElement.lang,'en');
+  assert.equal(h.doc.querySelector('h1').textContent,'Check an AI explanation');
+  assert.match(h.doc.getElementById('sentence-vi').textContent,/Trước mỗi lần/);
+  assert.match(h.doc.getElementById('sentence-en').textContent,/Before every execution/);
+  h.click('primary');await tick();h.click('primary');for(let i=0;i<200&&h.eval('state.phase')!==2;i++)h.click('next');
+  assert.match(h.doc.getElementById('verdict').textContent,/COUNTEREXAMPLE/);
+  assert.match(h.doc.getElementById('verdict').textContent,/Phản ví dụ/);
+  assert.match(h.doc.getElementById('scope').textContent,/Scope/);h.close();
+});
+test('changing claim or case clears witness, verdict, timers and previous events',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('primary');h.click('play');
+  h.doc.getElementById('technical').open=true;await tick();h.choose('claim-selector','3');
+  assert.equal(h.eval('state.phase'),0);assert.equal(h.eval('state.playing'),false);
+  assert.equal(h.doc.getElementById('variables').hidden,true);assert.equal(h.doc.getElementById('verdict').textContent,'');
+  h.click('change-case');h.chooseCase('loop_synchronized');
+  assert.match(h.doc.getElementById('sentence-en').textContent,/w equals x/);
+  assert.equal(h.eval('state.events.length'),0);h.close();
+});
+test('display uses backend witness and arithmetic facts, not the rehearsal numbers',opts,async()=>{
+  const sample=structuredClone(demo.samples[0]);
+  const final=sample.result.events.find(e=>e.type==='claim_final'&&e.claim_id==='2').data;
+  final.trace={confirmed:true,inputs:{_initial_x:3},frames:[{line:9,visit:2,phase:'before_line',locals:{x:7,y:9,step_1:2},predicate_result:false,facts:[{expression:'x % 3 == 1',left:1,right:1,operator:'=',holds:true},{expression:'y == 0',left:9,right:0,operator:'=',holds:false}]}]};
+  for(const e of sample.result.events)if(e.claim_id==='2'&&e.type==='trace')e.data=final.trace;
+  const h=await harness(()=>streamResult(sample));h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('primary');
+  assert.match(h.doc.getElementById('variables').textContent,/x = 7/);assert.match(h.doc.getElementById('variables').textContent,/y = 9/);
+  assert.match(h.doc.getElementById('facts').textContent,/9 = 0/);
+  assert.doesNotMatch(h.doc.getElementById('variables').textContent,/x = 4|y = 1/);h.close();
+});
+test('pending live generation shows received English sentence without an invented translation',opts,async()=>{
   let controller;
-  const h = await harness(() => ({ ok: true, body: new ReadableStream({ start(c) { controller = c; } }) }));
-  h.choose('mode', 'live'); h.click('analyze'); await tick();
-  const send = event => controller.enqueue(new TextEncoder().encode(JSON.stringify({ schema_version: 1, run_id: 'early', ...event }) + '\n'));
-  send({ seq: 1, type: 'sentences', data: { sentences: ['A real generated fact', 'Second fact', 'Third fact'] } });
-  send({ seq: 2, type: 'stage', stage: 'strict_nli', status: 'running', data: { label: 'Đối chiếu ngữ nghĩa' } });
-  await tick();
-  assert.equal(h.doc.getElementById('current-sentence').textContent, 'A real generated fact');
-  assert.match(h.doc.getElementById('live-status').textContent, /Đối chiếu ngữ nghĩa/);
-  assert.equal(h.eval('state.step'), 0);
-  assert.equal(h.doc.getElementById('details').hidden, true);
-  send({ seq: 3, type: 'error', error: 'API mô hình phản hồi quá lâu', data: {} });
-  await tick();
-  assert.match(h.doc.getElementById('live-status').textContent, /quá lâu/);
-  assert.equal(h.doc.getElementById('analyze').disabled, false);
-  assert.equal(h.doc.getElementById('current-sentence').textContent, 'A real generated fact');
-  h.close();
+  const h=await harness(()=>({ok:true,body:new ReadableStream({start(c){controller=c;}})}));h.chooseCase('loop_modulo_branches');
+  h.doc.getElementById('technical').open=true;await tick();h.choose('mode','live');h.click('advanced-run');await tick();
+  controller.enqueue(new TextEncoder().encode(JSON.stringify({schema_version:1,run_id:'new',seq:1,type:'sentences',stage:'claims',data:{sentences:['Before every execution of line 9, y equals 99.']}})+'\n'));await tick();
+  assert.equal(h.doc.getElementById('sentence-en').textContent,'Before every execution of line 9, y equals 99.');
+  assert.match(h.doc.getElementById('sentence-vi').textContent,/Chưa có diễn đạt Việt/);
+  assert.equal(h.eval('state.phase'),0);controller.close();await tick();h.close();
 });
-test('saved run starts at phase one with one sentence, no verdict, witness or raw log', opts, async () => {
-  const h = await harness(() => assert.fail('Presentation called API'));
-  assert.equal(h.eval('state.step'), 0);
-  assert.equal(h.doc.querySelectorAll('.claim').length, 0);
-  assert.equal(h.doc.getElementById('details').hidden, true);
-  assert.equal(h.doc.getElementById('variable-state').hidden, true);
-  assert.equal(h.doc.getElementById('technical').open, false);
-  assert.equal(h.doc.getElementById('raw-log').open, false);
-  assert.equal(h.doc.getElementById('event-history').children.length, 0);
-  assert.equal(h.doc.getElementById('evidence').textContent, '');
-  assert.equal(h.doc.getElementById('technical-fields').textContent.includes('COUNTEREXAMPLE'), false);
-  h.doc.getElementById('raw-log').open = true; await tick();
-  assert.equal(h.doc.getElementById('event-history').textContent.includes('Có phản ví dụ'), false);
-  assert.equal(h.doc.getElementById('event-history').textContent.includes('NaN'), false);
-  assert.equal(h.calls(), 0); h.close();
-});
-test('one phase per Next; separate trace frames; rewinding removes final evidence', opts, async () => {
-  const h = await harness(() => assert.fail('Replay called API'));
-  h.choose('claim-selector', '2');
-  const row = h.doc.querySelector('.code-line');
-  h.click('next-step'); assert.equal(h.eval('state.step'), 1);
-  assert.match(h.doc.getElementById('stage-content').textContent, /x != 1/);
-  assert.equal(h.doc.querySelector('.code-line'), row);
-  h.click('next-step'); assert.equal(h.eval('state.step'), 2);
-  assert.match(h.doc.getElementById('query-results').textContent, /Không lưu lịch sử/);
-  assert.equal(h.doc.getElementById('variable-state').hidden, true);
-  h.click('next-step'); assert.equal(h.eval('state.step'), 3);
-  assert.match(h.doc.getElementById('variables-title').textContent, /TRƯỚC dòng 2/);
-  assert.equal(h.doc.getElementById('details').hidden, true);
-  h.click('trace-next');
-  assert.equal(h.eval('state.step'), 3);
-  assert.match(h.doc.getElementById('variables-title').textContent, /TRƯỚC dòng 3/);
-  assert.match(h.doc.getElementById('step-description').textContent, /SAI tại điểm neo/);
-  h.click('next-step'); assert.match(h.doc.getElementById('evidence').textContent, /Có phản ví dụ/);
-  h.click('first-step');
-  assert.equal(h.doc.getElementById('evidence').textContent, '');
-  assert.equal(h.doc.getElementById('variable-state').hidden, true);
-  assert.equal(h.doc.querySelector('.trace-active'), null);
-  assert.equal(h.calls(), 0); h.close();
-});
-test('switching claims resets phase and witness; results are opt-in and editing clears them', opts, async () => {
-  const h = await harness(() => assert.fail('Unexpected request'));
-  h.choose('claim-selector', '2'); for (let i = 0; i < 4; i++) h.click('next-step');
-  h.choose('claim-selector', '3'); assert.equal(h.eval('state.step'), 0);
-  assert.equal(h.doc.getElementById('variable-state').hidden, true);
-  for (let i = 0; i < 3; i++) h.click('next-step');
-  assert.match(h.doc.getElementById('step-description').textContent, /Không có lượt chạy tới/);
-  assert.equal(h.doc.getElementById('trace-controls').hidden, true);
-  h.click('next-step'); assert.match(h.doc.getElementById('evidence').textContent, /Không khả đạt/);
-  h.click('all-results'); assert.equal(h.doc.querySelectorAll('.claim').length, 3);
-  h.doc.getElementById('raw-log').open = true; await tick();
-  assert.equal(h.doc.getElementById('event-history').children.length, h.eval('state.events.length'));
-  h.doc.getElementById('editor').value = 'def changed(x):\n    return x';
-  h.doc.getElementById('editor').dispatchEvent(new h.dom.window.Event('input'));
-  assert.equal(h.doc.querySelectorAll('.claim').length, 0);
-  assert.equal(h.doc.getElementById('variable-state').hidden, true);
-  h.close();
-});
-test('live completion does not reveal results or move a selected phase; query updates merge', opts, async () => {
-  let controller;
-  const h = await harness(() => ({ ok: true, body: new ReadableStream({ start(c) { controller = c; } }) }));
-  const event = (seq, type, data, extra = {}) => ({ schema_version: 1, run_id: 'run', seq, type, stage: 'verify', status: 'completed', claim_id: 'assert_2', attempt: 1, path_id: 'p1', data, ...extra });
-  const send = e => controller.enqueue(new TextEncoder().encode(JSON.stringify(e) + '\n'));
-  h.choose('mode', 'asserts'); h.click('analyze'); await tick();
-  send(event(1, 'claim_candidate', { sentence: 'assert x > 0', expression: 'x > 0' }));
-  send(event(2, 'anchor', { line: 2, node_id: 'n2' })); await tick();
-  h.click('next-step'); h.click('next-step');
-  send(event(3, 'solver_query', {}, { stage: 'reachability', status: 'running' })); await tick();
-  assert.equal(h.doc.querySelectorAll('.grouped-query').length, 1);
-  send(event(4, 'solver_query', { solver_status: 'SAT' }, { stage: 'reachability' }));
-  send(event(5, 'solver_query', {}, { stage: 'validity', status: 'running' })); await tick();
-  assert.equal(h.doc.querySelectorAll('.grouped-query').length, 2);
-  const claim = { id: 'assert_2', sentence: 'assert x > 0', expression: 'x > 0', verdict: 'COUNTEREXAMPLE', anchor_lines: [2], node_ids: ['n2'], witness: { inputs: { x: 0 }, state: { x: 0 }, method: 'replay' } };
-  send(event(6, 'solver_query', { solver_status: 'SAT' }, { stage: 'validity' }));
-  send(event(7, 'claim_final', claim));
-  send({ ...event(8, 'result', {}, { claim_id: null }), result: { mode: 'asserts', claims: [claim], provenance: 'test' } }); controller.close(); await tick();
-  assert.equal(h.eval('state.step'), 2); assert.equal(h.eval('state.view'), 'guided');
-  assert.equal(h.eval('state.busy'), false);
-  assert.equal(h.doc.getElementById('evidence').textContent, '');
-  assert.equal(h.doc.getElementById('variable-state').hidden, true);
-  h.click('next-step'); h.click('next-step'); assert.match(h.doc.getElementById('evidence').textContent, /Có phản ví dụ/);
-  assert.equal(h.calls(), 1); h.close();
-});
-test('waiting for a future phase neither invents success nor jumps when data arrives', opts, async () => {
-  let controller;
-  const h = await harness(() => ({ ok: true, body: new ReadableStream({ start(c) { controller = c; } }) }));
-  h.click('analyze'); await tick(); h.click('next-step');
-  assert.equal(h.eval('state.step'), 1);
-  assert.match(h.doc.getElementById('step-description').textContent, /Đang chờ/);
-  controller.close(); await tick();
-  assert.equal(h.eval('state.step'), 1); assert.match(h.doc.getElementById('live-status').textContent, /ngắt/);
-  h.close();
-});
-test('HTTP errors show without stale witness', opts, async () => {
-  for (const status of [409, 422, 503]) {
-    const h = await harness(() => ({ ok: false, json: async () => ({ error: 'HTTP ' + status }) }));
-    h.click('analyze'); await tick();
-    assert.match(h.doc.getElementById('live-status').textContent, new RegExp(String(status)));
-    assert.equal(h.doc.getElementById('details').hidden, true); assert.equal(h.doc.getElementById('variable-state').hidden, true); h.close();
+test('HTTP 409, 422 and 503 errors release UI without leaking cached evidence',opts,async()=>{
+  for(const status of [409,422,503]){
+    const h=await harness(()=>({ok:false,json:async()=>({error:'HTTP '+status})}));h.chooseCase('loop_modulo_branches');h.click('primary');await tick();
+    assert.match(h.doc.getElementById('live-status').textContent,new RegExp(String(status)));
+    assert.equal(h.doc.getElementById('primary').disabled,false);
+    assert.equal(h.doc.getElementById('variables').hidden,true);
+    assert.equal(h.doc.getElementById('verdict').textContent,'');h.close();
   }
 });
-test('fallback during live work ignores late responses and keeps the run lock', opts, async () => {
-  let controller;
-  const h = await harness(() => ({ ok: true, body: new ReadableStream({ start(c) { controller = c; } }) }));
-  h.click('analyze'); await tick(); h.click('restore-sample');
-  const count = h.eval('state.events.length');
-  assert.equal(h.doc.getElementById('analyze').disabled, true);
-  controller.enqueue(new TextEncoder().encode(JSON.stringify({schema_version:1,run_id:'old',seq:1,type:'result',stage:'conclusion',status:'completed',data:{},result:{claims:[]}})+'\n'));
-  controller.close(); await tick();
-  assert.equal(h.eval('state.events.length'), count); assert.equal(h.eval('state.step'), 0);
-  assert.equal(h.doc.querySelectorAll('.claim').length, 0); assert.equal(h.doc.getElementById('analyze').disabled, false);
-  assert.equal(h.calls(), 1); h.close();
+test('structured upstream failure stops running presentation and can open truthful fallback',opts,async()=>{
+  const h=await harness(()=>({ok:true,body:new ReadableStream({start(c){c.enqueue(new TextEncoder().encode(JSON.stringify({schema_version:1,run_id:'bad',seq:1,type:'error',stage:'strict_nli',status:'failed',data:{code:'provider_unavailable'},error:'API error'})+'\n'));c.close();}})}));
+  h.chooseCase('loop_modulo_branches');h.click('primary');await tick();
+  assert.match(h.doc.getElementById('live-status').textContent,/Dịch vụ AI/);
+  assert.equal(h.doc.querySelector('.live-status.running'),null);
+  h.click('fallback');assert.match(h.doc.getElementById('source-badge').textContent,/kết quả đã lưu/);
+  assert.equal(h.doc.getElementById('verdict').textContent,'');h.close();
 });
-test('trace auto-play stops at the last frame without publishing verdict', opts, async () => {
-  const h = await harness(() => assert.fail('Unexpected analysis'));
-  h.choose('claim-selector', '2'); for (let i = 0; i < 3; i++) h.click('next-step');
-  h.doc.getElementById('playback-speed').append(new h.dom.window.Option('test', '5'));
-  h.choose('playback-speed', '5'); h.click('trace-play'); await tick(); await tick();
-  assert.equal(h.eval('state.tracePlaying'), false); assert.equal(h.eval('state.step'), 3);
-  assert.match(h.doc.getElementById('step-description').textContent, /SAI/);
-  assert.equal(h.doc.getElementById('details').hidden, true);
-  h.click('first-step'); h.click('play-pause'); await new Promise(r => setTimeout(r, 100));
-  assert.equal(h.eval('state.step'), 3); assert.equal(h.eval('state.playing'), false);
-  assert.equal(h.calls(), 0); h.close();
+test('fallback ignores late responses and preserves the in-flight request lock',opts,async()=>{
+  let controller;const h=await harness(()=>({ok:true,body:new ReadableStream({start(c){controller=c;}})}));
+  h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.doc.getElementById('technical').open=true;await tick();h.click('restore-sample');
+  const count=h.eval('state.events.length');assert.equal(h.eval('state.requestActive'),true);
+  h.click('primary');assert.equal(h.eval('state.phase'),1);
+  controller.enqueue(new TextEncoder().encode(JSON.stringify({schema_version:1,run_id:'late',seq:1,type:'result',stage:'conclusion',status:'completed',data:{},result:{claims:[]}})+'\n'));controller.close();await tick();
+  assert.equal(h.eval('state.events.length'),count);assert.equal(h.eval('state.requestActive'),false);
+  assert.match(h.doc.getElementById('source-badge').textContent,/kết quả đã lưu/);h.close();
+});
+test('technical log is opt-in and does not expose final payloads before Conclusion',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.doc.getElementById('technical').open=true;await tick();h.click('restore-sample');
+  assert.equal(h.doc.getElementById('technical').open,false);
+  h.doc.getElementById('technical').open=true;await tick();
+  assert.doesNotMatch(h.doc.getElementById('event-history').textContent,/claim_final|backend_result|COUNTEREXAMPLE/);
+  h.click('primary');for(let i=0;i<200&&h.eval('state.phase')!==2;i++)h.click('next');
+  h.doc.getElementById('technical').open=true;await tick();
+  assert.match(h.doc.getElementById('event-history').textContent,/claim_final/);h.close();
+});
+test('UNREACHABLE and UNKNOWN show bilingual labels without fake traces',opts,async()=>{
+  for(const [code,label]of[['UNREACHABLE','Không khả đạt'],['UNDECIDED','Chưa đủ căn cứ']]){
+    const sample=structuredClone(demo.samples[0]);
+    sample.result.events=sample.result.events.filter(e=>e.type!=='trace');
+    for(const e of sample.result.events)if(e.type==='claim_final'&&e.claim_id==='2'){e.data.verdict=code;delete e.data.trace;e.data.witness=null;}
+    const h=await harness(()=>streamResult(sample));h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('primary');
+    assert.equal(h.doc.getElementById('play').hidden,true);h.click('next');
+    assert.match(h.doc.getElementById('verdict').textContent,new RegExp(label));
+    if(code==='UNDECIDED')assert.match(h.doc.getElementById('verdict').textContent,/UNKNOWN/);h.close();
+  }
 });

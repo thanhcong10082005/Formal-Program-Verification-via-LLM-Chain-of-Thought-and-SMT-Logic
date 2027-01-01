@@ -26,7 +26,7 @@ def test_production_environment_constructs_client_and_serves_samples(monkeypatch
         response = TestClient(web.app).get("/api/demo")
         assert response.status_code == 200
         assert response.json()["live_available"] is True
-        assert len(response.json()["samples"]) == 3
+        assert len(response.json()["samples"]) == 9
     finally:
         configured_client.cache_clear()
 

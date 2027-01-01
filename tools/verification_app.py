@@ -47,11 +47,7 @@ STATIC = {
     "/timeline.js": ("timeline.js", "text/javascript"),
     "/presentation.js": ("presentation.js", "text/javascript"),
     "/styles.css": ("styles.css", "text/css"),
-}
-SAMPLES = {
-    "unreachable/p0020.py": "Điều kiện rẽ nhánh",
-    "loops/p0120.py": "Trạng thái trong vòng lặp",
-    "arithmetic/p0029.py": "Phép chia nguyên",
+    "/i18n.js": ("i18n.js", "text/javascript"),
 }
 MAX_SOURCE = 12_000
 MAX_REQUEST = 128_000
@@ -213,38 +209,8 @@ def behavior_claims(data, parameters):
 
 @cache
 def saved_samples():
-    path = ROOT / "benchmarks/behavior_250/predictions/proposed.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
-    samples = []
-    for program, title in SAMPLES.items():
-        source = (ROOT / "dataset_250" / program).read_text(encoding="utf-8")
-        params = [arg.arg for arg in ast.parse(source).body[0].args.args]
-        claims = behavior_claims(data["programs"][program], params)
-        timeline = Timeline()
-        timeline.add(type="run_started", data={"mode": "saved", "label": "Hồ sơ đã lưu; không có lịch sử truy vấn Z3/LLM của lượt gốc."})
-        for claim in claims:
-            timeline.add(type="claim_candidate", stage="claims", claim_id=claim["id"], data=claim)
-            timeline.add(type="anchor", stage="anchor", claim_id=claim["id"],
-                         data={"line": next(iter(claim["anchor_lines"]), None), "node_id": next(iter(claim["node_ids"]), None),
-                               "label": "Điểm neo trong hồ sơ đã lưu"})
-            timeline.evidence(source, claim)
-            timeline.add(type="claim_final", stage="conclusion", claim_id=claim["id"], data=claim)
-        samples.append(
-            {
-                "id": program,
-                "title": title,
-                "source": source,
-                "result": {
-                    "mode": "saved",
-                    "model": data["model"],
-                    "domain": data["input_domain"],
-                    "claims": claims,
-                    "events": timeline.events,
-                    "provenance": "Hồ sơ đã lưu, judge đơn. Trace được tái chạy bằng CPython từ witness; không có lịch sử truy vấn của lượt gốc.",
-                },
-            }
-        )
-    return samples
+    from verification_catalog import catalog_samples
+    return catalog_samples()
 
 
 @cache
@@ -436,9 +402,20 @@ class AppHandler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict) or payload.get("mode") not in (
                 "live",
                 "asserts",
+                "verify_saved",
             ):
                 raise ValueError("Chế độ phân tích không hợp lệ.")
             mode = payload["mode"]
+            from verification_catalog import trusted_case
+            if mode == "verify_saved":
+                trusted_case(payload.get("case_id"), payload.get("claim_id"))
+                if any(k in payload for k in ("source", "expression", "claims", "rows")):
+                    raise ValueError("Chỉ dùng nhận xét trong danh mục.")
+            elif not isinstance(payload.get("source"), str) or payload["source"].replace("\r\n", "\n").rstrip() not in {
+                *(s["source"].replace("\r\n", "\n").rstrip() for s in saved_samples()),
+                "def f(x):\n    assert x > 0\n    return x",
+            }:
+                raise ValueError("Chọn một mẫu đã duyệt trong danh mục.")
             client = configured_client() if mode == "live" else None
             if mode == "live" and client is None:
                 raise ValueError(
@@ -454,7 +431,7 @@ class AppHandler(BaseHTTPRequestHandler):
             )
             return
         try:
-            self.run_analysis(payload.get("source"), mode, client)
+            self.run_analysis(payload.get("source"), mode, client, payload.get("case_id"), payload.get("claim_id"))
         except (BrokenPipeError, ConnectionResetError):
             return
         finally:
@@ -466,7 +443,7 @@ class AppHandler(BaseHTTPRequestHandler):
         self.wfile.write((json.dumps(event, ensure_ascii=False) + "\n").encode())
         self.wfile.flush()
 
-    def run_analysis(self, source, mode, client):
+    def run_analysis(self, source, mode, client, case_id=None, claim_id=None):
         self._event_meta = {}
         streaming = self.headers.get("Accept") == "application/x-ndjson"
         if streaming:
@@ -476,9 +453,11 @@ class AppHandler(BaseHTTPRequestHandler):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
         try:
-            result = analyze(
-                source, mode, client, self.send_event if streaming else None
-            )
+            if mode == "verify_saved":
+                from verification_catalog import verify_saved
+                result = verify_saved(case_id, claim_id, emit=self.send_event if streaming else None)
+            else:
+                result = analyze(source, mode, client, self.send_event if streaming else None)
         except (BrokenPipeError, ConnectionResetError):
             raise
         except ValueError as exc:

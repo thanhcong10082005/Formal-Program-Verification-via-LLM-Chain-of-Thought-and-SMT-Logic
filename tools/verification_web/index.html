@@ -1,128 +1,38 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AST Verifier — Kiểm chứng chương trình</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/timeline.js" defer></script>
-  <script src="/presentation.js" defer></script>
-  <script src="/app.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AST Verifier — AI explanation checker</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<script src="/timeline.js" defer></script><script src="/presentation.js" defer></script><script src="/i18n.js" defer></script><script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">{ }</span> AST Verifier</div>
-      <div class="engine">Python <span>·</span> AST <span>·</span> Z3</div>
-    </div>
-  </header>
-  <main>
-    <div class="heading">
-      <div>
-        <h1>Kiểm chứng chương trình</h1>
-        <p>Đối chiếu mô tả hành vi với mã Python bằng AST và SMT.</p>
-      </div>
-      <label class="sample-field" for="samples">
-        Chương trình mẫu
-        <select id="samples" disabled></select>
-      </label>
-    </div>
-
-    <section class="timeline-panel" aria-label="Theo dõi và phát lại từng bước">
-      <div class="timeline-heading"><strong id="session-source">Đang tải hồ sơ…</strong><span id="live-status"></span></div>
-      <p id="provenance"></p>
-      <div class="view-switch"><span id="view-label">Trình bày từng bước</span><button id="all-results" type="button">Xem toàn bộ kết quả</button><button id="guided-view" type="button" hidden>Trở về trình bày từng bước</button></div>
-    </section>
-    <div class="workspace">
-      <section class="editor-panel" aria-labelledby="editor-title">
-        <div class="editor-header">
-          <div class="panel-heading">
-            <h2 id="editor-title">Mã nguồn</h2>
-            <span id="filename" class="filename">editor.py</span>
-          </div>
-          <div class="actions">
-            <select id="mode" aria-label="Chế độ phân tích" disabled>
-              <option value="live">LLM + Z3</option>
-              <option value="asserts">Assert + Z3</option>
-            </select>
-            <button id="analyze" type="button" class="primary" aria-label="Phân tích code" title="Phân tích code" disabled>
-              <span class="run-icon" aria-hidden="true">▶</span>
-            </button>
-          </div>
-        </div>
-        <div class="code-area">
-          <div id="gutter" aria-hidden="true"><div id="gutter-lines"></div></div>
-          <div class="code-input">
-            <div id="backdrop" aria-hidden="true"><div id="code-lines"></div></div>
-            <textarea id="editor" aria-label="Mã nguồn Python" spellcheck="false" autocapitalize="off"
-              autocomplete="off" autocorrect="off" wrap="off" readonly></textarea>
-          </div>
-        </div>
-        <div class="editor-footer">
-          <span id="editor-message">Đang tải chương trình mẫu…</span>
-          <span id="domain">Số nguyên: [−12, 12]</span>
-        </div>
-        <section id="variable-state" class="variable-state" hidden aria-label="Trạng thái biến">
-          <h3 id="variables-title">Trạng thái trước dòng</h3>
-          <div id="variables"></div>
-          <p id="trace-note"></p>
-        </section>
-      </section>
-
-      <section class="results-panel" aria-labelledby="results-title" aria-busy="true">
-        <div class="results-header">
-          <div class="results-title-row">
-            <h2 id="results-title">Trình bày từng bước</h2>
-            <div class="result-actions">
-              <button id="restore-sample" type="button" hidden>Mở kết quả đã lưu</button>
-              <span id="origin" class="origin" hidden></span>
-            </div>
-          </div>
-          <div id="summary" class="summary"></div>
-        </div>
-        <div id="guided-panel">
-        <div class="claim-navigation"><label for="claim-selector">Phát biểu đang xem</label><select id="claim-selector" aria-label="Chọn phát biểu"></select><span id="claim-position"></span></div>
-        <p id="current-sentence" class="current-sentence"></p>
-        <ol id="pipeline-stages" class="guided-stages" aria-label="Năm giai đoạn trình bày"></ol>
-        <section id="step-explanation" class="step-explanation" aria-label="Giải thích bước hiện tại">
-          <h3 id="step-title">Từng bước kiểm chứng</h3>
-          <p id="step-description"></p>
-          <div id="stage-content"></div>
-          <div id="query-results"></div>
-          <div id="trace-controls" class="playback-controls" hidden>
-            <button id="trace-previous" type="button">← Dòng trước</button><button id="trace-play" type="button" aria-pressed="false">▶ Phát trace</button><button id="trace-next" type="button">Dòng tiếp →</button><span id="trace-position"></span>
-          </div>
-        </section>
-        <div class="guided-controls playback-controls">
-          <button id="first-step" type="button">Về đầu</button><button id="previous-step" type="button">← Trước</button><button id="play-pause" type="button" aria-pressed="false">▶ Phát các bước</button><button id="next-step" type="button">Tiếp →</button>
-          <label>Tốc độ <select id="playback-speed"><option value="1400">0,5×</option><option value="700" selected>1×</option><option value="350">2×</option></select></label><span id="step-position"></span>
-        </div>
-        <p class="playback-note guided-note">Tiếp chuyển giai đoạn; Phát trace chuyển từng dòng. Dừng chỉ tác động trình bày, không dừng máy chủ.</p>
-        </div>
-        <div id="progress" hidden>
-          <div class="progress-title"><strong>Tiến độ phân tích</strong><span id="elapsed"></span></div>
-          <ol id="steps"></ol>
-          <ol id="preview"></ol>
-        </div>
-        <div id="empty" class="empty" role="status">Đang tải kết quả benchmark…</div>
-        <div id="claims" class="claims" aria-label="Danh sách claim"></div>
-        <section id="details" class="details" aria-labelledby="details-title" hidden>
-          <h3 id="details-title">Bằng chứng</h3>
-          <div id="evidence"></div>
-        </section>
-        <details id="technical" class="inspection-card secondary-details">
-          <summary><span class="section-icon" aria-hidden="true">⌘</span><span>Chi tiết kỹ thuật<small>Dữ liệu của phát biểu và giai đoạn đang xem</small></span></summary><dl id="technical-fields"></dl>
-        </details>
-        <details id="query-details" class="inspection-card secondary-details" hidden><summary>Chi tiết từng đường và lần dịch</summary><div id="path-results"></div></details>
-        <details id="raw-log" class="event-log inspection-card">
-          <summary><span class="section-icon" aria-hidden="true">≡</span><span>Nhật ký đầy đủ<small>Chỉ mở khi cần kiểm tra sự kiện kỹ thuật</small></span><span id="event-count" class="event-count">0 sự kiện</span></summary>
-          <p class="log-note">Trong chế độ trình bày, chỉ hiện các sự kiện thuộc claim và giai đoạn đã tới. Xem toàn bộ kết quả để tra cứu mọi sự kiện đã nhận.</p>
-          <ol id="event-history"></ol>
-        </details>
-      </section>
-    </div>
-    <div id="announcement" class="visually-hidden" role="status"></div>
-  </main>
-</body>
-</html>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">{ }</span> AST Verifier</div><span class="brand-caption">AI explanation checker</span></div></header>
+<main>
+<div class="heading"><div><h1 data-text="title">Kiểm tra nhận xét của AI</h1><p data-text="subtitle">Một nhận xét. Một dòng mã. Bằng chứng rõ ràng.</p></div><button id="change-case" class="quiet" hidden data-text="change">Đổi ví dụ</button></div>
+<section id="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title" data-text="choose">Chọn một ví dụ</h2><div id="case-cards" class="case-cards"></div><p id="load-status" role="status" data-text="load">Đang tải ví dụ…</p></section>
+<div id="workspace" class="workspace" hidden>
+<section class="editor-panel" aria-labelledby="code-title"><div class="editor-header"><h2 id="code-title" data-text="code">Mã đang xét</h2><span id="filename"></span><span id="code-meta"></span></div><div id="code-lines" class="code-lines" role="region" aria-label="Python source code"></div></section>
+<section id="story" class="story" aria-busy="false" aria-labelledby="story-title">
+<div class="story-heading"><span class="eyebrow" id="story-title" data-text="claim">Nhận xét đang kiểm tra</span><span id="claim-position"></span></div>
+<h2 id="sentence-vi" lang="vi"></h2><p id="sentence-en" lang="en"></p><p id="source-badge" class="source-badge"></p>
+<ol id="story-stages" class="story-stages" aria-label="Presentation stages"></ol>
+<div id="stage-card" class="stage-card">
+<div id="live-status" class="live-status" role="status"></div><p id="step-description"></p><p id="frame-position" class="frame-position" hidden></p>
+<div id="variables" class="variables" hidden></div><div id="facts" class="facts" hidden></div><p id="witness-inputs" class="witness-inputs" hidden></p><div id="method-summary" class="method-summary" hidden></div>
+<div id="conclusion" hidden><h3 id="verdict"></h3><p id="conclusion-help"></p></div></div>
+<div class="story-actions"><button id="previous" class="quiet" hidden></button><button id="play" hidden></button><button id="next" hidden></button><button id="primary" class="primary" disabled data-text="check">Kiểm tra lại nhận xét</button><button id="fallback" hidden data-text="fallback">Xem bản đã lưu</button></div>
+<p id="scope" class="scope" data-text="domain">Phạm vi: tham số nguyên từ −12 đến 12.</p>
+</section></div>
+<details id="technical" class="technical"><summary data-text="details">Chi tiết</summary><div class="technical-body">
+<section class="settings"><h2 data-text="alternatives">Nhận xét và ví dụ khác</h2><div class="settings-grid">
+<label><span data-text="moreCases">Dự phòng / Cơ bản</span><select id="samples" disabled></select></label>
+<label><span data-text="claimPosition">Nhận xét</span><select id="claim-selector" disabled></select></label>
+<label><span data-text="language">Ngôn ngữ giao diện</span><select id="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label>
+<label><span data-text="speed">Tốc độ minh họa</span><select id="playback-speed"><option value="1400">0,5×</option><option value="700" selected>1×</option><option value="350">2×</option></select></label>
+<label><span data-text="mode">Chế độ nâng cao</span><select id="mode"><option value="verify_saved" data-text="verifyMode">Kiểm chứng nhận xét đã lưu</option><option value="live" data-text="liveMode">Tạo nhận xét mới bằng AI</option><option value="asserts" data-text="assertMode">Kiểm tra assert trong mã</option></select></label>
+</div><div class="advanced-actions"><button id="advanced-run" data-text="runAdvanced" disabled>Chạy chế độ đã chọn</button><button id="restore-sample" data-text="fallback" disabled>Xem bản đã lưu</button></div></section>
+<section><h2 data-text="technical">Phương pháp và dữ liệu</h2><p id="provenance"></p><dl id="technical-fields"></dl><div id="technical-queries"></div></section>
+<section><h2 data-text="log">Nhật ký của nhận xét đang xem</h2><p data-text="logNote">Chỉ hiện dữ liệu thuộc chặng đã tới; kết quả cuối mở ở chặng Kết luận.</p><ol id="event-history"></ol></section>
+</div></details><div id="announcement" class="visually-hidden" role="status"></div>
+</main></body></html>

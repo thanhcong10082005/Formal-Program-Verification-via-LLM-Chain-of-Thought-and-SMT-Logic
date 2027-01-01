@@ -1,411 +1,260 @@
 "use strict";
-const el = id => document.getElementById(id);
-const editor = el("editor"), samples = el("samples"), mode = el("mode"), analyze = el("analyze");
-const T = VerificationTimeline, G = GuidedPresentation;
-const statusInfo = {
-  VERIFIED: { label: "Đã chứng minh", tone: "pass" }, COUNTEREXAMPLE: { label: "Có phản ví dụ", tone: "fail" },
-  UNDECIDED: { label: "Chưa kết luận", tone: "pending" }, UNREACHABLE: { label: "Không khả đạt", tone: "unreachable" },
-  PENDING: { label: "Chưa công bố kết luận", tone: "pending" },
-};
-const origins = { saved: "Hồ sơ đã lưu", live: "LLM + Z3 trực tiếp", asserts: "Assert + Z3 trực tiếp" };
-const labels = { running: "Đang xử lý", completed: "Đã xử lý", skipped: "Bỏ qua", failed: "Chưa hoàn tất",
-  reachability: "Q1 · Điểm neo có thể tới được?", validity: "Q2 · Có trạng thái vi phạm?",
-  invariant: "Bất biến quy nạp", loop_proof: "Prover điểm đích vòng lặp", replay: "Xác nhận bằng CPython", concrete_search: "Kiểm tra cụ thể bổ sung", trace: "Thu trace CPython" };
-const state = { samples: [], source: "", result: null, selected: null, busy: false, requestActive: false, error: "", liveAvailable: false,
-  startedAt: 0,
-  events: [], seen: new Set(), runId: null, token: 0, code: null, mode: "saved", view: "guided", step: 0,
-  playing: false, tracePlaying: false, frame: 0, lastVariables: {}, model: G.build([]), animationKey: "" };
-function element(tag, value, className) {
-  const node = document.createElement(tag);
-  node.textContent = value;
-  if (className) node.className = className;
-  return node;
-}
-
-function syncScroll() {
-  el("backdrop").scrollTop = editor.scrollTop;
-  el("backdrop").scrollLeft = editor.scrollLeft;
-  el("gutter").scrollTop = editor.scrollTop;
-}
-
-function highlightSyntax(line, node) {
-  const token = /(#.*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b(?:def|return|if|elif|else|while|for|in|assert|and|or|not|True|False|None|pass|break|continue)\b)|(\b\d+\b)/g;
-  let cursor = 0;
-  for (const match of line.matchAll(token)) {
-    node.append(line.slice(cursor, match.index));
-    const kind = match[1] ? "comment" : match[2] ? "string" : match[3] ? "key" : "number";
-    node.append(element("span", match[0], "token-" + kind));
-    cursor = match.index + match[0].length;
+const el=id=>document.getElementById(id), T=VerificationTimeline, G=GuidedPresentation;
+const state={samples:[],case:null,claimId:null,lang:"vi",catalog:true,phase:0,frame:0,events:[],seen:new Set(),runId:null,model:G.build([]),result:null,error:"",errorCode:"",busy:false,requestActive:false,token:0,sourceMode:"verify_saved",playing:false,startedAt:0,codeId:null,variableFrame:"",lastValues:{}};
+const tr=key=>DemoText.text(key,state.lang);
+let playbackTimer;
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;}
+function setText(id,text){el(id).textContent=text;}
+function hide(id,hidden){el(id).hidden=hidden;}
+function modelClaim(){return state.model.claims.get(String(state.claimId));}
+function finalClaim(){return modelClaim()?.final;}
+function frames(){return finalClaim()?.verdict==="COUNTEREXAMPLE"?G.frames(modelClaim()):[];}
+function currentFrame(){return state.phase===1?frames()[state.frame]:null;}
+function metadata(){return state.case?.claims[String(state.claimId)];}
+function wording(){
+  const candidate=modelClaim()?.candidate;
+  if(candidate){
+    if(state.sourceMode==="asserts")return {en:candidate.sentence,vi:state.lang==="vi"?"Điều kiện assert lấy trực tiếp từ mã; không gọi AI.":"Điều kiện lấy từ assert trong mã."};
+    const reviewed=Object.values(state.case.claims).find(c=>c.en===candidate.sentence);
+    return {en:candidate.sentence,vi:reviewed?.vi||finalClaim()?.sentence_vi||tr("noTranslation")};
   }
-  node.append(line.slice(cursor));
+  if(state.sourceMode==="verify_saved"||state.sourceMode==="saved")return metadata()||{en:"",vi:""};
+  return {en:"",vi:tr(state.sourceMode==="live"?"newAI":"waiting")};
 }
-
-function appendBinding(list, label, values, emptyLabel) {
-  if (!values) return;
-  const line = element("p", label + " ");
-  const bindings = Object.entries(values);
-  if (bindings.length) {
-    line.append(element("code", bindings.map(([name, value]) => name + " = " + value).join(", "), "binding"));
-  } else {
-    line.append(emptyLabel);
-  }
-  list.append(line);
+function stop(){state.playing=false;clearTimeout(playbackTimer);}
+function resetRun(mode="verify_saved",id=state.case?.featured_claim_id){
+  stop();state.token++;state.claimId=id;state.phase=0;state.frame=0;state.events=[];state.seen=new Set();state.runId=null;state.model=G.build([]);state.result=null;state.error="";state.errorCode="";state.busy=false;state.sourceMode=mode;state.variableFrame="";state.lastValues={};el("technical").open=false;setText("announcement","");
 }
-
-
-function renderEditor(claim, frame) {
-  if (state.code !== editor.value) {
-    state.code = editor.value; el("code-lines").replaceChildren(); el("gutter-lines").replaceChildren();
-    editor.value.split("\n").forEach((line, i) => {
-      const row = element("div", "", "code-line"); row.dataset.line = i + 1; highlightSyntax(line, row);
-      el("code-lines").append(row); el("gutter-lines").append(element("span", i + 1, "line-number"));
+function chooseCase(id){
+  const item=state.samples.find(s=>s.case_id===id);if(!item)return;
+  state.case=item;state.catalog=false;resetRun();el("mode").value="verify_saved";render();
+}
+function chooseClaim(id){resetRun("verify_saved",id);render();}
+function receive(event,draw=true){
+  if(!T.accept(event,state.seen,state.runId))return;
+  state.runId ||= event.run_id;state.events.push(event);state.model=G.build(state.events);
+  if(state.claimId==null&&state.model.claims.size)state.claimId=state.model.claims.keys().next().value;
+  if(event.type==="error")state.errorCode=event.data?.code||"";
+  if(draw)render();
+}
+function loadSaved(){
+  if(!state.case?.result)return;
+  const id=state.claimId&&state.case.claims[state.claimId]?state.claimId:state.case.featured_claim_id;
+  resetRun("saved",id);state.result=state.case.result;
+  for(const event of state.result.events||[])receive(event,false);
+  render();
+}
+function highlightSyntax(text,parent){
+  const regex=/(#.*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b(?:def|return|if|elif|else|while|for|in|assert|and|or|not|True|False|None|pass|break|continue)\b)|(\b\d+\b)/g;
+  let cursor=0;
+  for(const m of text.matchAll(regex)){parent.append(text.slice(cursor,m.index));parent.append(node("span",m[0],"token-"+(m[1]?"comment":m[2]?"string":m[3]?"key":"number")));cursor=m.index+m[0].length;}
+  parent.append(text.slice(cursor));
+}
+function renderCode(){
+  if(!state.case)return;
+  if(state.codeId!==state.case.case_id){
+    state.codeId=state.case.case_id;el("code-lines").replaceChildren();
+    state.case.source.trimEnd().split("\n").forEach((text,i)=>{
+      const row=node("div",undefined,"code-line"),code=node("span",undefined,"code-text");row.dataset.line=i+1;
+      const number=node("span",i+1,"line-number");number.setAttribute("aria-hidden","true");highlightSyntax(text,code);row.append(number,code);el("code-lines").append(row);
     });
   }
-  const lines = frame ? [frame.line] : claim ? claimLines(claim) : [];
-  [...el("code-lines").children].forEach((row, i) => {
-    const active = lines.includes(i + 1);
-    row.className = "code-line" + (active ? " active " + (frame ? "trace-active" : statusInfo[claim.verdict].tone) : "");
-    el("gutter-lines").children[i].className = "line-number" + (active ? " active" : "");
+  const frame=currentFrame(),claim=modelClaim(),line=frame?.line||claim?.anchor?.line||claim?.candidate?.proposed_line||finalClaim()?.proposed_line||(["verify_saved","saved"].includes(state.sourceMode)?metadata()?.line:null);
+  for(const row of el("code-lines").children){row.classList.toggle("active",Number(row.dataset.line)===line);row.classList.toggle("violation",Number(row.dataset.line)===line&&frame?.predicate_result===false);}
+  setText("filename",state.case.program_id.split("/").pop());
+  setText("code-meta",state.case.line_count+" "+tr("lines")+" · "+state.case.parameter_count+" "+tr("inputs"));
+}
+function renderCatalog(){
+  const cards=el("case-cards");cards.replaceChildren();
+  state.samples.filter(s=>s.featured).forEach((sample,index)=>{
+    const card=node("button",undefined,"case-card");card.type="button";card.dataset.case=sample.case_id;
+    card.append(node("span","0"+(index+1),"case-number"),node("strong",sample["title_"+state.lang]),node("small",sample["description_"+state.lang]),node("span",sample.line_count+" "+tr("lines")+" · "+sample.parameter_count+" "+tr("inputs"),"case-meta"));
+    card.addEventListener("click",()=>chooseCase(sample.case_id));cards.append(card);
   });
-  if (frame) {
-    const h = parseFloat(getComputedStyle(editor).lineHeight), top = (frame.line - 1) * h;
-    if (top < editor.scrollTop || top + h > editor.scrollTop + editor.clientHeight) editor.scrollTop = Math.max(0, top - h * 2);
-  }
-  syncScroll();
+  hide("load-status",Boolean(state.samples.length));
 }
-function renderVariables(claim, frame) {
-  const values = frame?.locals || claim?.witness?.state; el("variable-state").hidden = !values;
-  if (!values) { state.lastVariables = {}; return; }
-  el("variables-title").textContent = frame ? `Trạng thái TRƯỚC dòng ${frame.line} · lần ghé ${frame.visit}` : "Trạng thái vi phạm tại điểm neo";
-  const host = el("variables"), keep = new Set(Object.keys(values));
-  for (const node of [...host.children]) if (!keep.has(node.dataset.name)) node.remove();
-  for (const [name, value] of Object.entries(values)) {
-    let node = [...host.children].find(n => n.dataset.name === name);
-    if (!node) { node = element("span", "", "variable"); node.dataset.name = name; host.append(node); }
-    node.textContent = name + " = " + value;
-    node.classList.toggle("changed", name in state.lastVariables && state.lastVariables[name] !== value);
-  }
-  state.lastVariables = { ...values };
-  el("trace-note").textContent = frame ? "Con trỏ và bảng biến cùng thời điểm trước khi thực thi dòng tô sáng."
-    : claim?.trace?.note || "Hồ sơ này chưa có trace theo từng dòng.";
-  if (claim?.trace?.truncated) el("trace-note").textContent += " Trace có giới hạn 150 frame / 128 KiB; không nối tắt các bước bị cắt.";
+function sourceText(){
+  if(state.sourceMode==="saved")return tr("saved");
+  if(!state.result)return state.sourceMode==="verify_saved"?(state.busy?(state.lang==="vi"?"Nhận xét AI đã lưu · Đang kiểm chứng":"Saved AI claim · Verification running"):tr("savedInput")):state.error?tr("noResult"):tr(state.sourceMode==="live"?"newAI":"waiting");
+  return tr(state.sourceMode==="verify_saved"?"fresh":state.sourceMode==="live"?"live":"asserts");
 }
-
-function claimLines(claim) { return claim.anchor_lines?.length ? claim.anchor_lines : claim.proposed_line == null ? [] : [claim.proposed_line]; }
-function selectedModel() { return state.model.claims.get(String(state.selected)); }
-function isMatching() { return editor.value === state.source; }
-function stopPlayback() { state.playing = false; state.tracePlaying = false; clearTimeout(playTimer); clearTimeout(traceTimer); }
-function collapseDetails() { for (const id of ["technical", "raw-log", "query-details"]) el(id).open = false; }
-function setBusy(busy) {
-  state.busy = busy; analyze.disabled = busy || state.requestActive;
-  mode.disabled = editor.readOnly = busy; samples.disabled = false;
-  el("results-title").closest("section").setAttribute("aria-busy", String(busy));
+function updateStatus(){
+  const active=[...state.model.global.values()].filter(e=>e.status==="running").at(-1);
+  let status="";
+  if(state.error)status=state.errorCode&&["provider_unavailable","provider_timeout"].includes(state.errorCode)?tr(state.errorCode):state.error;
+  else if(state.busy){
+    const stage=active?.stage||"",key=stage.includes("nli")||stage.includes("reverse")||stage.includes("translation")?"alignment":stage.startsWith("joint")?"generation":stage==="prepare"?"preparation":"verification";
+    const seconds=Math.floor((Date.now()-state.startedAt)/1000);
+    status=tr(key)+" · "+seconds+"s"+(seconds>=30?" · "+tr("slow"):"");
+  }else if(state.requestActive)status=tr("locked");
+  else if(state.result&&state.phase===0)status=tr("ready");
+  setText("live-status",status);el("live-status").className="live-status"+(state.busy?" running":"")+(state.error?" error":"");
 }
-function resetSession() {
-  stopPlayback(); state.token++; state.events = []; state.seen = new Set(); state.runId = null;
-  state.selected = null; state.result = null; state.error = ""; state.view = "guided"; state.step = 0; state.frame = 0;
-  state.model = G.build([]); state.lastVariables = {}; state.animationKey = ""; collapseDetails();
-  el("claims").replaceChildren(); el("event-history").replaceChildren();
+function methodName(stage){
+  const labels={reachability:["Khả đạt / Reachability","Reachability / Khả đạt"],validity:["Tìm vi phạm / Violation search","Violation search / Tìm vi phạm"],invariant:["Bất biến quy nạp / Inductive invariant","Inductive invariant / Bất biến quy nạp"],loop_proof:["Chứng minh đích vòng lặp / Loop-target prover","Loop-target prover / Chứng minh đích vòng lặp"],replay:["Tái chạy CPython / CPython replay","CPython replay / Tái chạy CPython"],concrete_search:["Kiểm tra cụ thể bổ sung / Concrete checks","Concrete checks / Kiểm tra cụ thể bổ sung"],trace:["Trace CPython","CPython trace"]};
+  return (labels[stage]||[stage,stage])[state.lang==="en"?1:0];
 }
-function receive(event, draw = true) {
-  if (!T.accept(event, state.seen, state.runId)) return;
-  state.runId ||= event.run_id; state.events.push(event);
-  state.model = G.build(state.events);
-  if (!state.selected && state.model.claims.size) state.selected = state.model.claims.keys().next().value;
-  if (draw) render();
-}
-function line(text, className = "") { return element("p", text, className); }
-function traceText(frame) {
-  const c = frame.comparison, operators = { Eq: "=", NotEq: "≠", Lt: "<", LtE: "≤", Gt: ">", GtE: "≥" };
-  return `Trước dòng ${frame.line} · lần ghé ${frame.visit}`
-    + (c ? ` · ${c.left} ${operators[c.operator] || c.operator} ${c.right}` : "")
-    + (frame.predicate_result == null ? "" : frame.predicate_result ? " → Đúng" : " → SAI tại điểm neo");
-}
-function queryNode(event) {
-  const node = element("div", "", "grouped-query " + event.status), d = event.data || {};
-  node.dataset.query = event.stage;
-  node.append(element("strong", labels[event.stage] || event.stage), element("span", labels[event.status] || event.status, "query-state"));
-  if (d.solver_status) node.append(element("code", d.solver_status));
-  if (d.reason) node.append(line(d.reason));
-  if (d.confirmed != null) node.append(line(d.confirmed ? "CPython đã tái hiện vi phạm." : "CPython chưa xác nhận vi phạm."));
-  if (d.violation_found != null) node.append(line(d.violation_found ? "Tìm thấy vi phạm trong lượt chạy cụ thể." : "Không tìm thấy vi phạm trong các đầu vào đã thử; đây không phải chứng minh."));
-  if (d.verdict) node.append(line("Kết quả khâu này: " + d.verdict + ". Chờ kết luận tổng hợp."));
-  return node;
-}
-function renderQueries(claim) {
-  const target = el("query-results"), summary = G.querySummary(claim, state.mode === "saved");
-  target.replaceChildren(); el("path-results").replaceChildren(); el("query-details").hidden = true;
-  if (summary.kind === "single") {
-    target.append(...summary.queries.map(queryNode));
-    target.append(line("Kết quả trên một đường chưa phải verdict cuối. Bấm Tiếp để xem bằng chứng và kết luận tổng hợp.", "evidence-note"));
-  } else target.append(line(summary.text));
-  if (summary.kind === "multiple") {
-    el("query-details").hidden = false;
-    for (const event of claim.queries.values()) {
-      const node = queryNode(event); node.prepend(line(`Lần dịch ${event.attempt} · ${event.path_id}`, "path-label"));
-      el("path-results").append(node);
+function renderMethods(host,technical=false){
+  host.replaceChildren();const claim=modelClaim();
+  const events=[...(claim?.queries.values()||[]),...(claim?.operations.values()||[])];
+  if(!technical){
+    const groups=[
+      {vi:"Xác định dòng cần kiểm tra",en:"Locate the program statement",items:claim?.anchor?.node_id?[{status:"completed"}]:[]},
+      {vi:"Đối chiếu quan hệ qua chương trình",en:"Check the claim against program states",items:events.filter(e=>["reachability","validity","invariant","loop_proof"].includes(e.stage))},
+      {vi:"Đối chiếu với thực thi",en:"Cross-check concrete execution",items:events.filter(e=>["replay","concrete_search"].includes(e.stage))},
+    ];
+    for(const group of groups){
+      if(!group.items.length)continue;
+      const status=group.items.some(e=>e.status==="running")?"running":group.items.some(e=>e.status==="failed")?"failed":group.items.every(e=>e.status==="skipped")?"skipped":"completed";
+      const row=node("div",undefined,"method-row");row.append(node("strong",group[state.lang]),node("div",tr(status)));host.append(row);
     }
+    if(!host.children.length)host.append(node("p",tr("noQueries")));
+    return;
   }
-  if (state.mode !== "saved") for (const event of claim?.operations.values() || []) {
-    if (event.stage !== "trace") target.append(queryNode(event));
+  for(const e of events){
+    if(!technical&&e.stage==="trace")continue;
+    const row=node("div",undefined,technical?"technical-query "+e.status:"method-row");
+    row.append(node("strong",methodName(e.stage)),node("div",tr(e.status)));
+    if(technical){const payload=node("code",JSON.stringify({attempt:e.attempt,path_id:e.path_id,...e.data}));row.append(payload);}
+    host.append(row);
+  }
+  if(!events.length)host.append(node("p",tr("noQueries")));
+}
+function renderVariables(frame){
+  hide("variables",!frame);hide("facts",!frame?.facts?.length);hide("witness-inputs",!frame);
+  el("variables").replaceChildren();el("facts").replaceChildren();if(!frame)return;
+  let focus=state.case.focus_variables.filter(name=>name in frame.locals);
+  if(!focus.length)focus=Object.keys(frame.locals).filter(k=>!k.startsWith("_initial_")).slice(0,3);
+  const key=state.token+":"+state.frame;const moved=key!==state.variableFrame;
+  for(const name of focus.slice(0,3)){
+    const changed=moved&&name in state.lastValues&&state.lastValues[name]!==frame.locals[name];
+    el("variables").append(node("span",name+" = "+frame.locals[name],"variable"+(changed?" changed":"")));
+  }
+  if(moved){state.lastValues={...frame.locals};state.variableFrame=key;}
+  for(const fact of frame.facts||[]){
+    const row=node("div",undefined,"fact "+(fact.holds?"true":"false"));
+    row.append(node("code",fact.expression),node("span",String(fact.left)+" "+fact.operator+" "+String(fact.right)));el("facts").append(row);
+  }
+  const inputs=modelClaim()?.trace?.inputs||finalClaim()?.witness?.inputs||{};
+  setText("witness-inputs",tr("inputLabel")+": "+Object.entries(inputs).map(([k,v])=>k+" = "+v).join(", "));
+}
+function conclusionHelp(code){
+  return tr(code==="VERIFIED"?"proofScope":code==="COUNTEREXAMPLE"?"mismatch":code==="UNREACHABLE"?"unreachableHelp":"unknownHelp");
+}
+function renderTechnical(){
+  if(!el("technical").open)return;
+  const caseSelect=el("samples");caseSelect.replaceChildren();
+  for(const featured of [true,false]){
+    const group=node("optgroup");group.label=featured?tr("choose"):tr("moreCases");
+    for(const item of state.samples.filter(s=>s.featured===featured)){const option=node("option",item["title_"+state.lang]+" · "+item.program_id);option.value=item.case_id;group.append(option);}
+    caseSelect.append(group);
+  }
+  caseSelect.disabled=!state.samples.length;caseSelect.value=state.case?.case_id||"";
+  const ids=state.sourceMode==="live"||state.sourceMode==="asserts"?[...state.model.claims.keys()]:Object.keys(state.case?.claims||{});
+  el("claim-selector").replaceChildren(...ids.map(id=>{const o=node("option",tr("claimPosition")+" "+id);o.value=id;return o;}));
+  el("claim-selector").value=state.claimId||"";el("claim-selector").disabled=!ids.length;
+  el("mode").querySelector('option[value="live"]').disabled=!state.liveAvailable;
+  el("advanced-run").disabled=!state.case||state.requestActive;el("restore-sample").disabled=!state.case;
+  setText("provenance",sourceText()+" · "+tr(state.sourceMode==="asserts"?"asserts":state.sourceMode==="live"?"alignmentLive":"alignmentSaved"));
+  const fields=el("technical-fields");fields.replaceChildren();
+  const candidate=modelClaim()?.candidate,final=finalClaim(),meta=metadata();
+  function field(label,value){if(value!==undefined&&value!==null)fields.append(node("dt",label),node("dd",typeof value==="object"?JSON.stringify(value,null,2):value));}
+  field(tr("source"),state.case?.program_id);field("English",wording().en);field("Tiếng Việt",wording().vi);
+  field(tr("predicate"),candidate?.expression||final?.expression);field("AST / anchor",modelClaim()?.anchor);
+  if(state.phase===2){field("Verdict",final?.verdict);field("Reason",final?.reason);field("Witness",final?.witness);}
+  field("Provenance",state.result?.source_info||{mode:state.sourceMode,source_sha256:state.case?.source_sha256});
+  if(state.phase>=1)renderMethods(el("technical-queries"),true);else el("technical-queries").replaceChildren();
+  const log=el("event-history");log.replaceChildren();
+  for(const e of state.events){
+    if(e.claim_id!=null&&String(e.claim_id)!==String(state.claimId))continue;
+    if(state.phase<2&&["result","claim_final","backend_result"].includes(e.type))continue;
+    if(state.phase===0&&!["prepare","claims"].includes(e.stage))continue;
+    const row=node("li",e.seq+" · "+e.type+" · "+e.stage+" · "+tr(e.status||"completed"));
+    if(state.phase>=1)row.append(node("pre",JSON.stringify(e.data,null,2)));
+    log.append(row);
   }
 }
-function renderTechnical(claim, visible) {
-  const host = el("technical-fields"); host.replaceChildren();
-  function field(label, text) { if (text != null && text !== "") host.append(element("dt", label), element("dd", String(text))); }
-  field("Nguồn", origins[state.mode]);
-  if (state.view === "results" || state.step >= 1) {
-    field("Vị từ", visible?.expression); field("Điểm neo AST", visible?.node_ids?.join(", "));
-    field("Trạng thái neo", claim?.anchor?.binding_status);
-  }
-  if (state.view === "results" || state.step === 4) {
-    field("Trạng thái solver", claim?.final?.solver_status); field("Lý do", claim?.final?.unsupported_reason || claim?.final?.reason);
-    field("Đối chiếu nghĩa", claim?.final?.aligned === true ? "Đạt" : claim?.final?.aligned === false ? "Chưa đạt" : null);
-    field("Ghi chú đối chiếu", claim?.final?.alignment_reason);
-  }
-  field("Mô hình", state.result?.model || (state.mode === "live" ? "MiniCPM; judge đơn" : null));
+function render(){
+  document.documentElement.lang=state.lang;document.querySelectorAll("[data-text]").forEach(n=>n.textContent=tr(n.dataset.text));
+  hide("catalog",!state.catalog);hide("workspace",state.catalog||!state.case);hide("change-case",state.catalog||!state.case);
+  renderCatalog();if(!state.case){renderTechnical();return;}
+  const words=wording();setText("sentence-vi",words.vi);setText("sentence-en",words.en);hide("sentence-en",!words.en);
+  setText("source-badge",sourceText());setText("claim-position",tr("claimPosition")+" "+(state.claimId||"—"));
+  el("story-stages").replaceChildren(...["intro","evidence","conclusion"].map((name,index)=>{const li=node("li",(index+1)+". "+tr(name),index===state.phase?"current":index<state.phase?"past":"");if(index===state.phase)li.setAttribute("aria-current","step");return li;}));
+  const frame=currentFrame(),available=Boolean(finalClaim()),allFrames=frames();state.frame=Math.min(state.frame,Math.max(0,allFrames.length-1));
+  hide("conclusion",state.phase!==2);hide("method-summary",state.phase!==1||Boolean(frame));
+  hide("frame-position",!frame);setText("step-description",state.phase===0?tr("introHelp"):frame?tr(frame.predicate_result===false?"mismatch":"traceHelp"):tr("proof"));
+  if(frame)setText("frame-position",tr("before")+" "+frame.line+" · "+tr("visit")+" "+frame.visit+" · "+(state.frame+1)+"/"+allFrames.length+(modelClaim()?.trace?.truncated?" · "+tr("truncated"):""));
+  renderVariables(frame);if(state.phase===1&&!frame)renderMethods(el("method-summary"));
+  if(state.phase===2){const code=finalClaim()?.verdict;setText("verdict",DemoText.status(code,state.lang));el("verdict").className="verdict "+(["VERIFIED","COUNTEREXAMPLE","UNREACHABLE"].includes(code)?code:"UNKNOWN");setText("conclusion-help",conclusionHelp(code));}
+  else{setText("verdict","");setText("conclusion-help","");}
+  for(const id of ["previous","play","next","primary","fallback"])hide(id,true);
+  if(state.error){hide("primary",false);setText("primary",tr("retry"));hide("fallback",!state.case.result);}
+  else if(state.phase===0){hide("primary",false);setText("primary",tr(available?"seeEvidence":"check"));}
+  else if(state.phase===1){
+    hide("previous",false);setText("previous",tr(frame?"previousLine":"previous"));
+    hide("next",false);setText("next",tr(frame&&state.frame<allFrames.length-1?"nextLine":"seeConclusion"));
+    hide("play",!frame);setText("play",tr(state.playing?"pause":"play"));
+  }else{hide("previous",false);setText("previous",tr("review"));hide("primary",false);setText("primary",tr("nextClaim"));}
+  el("primary").disabled=state.busy||(!available&&state.requestActive);el("next").disabled=!available;el("play").setAttribute("aria-pressed",String(state.playing));el("story").setAttribute("aria-busy",String(state.busy));
+  if(state.busy&&(Date.now()-state.startedAt>30000))hide("fallback",false);
+  renderCode();updateStatus();renderTechnical();
 }
-function renderConclusion(claim) {
-  const host = el("evidence"); host.replaceChildren();
-  if (!claim) return;
-  const info = statusInfo[claim.verdict] || statusInfo.UNDECIDED;
-  host.append(element("span", info.label, "verdict " + info.tone));
-  if (claim.expression) host.append(element("code", claim.expression, "predicate"));
-  if (claim.witness) {
-    appendBinding(host, "Đầu vào", claim.witness.inputs, "Hàm không có tham số.");
-    appendBinding(host, "Trạng thái vi phạm", claim.witness.state, "Không có biến.");
-    host.append(line(claim.witness.method === "replay" ? "CPython đã tái hiện vi phạm tại điểm neo." : "Vi phạm được ghi nhận khi chạy Python với đầu vào này."));
-  } else if (claim.verdict === "UNREACHABLE") host.append(line("Không có đường khả đạt tới điểm neo trong mô hình và miền đã xét. Không có trace chạy tới dòng này."));
-  else if (claim.verdict === "VERIFIED") host.append(line("Đã chứng minh trên miền và phạm vi đường đi được bộ kiểm chứng bao quát; một trace đơn lẻ không phải chứng minh cho mọi đầu vào."));
-  else host.append(line(claim.unsupported_reason || claim.reason || "Chưa có đủ bằng chứng để kết luận."));
+function setPhase(phase){
+  stop();state.phase=phase;state.frame=0;state.variableFrame="";state.lastValues={};el("technical").open=false;render();
+  el("stage-card").classList.remove("stage-enter");void el("stage-card").offsetWidth;el("stage-card").classList.add("stage-enter");
+  setText("announcement",tr(["intro","evidence","conclusion"][phase]));
 }
-function renderResults() {
-  const host = el("claims"); host.replaceChildren();
-  if (!isMatching()) { el("summary").replaceChildren(); return; }
-  const counts = {};
-  for (const [id, model] of state.model.claims) {
-    const claim = model.final;
-    const button = element("button", "", "claim"); button.type = "button";
-    const info = statusInfo[claim?.verdict] || statusInfo.PENDING;
-    button.append(element("span", info.label, "badge " + info.tone), element("span", model.candidate?.sentence || "Đang chờ phát biểu…", "claim-text"));
-    button.setAttribute("aria-pressed", String(state.selected === id));
-    button.addEventListener("click", () => { stopPlayback(); state.selected = id; state.frame = 0; collapseDetails(); render(); });
-    host.append(button); counts[claim?.verdict || "PENDING"] = (counts[claim?.verdict || "PENDING"] || 0) + 1;
-  }
-  el("summary").replaceChildren(...Object.entries(counts).map(([v, n]) => element("span", n + " " + statusInfo[v].label.toLowerCase(), statusInfo[v].tone)));
+function advance(){
+  stop();if(state.phase===1&&frames().length&&state.frame<frames().length-1){state.frame++;render();}
+  else if(finalClaim())setPhase(2);
 }
-function rawStage(event) {
-  if (event.type === "claim_candidate" || event.type === "sentences" || event.type === "run_started") return 0;
-  if (event.type === "anchor") return 1;
-  if (event.type === "claim_final" || event.type === "result" || event.type === "backend_result" || event.type === "error") return 4;
-  if (event.type === "trace" || event.stage === "trace") return 3;
-  return 2;
+function back(){
+  stop();if(state.phase===2)setPhase(1);else if(state.phase===1&&state.frame>0){state.frame--;render();}else setPhase(0);
 }
-function renderLog() {
-  // Raw payloads are intentionally created only after the user opens the log.
-  const target = el("event-history"); target.replaceChildren();
-  el("event-count").textContent = state.events.length + " sự kiện đã nhận";
-  if (!el("raw-log").open || !isMatching()) return;
-  for (const event of state.events) {
-    const phase = rawStage(event);
-    if (state.view === "guided" && (phase > state.step || (event.claim_id != null && String(event.claim_id) !== state.selected))) continue;
-    const data = event.data || {}, item = element("li", "", "event-item"), button = element("button", "", "event-button");
-    button.type = "button"; item.dataset.status = event.status;
-    button.append(element("span", event.seq, "event-marker"));
-    const content = element("span", "", "event-content");
-    const text = event.type === "trace" ? data.note : event.type === "claim_candidate" ? data.sentence
-      : event.type === "claim_final" ? statusInfo[data.verdict]?.label + " · " + data.sentence
-      : data.label || labels[event.stage] || event.type;
-    content.append(element("span", labels[event.status] || event.status, "event-status"), element("span", text || event.type, "event-description"));
-    button.append(content, element("span", Number.isFinite(event.elapsed_ms) ? (event.elapsed_ms / 1000).toFixed(1) + " s" : "—", "event-time"));
-    button.addEventListener("click", () => {
-      stopPlayback(); if (event.claim_id != null) state.selected = String(event.claim_id);
-      state.view = "guided"; state.step = phase; state.frame = 0; collapseDetails(); render();
-    });
-    item.append(button); target.append(item);
-  }
+function schedule(){
+  clearTimeout(playbackTimer);if(!state.playing)return;
+  playbackTimer=setTimeout(()=>{
+    if(!state.playing)return;
+    if(state.frame>=frames().length-1){stop();render();return;}
+    state.frame++;if(state.frame>=frames().length-1)stop();render();schedule();
+  },Number(el("playback-speed").value));
 }
-function render() {
-  const matching = isMatching(), results = state.view === "results";
-  const model = matching ? selectedModel() : null;
-  const visible = model ? G.visibleClaim(model, results ? 4 : state.step) : null;
-  const frames = G.frames(model); state.frame = Math.min(state.frame, Math.max(0, frames.length - 1));
-  const frame = !results && state.step === 3 ? frames[state.frame] : null;
-  el("guided-panel").hidden = results; el("claims").hidden = !results; el("summary").hidden = !results;
-  el("all-results").hidden = results; el("guided-view").hidden = !results;
-  el("view-label").textContent = el("results-title").textContent = results ? "Kết quả toàn lượt" : "Trình bày từng bước";
-  el("current-sentence").textContent = model?.candidate?.sentence || (state.error ? "Chưa nhận đủ dữ liệu. Có thể chạy lại hoặc mở kết quả đã lưu."
-    : state.mode === "asserts" ? "Đang lấy phát biểu từ assert…" : "Đang chờ LLM sinh phát biểu…");
-  const ids = [...state.model.claims.keys()];
-  const selector = el("claim-selector");
-  if ([...selector.options].map(o => o.value).join("\n") !== ids.join("\n")) selector.replaceChildren(...ids.map((id, i) => {
-    const option = element("option", "Phát biểu " + (i + 1)); option.value = id; return option;
-  }));
-  selector.value = state.selected || ""; selector.disabled = !ids.length || !matching;
-  el("claim-position").textContent = ids.length ? `${ids.indexOf(state.selected) + 1}/${ids.length}` : "Chưa có phát biểu";
-  el("pipeline-stages").replaceChildren(...G.stages.map((name, i) => {
-    const item = element("li", ""); item.dataset.status = i < state.step ? "past" : i === state.step ? "current" : "future";
-    item.append(element("span", `${i + 1}. ${name}`));
-    if (i === state.step) item.setAttribute("aria-current", "step");
-    return item;
-  }));
-  const key = `${state.token}:${state.view}:${state.selected}:${state.step}`;
-  if (key !== state.animationKey) {
-    el("step-explanation").classList.remove("stage-enter"); void el("step-explanation").offsetWidth;
-    el("step-explanation").classList.add("stage-enter"); state.animationKey = key;
-  }
-  const content = el("stage-content"); content.replaceChildren(); el("query-results").replaceChildren();
-  el("query-details").hidden = true; el("trace-controls").hidden = true;
-  el("step-title").textContent = `${state.step + 1}/5 · ${G.stages[state.step]}`;
-  let description = "";
-  if (!matching) description = "Mã đã thay đổi. Chạy một mẫu được duyệt để có dữ liệu mới.";
-  else if (!model || !G.ready(model, state.step, state.mode === "saved")) {
-    description = state.error || "Đang chờ dữ liệu của bước này…";
-    if (!model) for (const event of state.model.global.values()) {
-      const node = line((event.data?.label || event.stage) + " · " + (labels[event.status] || event.status), "global-progress " + event.status); content.append(node);
+function nextClaim(){
+  const ids=Object.keys(state.case.claims),i=ids.indexOf(String(state.claimId));
+  chooseClaim(ids[(i+1)%ids.length]);
+}
+async function request(mode="verify_saved"){
+  if(state.requestActive||!state.case)return;
+  const desired=state.claimId&&state.case.claims[state.claimId]?state.claimId:state.case.featured_claim_id;
+  resetRun(mode,mode==="verify_saved"?desired:null);
+  const token=state.token;state.requestActive=state.busy=true;state.startedAt=Date.now();render();
+  const abort=new AbortController(),deadline=setTimeout(()=>abort.abort(),260000);
+  const clock=setInterval(()=>{if(token===state.token){updateStatus();if(state.busy&&Date.now()-state.startedAt>30000)hide("fallback",false);}},1000);
+  try{
+    const payload=mode==="verify_saved"?{mode,case_id:state.case.case_id,claim_id:desired}:{mode,source:state.case.source};
+    const response=await fetch("/api/analyze",{method:"POST",signal:abort.signal,headers:{"Content-Type":"application/json",Accept:"application/x-ndjson"},body:JSON.stringify(payload)});
+    if(!response.ok){const data=await response.json();throw new Error(data.error||tr("transport"));}
+    const result=await T.readStream(response.body,e=>{if(token===state.token)receive(e);});
+    if(token===state.token){state.result=result;setText("announcement",tr("ready"));}
+  }catch(error){
+    if(token===state.token){
+      state.error=error.name==="AbortError"?tr("transport"):error.message;
+      if(!state.model.error)receive({schema_version:1,run_id:state.runId||"transport-"+token,seq:Math.max(0,...state.events.map(e=>e.seq))+1,type:"error",stage:"connection",status:"failed",error:state.error,data:{label:state.error}},false);
+      setText("announcement",state.error);
     }
-  } else if (state.step === 0) description = state.mode === "asserts" ? "Phát biểu lấy trực tiếp từ assert; không gọi LLM. Bấm Tiếp để xem biểu thức và neo mã."
-    : "Đây là câu đang xét. Bấm Tiếp để xem cách câu được biểu diễn và gắn vào mã; kết luận chưa được công bố.";
-  else if (state.step === 1) {
-    description = model.anchor?.node_id ? `Điểm neo: dòng ${model.anchor.line}, quan sát trạng thái trước khi thực thi dòng này.`
-      : !model.final ? "LLM đã sinh phát biểu; đang đối chiếu ngữ nghĩa và chuẩn bị điểm neo. Chưa có kết luận kiểm chứng."
-      : "Chưa có điểm neo hợp lệ; xem lý do được ghi nhận ở bước Kết luận.";
-    if (visible.expression) content.append(element("code", visible.expression, "predicate"));
-  } else if (state.step === 2) { description = "Các sự kiện chạy/xong của cùng truy vấn được cập nhật trong một hàng."; renderQueries(model); }
-  else if (state.step === 3) {
-    if (frame) {
-      description = traceText(frame); content.append(line("Một frame CPython tại một thời điểm. Bảng biến là trạng thái TRƯỚC dòng tô sáng.", "evidence-note"));
-      appendBinding(content, "Đầu vào", model.trace.inputs || model.final?.witness?.inputs, "Hàm không có tham số.");
-      el("trace-controls").hidden = false;
-    } else description = model.trace?.note || (model.final?.verdict === "UNREACHABLE" ? "Không có lượt chạy tới điểm neo; không phát trace giả."
-      : model.final?.verdict === "VERIFIED" ? "Không có trace phản ví dụ. Căn cứ chứng minh được trình bày ở bước Kết luận."
-      : "Không có trace khớp đã xác nhận. Bấm Tiếp để đọc bằng chứng cuối và giới hạn của kết quả.");
-    if (model.trace?.truncated) content.append(line("Trace bị giới hạn 150 frame / 128 KiB; không nối tắt đoạn bị cắt.", "evidence-note"));
-  } else description = model.final ? "Kết luận cuối cho phát biểu đang xét, sau các bước kiểm tra bổ sung đã thực hiện." : "Đang chờ kết luận cuối…";
-  if (state.busy && model) {
-    const running = [...state.model.global.values()].filter(e => e.status === "running").at(-1);
-    if (running) content.append(line((running.data?.label || running.stage) + " · Đang xử lý", "global-progress running"));
-  }
-  el("step-description").textContent = description;
-  el("details").hidden = !model?.final || !(results || state.step === 4);
-  if (!el("details").hidden) renderConclusion(model.final); else el("evidence").replaceChildren();
-  if (results) renderResults(); else { el("claims").replaceChildren(); el("summary").replaceChildren(); }
-  renderTechnical(model, visible);
-  renderEditor(visible, frame);
-  // No final witness leaks back into earlier presentation steps.
-  renderVariables(results || state.step === 4 ? model?.final : null, frame);
-  el("empty").hidden = !results || Boolean(state.model.claims.size);
-  el("empty").textContent = state.error || "Chưa nhận được phát biểu để tổng kết.";
-  el("session-source").textContent = origins[state.mode];
-  el("provenance").textContent = state.result?.provenance || (state.mode === "live" ? "MiniCPM trực tiếp; judge đơn, không dùng bỏ phiếu 2/3." : "Assert lấy từ mã; không gọi LLM.");
-  renderLiveStatus();
-  el("live-status").classList.toggle("error", Boolean(state.error));
-  el("step-position").textContent = `Giai đoạn ${state.step + 1}/5`;
-  el("previous-step").disabled = state.step === 0 || !matching;
-  el("next-step").disabled = state.step === 4 || !matching;
-  el("first-step").disabled = !matching;
-  el("play-pause").disabled = !matching || !model;
-  el("play-pause").textContent = state.playing ? "Ⅱ Dừng các bước" : "▶ Phát các bước";
-  el("play-pause").setAttribute("aria-pressed", String(state.playing));
-  el("trace-play").textContent = state.tracePlaying ? "Ⅱ Dừng trace" : "▶ Phát trace";
-  el("trace-play").setAttribute("aria-pressed", String(state.tracePlaying));
-  el("trace-position").textContent = `Frame ${state.frame + 1}/${frames.length}`;
-  el("trace-previous").disabled = state.frame === 0;
-  el("trace-next").disabled = state.frame >= frames.length - 1;
-  el("restore-sample").hidden = state.mode === "saved" || samples.value === "";
-  el("editor-message").textContent = editor.value.trimEnd().split("\n").length + " dòng";
-  renderLog();
+  }finally{clearTimeout(deadline);clearInterval(clock);state.requestActive=false;if(token===state.token)state.busy=false;render();}
 }
-function renderLiveStatus() {
-  const elapsed = state.startedAt ? Math.floor((Date.now() - state.startedAt) / 1000) : 0;
-  const running = [...state.model.global.values()].filter(e => e.status === "running").at(-1);
-  el("live-status").textContent = state.error || (state.busy
-    ? `${running?.data?.label || "Máy chủ đang xử lý"} · ${elapsed}s` + (elapsed >= 30 ? " · API đang chậm; có thể mở kết quả đã lưu để tiếp tục demo" : "")
-    : state.requestActive ? "Đang xem dự phòng · lượt trước vẫn chạy trên máy chủ"
-    : "Đã có dữ liệu · tiếp tục bấm Tiếp để xem");
-}
-function seekStep(step) {
-  stopPlayback(); state.step = Math.max(0, Math.min(step, 4)); state.frame = 0; collapseDetails(); render();
-  el("announcement").textContent = G.stages[state.step];
-}
-function loadSample(index) {
-  const sample = state.samples[index]; if (!sample) return;
-  resetSession(); state.mode = "saved"; state.source = sample.source; editor.value = sample.source; state.result = sample.result;
-  el("filename").textContent = sample.id;
-  for (const event of sample.result.events || []) receive(event, false);
-  state.model = G.build(state.events); setBusy(false); render();
-}
-async function runAnalysis() {
-  if (state.requestActive || state.busy || analyze.disabled) return;
-  const source = editor.value; resetSession(); state.source = source; state.mode = mode.value;
-  const token = state.token; state.requestActive = true; state.startedAt = Date.now(); setBusy(true); render();
-  const abort = new AbortController();
-  const deadlineTimer = setTimeout(() => abort.abort(), 260000);
-  const statusTimer = setInterval(() => { if (token === state.token) renderLiveStatus(); }, 1000);
-  try {
-    const response = await fetch("/api/analyze", { method: "POST", signal: abort.signal, headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" }, body: JSON.stringify({ source, mode: state.mode }) });
-    if (!response.ok) throw new Error((await response.json()).error || "Máy chủ từ chối lượt phân tích.");
-    const result = await T.readStream(response.body, event => { if (token === state.token && source === state.source) receive(event); });
-    if (token !== state.token) return;
-    state.result = result; el("announcement").textContent = "Đã có kết quả; vị trí trình bày giữ nguyên.";
-  } catch (error) { if (token === state.token) {
-    state.error = error.name === "AbortError" ? "Kết nối đã quá thời gian chờ. Hãy chạy lại hoặc mở kết quả đã lưu." : error.message;
-    if (!state.model.error) receive({ schema_version: 1, run_id: state.runId || `transport-${token}`,
-      seq: Math.max(0, ...state.events.map(e => e.seq)) + 1, type: "error", stage: "connection",
-      status: "failed", error: state.error, data: { label: state.error } }, false);
-    el("announcement").textContent = state.error;
-  } }
-  finally { clearTimeout(deadlineTimer); clearInterval(statusTimer); state.requestActive = false; setBusy(false); render(); }
-}
-let playTimer, traceTimer;
-function scheduleSteps() {
-  clearTimeout(playTimer); if (!state.playing) return;
-  playTimer = setTimeout(() => {
-    if (!state.playing) return;
-    const claim = selectedModel();
-    // Evidence is a deliberate stop; the presenter plays trace separately and
-    // explicitly presses Next to publish the final verdict.
-    if (state.step >= 3) { state.playing = false; render(); return; }
-    if (G.ready(claim, state.step + 1, state.mode === "saved")) { state.step++; state.frame = 0; collapseDetails(); }
-    else if (!state.busy) state.playing = false;
-    render(); scheduleSteps();
-  }, Number(el("playback-speed").value) * 2);
-}
-function scheduleTrace() {
-  clearTimeout(traceTimer); if (!state.tracePlaying) return;
-  traceTimer = setTimeout(() => {
-    if (!state.tracePlaying) return;
-    const frames = G.frames(selectedModel());
-    if (state.frame < frames.length - 1) state.frame++;
-    if (state.frame >= frames.length - 1) state.tracePlaying = false;
-    render(); scheduleTrace();
-  }, Number(el("playback-speed").value));
-}
-el("first-step").addEventListener("click", () => seekStep(0));
-el("previous-step").addEventListener("click", () => seekStep(state.step - 1));
-el("next-step").addEventListener("click", () => seekStep(state.step + 1));
-el("play-pause").addEventListener("click", () => { state.tracePlaying = false; state.playing = !state.playing; if (state.playing && state.step >= 3) { state.step = 0; state.frame = 0; } render(); scheduleSteps(); });
-el("trace-play").addEventListener("click", () => { state.playing = false; state.tracePlaying = !state.tracePlaying; if (state.tracePlaying && state.frame === G.frames(selectedModel()).length - 1) state.frame = 0; render(); scheduleTrace(); });
-for (const [id, delta] of [["trace-previous", -1], ["trace-next", 1]]) el(id).addEventListener("click", () => { stopPlayback(); state.frame = Math.max(0, Math.min(state.frame + delta, G.frames(selectedModel()).length - 1)); render(); });
-el("playback-speed").addEventListener("change", () => { scheduleSteps(); scheduleTrace(); });
-el("all-results").addEventListener("click", () => { stopPlayback(); state.view = "results"; collapseDetails(); render(); });
-el("guided-view").addEventListener("click", () => { state.view = "guided"; seekStep(0); });
-el("claim-selector").addEventListener("change", () => { state.selected = el("claim-selector").value; state.lastVariables = {}; seekStep(0); });
-el("raw-log").addEventListener("toggle", renderLog);
-editor.addEventListener("scroll", syncScroll);
-editor.addEventListener("input", () => { stopPlayback(); state.error = ""; const i = state.samples.findIndex(s => s.source === editor.value); samples.value = i < 0 ? "" : String(i); render(); });
-editor.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runAnalysis(); } });
-samples.addEventListener("change", () => loadSample(Number(samples.value)));
-el("restore-sample").addEventListener("click", () => loadSample(Number(samples.value)));
-analyze.addEventListener("click", runAnalysis);
-async function initialize() {
-  try {
-    const response = await fetch("/api/demo"); if (!response.ok) throw new Error("Không tải được hồ sơ mẫu.");
-    const data = await response.json(); state.samples = data.samples; state.liveAvailable = data.live_available;
-    const custom = element("option", "Mã đang chỉnh sửa"); custom.value = ""; custom.disabled = true;
-    samples.replaceChildren(custom, ...data.samples.map((s, i) => { const option = element("option", s.title); option.value = i; return option; }));
-    samples.value = "0"; mode.querySelector('[value="live"]').disabled = !data.live_available;
-    mode.value = data.live_available ? "live" : "asserts"; setBusy(false); loadSample(0);
-  } catch (error) { state.error = error.message; render(); }
-}
-initialize();
+el("primary").addEventListener("click",()=>{if(state.error)return request(state.sourceMode==="saved"?"verify_saved":state.sourceMode);if(state.phase===2)return nextClaim();if(finalClaim())return setPhase(1);request();});
+el("previous").addEventListener("click",back);el("next").addEventListener("click",advance);
+el("play").addEventListener("click",()=>{if(state.playing)stop();else{if(state.frame>=frames().length-1)state.frame=0;state.playing=true;schedule();}render();});
+el("change-case").addEventListener("click",()=>{stop();state.catalog=true;el("technical").open=false;render();});
+el("samples").addEventListener("change",e=>chooseCase(e.target.value));el("claim-selector").addEventListener("change",e=>chooseClaim(e.target.value));
+el("language").addEventListener("change",e=>{state.lang=e.target.value;render();});
+el("playback-speed").addEventListener("change",()=>{if(state.playing)schedule();});
+el("advanced-run").addEventListener("click",()=>request(el("mode").value));el("restore-sample").addEventListener("click",loadSaved);el("fallback").addEventListener("click",loadSaved);
+el("technical").addEventListener("toggle",renderTechnical);
+(async()=>{
+  try{const response=await fetch("/api/demo");if(!response.ok)throw new Error(tr("loadError"));const data=await response.json();state.samples=data.samples;state.liveAvailable=data.live_available;render();}
+  catch(_){setText("load-status",tr("loadError"));el("technical").open=false;}
+})();

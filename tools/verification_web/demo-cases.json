@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "created_at": "2027-01-01T03:34:02.080509+00:00",
+  "predictions_sha256": "d2fe3e90811fc8a5538c261f730fe748fc6a48c42ae572c0f864f7cc160a8734",
+  "cases": [
+    {
+      "case_id": "loop_modulo_branches",
+      "program_id": "loops/p0102.py",
+      "featured": true,
+      "featured_claim_id": "2",
+      "title_vi": "Nhiều nhánh và phép chia dư",
+      "title_en": "Branches and remainders",
+      "description_vi": "Theo dõi x và y qua nhiều nhánh trong vòng lặp.",
+      "description_en": "Follow x and y through branching loop updates.",
+      "focus_variables": [
+        "x",
+        "y",
+        "step_1"
+      ],
+      "source_sha256": "ca08e52dced5b3fc309e0c27f82e1ca38a55259e2e48fcee01aacd4210c79b1c",
+      "input_sha256": "ef21a56e3842c78b1a4014ebef65cab30b233044a5f0b6e3338b3da8fcb20ba5",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 7, step_1 is less than or equal to bound_1.",
+          "vi": "Trước mỗi lần chạy dòng 7, step_1 nhỏ hơn hoặc bằng bound_1.",
+          "line": 7
+        },
+        "2": {
+          "en": "Before every execution of line 9, if x modulo 3 equals 1 then y equals 0.",
+          "vi": "Trước mỗi lần chạy dòng 9, nếu x chia 3 dư 1 thì y bằng 0.",
+          "line": 9
+        },
+        "3": {
+          "en": "Before every execution of line 21, y is either 0 or 1.",
+          "vi": "Trước mỗi lần chạy dòng 21, y bằng 0 hoặc bằng 1.",
+          "line": 21
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 22,
+      "parameter_count": 3
+    },
+    {
+      "case_id": "loop_delayed_error",
+      "program_id": "loops/p0037.py",
+      "featured": true,
+      "featured_claim_id": "2",
+      "title_vi": "Sai lệch sau nhiều vòng",
+      "title_en": "An error after several iterations",
+      "description_vi": "Nhận xét sai có thể chỉ lộ ra sau nhiều vòng cập nhật.",
+      "description_en": "A false claim may emerge only after repeated updates.",
+      "focus_variables": [
+        "c",
+        "nd_1",
+        "step_1"
+      ],
+      "source_sha256": "d3f393c3a4118916505674cb15efc7096731aee83195fe6225310f413701fc85",
+      "input_sha256": "ba0b78ea3a9201c2fd0bfb9ef69848e646a4f98caa373e848432383ce6deeda4",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 6, step_1 is less than or equal to bound_1.",
+          "vi": "Trước mỗi lần chạy dòng 6, step_1 nhỏ hơn hoặc bằng bound_1.",
+          "line": 6
+        },
+        "2": {
+          "en": "Before every execution of line 9, if c equals 4 then nd_1 equals zero.",
+          "vi": "Trước mỗi lần chạy dòng 9, nếu c bằng 4 thì nd_1 bằng 0.",
+          "line": 9
+        },
+        "3": {
+          "en": "Before every execution of line 13, c is less than or equal to 4.",
+          "vi": "Trước mỗi lần chạy dòng 13, c nhỏ hơn hoặc bằng 4.",
+          "line": 13
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 14,
+      "parameter_count": 2
+    },
+    {
+      "case_id": "loop_synchronized",
+      "program_id": "loops/p0012.py",
+      "featured": true,
+      "featured_claim_id": "2",
+      "title_vi": "Các biến cập nhật đồng bộ",
+      "title_en": "Synchronized variables",
+      "description_vi": "Kiểm tra quan hệ giữa các biến qua hai hướng cập nhật.",
+      "description_en": "Check variable relations across two update branches.",
+      "focus_variables": [
+        "w",
+        "x",
+        "nd_1"
+      ],
+      "source_sha256": "86a4e2187e3d3efc62503d8217cf1f09034c19abe99a53a9e168a6034e2ca0ef",
+      "input_sha256": "940782cb0dedbb8aa9978b941088348e9e601ef2fc21baaa26c7a5254a5b9698",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 9, step_1 is less than or equal to bound_1.",
+          "vi": "Trước mỗi lần chạy dòng 9, step_1 nhỏ hơn hoặc bằng bound_1.",
+          "line": 9
+        },
+        "2": {
+          "en": "Before every execution of line 11, if nd_1 equals zero then w equals x.",
+          "vi": "Trước mỗi lần chạy dòng 11, nếu nd_1 bằng 0 thì w bằng x.",
+          "line": 11
+        },
+        "3": {
+          "en": "Before every execution of line 15, y is less than or equal to _initial_y.",
+          "vi": "Trước mỗi lần chạy dòng 15, y nhỏ hơn hoặc bằng _initial_y.",
+          "line": 15
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 17,
+      "parameter_count": 4
+    },
+    {
+      "case_id": "loop_update_order",
+      "program_id": "loops/p0050.py",
+      "featured": false,
+      "featured_claim_id": "2",
+      "title_vi": "Trước hay sau phép gán?",
+      "title_en": "Before or after an assignment?",
+      "description_vi": "Phân biệt giá trị trước dòng mã và sau khi cập nhật.",
+      "description_en": "Distinguish before-line values from updated values.",
+      "focus_variables": [
+        "x",
+        "_initial_x",
+        "step_1"
+      ],
+      "source_sha256": "2f5c662f344a0f537ee54471be4b9316232fff88b96711223d72316f311485f4",
+      "input_sha256": "27b18bbedbef256ace5d39f7161e202373247be1a27afa983c15229d9b7f09ee",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 14, step_1 is less than bound_1.",
+          "vi": "Trước mỗi lần chạy dòng 14, step_1 nhỏ hơn bound_1.",
+          "line": 14
+        },
+        "2": {
+          "en": "Before every execution of line 16, x equals _initial_x plus 10 times step_1.",
+          "vi": "Trước mỗi lần chạy dòng 16, x bằng _initial_x cộng 10 nhân step_1.",
+          "line": 16
+        },
+        "3": {
+          "en": "Before every execution of line 18, if y equals 0 then _initial_y equals 0.",
+          "vi": "Trước mỗi lần chạy dòng 18, nếu y bằng 0 thì _initial_y bằng 0.",
+          "line": 18
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 19,
+      "parameter_count": 3
+    },
+    {
+      "case_id": "loop_counter",
+      "program_id": "loops/p0078.py",
+      "featured": false,
+      "featured_claim_id": "3",
+      "title_vi": "Bộ đếm và điều kiện",
+      "title_en": "A counter and its conditions",
+      "description_vi": "Đối chiếu quan hệ c và n sau các nhánh cập nhật.",
+      "description_en": "Check c and n after conditional updates.",
+      "focus_variables": [
+        "c",
+        "n",
+        "step_1"
+      ],
+      "source_sha256": "440807712555da8346ada5e3603ae05c133aaa030cd09888a1b797985acbf692",
+      "input_sha256": "d9c0c0ef0b3502c39e5494f9588e1af94b78006b9d7a71e5f38bda6e5448108a",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 9, step_1 is non-negative.",
+          "vi": "Trước mỗi lần chạy dòng 9, step_1 không âm.",
+          "line": 9
+        },
+        "2": {
+          "en": "Before every execution of line 12, if nd_1 equals zero then c equals n.",
+          "vi": "Trước mỗi lần chạy dòng 12, nếu nd_1 bằng 0 thì c bằng n.",
+          "line": 12
+        },
+        "3": {
+          "en": "Before every execution of line 16, if c equals n then n is less than or equal to -1.",
+          "vi": "Trước mỗi lần chạy dòng 16, nếu c bằng n thì n nhỏ hơn hoặc bằng −1.",
+          "line": 16
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 17,
+      "parameter_count": 3
+    },
+    {
+      "case_id": "loop_guarded_count",
+      "program_id": "loops/p0035.py",
+      "featured": false,
+      "featured_claim_id": "2",
+      "title_vi": "Tăng có điều kiện",
+      "title_en": "Conditional increments",
+      "description_vi": "Kiểm tra giới hạn của bộ đếm qua vòng lặp.",
+      "description_en": "Check a counter bound across loop iterations.",
+      "focus_variables": [
+        "i",
+        "y",
+        "step_1"
+      ],
+      "source_sha256": "f908ceb95ca3d28c0b735aff16c4c065dd207e2957b499c0ff1857a69321288c",
+      "input_sha256": "f07140db6e0aa8c7e35f7806a061b4ec21039bf2b65ec68ef81cd99707d7bcf1",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 13, step_1 is less than or equal to bound_1.",
+          "vi": "Trước mỗi lần chạy dòng 13, step_1 nhỏ hơn hoặc bằng bound_1.",
+          "line": 13
+        },
+        "2": {
+          "en": "Before every execution of line 15, i is less than or equal to y.",
+          "vi": "Trước mỗi lần chạy dòng 15, i nhỏ hơn hoặc bằng y.",
+          "line": 15
+        },
+        "3": {
+          "en": "Before every execution of line 18, if i is less than y then 0 is less than or equal to i.",
+          "vi": "Trước mỗi lần chạy dòng 18, nếu i nhỏ hơn y thì i lớn hơn hoặc bằng 0.",
+          "line": 18
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 18,
+      "parameter_count": 3
+    },
+    {
+      "case_id": "basic_branch",
+      "program_id": "unreachable/p0020.py",
+      "featured": false,
+      "featured_claim_id": "2",
+      "title_vi": "Điều kiện rẽ nhánh",
+      "title_en": "Branch conditions",
+      "description_vi": "Ví dụ cơ bản về nhận xét sai và dòng không khả đạt.",
+      "description_en": "A basic example of a false claim and an unreachable line.",
+      "focus_variables": [
+        "x",
+        "_initial_x"
+      ],
+      "source_sha256": "b1d8bb52ec373107521cd3e55bf62b33beb17a7eb8bf6c8d7a81cbf26f2ca3a6",
+      "input_sha256": "860a90d27378d6dc1338052dac8cbb2c4c3edb28a9360bbf6288feaa47e5fec4",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 3, if 3 * x is greater than 3 then 3 * x is not less than 6.",
+          "vi": "Trước mỗi lần chạy dòng 3, nếu 3 nhân x lớn hơn 3 thì 3 nhân x không nhỏ hơn 6.",
+          "line": 3
+        },
+        "2": {
+          "en": "Before every execution of line 3, x is not equal to 1.",
+          "vi": "Trước mỗi lần chạy dòng 3, x khác 1.",
+          "line": 3
+        },
+        "3": {
+          "en": "Before every execution of line 4, x equals 0.",
+          "vi": "Trước mỗi lần chạy dòng 4, x bằng 0.",
+          "line": 4
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 4,
+      "parameter_count": 1
+    },
+    {
+      "case_id": "basic_loop",
+      "program_id": "loops/p0120.py",
+      "featured": false,
+      "featured_claim_id": "1",
+      "title_vi": "Vòng lặp nhân đôi",
+      "title_en": "A doubling loop",
+      "description_vi": "Ví dụ cơ bản về giá trị trong vòng lặp.",
+      "description_en": "A basic example of values inside a loop.",
+      "focus_variables": [
+        "x",
+        "y"
+      ],
+      "source_sha256": "2ef1d0d6b32b3261afa1d04b075f5d279e5484a035dba6ff089963273d55cb6c",
+      "input_sha256": "ef10a717097e471165e667f099142bcf21eaeca1c553c190ce3323ae3aa96617",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 4, x is less than or equal to y.",
+          "vi": "Trước mỗi lần chạy dòng 4, x nhỏ hơn hoặc bằng y.",
+          "line": 4
+        },
+        "2": {
+          "en": "Before every execution of line 5, x is positive.",
+          "vi": "Trước mỗi lần chạy dòng 5, x dương.",
+          "line": 5
+        },
+        "3": {
+          "en": "Before every execution of line 6, if x is less than y then the loop continues.",
+          "vi": "Trước mỗi lần chạy dòng 6, nếu x nhỏ hơn y thì vòng lặp tiếp tục.",
+          "line": 6
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 6,
+      "parameter_count": 1
+    },
+    {
+      "case_id": "basic_division",
+      "program_id": "arithmetic/p0029.py",
+      "featured": false,
+      "featured_claim_id": "3",
+      "title_vi": "Phép chia nguyên",
+      "title_en": "Integer division",
+      "description_vi": "Ví dụ cơ bản về phép chia sàn và số lẻ.",
+      "description_en": "A basic example of floor division and odd integers.",
+      "focus_variables": [
+        "x",
+        "r"
+      ],
+      "source_sha256": "c1415591b71478162a02e6732ba1a7bf0aca391ef86d63c2a7feadd73ecee9c9",
+      "input_sha256": "b6aeebce8cf7ae559b49cdce9740503be0afb0aba93119c9b48680622df9d5c9",
+      "claims": {
+        "1": {
+          "en": "Before every execution of line 3, x equals _initial_x.",
+          "vi": "Trước mỗi lần chạy dòng 3, x bằng _initial_x.",
+          "line": 3
+        },
+        "2": {
+          "en": "Before every execution of line 4, if x is greater than 0 then r equals 3 * x is false because the assertion fails for odd x, but specifically r is 7*x//2.",
+          "vi": "Trước mỗi lần chạy dòng 4, nếu x lớn hơn 0 thì phát biểu r bằng 3 nhân x là sai vì assert thất bại với x lẻ, nhưng cụ thể r bằng 7 nhân x chia sàn cho 2.",
+          "line": 4
+        },
+        "3": {
+          "en": "Before every execution of line 5, if x is positive then r is not equal to 3 * x when x is odd.",
+          "vi": "Trước mỗi lần chạy dòng 5, nếu x dương thì r khác 3 nhân x khi x lẻ.",
+          "line": 5
+        }
+      },
+      "domain": [
+        -12,
+        12
+      ],
+      "line_count": 5,
+      "parameter_count": 1
+    }
+  ]
+}
