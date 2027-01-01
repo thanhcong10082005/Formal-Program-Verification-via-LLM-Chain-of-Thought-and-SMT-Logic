@@ -1,6 +1,8 @@
 "use strict";
 const DemoText = (() => {
   const messages = {
+    configuration:["Cấu hình","Configuration"],technicalEvidence:["Bằng chứng kỹ thuật","Technical evidence"],journal:["Nhật ký","Event log"],showEvents:["Xem từng sự kiện","Inspect individual events"],eventCount:["sự kiện","events"],noEvents:["Chưa có sự kiện ở chặng đang xem.","No events at the current presentation stage."],
+    generatingButton:["AI đang tạo nhận xét…","Generating claims…"],checkingButton:["Đang kiểm tra…","Checking…"],
     home:["Về trang chọn ví dụ / Back to examples","Back to examples / Về trang chọn ví dụ"],
     rawJSON:["Xem JSON gốc / Raw JSON","Raw JSON / Xem JSON gốc"],
     copy:["Sao chép / Copy","Copy / Sao chép"], copied:["Đã sao chép / Copied","Copied / Đã sao chép"],copyFailed:["Không sao chép được; chọn mã để sao chép.","Copy unavailable; select the hash to copy."],

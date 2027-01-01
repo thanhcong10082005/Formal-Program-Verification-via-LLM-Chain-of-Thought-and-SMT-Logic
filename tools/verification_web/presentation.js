@@ -36,7 +36,15 @@ const GuidedPresentation = (() => {
       if (event.type === "solver_query") claim.queries.set([event.attempt, event.path_id, event.stage].join(":"), event);
       if (event.type === "stage") claim.operations.set([event.attempt, event.stage].join(":"), event);
       if (event.type === "backend_result") claim.backend = data;
-      if (event.type === "trace") claim.trace = data;
+      if (event.type === "trace") {
+        claim.trace = data;
+        // Completion is emitted as evidence, while its start is a trace operation.
+        // Reconcile the presentation model only; never rewrite the event history.
+        const key = [event.attempt, "trace"].join(":"), operation = claim.operations.get(key);
+        if (event.status === "completed" && operation?.status === "running") {
+          claim.operations.set(key, { ...operation, status: "completed", elapsed_ms: event.elapsed_ms });
+        }
+      }
       if (event.type === "claim_final") {
         claim.final = { ...data, id };
         claim.candidate ||= { id, sentence: data.sentence, expression: data.expression, proposed_line: data.proposed_line };

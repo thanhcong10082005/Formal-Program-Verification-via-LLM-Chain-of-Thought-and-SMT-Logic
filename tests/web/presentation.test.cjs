@@ -54,6 +54,22 @@ test('only confirmed trace frames can be played', () => {
   assert.deepEqual(G.frames(claim), []);
   assert.equal(G.ready(claim, 4, false), false);
 });
+
+test('trace completion closes only the matching claim and attempt without rewriting history',()=>{
+  const start=e('stage',{label:'Collect CPython trace'},{stage:'trace',status:'running',attempt:2});
+  const otherAttempt=e('stage',{}, {stage:'trace',status:'running',attempt:1});
+  const otherClaim=e('stage',{}, {stage:'trace',status:'running',attempt:2,claim_id:'other'});
+  const done=e('trace',{confirmed:true,frames:[{line:2}]},{stage:'evidence',attempt:2});
+  const events=[start,otherAttempt,otherClaim,done];const before=structuredClone(events);
+  const model=G.build(events),claim=model.claims.get(start.claim_id);
+  assert.equal(claim.operations.get('2:trace').status,'completed');
+  assert.equal(claim.operations.get('1:trace').status,'running');
+  assert.equal(model.claims.get('other').operations.get('2:trace').status,'running');
+  assert.deepEqual(events,before);assert.equal(start.status,'running');
+  assert.equal(G.build([done]).claims.get(done.claim_id).operations.size,0);
+  const failed=e('trace',{}, {stage:'evidence',status:'failed',attempt:2});
+  assert.equal(G.build([start,failed]).claims.get(start.claim_id).operations.get('2:trace').status,'running');
+});
 test('backend result remains separate from revised final verdict', () => {
   const claim = G.build([candidate, e('backend_result', { solver_status: 'VERIFIED' }), final]).claims.values().next().value;
   assert.equal(claim.backend.solver_status, 'VERIFIED');

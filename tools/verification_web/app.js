@@ -2,6 +2,12 @@
 const el=id=>document.getElementById(id), T=VerificationTimeline, G=GuidedPresentation;
 const state={samples:[],case:null,claimId:null,lang:"vi",catalog:true,phase:0,frame:0,events:[],seen:new Set(),runId:null,model:G.build([]),result:null,error:"",errorCode:"",busy:false,requestActive:false,token:0,sourceMode:"verify_saved",playing:false,startedAt:0,codeId:null,variableFrame:"",lastValues:{}};
 const tr=key=>DemoText.text(key,state.lang);
+const LANGUAGE_KEY="ast-verifier-language";
+try{const saved=localStorage.getItem(LANGUAGE_KEY);if(["vi","en"].includes(saved))state.lang=saved;}catch(_){}
+function setLanguage(lang){
+  if(!["vi","en"].includes(lang))return;
+  state.lang=lang;try{localStorage.setItem(LANGUAGE_KEY,lang);}catch(_){}render();
+}
 let playbackTimer;
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;}
 function setText(id,text){el(id).textContent=text;}
@@ -25,12 +31,24 @@ function stop(){state.playing=false;clearTimeout(playbackTimer);}
 function goHome(){stop();state.catalog=true;el("technical").open=false;render();el("catalog-title").setAttribute("tabindex","-1");el("catalog-title").focus();}
 function resetRun(mode="verify_saved",id=state.case?.featured_claim_id){
   stop();state.token++;state.claimId=id;state.phase=0;state.frame=0;state.events=[];state.seen=new Set();state.runId=null;state.model=G.build([]);state.result=null;state.error="";state.errorCode="";state.busy=false;state.sourceMode=mode;state.variableFrame="";state.lastValues={};el("technical").open=false;setText("announcement","");
+  el("mode").value=mode==="saved"?"verify_saved":mode;el("log-events").open=false;
 }
 function chooseCase(id){
   const item=state.samples.find(s=>s.case_id===id);if(!item)return;
   state.case=item;state.catalog=false;resetRun();el("mode").value="verify_saved";render();
 }
-function chooseClaim(id){resetRun("verify_saved",id);render();}
+function claimIds(){
+  return ["live","asserts","saved"].includes(state.sourceMode)?[...state.model.claims.keys()]:Object.keys(state.case?.claims||{});
+}
+function chooseClaim(id){
+  id=String(id);if(!claimIds().includes(id))return;
+  if(["live","asserts","saved"].includes(state.sourceMode)){
+    // Browse the current run, retaining its identity, evidence and in-flight stream.
+    stop();state.claimId=id;state.phase=0;state.frame=0;state.variableFrame="";state.lastValues={};
+    el("technical").open=false;el("log-events").open=false;setText("announcement","");
+  }else resetRun("verify_saved",id);
+  render();
+}
 function receive(event,draw=true){
   if(!T.accept(event,state.seen,state.runId))return;
   state.runId ||= event.run_id;state.events.push(event);state.model=G.build(state.events);
@@ -69,7 +87,7 @@ function renderCatalog(){
   const cards=el("case-cards");cards.replaceChildren();
   state.samples.filter(s=>s.featured).forEach((sample,index)=>{
     const card=node("button",undefined,"case-card");card.type="button";card.dataset.case=sample.case_id;
-    card.append(node("span","0"+(index+1),"case-number"),node("strong",sample["title_"+state.lang]),node("small",sample["description_"+state.lang]),node("span",sample.line_count+" "+tr("lines")+" · "+sample.parameter_count+" "+tr("inputs"),"case-meta"));
+    card.append(node("span","0"+(index+1),"case-number"),node("strong",sample["title_"+state.lang]),node("small",sample["description_"+state.lang]));
     card.addEventListener("click",()=>chooseCase(sample.case_id));cards.append(card);
   });
   hide("load-status",Boolean(state.samples.length));
@@ -148,7 +166,7 @@ const detailLabels={
   node_ids:"Node ID",source_lines:"Dòng nguồn / Source lines",has_grounding:"Đã gắn mã / Grounded",
   alignment:"Cấu hình đối chiếu nghĩa / Alignment",llm_called:"Gọi LLM / LLM called",verification:"Loại kiểm chứng / Verification",
   source_sha256:"Mã băm nguồn / Source hash",input_sha256:"Mã băm nhận xét / Claim hash",profile_created_at:"Ngày tạo hồ sơ / Profile created",
-  mode:"Chế độ / Mode",attempt:"Lần dịch / Attempt",path_id:"Đường đi / Path",solver_status:"Kết quả solver / Solver result",
+  mode:"Chế độ / Mode",attempt:"Lần thử / Attempt",duration_ms:"Thời gian / Duration",path_id:"Đường đi / Path",solver_status:"Kết quả solver / Solver result",
   method:"Phương pháp / Method",valid:"Hợp lệ / Valid",verdict:"Phán quyết / Verdict",reason:"Lý do / Reason",
   confirmed:"Đã xác nhận / Confirmed",violation_found:"Tìm thấy vi phạm / Violation found",backend_status:"Kết quả trung gian / Backend result",
   inputs:"Đầu vào / Inputs",state:"Trạng thái biến / Variable state",visit:"Lần ghé / Visit",label:"Diễn giải / Description",
@@ -167,13 +185,15 @@ function displayScalar(value){
   return names[value]||String(value);
 }
 function rawJSON(value){const box=node("details",undefined,"raw-json"),summary=node("summary",tr("rawJSON"));box.append(summary,node("pre",JSON.stringify(value,null,2)));return box;}
-function structuredData(value,depth=0){
+function structuredData(value,depth=0,variables=false){
   const list=node("dl",undefined,"detail-kv");
   if(!value||typeof value!=="object"){list.append(node("dt",tr("raw")),node("dd",displayScalar(value)));return list;}
   for(const [key,content] of Object.entries(value)){
     if(content===null||content===undefined)continue;
-    const label=detailLabels[key]||key.replaceAll("_"," ");const cell=node("dd");
-    if(/sha256$/.test(key)&&typeof content==="string"){
+    const label=variables?key:detailLabels[key]||key.replaceAll("_"," ");const cell=node("dd");
+    if(!variables&&key==="duration_ms"&&typeof content==="number"&&Number.isFinite(content)){
+      cell.append(node("span",new Intl.NumberFormat(state.lang,{maximumFractionDigits:2}).format(content)+" ms","detail-value"));
+    }else if(!variables&&/sha256$/.test(key)&&typeof content==="string"){
       const code=node("code",content.slice(0,12)+"…"+content.slice(-8),"hash-value");code.title=content;
       const copy=node("button",tr("copy"),"copy-hash");copy.type="button";copy.setAttribute("aria-label",tr("copy")+" "+label);
       copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(content);copy.textContent=tr("copied");setText("announcement",tr("copied"));}catch(_){code.textContent=content;setText("announcement",tr("copyFailed"));}});
@@ -183,9 +203,9 @@ function structuredData(value,depth=0){
     }else if(Array.isArray(content)&&content.every(x=>x===null||typeof x!=="object")){
       cell.append(node("span",content.map(displayScalar).join(", "),"detail-value"));
     }else if(typeof content==="object"){
-      if(depth<3)cell.append(structuredData(content,depth+1));else cell.append(node("span",Object.keys(content).length+" "+(state.lang==="vi"?"mục":"items")));
+      if(depth<3)cell.append(structuredData(content,depth+1,variables||["inputs","state","locals"].includes(key)));else cell.append(node("span",Object.keys(content).length+" "+(state.lang==="vi"?"mục":"items")));
     }else cell.append(node("span",displayScalar(content),typeof content==="boolean"||["alignment","verification","mode","status"].includes(key)?"detail-badge":"detail-value"));
-    list.append(node("dt",label),cell);
+    const term=node("dt");term.append(variables?node("code",key,"variable-name"):label);list.append(term,cell);
   }
   return list;
 }
@@ -198,7 +218,7 @@ function renderTechnical(){
     caseSelect.append(group);
   }
   caseSelect.disabled=!state.samples.length;caseSelect.value=state.case?.case_id||"";
-  const ids=state.sourceMode==="live"||state.sourceMode==="asserts"?[...state.model.claims.keys()]:Object.keys(state.case?.claims||{});
+  const ids=claimIds();
   el("claim-selector").replaceChildren(...ids.map(id=>{const o=node("option",tr("claimPosition")+" "+id);o.value=id;return o;}));
   el("claim-selector").value=state.claimId||"";el("claim-selector").disabled=!ids.length;
   el("mode").querySelector('option[value="live"]').disabled=!state.liveAvailable;
@@ -212,18 +232,28 @@ function renderTechnical(){
   if(state.phase===2){field("Phán quyết / Verdict",final?.verdict);field("Lý do / Reason",final?.reason);field("Phản ví dụ / Counterexample",final?.witness);}
   field("Nguồn và cấu hình / Provenance",state.result?.source_info||{mode:state.sourceMode,source_sha256:state.case?.source_sha256});
   if(state.phase>=1)renderMethods(el("technical-queries"),true);else el("technical-queries").replaceChildren();
-  const log=el("event-history");log.replaceChildren();
+  const log=el("event-history"),groups=new Map();log.replaceChildren();
   for(const e of state.events){
     if(e.claim_id!=null&&String(e.claim_id)!==String(state.claimId))continue;
     if(state.phase<2&&["result","claim_final","backend_result"].includes(e.type))continue;
     if(state.phase===0&&!["prepare","claims"].includes(e.stage))continue;
+    const stage=e.type==="trace"?"trace":e.stage;
+    const group=groups.get(stage)||{count:0};groups.set(stage,{count:group.count+1,event:e});
     const row=node("li",e.seq+" · "+e.type+" · "+e.stage+" · "+tr(e.status||"completed"));
     if(state.phase>=1){row.append(structuredData(e.data),rawJSON(e.data));}
     log.append(row);
   }
+  const summary=el("log-summary");summary.replaceChildren();
+  const names={prepare:tr("preparation"),claims:tr("claim"),anchor:state.lang==="vi"?"Gắn dòng mã / Code anchor":"Code anchor / Gắn dòng mã",conclusion:tr("conclusion"),verify:tr("verification")};
+  for(const [stage,{count,event}] of groups){
+    const row=node("div",undefined,"log-stage "+(event.status||"completed"));
+    row.append(node("strong",names[stage]||methodName(stage)),node("span",tr(event.status||"completed")),node("small",count+" "+tr("eventCount")));summary.append(row);
+  }
+  if(!groups.size)summary.append(node("p",tr("noEvents")));
 }
 function render(){
   document.documentElement.lang=state.lang;document.querySelectorAll("[data-text]").forEach(n=>n.textContent=tr(n.dataset.text));
+  el("language").value=state.lang;el("header-language").value=state.lang;
   el("home").setAttribute("aria-label",tr("home"));
   hide("catalog",!state.catalog);hide("workspace",state.catalog||!state.case);hide("change-case",state.catalog||!state.case);
   renderCatalog();if(!state.case){renderTechnical();return;}
@@ -253,7 +283,9 @@ function render(){
     hide("next",false);setText("next",tr(frame&&state.frame<allFrames.length-1?"nextLine":"seeConclusion"));
     hide("play",!frame);setText("play",tr(state.playing?"pause":"play"));
   }else{hide("previous",false);setText("previous",tr("review"));hide("primary",false);setText("primary",tr("nextClaim"));}
-  el("primary").disabled=state.busy||(!available&&state.requestActive);el("next").disabled=!available;el("play").setAttribute("aria-pressed",String(state.playing));el("story").setAttribute("aria-busy",String(state.busy));
+  el("primary").disabled=state.busy||(!available&&state.requestActive);
+  if(state.busy&&!el("primary").hidden)setText("primary",tr(state.sourceMode==="live"?"generatingButton":"checkingButton"));
+  el("next").disabled=!available;el("play").setAttribute("aria-pressed",String(state.playing));el("story").setAttribute("aria-busy",String(state.busy));
   if(state.busy&&(Date.now()-state.startedAt>30000))hide("fallback",false);
   renderCode();updateStatus();renderTechnical();
 }
@@ -279,8 +311,8 @@ function schedule(){
   },Number(el("playback-speed").value));
 }
 function nextClaim(){
-  const ids=Object.keys(state.case.claims),i=ids.indexOf(String(state.claimId));
-  chooseClaim(ids[(i+1)%ids.length]);
+  const ids=claimIds(),i=ids.indexOf(String(state.claimId));
+  if(ids.length)chooseClaim(ids[(i+1)%ids.length]);
 }
 async function request(mode="verify_saved"){
   if(state.requestActive||!state.case)return;
@@ -308,11 +340,12 @@ el("previous").addEventListener("click",back);el("next").addEventListener("click
 el("play").addEventListener("click",()=>{if(state.playing)stop();else{if(state.frame>=frames().length-1)state.frame=0;state.playing=true;schedule();}render();});
 el("change-case").addEventListener("click",goHome);el("home").addEventListener("click",goHome);
 el("samples").addEventListener("change",e=>chooseCase(e.target.value));el("claim-selector").addEventListener("change",e=>chooseClaim(e.target.value));
-el("language").addEventListener("change",e=>{state.lang=e.target.value;render();});
+el("language").addEventListener("change",e=>setLanguage(e.target.value));el("header-language").addEventListener("change",e=>setLanguage(e.target.value));
 el("playback-speed").addEventListener("change",()=>{if(state.playing)schedule();});
 el("advanced-run").addEventListener("click",()=>request(el("mode").value));el("restore-sample").addEventListener("click",loadSaved);el("fallback").addEventListener("click",loadSaved);
 el("technical").addEventListener("toggle",renderTechnical);
 (async()=>{
+  render();
   try{const response=await fetch("/api/demo");if(!response.ok)throw new Error(tr("loadError"));const data=await response.json();state.samples=data.samples;state.liveAvailable=data.live_available;render();}
   catch(_){setText("load-status",tr("loadError"));el("technical").open=false;}
 })();
