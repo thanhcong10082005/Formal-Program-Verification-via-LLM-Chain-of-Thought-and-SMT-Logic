@@ -1,6 +1,6 @@
 # P0 demo workbench
 
-The default catalogue has three featured cases: p0102, p0037, p0012. Six reserve/basic cases remain under Details. The interface uses three presentation stages, with at most five visible controls while Details is closed. Vietnamese wording and the unchanged original English claims are displayed together. The interface language selector is in Details; professional verdicts retain both a human label and their English code.
+The default catalogue has three featured cases: p0102, p0037, p0012. Six reserve/basic cases remain under Details. The interface uses three presentation stages, with at most five task controls while Details is closed; home, stage navigation and header language selection are separate navigation controls. Vietnamese wording and the unchanged original English claims are displayed together. The compact VI/EN selector in the header syncs with Details and remembers the preference in localStorage when available; professional verdicts retain both a human label and their English code.
 
 ## Data and execution
 
@@ -21,7 +21,11 @@ The builder reads the original predictions and dataset; it never modifies them o
 
 ## Presentation contracts
 
-Server events and the presenter's stage/frame remain independent. Receiving a final result does not advance the presentation. The single contextual player moves through before-line trace frames and stops before the final conclusion. Changing case/claim clears old evidence and timers. Late responses do not overwrite a newer selection. Pausing animation does not cancel server work.
+Server events and the presenter's stage/frame remain independent. Receiving a final result does not advance the presentation. The single contextual player moves through before-line trace frames and stops before the final conclusion. Changing case or selecting another catalogue claim clears old evidence and timers. Late responses do not overwrite a newer selection. Pausing animation does not cancel server work.
+
+Selecting another claim in a live, assertion or saved-profile run retains the same result, event history, run ID and source mode, resetting only the presentation position and timers. The selector and Next claim use that run's own claim IDs. In verify_saved mode, selecting another catalogued claim starts an empty context requiring fresh verification. Explicitly selecting a catalogue case or opening a saved profile synchronizes the advanced-mode selector.
+
+Details contains independent Configuration, Technical evidence and Event log disclosures. The log initially shows stage summaries, with individual events inside a separate closed disclosure. All content uses the page's vertical scroll. Technical variable names retain their original spelling in code font; durations are rounded only for display, while Raw JSON preserves exact values. A completed trace event reconciles the matching claim/attempt operation in the presentation model without modifying historical events.
 
 Only confirmed COUNTEREXAMPLE traces are played. VERIFIED, UNREACHABLE and UNKNOWN do not receive invented traces. Arithmetic facts are computed by a small display-only AST evaluator from the actual backend locals; no client-side `eval` or fixed witness numbers are used. Generated live English claims without a reviewed matching translation show an explicit Vietnamese notice rather than an invented translation. All 27 prepared claims have Vietnamese wording.
 

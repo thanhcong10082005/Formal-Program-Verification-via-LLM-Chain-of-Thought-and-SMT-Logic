@@ -14,8 +14,10 @@ function streamResult(sample,overrides={}){
   const terminal={schema_version:1,run_id:last.run_id,seq:last.seq+1,type:'result',stage:'conclusion',status:'completed',data:{},result};
   return {ok:true,body:new ReadableStream({start(c){c.enqueue(new TextEncoder().encode([...result.events,terminal].map(e=>JSON.stringify(e)).join('\n')+'\n'));c.close();}})};
 }
-async function harness(response){
+async function harness(response,options={}){
   const dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{runScripts:'outside-only',url:'http://localhost/'});
+  if(options.language!==undefined)dom.window.localStorage.setItem('ast-verifier-language',options.language);
+  if(options.blockStorage)Object.defineProperty(dom.window,'localStorage',{get(){throw new Error('Storage blocked');}});
   const calls=[];
   Object.assign(dom.window,{TextDecoder,TextEncoder,ReadableStream,fetch:async(url,options)=>url==='/api/demo'?{ok:true,json:async()=>demo}:(calls.push(JSON.parse(options.body)),response?response(calls.at(-1)):streamResult(demo.samples.find(s=>s.case_id===calls.at(-1).case_id)||demo.samples[0]))});
   const context=dom.getInternalVMContext();
@@ -30,14 +32,106 @@ async function harness(response){
 }
 function visibleControls(doc){
   return [...doc.querySelectorAll('button,select,summary')].filter(n=>{
-    // Logo and the newly requested stage-navigation buttons are navigation,
+    // Logo, language selector and stage-navigation buttons are navigation,
     // counted separately from the existing five task controls.
-    if(n.id==='home'||n.hasAttribute('data-stage'))return false;
+    if(n.id==='home'||n.id==='header-language'||n.hasAttribute('data-stage'))return false;
     for(let p=n;p;p=p.parentElement){if(p.hidden)return false;if(p.tagName==='DETAILS'&&!p.open&&n!==p.querySelector('summary'))return false;}
     return true;
   });
 }
 const opts={skip:!JSDOM};
+
+test('Next claim and selector browse live/assert runs without resetting evidence or requesting again',opts,async()=>{
+  for(const mode of ['live','asserts']){
+    const sample=structuredClone(demo.samples[0]);
+    const ids=mode==='live'?['11','22','33']:['assert_L7_#1','assert_L9_#2','assert_L21_#3'];
+    const remap=id=>ids[Number(id)-1];
+    for(const event of sample.result.events)if(event.claim_id!=null){event.claim_id=remap(event.claim_id);if(event.data?.id!=null)event.data.id=remap(event.data.id);}
+    for(const claim of sample.result.claims)claim.id=remap(claim.id);
+    const h=await harness(()=>streamResult(sample,{mode}));h.chooseCase('loop_modulo_branches');h.doc.getElementById('technical').open=true;await tick();h.choose('mode',mode);h.click('advanced-run');await tick();
+    h.eval('globalThis.held={result:state.result,events:state.events,model:state.model,runId:state.runId,token:state.token}');
+    assert.equal(h.eval('state.claimId'),ids[0]);h.click('stage-2');h.click('primary');
+    assert.equal(h.eval('state.claimId'),ids[1]);assert.equal(h.eval('state.sourceMode'),mode);
+    assert.equal(h.doc.getElementById('mode').value,mode);
+    assert.equal(h.eval('state.result===held.result&&state.events===held.events&&state.model===held.model&&state.runId===held.runId&&state.token===held.token'),true);
+    assert.equal(h.eval('state.phase'),0);assert.equal(h.doc.getElementById('stage-2').disabled,false);
+    assert.equal(h.doc.getElementById('verdict').textContent,'');
+    h.click('stage-1');h.click('play');assert.equal(h.eval('state.playing'),true);
+    h.doc.getElementById('technical').open=true;await tick();
+    assert.deepEqual([...h.doc.getElementById('claim-selector').options].map(o=>o.value),ids);
+    h.choose('claim-selector',ids[2]);assert.equal(h.eval('state.playing'),false);
+    assert.equal(h.eval('state.result===held.result&&state.events===held.events'),true);assert.equal(h.calls.length,1);
+    h.click('stage-2');h.click('primary');assert.equal(h.eval('state.claimId'),ids[0]);
+    // Choosing the catalogue explicitly starts a fresh saved-claim context.
+    h.chooseCase('loop_synchronized');assert.equal(h.eval('state.sourceMode'),'verify_saved');
+    assert.equal(h.doc.getElementById('mode').value,'verify_saved');assert.equal(h.eval('state.result'),null);h.close();
+  }
+});
+
+test('Next claim in verify_saved resets to trusted catalogue and requires fresh verification',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();
+  h.choose('mode','live');h.click('stage-2');h.click('primary');
+  assert.equal(h.eval('state.claimId'),'3');assert.equal(h.eval('state.sourceMode'),'verify_saved');
+  assert.equal(h.doc.getElementById('mode').value,'verify_saved');assert.equal(h.eval('state.result'),null);
+  assert.equal(h.eval('state.events.length'),0);assert.equal(h.doc.getElementById('stage-2').disabled,true);
+  h.click('primary');await tick();assert.deepEqual(h.calls[1],{mode:'verify_saved',case_id:'loop_modulo_branches',claim_id:'3'});h.close();
+});
+
+test('header and details language selectors sync and persist across page initialization',opts,async()=>{
+  const h=await harness();assert.equal(h.doc.getElementById('header-language').value,'vi');
+  h.choose('header-language','en');assert.equal(h.doc.getElementById('language').value,'en');
+  assert.equal(h.doc.querySelector('h1').textContent,'Check an AI explanation');
+  const persisted=h.dom.window.localStorage.getItem('ast-verifier-language');assert.equal(persisted,'en');h.close();
+  const reloaded=await harness(undefined,{language:persisted});
+  assert.equal(reloaded.doc.documentElement.lang,'en');assert.equal(reloaded.doc.getElementById('header-language').value,'en');
+  assert.equal(reloaded.doc.getElementById('language').value,'en');
+  reloaded.doc.getElementById('technical').open=true;await tick();reloaded.choose('language','vi');
+  assert.equal(reloaded.doc.getElementById('header-language').value,'vi');
+  assert.equal(reloaded.dom.window.localStorage.getItem('ast-verifier-language'),'vi');reloaded.close();
+  for(const options of [{language:'invalid'},{blockStorage:true}]){
+    const safe=await harness(undefined,options);assert.equal(safe.doc.documentElement.lang,'vi');
+    safe.choose('header-language','en');assert.equal(safe.doc.documentElement.lang,'en');safe.close();
+  }
+});
+
+test('technical groups toggle independently and journal defaults to stage summaries',opts,async()=>{
+  const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('stage-2');
+  h.doc.getElementById('technical').open=true;await tick();
+  for(const id of ['settings-group','evidence-group','log-group'])assert.equal(h.doc.getElementById(id).tagName,'DETAILS');
+  assert.equal(h.doc.getElementById('log-events').open,false);assert.ok(h.doc.querySelectorAll('#log-summary .log-stage').length>0);
+  for(const id of ['settings-group','evidence-group','log-group']){
+    const group=h.doc.getElementById(id);group.open=false;h.eval('render()');assert.equal(group.open,false);
+    for(const other of ['settings-group','evidence-group','log-group'].filter(k=>k!==id))assert.equal(h.doc.getElementById(other).open,true);
+    group.open=true;
+  }
+  h.doc.getElementById('log-events').open=true;h.eval('render()');assert.equal(h.doc.getElementById('log-events').open,true);
+  const trace=[...h.doc.querySelectorAll('.technical-query')].find(n=>n.querySelector('strong')?.textContent==='Trace CPython');
+  assert.ok(trace);assert.ok(!trace.classList.contains('running'));assert.match(trace.textContent,/COMPLETED/);
+  assert.match(h.doc.getElementById('event-history').textContent,/stage · trace · Đang xử lý \(RUNNING\)/);
+  const summary=[...h.doc.querySelectorAll('.log-stage')].find(n=>n.querySelector('strong').textContent==='Trace CPython');
+  assert.ok(summary.classList.contains('completed'));h.close();
+});
+
+test('technical variable keys retain underscores and duration formatting leaves raw data intact',opts,async()=>{
+  const h=await harness();
+  h.eval('globalThis.sampleDetails={inputs:{_initial_x:1,step_1:2,duration_ms:5},state:{_initial_bound_1:3},locals:{step_1:4},attempt:2,duration_ms:3.441824000001148};globalThis.detailNode=structuredData(sampleDetails);globalThis.originalNode=rawJSON(sampleDetails)');
+  const detail=h.eval('detailNode'),raw=h.eval('originalNode');
+  assert.deepEqual([...detail.querySelectorAll('dt code')].map(n=>n.textContent),['_initial_x','step_1','duration_ms','_initial_bound_1','step_1']);
+  assert.match(detail.textContent,/Lần thử \/ Attempt/);assert.match(detail.textContent,/Thời gian \/ Duration/);
+  assert.match(detail.textContent,/3,44 ms/);assert.doesNotMatch(detail.textContent,/3\.441824000001148/);
+  assert.equal(JSON.parse(raw.querySelector('pre').textContent).duration_ms,3.441824000001148);h.close();
+});
+
+test('pending advanced run buttons name the real mode in both languages',opts,async()=>{
+  for(const mode of ['live','asserts'])for(const lang of ['vi','en']){
+    let controller;const h=await harness(()=>({ok:true,body:new ReadableStream({start(c){controller=c;}})}));
+    h.choose('header-language',lang);h.chooseCase('loop_modulo_branches');h.doc.getElementById('technical').open=true;await tick();h.choose('mode',mode);h.click('advanced-run');await tick();
+    assert.equal(h.doc.getElementById('primary').disabled,true);
+    assert.match(h.doc.getElementById('primary').textContent,mode==='live'?(lang==='vi'?/AI đang tạo nhận xét/:/Generating claims/):(lang==='vi'?/Đang kiểm tra/:/Checking/));
+    assert.doesNotMatch(h.doc.getElementById('primary').textContent,/Verify saved|Kiểm tra lại nhận xét/);
+    controller.close();await tick();h.close();
+  }
+});
 
 test('header home returns to examples and stops playback without starting another request',opts,async()=>{
   const h=await harness();h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('stage-1');h.click('play');
