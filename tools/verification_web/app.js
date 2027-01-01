@@ -133,7 +133,8 @@ function renderVariables(frame){
   if(moved){state.lastValues={...frame.locals};state.variableFrame=key;}
   for(const fact of frame.facts||[]){
     const row=node("div",undefined,"fact "+(fact.holds?"true":"false"));
-    row.append(node("code",fact.expression),node("span",String(fact.left)+" "+fact.operator+" "+String(fact.right)));el("facts").append(row);
+    const truth=fact.holds?(state.lang==="vi"?"Đúng (TRUE)":"True (TRUE)"):(state.lang==="vi"?"Sai (FALSE)":"False (FALSE)");
+    row.append(node("code",fact.expression),node("span",String(fact.left)+" "+fact.operator+" "+String(fact.right)+" → "+truth));el("facts").append(row);
   }
   const inputs=modelClaim()?.trace?.inputs||finalClaim()?.witness?.inputs||{};
   setText("witness-inputs",tr("inputLabel")+": "+Object.entries(inputs).map(([k,v])=>k+" = "+v).join(", "));

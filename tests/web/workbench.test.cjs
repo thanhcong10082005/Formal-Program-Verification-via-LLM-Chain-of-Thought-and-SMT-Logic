@@ -122,6 +122,7 @@ test('display uses backend witness and arithmetic facts, not the rehearsal numbe
   const h=await harness(()=>streamResult(sample));h.chooseCase('loop_modulo_branches');h.click('primary');await tick();h.click('primary');
   assert.match(h.doc.getElementById('variables').textContent,/x = 7/);assert.match(h.doc.getElementById('variables').textContent,/y = 9/);
   assert.match(h.doc.getElementById('facts').textContent,/9 = 0/);
+  assert.match(h.doc.getElementById('facts').textContent,/Sai \(FALSE\)/);
   assert.doesNotMatch(h.doc.getElementById('variables').textContent,/x = 4|y = 1/);h.close();
 });
 test('pending live generation shows received English sentence without an invented translation',opts,async()=>{
